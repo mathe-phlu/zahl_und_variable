@@ -4,13 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wanderung · Zahl und Variable</title>
-<!-- PROTOTYP 19.12.2026 (Lars). Eine Seite fuer alle Wanderungen, die
-     Wanderung steht im Anker (wanderung.html#1.1). Inhalt wie die Kopfseite
-     im Wanderfuehrer: Titel, Leitfrage, Route, Der Weg, Am Ziel, Ausruestung.
-     Daten aus gemeinsam/daten.js (aus Lores .tex gezogen, 19.12.2026). -->
 <link rel="stylesheet" href="gemeinsam/zv.css">
 <style>
-main { max-width: 80rem; margin: 0 auto; padding: .5rem 1.5rem .6rem; display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 0 1.4rem; }
+main { max-width: 78rem; margin: 0 auto; padding: .5rem 1.5rem .6rem;  display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 0 1.4rem; }
 main > .links { min-width: 0; padding-top: 1.1rem; }
 @media (max-width: 60rem) { main { grid-template-columns: 1fr; } }
 .pfad { font-size: .85rem; color: var(--grau); display: flex; gap: .4rem; flex-wrap: wrap; align-items: center; }
@@ -23,8 +19,6 @@ main > .links { min-width: 0; padding-top: 1.1rem; }
 .titel h2 { margin: 0; font: 700 2.6rem/1 var(--hand); color: var(--tinte); }
 .titel h2 .gipfel { color: var(--weg); font-size: 2.2rem; vertical-align: middle; margin-right: .4rem; }
 .titel .frage { font-size: 1.15rem; color: #4a4640; margin-top: .1rem; }
-
-/* Route wie im Band */
 .route { border: 1.5px solid var(--weg); border-radius: .3rem; background: #fff; padding: .5rem .6rem .4rem; display: flex; flex-direction: column; height: calc(100vh - 6rem); max-height: 46rem; min-height: 30rem; position: sticky; top: .5rem; }
 .route svg { flex: 1; min-height: 0; width: 100%; display: block; }
 .route .ort { font: 700 1.15rem/1.2 var(--hand); color: #b39a6d; margin: 0 0 .2rem; }
@@ -48,8 +42,6 @@ main > .links { min-width: 0; padding-top: 1.1rem; }
 .legende { display: flex; flex-wrap: wrap; gap: .35rem 1rem; font-size: .78rem; color: var(--grau); margin: .5rem .2rem 0; }
 .legende span { display: inline-flex; align-items: center; gap: .3rem; }
 .legende .fa { font-size: .85rem; }
-
-/* Kaesten wie im Band */
 .kasten { margin-top: 1rem; background: var(--weg-hell); border-radius: .2rem; }
 .kasten > h3, .kasten > summary { display: inline-block; margin: 0; background: var(--weg); color: #fff; font: 700 1.45rem/1 var(--hand); padding: .45rem 1rem .4rem; }
 .kasten > summary { cursor: pointer; list-style: none; }
@@ -72,9 +64,6 @@ main > .links { min-width: 0; padding-top: 1.1rem; }
 .akarte .bek { color: var(--grau); font-size: .78rem; margin-top: .2rem; }
 .einblenden { display: flex; gap: .6rem; flex-wrap: wrap; }
 .einblenden details { flex: 1 1 22rem; }
-
-/* Weniger auf einmal (Rike, 19.12.): Weg, Ziele, Ausruestung und die
-   Erklaerung der drei Wege oeffnen sich als Fenster. */
 .knoepfe { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: 1.2rem 0 0; }
 .knoepfe button { display: flex; align-items: center; gap: .7rem; border: 1px solid var(--weg-rand); background: var(--weg-hell); border-radius: .6rem; padding: .7rem .9rem; cursor: pointer; text-align: left; font: inherit; color: var(--tinte); }
 .knoepfe button:hover { border-color: var(--weg); background: #fff; }
@@ -136,8 +125,9 @@ dialog.fenster .fk small { display: block; font: 400 .82rem var(--text); opacity
 <body>
 
 <header class="kopf schmal">
-    <div class="innen">
-    <div>
+  <div class="innen">
+    <span class="wimmel" aria-hidden="true"></span>
+    <div class="titel-k">
       <div class="modul">MA01.05 · Frühjahrssemester 2027</div>
       <h1><a href="index.html">Zahl und Variable</a></h1>
     </div>
@@ -147,7 +137,6 @@ dialog.fenster .fk small { display: block; font: 400 .82rem var(--text); opacity
       <a href="ausruestung.html"><span class="fa">&#xf6ec;</span>Ausrüstung</a>
       <a href="ortslexikon.html"><span class="fa">&#xf3c5;</span>Ortslexikon</a>
     </nav>
-    <img class="marke" src="gemeinsam/bilder/wimmel-quadrat.jpg" alt="" title="Wimmelbild vom Deckblatt des Wanderführers">
   </div>
 </header>
 
@@ -164,23 +153,18 @@ const ART = { Idee: "\uf0eb", Didaktik: "\uf002", Darstellung: "\uf06e", Verfahr
 const css = n => getComputedStyle(document.documentElement).getPropertyValue("--" + n).trim();
 const REIHE = Object.keys(W);
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-
 function umbrechen(t, n) {
   const w = t.split(" "), z = []; let a = "";
   for (const x of w) { if ((a + " " + x).trim().length > n && a) { z.push(a); a = x; } else a = (a + " " + x).trim(); }
   if (a) z.push(a); return z;
 }
-
 function route(k) {
-  // Senkrecht: Start oben, vier Etappen, Brueckenschlag unten. Links Platz fuer
-  // den Abstecher, der als eigener gestrichelter Weg abzweigt.
   const [, , et] = W[k], kp = KOPF[k];
   const X = [120, 150, 120, 150, 135], Y = [110, 218, 326, 434, 545], R = 30;
   let s = `<svg viewBox="0 0 360 600" role="img" aria-label="Route der Wanderung">`;
   s += `<path d="M135,22 ${X.map((x, i) => `L${x},${Y[i]}`).join(" ")}" fill="none" stroke="${css("weg")}" stroke-width="4" stroke-dasharray="12 7" stroke-linejoin="round"/>`;
   s += `<text class="start" x="150" y="30">Start</text>`;
   if (kp.abstAn) {
-    // Rike 19.12.: ein einfacher, gerader und duennerer Strich zum Stern, ohne Knick.
     const i = kp.abstAn - 1, ax = 40, ay = Y[i] + 62;
     s += `<line x1="${X[i]}" y1="${Y[i]}" x2="${ax}" y2="${ay}" stroke="${css("weg")}" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round"/>`;
     s += `<g class="stn" tabindex="0" role="button" data-abst="1" aria-label="Abstecher"><circle cx="${ax}" cy="${ay}" r="22" fill="#fff" stroke="${css("weg")}" stroke-width="3.5"/><circle cx="${ax}" cy="${ay}" r="20" fill="${css("weg")}22"/><text class="icon" x="${ax}" y="${ay}" font-size="18" fill="${css("weg")}">&#xf005;</text></g>`;
@@ -200,10 +184,7 @@ function route(k) {
   s += `<text class="lab" x="${X[4] + 44}" y="${Y[4] + 7}">Brückenschlag</text></svg>`;
   return s;
 }
-
-// Was in Etappe n passiert: die Saetze des Fadens, die diese Etappe nennen.
 function etappenSatz(kp, n) {
-  // Alles nach dem Satz der vorigen Etappe bis und mit dem Satz dieser Etappe.
   const saetze = kp.faden.match(/[^.?!]+[.?!]+»?/g) || [];
   const hat = (x, m) => new RegExp(`\\[\\[\\w+:${m}\\]\\]`).test(x);
   const bis = saetze.findIndex(x => hat(x, n));
@@ -213,7 +194,6 @@ function etappenSatz(kp, n) {
   if (n === 1) von = 0;
   return saetze.slice(von, bis + 1).map(x => schlicht(x.trim())).join(" ");
 }
-
 function fenster(titel, html, icon, unter) {
   const d = document.getElementById("fenster");
   d.querySelector(".fk .ic").innerHTML = icon ? `<span class="sq fa">${icon}</span>` : "";
@@ -221,7 +201,6 @@ function fenster(titel, html, icon, unter) {
   d.querySelector("h3").innerHTML = titel + (unter ? `<small>${unter}</small>` : "");
   d.querySelector(".fi").innerHTML = html; if (!d.open) d.showModal();
 }
-// Rike 19.12.: Ein Stueck der Ausruestung oeffnet ein Fenster in seiner Farbe; man bleibt auf der Wanderung.
 const ICONF = { fach: "\uf02b", zugang: "\uf06e", beweis: "\uf0eb", aktion: "\uf44b", didaktik: "\uf002" };
 function touren(s) {
   return s.replace(/▲[\s\u202f]?(\d)/g, (m, g) => frei(g) ? `<a href="#${g}.G">▲\u202f${g}</a>` : `▲\u202f${g}`)
@@ -246,14 +225,10 @@ document.getElementById("fenster").addEventListener("click", e => {
   if (a && stueck(a.dataset.stueck)) e.preventDefault();
   if (e.target.closest(".fi a[href^='#']")) document.getElementById("fenster").close();
 });
-// Im Fenster ohne farbige Nummernkaestchen: nur der Text.
 const schlicht = s => esc(s).replace(/\^(\d+)/g, "<sup>$1</sup>").replace(/\[\[\w+:(\d)\]\]/g, "$1");
-
 function faden(t) {
   return esc(t).replace(/\^(\d+)/g, "<sup>$1</sup>").replace(/\[\[(\w+):(\d)\]\]/g, (m, f, n) => `<span class="nr" style="background:${css(f)}">${n}</span>`);
 }
-
-// Noch nicht freigeschaltet: nur Titel und ein Satz, kein Inhalt (Rike 19.12.: Teil 2 kann sich noch aendern).
 function folgtSeite(k) {
   const [name, frage] = W[k], g = GEBIETE[k[0]];
   document.title = `${k} ${name} · Zahl und Variable`;
@@ -275,10 +250,10 @@ function zeige() {
     <div class="links"><div class="pfad"><a href="index.html">Gelände</a> › <span>Gebiet ${k[0]} · ${g.name}</span> › <span>${gipfel ? "Gipfeltour" : "Wanderung " + k}</span>
       <span class="blaettern">${vor ? `<a href="#${vor}" title="${W[vor][0]}">‹ ${vor.replace(/\.G$/, " ▲")}</a>` : ""}${nach ? `<a href="#${nach}" title="${W[nach][0]}">${nach.replace(/\.G$/, " ▲")} ›</a>` : ""}</span></div>
     <div class="kopfzeile"><div class="titel"><h2>${gipfel ? '<span class="fa gipfel">&#xf6fc;</span>' : ""}${esc(name)}</h2><div class="frage">${esc(frage)}</div></div>
-      <div class="short"><div class="hoch fa">&#xf04b;</div><div><b>Überblick in 60 Sekunden</b><br>Short: Rike vor der Kamera, darunter die Route · <i>folgt</i></div></div></div>
+      <div class="short"><div class="hoch fa">&#xf04b;</div><div><b>Überblick in 60 Sekunden</b><br><i>folgt</i></div></div></div>
     <div class="knoepfe">
       <button data-auf="weg"><span class="sq fa">&#xf4d7;</span><span><b>Der Weg</b><small>die vier Etappen in Worten</small></span></button>
-      <button data-auf="ziel"><span class="sq fa">&#xf11e;</span><span><b>Am Ziel</b><small>was Sie danach können · ${kp.ziele.length} Lernziele</small></span></button>
+      <button data-auf="ziel"><span class="sq fa">&#xf11e;</span><span><b>Am Ziel</b><small>was Sie danach können (${kp.ziele.length})</small></span></button>
       <button data-auf="ausr"><span class="sq fa">&#xf6ec;</span><span><b>Ausrüstung</b><small>${kp.ausr.length} Stück${kp.ausr.length === 1 ? "" : "e"} zum Einpacken</small></span></button>
     </div>
     <h3 class="wege-t">Drei Wege durch diese Wanderung</h3>

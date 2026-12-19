@@ -1,4 +1,4 @@
-// Aus Lores Werkzeugkasten.tex und Ortslexikon.tex gezogen (gemeinsam/aus_lore.py). Nicht von Hand aendern.
+
 var ARTEN = [
 {
 "farbe": "fach",

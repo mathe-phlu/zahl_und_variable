@@ -4,10 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Material · Zahl und Variable</title>
-<!-- PROTOTYP 19.12.2026 (Lars). Karte nach Lores «Das Gelände»
-     (0-titel-routen.tex, gleiche Koordinaten), Texte nach «So wandern Sie»
-     (0-erklaerseite.tex), Fahrplan nach ZAHL-UND-VARIABLE-AUFBAU.md §8.
-     Spaeter wird alles aus semester.json und Lores Quellen gebaut. -->
 <link rel="stylesheet" href="gemeinsam/zv.css">
 <style>
 @font-face { font-family: "RikeHand"; src: url(gemeinsam/schriften/RikeHand-Bold.ttf); font-weight: 400 700; }
@@ -26,15 +22,9 @@
 html { font-size: 16px; }
 body { margin: 0; background: var(--grund); color: var(--tinte); font: 400 1rem/1.5 var(--text); }
 a { color: inherit; }
-
-/* Auf einem Rechner passt die ganze Seite in den Bildschirm (Rike, 19.12.):
-   Kopf als ein schmales Band, darunter Karte und Rand in der Resthoehe.
-   Die Karte nimmt die ganze Hoehe, ihre Breite folgt aus dem Seitenverhaeltnis;
-   der Rand bekommt den Rest. */
 html, body { height: 100%; }
 body { display: flex; flex-direction: column; }
 .kopf.band { height: 64px; flex: none; display: flex; align-items: center; gap: 1rem; padding: 0 1.5rem; background: #fff; }
-/* Wimmelbild zwischen Titel und Knoepfen, an beiden Enden ausgeblendet; kleine Teilchen, grosser Ausschnitt */
 .kopf.band .wimmel { flex: 1; align-self: stretch; background: url(gemeinsam/bilder/streifen.png) left center / auto 100% repeat-x;
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%); }
   background: linear-gradient(90deg, rgba(255,255,255,0) 0, rgba(255,255,255,0) calc(100% - 64rem), rgba(255,255,255,.9) calc(100% - 56rem), #fff calc(100% - 52rem)), url(gemeinsam/bilder/streifen.png) left center / auto 150% repeat-x; }
@@ -42,7 +32,7 @@ body { display: flex; flex-direction: column; }
 .kopf.band h1 { margin: 0; font: 700 2.3rem/1 var(--hand); color: var(--tinte); }
 .kopf.band .modul { font-size: .72rem; color: var(--grau); margin-top: .1rem; }
 .kopf.band nav { margin-left: 0; flex: none; }
-main { flex: 1; min-height: 0; width: 100%; max-width: 100rem; margin: 0 auto; padding: .8rem 1.5rem; display: grid; grid-template-columns: auto minmax(22rem, 1fr); grid-template-rows: minmax(0, 1fr); gap: 1.2rem; }
+main { flex: 1; min-height: 0; width: 100%; max-width: 78rem; margin: 0 auto; padding: .8rem 1.5rem;  display: grid; grid-template-columns: auto minmax(22rem, 1fr); grid-template-rows: minmax(0, 1fr); gap: 1.2rem; }
 main > .gelaende { height: 100%; aspect-ratio: 1450 / 1260; max-width: calc(100vw - 27rem); padding: .4rem; display: flex; }
 #karte { flex: 1; min-height: 0; width: 100%; height: 100%; }
 .fuss { display: none; }
@@ -52,7 +42,6 @@ main > .gelaende { height: 100%; aspect-ratio: 1450 / 1260; max-width: calc(100v
   html, body { height: auto; } main { grid-template-columns: 1fr; } main > .gelaende { height: auto; max-width: none; } #karte { height: auto; } }
 #karte { display: block; }
 #karte .stn { cursor: pointer; }
-/* Noch nicht freigeschaltet (gemeinsam/freigabe.js): blass, nicht klickbar */
 #karte .folgt { opacity: .45; cursor: default; }
 #karte .folgt:hover circle.ring, #karte .folgt:focus circle.ring { fill: #fff; stroke-width: 5; }
 #karte .stn circle.ring { fill: #fff; stroke-width: 5; }
@@ -68,8 +57,6 @@ main > .gelaende { height: 100%; aspect-ratio: 1450 / 1260; max-width: calc(100v
 #karte .pruefung { cursor: pointer; }
 #karte .pruefung text { font: 700 40px var(--hand); fill: var(--weg); }
 #karte .pruefung:hover rect { fill: var(--weg-tief); }
-
-/* Rand: Kaesten wie im Wanderfuehrer (brauner Titelbalken, helles Feld) */
 .rand { display: flex; flex-direction: column; gap: .7rem; min-height: 0; max-width: 30rem; }
 .rand .kasten { background: var(--weg-hell); border-radius: .3rem; border: 1px solid var(--weg-rand); }
 .rand h3 { margin: 0; background: var(--weg); color: #fff; font: 700 1.4rem/1 var(--hand); padding: .45rem .8rem .4rem; border-radius: .3rem .3rem 0 0; display: flex; align-items: center; gap: .5rem; }
@@ -93,7 +80,6 @@ main > .gelaende { height: 100%; aspect-ratio: 1450 / 1260; max-width: calc(100v
 .wkarte.ohne { cursor: default; box-shadow: none; }
 .wkarte.ohne .k { border-style: dashed; }
 .hinweis { font-size: .78rem; color: var(--grau); margin: .45rem 0 0; }
-
 .pknoepfe { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
 .pknopf { display: flex; align-items: center; gap: .55rem; border-radius: .45rem; padding: .55rem .65rem; background: #fff; color: var(--weg-tief); cursor: pointer; border: 2px solid var(--weg); text-align: left; font: inherit; }
 .pknopf:hover { background: var(--weg); color: #fff; }
@@ -110,8 +96,6 @@ main > .gelaende { height: 100%; aspect-ratio: 1450 / 1260; max-width: calc(100v
 .wf .zeile a { display: flex; align-items: center; gap: .35rem; text-decoration: none; font-size: .82rem; padding: .3rem .55rem; border-radius: .35rem; background: var(--weg); color: #fff; white-space: nowrap; }
 .wf .zeile a.zweit { background: #fff; color: var(--weg-tief); border: 1px solid var(--weg); }
 .platzhalter { opacity: .55; pointer-events: none; }
-
-/* So wandern Sie */
 .sws { grid-column: 1 / -1; }
 .wege { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: .8rem; }
 @media (max-width: 62rem) { .wege { grid-template-columns: 1fr; } }
@@ -132,8 +116,6 @@ table.komp td { border-top: 1px solid var(--weg-rand); padding: .3rem .5rem; ver
 table.komp td.kname { font: 700 1.1rem var(--hand); white-space: nowrap; }
 .mehr h5 { margin: .2rem 0 .3rem; font: 700 1.15rem var(--hand); color: var(--weg-tief); }
 .mehr p { font-size: .88rem; margin: 0 0 .5rem; }
-
-/* Wanderung (Vorschau) */
 dialog#wanderung { border: 0; border-radius: .9rem; padding: 0; width: min(44rem, 94vw); box-shadow: 0 1rem 3rem rgba(40, 30, 15, .35); }
 dialog::backdrop { background: rgba(40, 30, 15, .35); }
 .dk { padding: 1.1rem 1.3rem .9rem; border-bottom: 3px solid var(--weg); position: relative; }
@@ -158,11 +140,8 @@ dialog::backdrop { background: rgba(40, 30, 15, .35); }
 .tuer.folgt b::after { content: " · folgt"; font-size: .9rem; color: var(--grau); }
 .gemeinsam { margin-top: .9rem; font-size: .85rem; color: var(--grau); }
 .gemeinsam a { color: var(--weg-tief); }
-
-/* Pruefung (Vorschau) */
 dialog#pruefung { border: 0; border-radius: .9rem; padding: 0; width: min(36rem, 94vw); box-shadow: 0 1rem 3rem rgba(40, 30, 15, .35); }
 .db ul { padding-left: 1.2rem; margin: .3rem 0 .8rem; font-size: .92rem; }
-
 .proto { position: fixed; right: .6rem; bottom: .6rem; background: var(--weg); color: #fff; font-size: .75rem; padding: .3rem .6rem; border-radius: .3rem; opacity: .85; z-index: 5; }
 .fuss { max-width: 78rem; margin: 0 auto; padding: 0 1.5rem 2rem; font-size: .8rem; color: var(--grau); }
 </style>
@@ -171,7 +150,8 @@ dialog#pruefung { border: 0; border-radius: .9rem; padding: 0; width: min(36rem,
 
 <header class="kopf schmal">
   <div class="innen">
-    <div>
+    <span class="wimmel" aria-hidden="true"></span>
+    <div class="titel-k">
       <div class="modul">MA01.05 · Frühjahrssemester 2027</div>
       <h1>Zahl und Variable</h1>
     </div>
@@ -181,7 +161,6 @@ dialog#pruefung { border: 0; border-radius: .9rem; padding: 0; width: min(36rem,
       <a href="ortslexikon.html"><span class="fa">&#xf3c5;</span>Ortslexikon</a>
       <a href="navigation/index.html"><span class="fa"></span>Navigation</a>
     </nav>
-    <img class="marke" src="gemeinsam/bilder/wimmel-quadrat.jpg" alt="" title="Wimmelbild vom Deckblatt des Wanderführers">
   </div>
 </header>
 
@@ -234,7 +213,6 @@ dialog#pruefung { border: 0; border-radius: .9rem; padding: 0; width: min(36rem,
 <script src="gemeinsam/daten.js"></script>
 <script src="gemeinsam/freigabe.js"></script>
 <script>
-// ---- Karte (Koordinaten wie in 0-titel-routen.tex) ----
 const NS = "http://www.w3.org/2000/svg";
 const svg = document.getElementById("karte");
 function el(tag, attrs, parent = svg) {
@@ -250,7 +228,6 @@ function insel(cx, cy, r, s) {
     const f = 1 + 0.08 * Math.sin((3 * g + s * 47) * d) + 0.04 * Math.cos((5 * g + s * 71) * d);
     pts.push([cx + r * f * Math.cos(rad), cy + r * f * Math.sin(rad)]);
   }
-  // Catmull-Rom -> Bezier, geschlossen
   let p = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
   for (let i = 0; i < pts.length; i++) {
     const p0 = pts[(i - 1 + 72) % 72], p1 = pts[i], p2 = pts[(i + 1) % 72], p3 = pts[(i + 2) % 72];
@@ -271,28 +248,22 @@ for (const [g, x, y, zeilen, anker, gr] of NAMEN) {
   if (gr) t.style.fontSize = gr + "px";
   zeilen.forEach((z, i) => { const ts = el("tspan", { x, dy: i ? 48 : 0 }, t); ts.textContent = z; });
 }
-// Pruefungsrahmen
 const rahmen = { fill: "none", stroke: css("weg"), "stroke-width": 3, "stroke-dasharray": "18 8" };
 el("path", { d: "M40,-75 L770,-75 L770,560 L680,690 L680,1130 L40,1130 Z", ...rahmen });
 el("path", { d: "M800,-75 L1445,-75 L1445,1130 L710,1130 L710,700 L800,580 Z", ...rahmen });
-// Rike 19.12.: nur «A Gebiete 1 bis 3»; dass dort Pruefung A ist, zeigen Kasten und Turm.
 for (const [x, b, t] of [[75, "A", "Gebiete 1 bis 3"], [835, "B", "Gebiete 4 bis 6"]]) {
   const luecke = el("rect", { x: x - 8, y: -100, width: 315, height: 50, fill: "#fff" });
   el("rect", { x, y: -95, width: 40, height: 40, fill: css("weg"), rx: 3 });
   const bt = el("text", { x: x + 20, y: -63, class: "rahmenlabel", fill: "#fff", "text-anchor": "middle" }); bt.textContent = b; bt.style.fill = "#fff";
   const tt = el("text", { x: x + 55, y: -63, class: "rahmenlabel" }); tt.textContent = t;
-  // Luecke in der Linie so lang wie der Text, erst nach dem Laden der Schrift messen (Rike 19.12.)
   document.fonts.ready.then(() => { const bb = tt.getBBox(); luecke.setAttribute("width", bb.x + bb.width + 16 - (x - 8)); });
 }
-// Routen
 const route = { fill: "none", stroke: css("weg"), "stroke-width": 4, "stroke-dasharray": "13 8", "stroke-linejoin": "round" };
 el("polyline", { points: "715,320 670,420 510,378 532,459 290,560 400,639 468,590 540,870 640,800 610,1060", ...route });
 el("polyline", { points: "937,284 1045,245 1091,398 1173,381 1000,550 1105,660 1100,800 1070,905 950,885 850,1060", ...route });
 const ab = { stroke: css("weg"), "stroke-width": 3, "stroke-dasharray": "6 5" };
 for (const [a, b, c, d] of [[510, 378, 560, 300], [400, 639, 300, 665], [640, 800, 630, 690], [1091, 398, 1160, 245], [1105, 660, 1190, 710], [950, 885, 777, 830]])
   el("line", { x1: a, y1: b, x2: c, y2: d, ...ab });
-
-// Pruefungen
 for (const [x, y, b] of [[610, 1060, "A"], [850, 1060, "B"]]) {
   const g = el("g", { class: "pruefung", tabindex: 0, role: "button", "aria-label": "Prüfung " + b });
   el("rect", { x: x - 26, y: y - 30, width: 52, height: 60, rx: 6, fill: css("weg") }, g);
@@ -300,18 +271,15 @@ for (const [x, y, b] of [[610, 1060, "A"], [850, 1060, "B"]]) {
   const l = el("text", { x: x + 36, y: y + 14 }, g); l.textContent = b;
   g.addEventListener("click", () => zeigePruefung(b));
 }
-// Gipfeltouren
 const GIPFEL = { "1.G": [560, 300], "2.G": [300, 665], "3.G": [630, 690], "4.G": [1160, 245], "5.G": [1190, 710], "6.G": [777, 830] };
 for (const [k, [x, y]] of Object.entries(GIPFEL)) {
   const g = el("g", { class: "gipfel", tabindex: 0, role: "button", "aria-label": "Gipfeltour " + W[k][0] });
-  // Rike 19.12.2026: Gipfel im Kreis wie die Stationen, Berg in der Farbe des Gebiets.
   el("circle", { cx: x, cy: y, r: 34, fill: "#fff", stroke: css(GEBIETE[k[0]].f + "t"), "stroke-width": 5 }, g);
   const ic = el("text", { x, y: y + 1, class: "g-icon" }, g); ic.textContent = "\uf6fc"; ic.style.fill = css(GEBIETE[k[0]].f + "t");
   el("title", {}, g).textContent = "▲ " + W[k][0];
   if (!frei(k)) { g.classList.add("folgt"); g.querySelector("title").textContent += " · folgt"; }
   g.addEventListener("click", () => zeigeWanderung(k));
 }
-// Stationen
 const STN = { "1.1": [715, 320], "1.2": [670, 420], "1.3": [510, 378], "2.1": [532, 459], "2.2": [290, 560], "2.3": [400, 639], "3.1": [468, 590], "3.2": [540, 870], "3.3": [640, 800],
   "4.1": [937, 284], "4.2": [1045, 245], "4.3": [1091, 398], "5.1": [1173, 381], "5.2": [1000, 550], "5.3": [1105, 660], "6.1": [1100, 800], "6.2": [1070, 905], "6.3": [950, 885] };
 const stnEl = {};
@@ -327,8 +295,6 @@ for (const [k, [x, y]] of Object.entries(STN)) {
   if (!frei(k)) { g.classList.add("folgt"); g.querySelector("title").textContent += " · folgt"; g.setAttribute("aria-disabled", "true"); }
   stnEl[k] = g;
 }
-
-// ---- Wanderung (Vorschau der Wanderungsseite) ----
 function zeigeWanderung(k) { if (frei(k)) location.href = "wanderung.html#" + k; }
 function zeigePruefung(b) {
   const A = b === "A";
@@ -346,8 +312,6 @@ function zeigePruefung(b) {
 }
 document.querySelectorAll("[data-pruefung]").forEach(b => b.addEventListener("click", () => zeigePruefung(b.dataset.pruefung)));
 for (const d of document.querySelectorAll("dialog")) d.addEventListener("click", e => { if (e.target === d) d.close(); });
-
-// ---- Diese Woche ----
 const fmt = s => { const d = new Date(s + "T12:00"); return d.toLocaleDateString("de-CH", { day: "numeric", month: "numeric" }); };
 const heute = new URLSearchParams(location.search).get("datum") || new Date().toISOString().slice(0, 10);
 let idx = WOCHEN.findIndex(w => heute <= w.bis); if (idx < 0) idx = WOCHEN.length - 1;

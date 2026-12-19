@@ -4,9 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ausrüstung · Zahl und Variable</title>
-<!-- PROTOTYP 19.12.2026 (Lars). Rike: «Werkzeugkasten» heisst im Material «Ausrüstung».
-     Inhalt aus Lores Anhang Werkzeugkasten.tex (gemeinsam/aus_lore.py -> gemeinsam/nachschlagen.js).
-     Links von den Ausruestungskarten der Wanderungen: ausruestung.html#<Name> (oder #<Schluessel>). -->
 <link rel="stylesheet" href="gemeinsam/zv.css">
 <style>
 html, body { height: 100%; }
@@ -27,8 +24,6 @@ main { flex: 1; min-height: 0; max-width: 78rem; width: 100%; margin: 0 auto; pa
 .chip:hover, .chip:focus-visible { background: color-mix(in srgb, var(--c) 16%, #fff); }
 .chip[aria-current="true"] { background: var(--c); color: #fff; }
 .chip .fa { font-size: .62rem; margin-left: .3rem; opacity: .7; }
-
-/* Eintrag rechts */
 .eintrag { --c: var(--weg); background: #fff; border: 1px solid var(--weg-rand); border-top: 5px solid var(--c); border-radius: 2px;
   display: flex; flex-direction: column; min-height: 0; }
 .eintrag .ek { display: flex; align-items: center; gap: .7rem; padding: .8rem 1.1rem .5rem; }
@@ -58,7 +53,8 @@ main { flex: 1; min-height: 0; max-width: 78rem; width: 100%; margin: 0 auto; pa
 
 <header class="kopf schmal">
   <div class="innen">
-    <div>
+    <span class="wimmel" aria-hidden="true"></span>
+    <div class="titel-k">
       <div class="modul">MA01.05 · Frühjahrssemester 2027</div>
       <h1><a href="index.html">Zahl und Variable</a></h1>
     </div>
@@ -68,7 +64,6 @@ main { flex: 1; min-height: 0; max-width: 78rem; width: 100%; margin: 0 auto; pa
       <a href="ausruestung.html" aria-current="page"><span class="fa">&#xf6ec;</span>Ausrüstung</a>
       <a href="ortslexikon.html"><span class="fa">&#xf3c5;</span>Ortslexikon</a>
     </nav>
-    <img class="marke" src="gemeinsam/bilder/wimmel-quadrat.jpg" alt="" title="Wimmelbild vom Deckblatt des Wanderführers">
   </div>
 </header>
 
@@ -89,13 +84,10 @@ main { flex: 1; min-height: 0; max-width: 78rem; width: 100%; margin: 0 auto; pa
 const ICON = { fach: "\uf02b", zugang: "\uf06e", beweis: "\uf0eb", aktion: "\uf44b", didaktik: "\uf002" };
 const farbe = f => f === "beweis" ? "var(--beweis)" : `var(--${f})`;
 const textfarbe = f => f === "beweis" ? "var(--beweis-text)" : `var(--${f})`;
-// Wanderungen im Text als Links: «1.2» -> 1.2 Hölzchenweg, «▲ 4» -> Gipfeltour 4
 function touren(s) {
   return s.replace(/▲[\s\u202f]?(\d)/g, (m, g) => !frei(g) ? `▲\u202f${g}` : `<a href="wanderung.html#${g}.G" title="${W[g + ".G"] ? W[g + ".G"][0] : ""}">▲\u202f${g}</a>`)
           .replace(/\b([1-6]\.[123])\b(?!\d)/g, (m, k) => !frei(k) ? k : `<a href="wanderung.html#${k}" title="${W[k] ? W[k][0] : ""}">${k}</a>`);
 }
-// Rike 19.12.: Beschreibung uebersichtlicher. Der erste Satz als Kernsatz, der Rest in kurzen Absaetzen
-// (je zwei Saetze); «Kommt wieder» als Liste kleiner Wanderungs-Kaertchen mit Namen.
 function absaetze(text) {
   const saetze = text.split(/(?<=[.?!])\s+(?=[A-ZÄÖÜ«])(?![^<]*<\/span>)/);
   let h = `<p class="lead">${saetze.shift()}</p>`;

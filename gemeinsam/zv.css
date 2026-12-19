@@ -1,5 +1,4 @@
-/* Gemeinsame Gestalt der Prototypseiten MA01.05 (Lars, 19.12.2026).
-   Farben und Zeichen wie im Wanderfuehrer (wanderfuehrer.tex, 0-titel-routen.tex). */
+
 @font-face { font-family: "RikeHand"; src: url(schriften/RikeHand-Bold.ttf); font-weight: 400 700; }
 @font-face { font-family: "Fira Sans"; src: url(schriften/fira-400-latin.woff2) format("woff2"); font-weight: 400; }
 @font-face { font-family: "Fira Sans"; src: url(schriften/fira-500-latin.woff2) format("woff2"); font-weight: 500; }
@@ -19,11 +18,7 @@ body { margin: 0; background: var(--grund); color: var(--tinte); font: 400 1rem/
 a { color: inherit; }
 .fa { font-family: "FA"; font-weight: 900; font-style: normal; line-height: 1; }
 .far { font-family: "FAR"; font-weight: 400; font-style: normal; line-height: 1; }
-
-/* Kopf mit Wimmelbild */
 .kopf { background: var(--papier); border-bottom: 3px solid var(--weg); }
-/* Wimmelbild wie auf den Einstiegsseiten HS26 (bauen/gestalt/lernlandschaft.css .streifen):
-   rahmenlos aus NavigationMA01_05-FS27.pptx, nach rechts weiss ausgeblendet, Titel darin. */
 .kopf .streifen { height: 132px; background: url(bilder/streifen.png) center / cover; border-bottom: 1px solid var(--weg-rand); position: relative; overflow: hidden; }
 .kopf .streifen .grund { position: absolute; right: 0; top: 0; bottom: 0; width: min(620px, 72%);
   background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.72) 34%, rgba(255,255,255,.95) 62%, #fff 100%); }
@@ -34,7 +29,6 @@ a { color: inherit; }
 .kopf .modul a { text-decoration: none; }
 .kopf .modul a:hover { text-decoration: underline; }
 .kopf h1 a { text-decoration: none; }
-/* Unterseiten: kein Wimmelbild (wie bei Form und Raum nur auf der Einstiegsseite) */
 .kopf.schmal .innen { padding: .75rem 1.5rem .7rem; }
 .kopf.schmal .modul { display: none; }
 .kopf.schmal h1 { margin: 0; font: 700 1.7rem/1 var(--hand); color: var(--weg); }
@@ -43,25 +37,23 @@ a { color: inherit; }
 .kopf nav a .fa { font-size: .95rem; color: var(--weg); }
 .kopf nav a:hover, .kopf nav a[aria-current] { background: var(--weg); color: #fff; border-color: var(--weg); }
 .kopf nav a:hover .fa, .kopf nav a[aria-current] .fa { color: #fff; }
-
 .flaeche { background: var(--papier); border: 1px solid var(--weg-rand); border-radius: .8rem; padding: 1rem 1.2rem 1.2rem; }
 h2.hand { margin: 0 0 .4rem; font: 700 1.6rem/1.1 var(--hand); color: var(--weg); }
 .hinweis { font-size: .8rem; color: var(--grau); margin: .6rem 0 0; }
 .platzhalter { opacity: .55; }
 .proto { position: fixed; right: .6rem; bottom: .6rem; background: var(--weg); color: #fff; font-size: .75rem; padding: .3rem .6rem; border-radius: .3rem; opacity: .85; z-index: 5; }
 .fuss { max-width: 78rem; margin: 0 auto; padding: 0 1.5rem 2rem; font-size: .8rem; color: var(--grau); }
-
-/* Zeichen in braunen Quadraten wie im Band (\iconsq) */
 .sq { display: inline-grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: .3rem; background: var(--weg); color: #fff; font-size: 1.05rem; flex: none; }
-/* Kompetenzzeichen in Farbe (\lz) */
 .kz { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: .25rem; color: #fff; font-size: .8rem; flex: none; }
-
-/* Wimmelbild als Quadrat rechts im Kopf, wie auf den Kapitelseiten HS26
-   (bauen/gestalt/lernlandschaft.css .kopf-portraet.quadrat). */
 .kopf .marke { width: 46px; height: 46px; border-radius: 4px; object-fit: cover; flex: none; box-shadow: 0 1px 3px rgba(60,40,10,.25); }
 .kopf.schmal nav { margin-left: auto; }
-
-/* Eckige Kaesten wie im Band (Rike, 19.12.2026: «Eckig»). Kreise bleiben rund. */
 :is(.flaeche, .kasten, .rand .kasten h3, .weg, .knoepfe button, dialog.fenster, .short, .akarte, .pknopf, .wkarte,
   .farbe, .gross, .art, .schildgr, .rahmen, .route, .sq, .kz, .kopf nav a, .los, .leiste button.pfeil, .blaettern a, .wf .zeile a, .gelaende, .marke) { border-radius: 2px !important; }
 .weg .los { border-radius: 0 !important; }
+.kopf.schmal .innen { padding-top: 0; padding-bottom: 0; gap: 0 1.5rem; }
+.kopf .wimmel { flex: none; width: 15rem; height: 4.6rem; margin-right: -6.5rem;
+  background: url(bilder/streifen.png) left center / auto 100% no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, #000 30%, rgba(0,0,0,.35) 62%, transparent 92%);
+          mask-image: linear-gradient(90deg, #000 30%, rgba(0,0,0,.35) 62%, transparent 92%); }
+.kopf .titel-k { position: relative; }
+.kopf.schmal h1 { font: 700 2.5rem/1 var(--hand); color: var(--weg-tief); text-shadow: 0 0 .6rem #fff, 0 0 .3rem #fff, 0 0 .15rem #fff; }

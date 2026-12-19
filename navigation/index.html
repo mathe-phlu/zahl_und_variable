@@ -3,18 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zahl &amp; Variable — Navigation (Prototyp)</title>
+<title>Navigation · Zahl und Variable</title>
 <link rel="stylesheet" href="gemeinsam/schriften.css">
 <link rel="stylesheet" href="gemeinsam/navigation.css">
-<!-- PROTOTYP 19.12.2026 (Lars). Gebaut wird die Seite spaeter aus
-     semester.json; hier ist alles von Hand gesetzt. Streifen: Wimmelbild vom Deckblatt des Wanderfuehrers
-     (Lore, bilder/deckblatt/ma0105.png, 1126 px breit). -->
 <style>
-  body.m-zahl_und_variable { --streifen: url(bilder/streifen-zahl_und_variable.png); /* relativ zu navigation.css */ }
-  /* Rike, 19.12.: ihre Schrift statt Patrick Hand, wie im Material. */
+  body.m-zahl_und_variable { --streifen: url(bilder/streifen-zahl_und_variable.png);  }
   @font-face { font-family: "RikeHand"; src: url(../gemeinsam/schriften/RikeHand-Bold.ttf); }
   .kopf h1, .material b, .kachel span, .aktuelles > h2, .zettel b { font-family: "RikeHand", "Patrick Hand", cursive; font-weight: 700; }
-  /* Alles auf einen Bildschirm: Kopf schmaler, Abstaende knapper. */
   .kopf { height: 5.5rem; }
   .kopf::after { width: 34rem; height: 8rem; right: -4rem; background: radial-gradient(ellipse at center, #fff 42%, rgba(255,255,255,.85) 56%, rgba(255,255,255,0) 71%); }
   .block--eins .kachel span { font-size: 1.05rem; }
@@ -28,8 +23,6 @@
   .kachel { min-height: 0; }
   .kachel span { font-size: 1.25rem; }
   .aktuelles { min-height: 0; }
-  /* Rike, 19.12.2026: optisch wie das Material. Eckige Kaesten, brauner Titelbalken
-     wie im Rand des Gelaendes, helles Feld, keine Schatten; unter «Material» keine Unterzeile. */
   @font-face { font-family: "FA"; src: url(../gemeinsam/schriften/FontAwesome5Free-Solid-900.otf); font-weight: 900; }
   body { --weg: #94743A; --weg-tief: #6E5527; --weg-hell: #F5EFE4; --weg-rand: #E3D6BF; background: #FBF9F5; }
   .fa { font-family: "FA"; font-weight: 900; font-style: normal; line-height: 1; }
@@ -52,6 +45,14 @@
   .zettel b { color: var(--weg-tief); }
   .zettel:hover { background: var(--weg-hell); }
   a:focus-visible .kachel, a:focus-visible .material { outline-color: var(--weg); }
+  .kopf { height: auto; min-height: 6.2rem; background: #fff; border-bottom: 3px solid var(--weg); justify-content: flex-start;
+    padding: 0 max(2rem, calc((100% - 80rem) / 2 + 2rem)); }
+  .kopf::after { content: none; }
+  .kopf .wimmel { flex: none; align-self: stretch; width: 22rem; margin-right: -9rem;
+    background: url(gemeinsam/bilder/streifen-zahl_und_variable.png) left center / auto 100% no-repeat;
+    -webkit-mask-image: linear-gradient(90deg, #000 30%, rgba(0,0,0,.35) 62%, transparent 92%);
+            mask-image: linear-gradient(90deg, #000 30%, rgba(0,0,0,.35) 62%, transparent 92%); }
+  .kopf h1 { margin: 0; font-size: 3.4rem; color: var(--weg-tief); text-shadow: 0 0 .8rem #fff, 0 0 .4rem #fff, 0 0 .2rem #fff; }
   .proto { position: fixed; right: .6rem; bottom: .6rem; background: #94743A; color: #fff;
            font: 500 .75rem "Fira Sans", sans-serif; padding: .3rem .6rem; border-radius: .3rem; opacity: .85; }
 </style>
@@ -59,7 +60,8 @@
 <body class="m-zahl_und_variable">
 
 <header class="kopf">
-  <h1>Zahl &amp; Variable</h1>
+  <span class="wimmel" aria-hidden="true"></span>
+  <h1>Zahl und Variable</h1>
 </header>
 
 <div class="blatt">
@@ -104,10 +106,7 @@
         <section class="block block--eins">
           <h2><span class="fa">&#xf4fc;</span>Verpflichtungen</h2>
           <div class="kacheln">
-            <!-- Rike, 19.12.: Leistungsnachweis und Studienleistung in einem Punkt,
-                 dahinter zwei Unterseiten: Was Sie fuer die Studienleistung tun,
-                 was fuer den Leistungsnachweis. -->
-            <a href="#verpflichtungen">
+                        <a href="#verpflichtungen">
               <div class="kachel">
                 <img src="gemeinsam/symbole/leistungsnachweis.png" alt="">
                 <span>Leistungsnachweis &amp; Studienleistung</span>
@@ -162,6 +161,5 @@
   </div>
 </div>
 
-<div class="proto">Prototyp · nichts verlinkt</div>
 </body>
 </html>

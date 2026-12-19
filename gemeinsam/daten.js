@@ -1,4 +1,4 @@
-// Daten des Prototyps (19.12.2026). Spaeter aus semester.json und Lores .tex gebaut.
+
 var GEBIETE = {
   1: { name: "Variable", frage: "Wie spricht man über alle Zahlen auf einmal?", f: "gV" },
   2: { name: "Zahl", frage: "Was ist eine Zahl, und wie schreibt man sie?", f: "gD" },
@@ -7,7 +7,6 @@ var GEBIETE = {
   5: { name: "Abgeschlossenheit", frage: "Wie baut man neue Zahlen?", f: "gE" },
   6: { name: "Unendlichkeit", frage: "Was hört nie auf?", f: "gU" },
 };
-// Kuerzel: [Name, Leitfrage, [Etappen: Farbe, Titel]]
 var W = {
   "1.1": ["Buchstabenweg", "Wozu Buchstaben, und warum ist das so schwer?", [["aktion","Was leistet die Algebra?"],["zugang","Woher die Buchstaben kommen"],["didaktik","Stolpersteine beim Übergang"],["fach","Was ist eine Variable?"]]],
   "1.2": ["Hölzchenweg", "Wie viele Hölzchen hat die 100. Figur?", [["zugang","Das Bild strukturieren"],["fach","Rückblick und Systematik"],["aktion","Ohne Bild zum Term"],["beweis","Wie sicher ist der Term?"]]],
@@ -34,7 +33,6 @@ var W = {
   "6.3": ["Höhenweg", "Wie viele Zahlen gibt es?", [["zugang","Ein Hotel mit unendlich vielen Zimmern"],["fach","Was heisst gleich viel?"],["beweis","Ganze Zahlen und Brüche abzählen"],["beweis","Das Diagonalverfahren"]]],
   "6.G": ["Primzahlgrat", "Wie viele Primzahlen gibt es, und wo stehen sie?", [["aktion","Gibt es eine Primzahlformel?"],["beweis","Mehr als jede Anzahl, länger als jede Lücke"],["zugang","Wie Gauss: zählen und vermuten"],["didaktik","Bewiesen, widerlegt, vermutet"]]],
 };
-// Fahrplan FS27 (ZAHL-UND-VARIABLE-AUFBAU.md §8)
 var WOCHEN = [
   { nr: 1, von: "2027-03-01", bis: "2027-03-05", w: ["1.1", "1.2"] },
   { nr: 2, von: "2027-03-08", bis: "2027-03-12", w: ["1.3", "2.1"] },
@@ -50,7 +48,6 @@ var WOCHEN = [
   { nr: 11, von: "2027-05-24", bis: "2027-05-28", w: ["6.3", "gipfel:B"] },
   { nr: 12, von: "2027-05-31", bis: "2027-06-04", w: ["wdh:B"], hinweis: "Danach Prüfung B als Kollektivprüfung." },
 ];
-
 var KOPF = {
 "1.1": {
 "faden": "Wozu braucht man Buchstaben in der Mathematik? In Etappe [[aktion:1]] erleben Sie an einem Zahlentrick, einer Formel und einem Rätsel, was Terme leisten. Selbstverständlich war das nicht immer: In Etappe [[zugang:2]] sehen Sie, wie die Zeichensprache über Jahrhunderte gewachsen ist. Was die Menschheit lange gebraucht hat, fällt auch Lernenden schwer. Wo und warum sie stolpern, untersuchen Sie in Etappe [[didaktik:3]]. Ein Grund ist das Wort «Variable» selbst. Was es bedeutet, klären Sie in Etappe [[fach:4]].",

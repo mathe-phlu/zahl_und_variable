@@ -1,62 +1,33 @@
-/* Die Navigationsseiten des Moodle-Kurses.
- *
- * Nachgebaut aus `Unterlagen/Powerpoint/Navigation/<Modul>/`. Masse,
- * Farben und Schattenwerte stammen aus dem Folien-XML, nicht aus dem
- * Augenmass — die Folie ist 1280 x 720 gross, und bei einer
- * Wurzelschrift von 16 px entspricht 1rem genau 16 Folienpixeln.
- *
- * Darunter wird die Wurzelschrift kleiner, und die Seite bleibt
- * massstaeblich; unter 62rem brechen die Spalten um.
- */
 
 :root {
-  /* Farben aus dem Folien-XML */
-  --grund:        #F4F1EB;   /* Rectangle 1 */
+  --grund:        #F4F1EB;   
   --tinte:        #1A1A1A;
-  --grau:         #6B7280;   /* Gruppenbeschriftungen */
+  --grau:         #6B7280;   
   --weiss:        #FFFFFF;
-
-  --material:     #E3ECF6;   /* Rounded Rectangle 5 */
+  --material:     #E3ECF6;   
   --material-rand:#2A62A4;
   --material-tief:#15273F;
-
-  --aktuell:      #F1E7DA;   /* Rounded Rectangle 8 */
+  --aktuell:      #F1E7DA;   
   --aktuell-rand: #D9C9B4;
-  --braun:        #A45D22;   /* Rand der Aktuelles-Kaertchen (alt) */
-  /* **Der Tausch vom 28.08.2026** (Rike): «Ich wuerde auf den braunen
-     Rahmen ganz verzichten und stattdessen hellblau hinterlegen. Dafuer
-     koennten wir den Material-Knopf, der im Moment blau hinterlegt ist
-     — was irgendwie uninspiriert ist, warum gerade blau —, in diesem
-     dunklen Braun setzen.» Die beiden tauschen also die Rollen: Das
-     Blau geht an die Zettel, das Braun an den grossen Knopf. */
-  --zettel:       #E8F0F8;   /* hellblau hinterlegt */
+  --braun:        #A45D22;   
+  --zettel:       #E8F0F8;   
   --zettel-rand:  #B8CFE4;
   --material-braun:      #4A3F30;
   --material-braun-rand: #33291E;
-  --kopfbraun:    #A45D22;   /* Rectangle 2 der Unterseiten */
-
-  /* outerShdw blurRad=70000 dist=32000 dir=90 Grad, #4A3F30 bei 26 % */
+  --kopfbraun:    #A45D22;   
   --schatten:     0 0.156rem 0.344rem rgba(74, 63, 48, .26);
   --schatten-klein: 0 0.109rem 0.219rem rgba(74, 63, 48, .26);
-
-  --kachel-rund:  0.703rem;  /* roundRect 9000 auf 125 px Hoehe */
-
-  /* Das Wimmelbild ist das Einzige, was je Modul wechselt. */
+  --kachel-rund:  0.703rem;  
   --streifen: url(bilder/streifen-komplexe_zahlen.png);
-  --lücke:        1.313rem;  /* 21 px zwischen den Kacheln */
+  --lücke:        1.313rem;  
 }
-
 body.m-daten_und_zufall { --streifen: url(bilder/streifen-daten_und_zufall.png); }
 body.m-form_und_raum    { --streifen: url(bilder/streifen-form_und_raum.png); }
-
 *, *::before, *::after { box-sizing: border-box; }
-
 html {
-  /* 1280 px Fensterbreite ergibt 16 px — die Folie in Originalgroesse. */
   font-size: clamp(11px, 1.25vw, 16px);
   -webkit-text-size-adjust: 100%;
 }
-
 body {
   margin: 0;
   background: var(--grund);
@@ -65,103 +36,79 @@ body {
   font-size: 1rem;
   line-height: 1.35;
 }
-
 a { color: inherit; text-decoration: none; }
-
-/* ---------------------------------------------------------- Kopf --- */
-
 .kopf {
   position: relative;
-  height: 9.625rem;                       /* 154 px */
+  height: 9.625rem;                       
   background: var(--streifen) center / cover no-repeat;
   display: flex;
   align-items: center;
   justify-content: flex-end;
   overflow: hidden;
 }
-
-/* Der weiche weisse Schleier hinter dem Titel — auf der Folie ein Bild,
- * hier dasselbe Bild, damit die Kante gleich ausblendet. */
 .kopf::after {
   content: "";
   position: absolute;
   right: -1.5rem; top: 50%;
   transform: translateY(-50%);
-  width: 30.875rem; height: 7.813rem;     /* 494 x 125 px */
+  width: 30.875rem; height: 7.813rem;     
   background: url(bilder/titelschleier.png) center / 100% 100% no-repeat;
   pointer-events: none;
 }
-
 .kopf h1 {
   position: relative;
   z-index: 1;
   margin: 0 3.5rem 0 0;
   font-family: 'Patrick Hand', 'Bradley Hand', cursive;
   font-weight: 400;
-  font-size: 4rem;                        /* 48 pt */
+  font-size: 4rem;                        
   line-height: 1;
   letter-spacing: .01em;
 }
-
-/* Die Unterseiten tragen statt des Streifens einen braunen Balken mit
- * dem Wimmelbild als Quadrat rechts — Folien 7, 9, 10, 11. */
 .kopf--balken {
   background: var(--kopfbraun);
   justify-content: space-between;
   padding: 0 3.063rem 0 3.625rem;
-  height: 9.625rem;                       /* 154 px, wie Rectangle 2 */
+  height: 9.625rem;                       
 }
 .kopf--balken::after { content: none; }
 .kopf--balken h1 {
   margin: 0;
-  font-size: 2.5rem;                      /* 30 pt */
+  font-size: 2.5rem;                      
   color: var(--weiss);
 }
 .kopf--balken .marke {
-  width: 5.688rem; height: 5.688rem;      /* 91 px */
+  width: 5.688rem; height: 5.688rem;      
   border-radius: .25rem;
   object-fit: cover;
   object-position: 62% 50%;
   box-shadow: var(--schatten-klein);
 }
-
-/* --------------------------------------------------------- Tafel --- */
-
 .blatt {
-  width: min(100%, 80rem);                /* 1280 px */
+  width: min(100%, 80rem);                
   margin: 0 auto;
-  padding: 2.375rem 3rem 3rem;            /* Rand wie auf der Folie */
+  padding: 2.375rem 3rem 3rem;            
 }
-
 .tafel {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 24.625rem;   /* 394 px rechts */
+  grid-template-columns: minmax(0, 1fr) 24.625rem;   
   gap: 1.813rem;
   align-items: start;
 }
-
-/* ------------------------------------------------------ Material --- */
-
 .material {
   display: flex;
   align-items: center;
   gap: 1.25rem;
-  min-height: 8.125rem;                   /* 130 px */
+  min-height: 8.125rem;                   
   padding: .75rem 1.75rem .75rem 1.25rem;
-  /* **Dieselbe Farbe wie die Pinnwand** (Rike, 28.08.2026): «Ich will
-     das nicht dunkelbraun. Ich will's exakt in der Farbe, in der auch
-     die Pinnwand gefärbt ist, also da wo Aktuelles draufsteht.» Mein
-     erster Versuch war ein sattes Dunkelbraun — das machte den Knopf
-     zum lautesten Ding der Seite, und genau das war er vorher schon
-     als blauer Block. */
   background: var(--aktuell);
-  border: 0.208rem solid var(--aktuell-rand);   /* 2.5 pt */
-  border-radius: .569rem;                 /* roundRect 7000 auf 130 px */
+  border: 0.208rem solid var(--aktuell-rand);   
+  border-radius: .569rem;                 
   box-shadow: var(--schatten);
   transition: transform .12s ease, box-shadow .12s ease;
 }
 .material img {
-  width: 11.5rem;                         /* 227 px, ragt links heraus */
+  width: 11.5rem;                         
   margin: -1.5rem 0 -1.5rem -2.5rem;
   flex: none;
 }
@@ -169,20 +116,17 @@ a { color: inherit; text-decoration: none; }
   display: block;
   font-family: 'Patrick Hand', cursive;
   font-weight: 400;
-  font-size: 2.333rem;                    /* 28 pt */
+  font-size: 2.333rem;                    
   line-height: 1.1;
   color: var(--material-tief);
 }
 .material span {
   display: block;
   margin-top: .25rem;
-  font-size: .917rem;                     /* 11 pt */
+  font-size: .917rem;                     
   font-weight: 500;
   color: var(--material-rand);
 }
-
-/* -------------------------------------------------------- Bloecke --- */
-
 .bloecke {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -190,24 +134,19 @@ a { color: inherit; text-decoration: none; }
   margin-top: 1.813rem;
 }
 .block--breit { grid-column: 1 / -1; }
-
 .block > h2 {
   margin: 0 0 .5rem;
-  font-size: 1rem;                        /* 12 pt */
+  font-size: 1rem;                        
   font-weight: 500;
   letter-spacing: .06em;
   color: var(--grau);
   text-transform: uppercase;
 }
-
 .kacheln {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
   gap: var(--lücke);
 }
-
-/* -------------------------------------------------------- Kachel --- */
-
 .kachel {
   display: flex;
   flex-direction: column;
@@ -230,12 +169,11 @@ a { color: inherit; text-decoration: none; }
 }
 .kachel span {
   font-family: 'Patrick Hand', cursive;
-  font-size: 1.333rem;                    /* 16 pt */
+  font-size: 1.333rem;                    
   line-height: 1.15;
   text-align: center;
   text-wrap: balance;
 }
-
 .kachel:hover, .kachel:focus-visible,
 .material:hover, .material:focus-visible {
   transform: translateY(-.125rem);
@@ -246,14 +184,6 @@ a:focus-visible .kachel, a:focus-visible .material,
   outline: .1875rem solid var(--material-rand);
   outline-offset: .1875rem;
 }
-
-/* Auswaertige Ziele bekommen eine kleine Marke oben rechts.
-
-   **Auch die Zettel unter «Aktuelles»** (Rike, 03.09.2026): Seit die
-   Online-Einfuehrung und das Kapitel der Woche in einem eigenen Fenster
-   aufgehen, muessen sie dasselbe Zeichen tragen wie Material und
-   Termine. Zwei Zeichen fuer dasselbe Verhalten waeren schlimmer als
-   keins. */
 .kachel.aus::after, .material.aus::after, .zettel.aus::after {
   content: "↗";
   position: absolute;
@@ -262,11 +192,8 @@ a:focus-visible .kachel, a:focus-visible .material,
   color: var(--grau);
 }
 .kachel, .material, .zettel { position: relative; }
-
-/* ----------------------------------------------------- Aktuelles --- */
-
 .aktuelles {
-  min-height: 30rem;                      /* 480 px */
+  min-height: 30rem;                      
   padding: 1.188rem 1.5rem 1.5rem;
   background: var(--aktuell);
   border: 0.083rem solid var(--aktuell-rand);
@@ -276,18 +203,13 @@ a:focus-visible .kachel, a:focus-visible .material,
   margin: 0 0 1.125rem;
   font-family: 'Patrick Hand', cursive;
   font-weight: 400;
-  font-size: 1.667rem;                    /* 20 pt */
+  font-size: 1.667rem;                    
   color: var(--material-tief);
 }
 .aktuelles > h2 .nadel { margin-right: .35rem; }
-
 .zettel {
   display: block;
   padding: .875rem 1.25rem;
-  /* Weiss, nicht blau (Rike, 28.08.2026: «Die Online-Einführung war
-     farblich schon gut, die muss nicht in Blau gesetzt sein»). Vom
-     braunen Rahmen bleibt nur eine feine Linie — er war 2 pt stark
-     und rahmte jeden Zettel ein wie ein Bild. */
   background: var(--weiss);
   border: 0.083rem solid var(--aktuell-rand);
   border-radius: .5rem;
@@ -299,28 +221,19 @@ a:focus-visible .kachel, a:focus-visible .material,
   display: block;
   font-family: 'Patrick Hand', cursive;
   font-weight: 400;
-  font-size: 1.25rem;                     /* 15 pt */
+  font-size: 1.25rem;                     
   line-height: 1.15;
 }
 .zettel span {
   display: block;
   margin-top: .125rem;
-  font-size: .833rem;                     /* 10 pt */
+  font-size: .833rem;                     
   color: var(--grau);
 }
 .zettel:hover {
   transform: translateY(-.125rem);
   box-shadow: 0 .375rem .75rem rgba(74, 63, 48, .3);
 }
-
-/* ------------------------------------------------------ Wegweiser --- */
-
-/* **Ein Knopf, ueberall gleich.** Rike, 24.08.2026: «Wir muessen
-   schauen, dass der Button zur Startseite immer auf allen Seiten und in
-   allen Modulen identisch aussieht. Ich haette gerne das Layout, das wir
-   auf den Etappenseiten unten in der Mitte haben.» Dort ist er
-   zurueckhaltend: heller Rand, matte Schrift, achteckig gerundet — und
-   er faerbt sich erst beim Darueberfahren. */
 .zurueck {
   display: inline-flex;
   align-items: center;
@@ -335,24 +248,12 @@ a:focus-visible .kachel, a:focus-visible .material,
   text-decoration: none;
   transition: border-color .12s, color .12s, background .12s;
 }
-/* **Leise, bis man hinfaehrt** (Rike, 27.08.2026): «Mir gefaellt's am
-   besten so, dass da nur das Haeuschen mit Startseite ist, und wenn man
-   draufkommt, dann wird son feiner Kasten drumrum gesetzt.» Der Rand
-   stand vorher immer da — der Ausstieg soll aber nicht um
-   Aufmerksamkeit bitten, sondern unter dem Zeiger fassbar werden. */
 .zurueck:hover, .zurueck:focus-visible {
   color: var(--kopfbraun);
   border-color: var(--aktuell-rand);
   background: none;
 }
-/* **Mittig, nicht rechts.** Ueberall sonst im Material steht der
-   Rueckweg unten in der Mitte; hier stand er als einziger rechts. */
 .fuss { display: flex; justify-content: center; gap: .75rem; flex-wrap: wrap; }
-
-/* **Der Inklusiv-Hinweis darf nicht übersehen werden** (Rike,
-   28.08.2026: «Das darf nicht übersehen werden, sonst wird unsere
-   Inklusiv-Beauftragte überrannt»). Deshalb abgesetzt, nicht als
-   weiterer Absatz im Fliesstext. */
 .hervor {
   margin: 0 0 .8rem;
   padding: .85rem 1rem;
@@ -360,7 +261,6 @@ a:focus-visible .kachel, a:focus-visible .material,
   background: rgba(0, 0, 0, .03);
   border-radius: 0 .4rem .4rem 0;
 }
-/* Der Wortlaut der Beauftragten, als Zitat kenntlich. */
 .amtlich {
   margin: 1rem 0 0;
   padding: .1rem 0 .1rem 1rem;
@@ -369,11 +269,6 @@ a:focus-visible .kachel, a:focus-visible .material,
   font-size: .95rem;
 }
 .amtlich p { margin: .5rem 0; }
-
-/* **Aenderungen sichtbar lassen** (Rike, 12.10.2026): Was nicht mehr
-   gilt, wird durchgestrichen statt geloescht und mit einer kleinen
-   Marke versehen -- die Studierenden sollen sehen, dass sich etwas
-   geaendert hat. */
 .gestrichen s, .klapper s { color: var(--grau, #666); }
 .aenderung {
   display: inline-block;
@@ -386,9 +281,6 @@ a:focus-visible .kachel, a:focus-visible .material,
   font-weight: 600;
 }
 .hervor .aenderung { margin-left: 0; margin-right: .3rem; }
-
-/* --------------------------------------------------------- Enge ---- */
-
 @media (max-width: 62rem) {
   .tafel { grid-template-columns: minmax(0, 1fr); }
   .bloecke { grid-template-columns: minmax(0, 1fr); }
@@ -397,31 +289,20 @@ a:focus-visible .kachel, a:focus-visible .material,
   .kopf::after { width: 22rem; }
   .material { flex-wrap: wrap; }
 }
-
 @media (max-width: 30rem) {
   .kacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .material img { width: 8rem; margin-left: -1.25rem; }
   .material b { font-size: 1.875rem; }
 }
-
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
-
-/* ================================================== Unterseiten ====
- * Folien 7 (Informationen), 9 (Fahrplan), 10 (Leistungsnachweis)
- * und 11 (Meilensteine). Gleicher Kopf, gleicher Wegweiser.
- */
-
 :root {
-  --st-1: #2A62A4;   /* Station I   — Rounded Rectangle 13 */
-  --st-2: #027C57;   /* Station II  — accent3 */
-  --st-3: #DF9E59;   /* Station III — accent4 */
-  --st-4: #9664A1;   /* Station IV  — accent5 */
+  --st-1: #2A62A4;   
+  --st-2: #027C57;   
+  --st-3: #DF9E59;   
+  --st-4: #9664A1;   
 }
-
-/* ----------------------------------------- Informationen (7) ------ */
-
 .karten {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(15rem, 17.125rem));
@@ -431,7 +312,7 @@ a:focus-visible .kachel, a:focus-visible .material,
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: 13.188rem;                  /* 211 px */
+  min-height: 13.188rem;                  
   padding: 1.25rem 1.188rem;
   background: var(--weiss);
   border-radius: 1.055rem;
@@ -442,18 +323,16 @@ a:focus-visible .kachel, a:focus-visible .material,
   display: block;
   font-family: 'Patrick Hand', cursive;
   font-weight: 400;
-  font-size: 2rem;                        /* 24 pt */
+  font-size: 2rem;                        
   line-height: 1.1;
 }
 .karte > span {
   display: block;
   margin-top: .25rem;
-  font-size: 1.167rem;                    /* 14 pt */
+  font-size: 1.167rem;                    
   color: var(--grau);
 }
 .karte:hover { transform: translateY(-.125rem); box-shadow: 0 .375rem .75rem rgba(74,63,48,.3); }
-
-/* Wo eine Karte zwei Ziele hat, stehen sie als Knoepfe darin. */
 .karte .wege { display: flex; gap: .5rem; margin-top: .875rem; flex-wrap: wrap; }
 .karte .wege a {
   padding: .3rem .75rem;
@@ -463,11 +342,8 @@ a:focus-visible .kachel, a:focus-visible .material,
   color: var(--material-rand);
 }
 .karte .wege a:hover { background: var(--material-rand); color: var(--weiss); }
-
-/* --------------------------------------------- Fahrplan (9) ------- */
-
 .hinweis {
-  max-width: 41.75rem;                    /* 668 px */
+  max-width: 41.75rem;                    
   margin: 0 0 1.75rem;
   padding: 1.125rem 1.5rem;
   background: var(--weiss);
@@ -477,7 +353,6 @@ a:focus-visible .kachel, a:focus-visible .material,
 }
 .hinweis p { margin: 0; }
 .hinweis ul { margin: .25rem 0 0; padding-left: 1.25rem; }
-
 .fahrplan-rolle { overflow-x: auto; padding-bottom: .5rem; }
 table.fahrplan {
   border-collapse: separate;
@@ -493,33 +368,29 @@ table.fahrplan td {
   border: 0.0625rem solid var(--grund);
 }
 table.fahrplan .woche {
-  height: 2.813rem;                       /* 45 px */
+  height: 2.813rem;                       
   color: var(--weiss);
-  font-size: 1.083rem;                    /* 13 pt, gekuerzt fuer den Satz */
+  font-size: 1.083rem;                    
   font-weight: 500;
 }
 table.fahrplan .abschnitt {
-  height: 5.438rem;                       /* 87 px */
+  height: 5.438rem;                       
   font-family: 'Patrick Hand', cursive;
-  font-size: 2.667rem;                    /* 32 pt */
+  font-size: 2.667rem;                    
   line-height: 1.05;
 }
-table.fahrplan .abschnitt.klein { font-size: 1.5rem; }   /* 18 pt */
+table.fahrplan .abschnitt.klein { font-size: 1.5rem; }   
 table.fahrplan .leer { background: none; border-color: transparent; }
-
-.f-blau   { background: #0064A9; }   /* accent2 */
+.f-blau   { background: #0064A9; }   
 .f-gruen  { background: var(--st-2); }
 .f-ocker  { background: var(--st-3); }
 .f-lila   { background: var(--st-4); }
 .f-grau   { background: #747474; }
-
 .h-blau   { background: #BBE3FF; }
 .h-gruen  { background: #C9EFE4; }
 .h-ocker  { background: #F9ECDE; }
 .h-lila   { background: #EAE0EC; }
 .h-hell   { background: #E8E8E8; }
-
-/* Schraffur wie `pattFill prst="wdUpDiag"` auf der Folie */
 .schraffur {
   background:
     repeating-linear-gradient(45deg,
@@ -527,9 +398,6 @@ table.fahrplan .leer { background: none; border-color: transparent; }
       transparent .0625rem .375rem),
     var(--weiss);
 }
-
-/* ------------------------------------ Leistungsnachweis (10) ------ */
-
 .ln {
   display: grid;
   grid-template-columns: minmax(0, 36rem) minmax(0, 31rem);
@@ -546,13 +414,12 @@ table.fahrplan .leer { background: none; border-color: transparent; }
   margin: 0 0 .75rem;
   font-family: 'Patrick Hand', cursive;
   font-weight: 400;
-  font-size: 2rem;                        /* 24 pt */
+  font-size: 2rem;                        
   color: var(--braun);
 }
 .regeln ul { margin: 0; padding-left: 1.1rem; font-size: 1.167rem; }
 .regeln li { margin: .55rem 0; }
 .regeln li::marker { color: var(--braun); }
-
 .stationen {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
@@ -560,7 +427,7 @@ table.fahrplan .leer { background: none; border-color: transparent; }
 }
 .station {
   position: relative;
-  min-height: 10.188rem;                  /* 163 px */
+  min-height: 10.188rem;                  
   padding: .938rem;
   border-radius: .613rem;
   overflow: hidden;
@@ -573,16 +440,10 @@ table.fahrplan .leer { background: none; border-color: transparent; }
   background: var(--weiss);
   border-radius: .419rem;
   text-align: center;
-  font-size: 1rem;                        /* 12 pt */
+  font-size: 1rem;                        
   font-weight: 500;
 }
 .station .knoepfe a:hover { background: #F1F1F1; }
-/* **Der wartende Knopf** (28.08.2026). Die Pruefungsknoepfe stehen da,
-   fuehren aber noch nirgendwohin: Die Seiten sind gebaut, aber der
-   Probelauf fehlt, und bis dahin darf niemand hinein. Sie sollen
-   sichtbar bleiben -- man sieht, dass es sie gibt -- aber auf den
-   ersten Blick als noch nicht offen zu erkennen sein. Deshalb dieselbe
-   Form, nur matt, gestrichelt und ohne Zeigefinger. */
 .station .knoepfe .wartet {
   flex: 1 1 0;
   padding: .5rem .25rem;
@@ -599,21 +460,20 @@ table.fahrplan .leer { background: none; border-color: transparent; }
 .station img {
   position: absolute;
   left: -.2rem; bottom: -.35rem;
-  width: 8.25rem;                         /* 132 px */
+  width: 8.25rem;                         
   opacity: .95;
 }
 .station .name {
   position: absolute;
   right: .938rem; bottom: .75rem;
   font-family: 'Patrick Hand', cursive;
-  font-size: 1.667rem;                    /* 20 pt */
+  font-size: 1.667rem;                    
   color: var(--weiss);
 }
 .station-1 { background: var(--st-1); } .station-1 .knoepfe a { color: var(--st-1); }
 .station-2 { background: var(--st-2); } .station-2 .knoepfe a { color: var(--st-2); }
 .station-3 { background: var(--st-3); } .station-3 .knoepfe a { color: #8A5A20; }
 .station-4 { background: var(--st-4); } .station-4 .knoepfe a { color: var(--st-4); }
-
 .breitkarte {
   display: block;
   margin-top: 1.125rem;
@@ -623,16 +483,12 @@ table.fahrplan .leer { background: none; border-color: transparent; }
   box-shadow: var(--schatten);
   text-align: center;
   font-family: 'Patrick Hand', cursive;
-  font-size: 1.25rem;                     /* 15 pt */
+  font-size: 1.25rem;                     
 }
 .breitkarte:hover { transform: translateY(-.125rem); }
-
-/* ----------------------------------------- Meilensteine (11) ------ */
-
 .ms { display: grid; grid-template-columns: minmax(0, 45rem) minmax(0, 27.2rem); gap: 1.813rem; align-items: start; }
 .ms-links > * + * { margin-top: 1.75rem; }
 .ms-paar { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.75rem; }
-
 .merk {
   padding: 1.125rem 2.125rem;
   background: var(--weiss);
@@ -644,55 +500,44 @@ table.fahrplan .leer { background: none; border-color: transparent; }
   display: block;
   font-family: 'Patrick Hand', cursive;
   font-weight: 400;
-  font-size: 1.5rem;                      /* 18 pt */
+  font-size: 1.5rem;                      
   color: var(--braun);
 }
 .merk span { font-size: 1.167rem; }
-
 .grosskachel {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 8.375rem;                   /* 134 px */
+  min-height: 8.375rem;                   
   padding: 1rem;
   background: var(--weiss);
   border-radius: .837rem;
   box-shadow: var(--schatten);
   font-family: 'Patrick Hand', cursive;
-  font-size: 1.417rem;                    /* 17 pt */
+  font-size: 1.417rem;                    
   text-align: center;
   transition: transform .12s ease, box-shadow .12s ease;
 }
 .grosskachel:hover { transform: translateY(-.125rem); box-shadow: 0 .375rem .75rem rgba(74,63,48,.3); }
-
 .notiz {
   padding: 1.25rem 1.813rem;
   border-radius: 1.544rem;
-  font-size: 1rem;                        /* 12 pt */
+  font-size: 1rem;                        
 }
 .notiz + .notiz { margin-top: .938rem; }
 .notiz b {
   display: block;
   font-family: 'Patrick Hand', cursive;
   font-weight: 400;
-  font-size: 1.333rem;                    /* 16 pt */
+  font-size: 1.333rem;                    
   margin-bottom: .25rem;
 }
 .notiz--blau { background: var(--material); border: 0.108rem solid var(--material-rand); }
 .notiz--blau b { color: var(--material-tief); }
 .notiz--braun { background: var(--aktuell); border: 0.108rem solid var(--braun); }
 .notiz--braun b { color: var(--braun); }
-
-/* Eine Liste im Notizkasten: Bis zum 10.09.2026 kam keine vor, deshalb
-   fehlte die Regel. Auf `form_und_raum/studienleistung.html` stehen jetzt
-   die zwei Wege zum Abschluss eines Kapitels untereinander -- ohne diese
-   Zeilen setzte der Browser seinen eigenen Aussenabstand, und der Kasten
-   bekaeme unten Luft, die die anderen nicht haben. */
 .notiz ul { margin: .4rem 0 0; padding-left: 1.2rem; }
 .notiz li { margin: .3rem 0; }
-
-/* -------------------------------------------------- Fliesstext ---- */
-
 .text { max-width: 46rem; font-size: 1.167rem; }
 .text h2 {
   margin: 2rem 0 .5rem;
@@ -703,28 +548,17 @@ table.fahrplan .leer { background: none; border-color: transparent; }
 }
 .text h2:first-child { margin-top: 0; }
 .text li { margin: .4rem 0; }
-
-/* ------------------------------------------------------- Enge ----- */
-
 @media (max-width: 62rem) {
   .ln, .ms { grid-template-columns: minmax(0, 1fr); }
   .kopf--balken { height: 5.5rem; padding: 0 1.25rem; }
   .kopf--balken h1 { font-size: 2rem; }
   .kopf--balken .marke { width: 3.25rem; height: 3.25rem; }
 }
-
-/* Nur fuer Vorlesegeraete — sichtbar hat es keinen Platz. */
 .sr-only {
   position: absolute; width: 1px; height: 1px;
   padding: 0; margin: -1px; overflow: hidden;
   clip-path: inset(50%); white-space: nowrap;
 }
-
-/* ============================== Fahrplan mit Zeilenkoepfen =========
- * MA01.07 und MA01.03 fuehren zwei Zeilen je Woche — Heimarbeit und
- * Praesenz — mit einer Kopfspalte links. Farben aus dem Folien-XML.
- */
-
 table.fahrplan .kopfzeile {
   background: var(--kopfbraun);
   color: var(--weiss);
@@ -741,16 +575,6 @@ table.fahrplan .praesenz {
 }
 table.fahrplan .heim { font-family: 'Patrick Hand', cursive; font-size: 1.25rem; }
 table.fahrplan .pruefung { background: #FCBFD3; font-weight: 500; }
-
-/* **Werkstatt A und B unterscheiden sich sichtbar.** Rike, 24.08.2026:
-   «Kann man das hübscher schreiben? Ist das übersichtlich genug?
-   Vielleicht Strategieaufgaben A und B deutlicher voneinander
-   abgrenzen.» Vorher trugen beide dieselbe Farbe und dieselbe
-   Aufschrift, nur der Buchstabe unterschied sie — auf einer Zeile mit
-   fünfzehn Wochen ist das zu wenig.
-
-   Jetzt trägt jede ihren eigenen Ton und einen kräftigen Strich am
-   Anfang des Blocks; die Aufschrift bleibt, sie ist ja richtig. */
 table.fahrplan .werkstatt-a { background: #E4EDF7; }
 table.fahrplan .werkstatt-b { background: #EAF2E6; }
 table.fahrplan .werkstatt-a:first-of-type,
@@ -762,9 +586,6 @@ table.fahrplan :not(.werkstatt-b) + .werkstatt-b {
   border-left: 3px solid var(--tinte);
 }
 table.fahrplan .luecke { background: none; border-color: transparent; }
-
-/* ------------------------------------------ Aufklappbare Infos ---- */
-
 .klapper {
   background: var(--weiss);
   border-radius: .669rem;
@@ -778,7 +599,7 @@ table.fahrplan .luecke { background: none; border-color: transparent; }
   padding: 1.125rem 1.25rem;
   text-align: center;
   font-family: 'Patrick Hand', cursive;
-  font-size: 1.25rem;                     /* 15 pt */
+  font-size: 1.25rem;                     
 }
 .klapper > summary::-webkit-details-marker { display: none; }
 .klapper > summary::after {
@@ -796,27 +617,6 @@ table.fahrplan .luecke { background: none; border-color: transparent; }
 }
 .klapper .inhalt > :first-child { margin-top: .875rem; }
 .klapper .inhalt ul { padding-left: 1.1rem; }
-
-/* ----------------------------------------- Werkstatt-Kaertchen ---- */
-
-/* ============================================================
-   Die Materialkarte in der Navigation
-
-   **Dieselbe Karte wie auf der Materialseite** (Rike, 09.09.2026):
-   «Die gleichen Buttons wie bei Prüfungsähnliche Aufgaben auf der
-   Materialhauptseite. Diese Buttons im gleichen Stil hätte ich auch
-   gerne bei den Übungen.»
-
-   Sie heisst hier NICHT `.karte` -- den Namen trägt in der Navigation
-   schon etwas anderes (die grossen Kästen der Startseite), und zwei
-   Bedeutungen unter einem Namen wären genau die Sorte Falle, die man
-   erst bemerkt, wenn eine Seite anders aussieht als gedacht.
-
-   Masse, Farben und der Maskentrick sind aus
-   `bauen/gestalt/lernlandschaft.css` übernommen, nicht nachempfunden:
-   Die Zeichnung wird als Maske gelegt und aus `--braun` eingefärbt,
-   damit sie zur Navigation passt statt zur Stationsfarbe.
-   ============================================================ */
 .materialkarten {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
@@ -862,17 +662,6 @@ a.materialkarte:hover {
   font-size: .9rem;
   color: var(--grau);
 }
-/* Auswaerts, wie bei den Kacheln oben: Marke ↗ und ein eigenes
-   Fenster. Die Strategiewerkstatt ist eine ARBEITSSEITE — sie nimmt
-   auf, und wer sie im Rahmen oeffnet, verliert bei jedem Zurueck die
-   laufende Aufnahme. Rike, 10.09.2026: «Alle Links, die zu
-   Arbeitsmaterial fuehren und nicht zu Informaterial, sollten auf
-   einer neuen Seite oeffnen.»
-
-   `.aus-text` ist dieselbe Regel fuer einen Verweis im Fliesstext —
-   dort kann die Marke nicht in der Ecke sitzen, also haengt sie
-   hinten an, mit geschuetztem Abstand, damit sie nicht allein
-   umbricht. */
 .materialkarte { position: relative; }
 .materialkarte.aus::after {
   content: "↗";
@@ -882,20 +671,13 @@ a.materialkarte:hover {
   color: var(--grau);
 }
 .aus-text::after { content: "\00a0↗"; font-size: .8em; }
-
-/* Wartend: matt und nicht anklickbar — dieselbe Sprache wie überall. */
 .materialkarte.wartet {
   opacity: .45;
   pointer-events: none;
   border-style: dashed;
   box-shadow: none;
 }
-
 .werkstatt-reihe { display: grid; gap: .875rem; }
-/* Farbneutral. Der frühere Verlauf stammte aus der Zeit, als Teil A
- * nur blaue und lila und Teil B nur grüne und gelbe Kacheln hatte —
- * heute tragen beide Teile beide Farben, und der Verlauf behauptete
- * einen Unterschied, den es nicht mehr gibt. */
 .werkstatt {
   display: block;
   padding: 1rem 1.25rem;
@@ -913,11 +695,6 @@ a.materialkarte:hover {
   transform: translateY(-.125rem);
   background: var(--aktuell);
 }
-/* **Der Untertitel gehoert auf eine eigene Zeile — bei jeder Kachel.**
-   Diese Regel stand bis zum 09.09.2026 nur unter `.werkstatt.wartet`,
-   weil es bis dahin nur wartende Kacheln gab. Als die erste scharf
-   wurde, floss ihr Untertitel in die Ueberschriftszeile und brach
-   mitten im Satz um. */
 .werkstatt small {
   display: block;
   margin-top: .25rem;
@@ -926,11 +703,6 @@ a.materialkarte:hover {
   opacity: .8;
 }
 a.werkstatt { text-decoration: none; }
-/* **Die wartende Kachel** (28.08.2026). Dieselbe Form, aber matt und
-   gestrichelt: Man sieht, dass es die Aufgabe gibt und wo sie stehen
-   wird, und man sieht auf den ersten Blick, dass sie noch nicht offen
-   ist. Kein Schatten und kein Anheben beim Zeigen -- was nicht
-   reagiert, soll auch nicht so aussehen. */
 .werkstatt.wartet {
   border-style: dashed;
   background: transparent;
@@ -939,10 +711,6 @@ a.werkstatt { text-decoration: none; }
   cursor: default;
 }
 .werkstatt.wartet:hover { transform: none; background: transparent; }
-
-
-/* --------------------------------------------- Zweispaltig -------- */
-
 .zwei {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
@@ -959,15 +727,11 @@ a.werkstatt { text-decoration: none; }
   text-transform: uppercase;
 }
 .spalte > * + h2.gruppe { margin-top: 1.5rem; }
-
 @media (max-width: 62rem) {
   .zwei { grid-template-columns: minmax(0, 1fr); }
 }
-
-/* ------------------------------------------------- Merkkarten ----- */
-
 .karte-fest {
-  display: block;            /* als <a> waere sie sonst inline und zerlaeuft */
+  display: block;            
   padding: 1.125rem 1.5rem;
   background: var(--weiss);
   border-radius: 1.055rem;
@@ -989,23 +753,6 @@ a.karte-fest:hover {
 .karte-fest span, .karte-fest p { font-size: 1.083rem; }
 .karte-fest p { margin: .35rem 0 0; }
 .karte-fest .leise { color: var(--grau); font-size: 1rem; }
-
-/* Das Modulkonzept — «Das Modul auf einer Seite» als Seite.
- *
- * Rike, 25.08.2026: «PDF als HTML. Bitte nutze das aktuellste PDF vom
- * Rechner dazu … Pass bitte auf, ob sich mit Blick auf unsere
- * Darstellung hier was geändert hat, ggf. was die Kompensation angeht
- * oder die Videoaufzeichnung bei MA02.02.»
- *
- * Die Vorlage ist eine Word-Folie mit Textkästen: vier Materialstränge
- * nebeneinander, darunter Blöcke. Auf dem Papier hält die Anordnung das
- * zusammen; im Browser tut das die Überschrift. Deshalb hier Abschnitte
- * statt Kästen — und die vier Stränge als Karten, weil sie wirklich
- * gleichrangig nebeneinanderstehen. */
-/* Rike, 25.08.2026: «Bitte so setzen wie in der PDF.» Dort tragen die
- * Abschnitte durchgehende braune Balken, keine Fliesstext-Überschrift
- * — das wird hier direkt übernommen, statt es an den Rest der Seite
- * anzugleichen. */
 .konzept { max-width: 58rem; }
 .konzept h2 {
   margin: 1.75rem 0 .75rem;
@@ -1021,8 +768,6 @@ a.karte-fest:hover {
 .konzept > p { font-size: 1.083rem; line-height: 1.55; margin: .5rem 0; }
 .konzept ul { font-size: 1.083rem; line-height: 1.5; margin: .4rem 0; padding-left: 1.2rem; }
 .konzept li { margin: .25rem 0; }
-
-/* Die vier Materialstränge */
 .straenge {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
@@ -1042,12 +787,6 @@ a.karte-fest:hover {
 .strang-2 { border-top-color: #027C57; }
 .strang-3 { border-top-color: #DF9E59; }
 .strang-4 { border-top-color: #9664A1; }
-
-/* --------------------------------------------- Folien-Bühne (neu) -
- * Rike, 25.08.2026: eigener Foliensatz für Organisatorisches und
- * Material, zum Durchklicken während der Bildschirmaufnahme -- «Folien
- * in der Folie», darum ohne Kopfzeile/Wegweiser. Nur die Bühne selbst
- * zählt, die Aufnahme drumherum ist der Rahmen. */
 .folien-buehne {
   position: relative;
   width: min(100%, 64rem);
@@ -1092,11 +831,7 @@ a.karte-fest:hover {
   border-radius: .4rem;
   background: var(--weiss);
 }
-
-/* Die drei Materialstränge als Folieninhalt -- dieselbe Karte wie in
-   modulkonzept.html, hier ohne Balkenüberschrift darüber. */
 .folie .straenge { margin-top: 0; }
-
 .folien-steuerung {
   position: absolute; bottom: .75rem; left: 0; right: 0;
   display: flex; align-items: center; justify-content: center; gap: 1rem;
@@ -1118,32 +853,12 @@ a.karte-fest:hover {
   min-width: 3.5rem;
   text-align: center;
 }
-
-/* Die echten Stationskarten als Folieninhalt, mit denselben Porträts
-   wie in der Werkstatt selbst. Höhe begrenzt, damit die Steuerleiste
-   unten nicht überlagert wird. */
 .folie .stationen { flex: 1; min-height: 0; align-content: stretch; }
 .folie .station { min-height: 0; }
 .folie .station .name { font-size: 1.3rem; }
-
-/* Workload- und Zahlenreihen innerhalb einer Folie. */
 .folie-reihe { display: flex; gap: 2rem; flex-wrap: wrap; }
 .folie-reihe > div { flex: 1 1 8rem; }
 .folie-reihe .beschriftung { font-size: .95rem; color: var(--grau); margin-top: .2rem; }
-
-/* ----------------------------------------------- Einführung (neu) -
- * Rike, 25.08.2026: Nur die Begrüssung zeigt ein Gesicht vor der
- * Kamera — dafür lohnt sich die Etappen-Bauart (Video + Kärtchen
- * daneben, wie in `.zwei`). Organisatorisches und Material sind
- * abgefilmte Foliensätze mit Ton; das Wichtige steht schon auf der
- * Folie. Deshalb dort volle Breite statt einer Spalte daneben, nur
- * eine schmale Link-Reihe darunter für das, was klickbar bleiben muss
- * (Termine, Fahrplan) statt im Video stehen zu müssen. */
-/* Rike, 25.08.2026: Die Begrüssung nimmt sie einfach am eigenen
- * Rechner auf, nicht im Studio — vermutlich eher quadratisch als
- * Breitbild. Schmalerer Rahmen, damit der Platzhalter nicht
- * langgezogen wirkt, bevor die Aufnahme drinsteckt. Organisatorisches
- * und Material sind Bildschirmaufnahmen und bleiben breit. */
 .video-rahmen {
   margin: .75rem 0 0;
   max-width: 28rem;
@@ -1154,11 +869,8 @@ a.karte-fest:hover {
 }
 .video-rahmen video { display: block; width: 100%; height: auto; }
 .video-rahmen--breit { max-width: 56rem; }
-
 .einfuehrung-titel { margin: 0 0 .35rem; }
 .einfuehrung-vorspann { color: var(--grau); font-size: 1.083rem; margin: 0 0 1.25rem; }
-
-/* Aside neben der Begrüssung — kleine Merkkarten zum Mitnehmen. */
 .mitnehmen { position: sticky; top: 1.5rem; }
 .mitnehmen > h2.gruppe {
   margin: 0 0 .75rem;
@@ -1168,9 +880,6 @@ a.karte-fest:hover {
   color: var(--grau);
   text-transform: uppercase;
 }
-
-/* Schmale Link-Reihe unter Organisatorisches/Material — dieselbe
- * Pille wie in `.karte .wege a`, nur ausserhalb einer Karte. */
 .linkreihe {
   display: flex;
   flex-wrap: wrap;
@@ -1187,8 +896,6 @@ a.karte-fest:hover {
   box-shadow: var(--schatten-klein);
 }
 .linkreihe a:hover { background: var(--material-rand); color: var(--weiss); }
-
-/* Wegweiser zwischen den drei Einführungsteilen. */
 .teilweiser {
   display: flex;
   justify-content: space-between;
@@ -1219,23 +926,10 @@ a.karte-fest:hover {
 .teilweiser a.primaer { background: var(--kopfbraun); color: var(--weiss); border-color: var(--kopfbraun); }
 .teilweiser a.primaer:hover { opacity: .9; color: var(--weiss); }
 .teilweiser .leer { visibility: hidden; }
-
 @media (max-width: 46rem) {
   .teilweiser { flex-wrap: wrap; }
   .teilweiser .schritt { order: -1; width: 100%; text-align: center; }
 }
-
-/* Die Lernzielfarben — in der PDF vier bzw. fünf gleich breite
- * Farbflächen in einer Reihe, nicht eine Linkslinie. Rike, 25.08.2026:
- * «Bitte so setzen wie in der PDF.»
- *
- * KORRIGIERT (25.08.2026): Die Farbwerte kamen zunächst aus den
- * Fahrplan-Hell-Farben (.h-blau usw.) — falsche Quelle. Die echten,
- * kanonischen Werte stehen in `bauen/gestalt/lernlandschaft.css` als
- * `--kk-fach/--kk-zugang/--kk-beweis/--kk-aktion/--kk-didaktik` und
- * gelten dort in jedem Kapitel (Farbdeutung-Tabelle). Hier direkt
- * übernommen, damit dieselbe Sprache gilt wie in der Werkstatt
- * selbst, nicht nur wie in der Navigation. */
 .zielarten {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
@@ -1259,18 +953,6 @@ a.karte-fest:hover {
 .zielart.z-zugang    { background: #CCE3D7; }
 .zielart.z-beweis    { background: #F9EAD8; }
 .zielart.z-verfahren { background: #EADFE7; }
-
-/* Die Terminleiste der Studienleistung.
- *
- * Rike, 25.08.2026, zur alten Aufteilung: «Aufteilung der Seite gefällt
- * mir noch nicht. Die Rolle der rechten Seite ist unklar» — und auf den
- * Vorschlag, stattdessen eine Spalte und die Termine als Zeitleiste zu
- * setzen: «so».
- *
- * Elf Kästchen in einer Reihe, eines je Termin. Was zählt, ist auf
- * einen Blick sichtbar: acht Werkstätten, zwei Wochen Festigung, eine
- * Prüfung. Auf schmalen Geräten bricht die Reihe um; das ist gewollt,
- * denn die Reihenfolge bleibt lesbar. */
 .zeitleiste {
   display: flex;
   flex-wrap: wrap;
@@ -1303,17 +985,6 @@ a.karte-fest:hover {
   background: #FCF3F6;
   font-weight: 500;
 }
-
-/* Die Prüfungstabelle — in allen Modulen dieselbe.
- *
- * Rike, 25.08.2026: «Die Tabellen bitte bei beiden hübscher setzen. Wir
- * haben hier nicht mehr diese beiden Farben. Es müsste neutral sein» —
- * und auf die Rückfrage «Einheitlich mit MA01.07».
- *
- * Vorher hat sie die Fahrplan-Tabelle mitbenutzt, und die trägt ihre
- * Farben (blau für Teil A, ocker für Teil B) aus einem anderen
- * Zusammenhang mit. Hier gibt es keine Zuordnung mehr zu färben: es
- * sind zwei Termine, sonst nichts. Also Linien statt Flächen. */
 table.pruefungsplan {
   border-collapse: collapse;
   width: 100%;
@@ -1341,9 +1012,6 @@ table.pruefungsplan td {
   font-size: 1.083rem;
 }
 table.pruefungsplan tr:last-child td { border-bottom: none; }
-/* Die erste Spalte trägt den Namen des Teils. Sie bekommt keinen
- * Farbblock, sondern nur einen Strich — genug, um sie als Kopf der
- * Zeile zu lesen. */
 table.pruefungsplan .teil {
   font-weight: 600;
   white-space: nowrap;
@@ -1358,8 +1026,6 @@ table.pruefungsplan .dazu {
   margin-top: .15rem;
 }
 table.pruefungsplan .stoff { color: var(--tinte); }
-
-/* Staffelungstabelle in den Kompensationstexten */
 table.staffel { border-collapse: collapse; width: 100%; margin-top: .75rem; font-size: 1rem; }
 table.staffel th {
   background: var(--st-2); color: var(--weiss); text-align: left;
@@ -1367,19 +1033,12 @@ table.staffel th {
 }
 table.staffel td { padding: .5rem .75rem; border-bottom: 1px solid #EDE8E0; }
 table.staffel tr:nth-child(even) td { background: #F3F6F4; }
-
-/* Bei fester Tabellenbreite bricht ein langes Wort wie
- * «Strategieaufgaben» nicht von selbst und laeuft aus der Zelle.
- * Auf der Folie ist es von Hand getrennt; hier trennt der Browser. */
 table.fahrplan td { hyphens: auto; overflow-wrap: break-word; }
 table.fahrplan .praesenz { font-size: .917rem; }
-
-/* Ein Aufklapper, der wie eine Karte aussieht — fuer die beiden
- * Gruppenfahrplaene von Form und Raum. */
 .klapper--gross > summary {
   text-align: left;
   padding: 1.5rem 1.75rem;
-  font-size: 2rem;                        /* 24 pt, wie die Karten */
+  font-size: 2rem;                        
 }
 .klapper--gross > summary .leise {
   display: block;
@@ -1388,9 +1047,6 @@ table.fahrplan .praesenz { font-size: .917rem; }
   color: var(--grau);
 }
 .klapper--gross .inhalt { padding: 1.25rem 1.5rem 1.5rem; }
-
-/* Beim grossen Aufklapper steht der Untertitel als eigene Zeile — das
- * Zeichen ::after landet dadurch darunter. Also an den Rand setzen. */
 .klapper--gross > summary { position: relative; padding-right: 3rem; }
 .klapper--gross > summary::after {
   position: absolute;
@@ -1399,30 +1055,7 @@ table.fahrplan .praesenz { font-size: .917rem; }
   transform: translateY(-50%);
   font-size: 1rem;
 }
-
-/* Der Wegweiser traegt jetzt das Haeuschen des Materials statt eines
- * Pfeils nach oben (Rike, 24.08.): «so ein Häuschenbutton, den wir
- * sonst auch schon im Material nutzen». Gleiche Form wie dort —
- * `<span class="pfeil">⌂</span>Startseite`. */
 .zurueck .pfeil { font-size: 1.05em; line-height: 1; }
-
-/* ── Die Prüfungsfenster als Reiterreihe ───────────────────────────
- *
- * Rike, 24.08.2026: «Irgendwie ist es seltsam, wie die Fenster
- * aufploppen. Idee: alle vier aufklappbaren Fenster unter der Tabelle
- * und nebeneinander. Wenn eines geöffnet wird, öffnet sich ein Feld
- * direkt darunter über die volle Breite; wenn das nächste geöffnet
- * wird, schliesst sich das andere.»
- *
- * Genau die Bauform, die im Material an jeder Aufgabe steht
- * (`.stufen`) — Reiter nebeneinander, das Offene darunter über die
- * ganze Breite. Sie ist dort erprobt und gefällt ihr.
- *
- * **Ohne JavaScript.** Das `name`-Merkmal an `<details>` macht die
- * Gruppe von sich aus ausschliessend: Öffnet man eines, schliesst der
- * Browser die anderen. Das hält den Entscheid vom 21.08.2026 ein, dass
- * Aufklappen ohne Skript funktionieren muss.
- */
 .reiterreihe {
   display: flex;
   flex-wrap: wrap;
@@ -1437,7 +1070,7 @@ table.fahrplan .praesenz { font-size: .917rem; }
 }
 .reiterreihe .klapper[open] {
   flex: 1 0 100%;
-  order: 9;                      /* rutscht unter die Reihe */
+  order: 9;                      
   box-shadow: var(--schatten);
 }
 .reiterreihe .klapper > summary { padding: .625rem 1.125rem; font-size: 1.083rem; }
@@ -1447,19 +1080,6 @@ table.fahrplan .praesenz { font-size: .917rem; }
 }
 .reiterreihe .klapper[open] > summary::after { color: var(--weiss); }
 .reiterreihe .klapper .inhalt { max-width: 46rem; }
-
-
-/* ---------- Der Zettel «Diese Woche» --------------------------------
-   Rike, 28.08.2026: «Bei uns hat ja jede Station und jedes Kapitel eine
-   Farbe, und ich fänd's gut, wenn diese Boxen genau diese Farbe
-   hätten. Bei den komplexen Zahlen haben wir zudem die Bilder von den
-   Mathematikern — wenn die auch noch klein in den Boxen erschienen,
-   so eingefärbt wie bei den anderen Sachen, wäre das grandios.»
-
-   Die Farbe kommt als `--wochenfarbe` vom Skript, damit der Zettel
-   dasselbe sagt wie die Kachel im Material. Ein Streifen links statt
-   einer vollen Fläche: Der Zettel steht neben anderen, und eine ganz
-   eingefärbte Box zöge alles an sich. */
 .zettel.woche {
   display: flex;
   align-items: center;
@@ -1467,15 +1087,6 @@ table.fahrplan .praesenz { font-size: .917rem; }
   border-left: .35rem solid var(--wochenfarbe, var(--kopfbraun));
 }
 .zettel.woche .wochentext { display: block; }
-/* **Das Porträt wird eingefärbt, nicht abgebildet.** Dieselbe Technik
-   wie bei den Symbolen im Material: Die Bilddatei gibt nur die Form,
-   die Farbe kommt vom Kapitel. So passt es zusammen, auch wenn die
-   Vorlagen verschieden hell sind. */
-/* **Das Porträt über der Stationsfarbe** — dieselbe Bildbehandlung
-   wie auf der Materialseite: `mix-blend-mode: luminosity` nimmt dem
-   Foto die eigene Farbe und lässt nur seine Helligkeit stehen, die
-   Farbe kommt vom Grund darunter. So wird aus Gauss ein blauer Gauss,
-   nicht ein blaues Quadrat (Rike, 28.08.2026). */
 .zettel.woche .wochenbild {
   display: block;
   width: 2.6rem;
@@ -1494,28 +1105,7 @@ table.fahrplan .praesenz { font-size: .917rem; }
   mix-blend-mode: luminosity;
   opacity: .62;
 }
-/* Wo es kein Ziel gibt — Herbstpause, Wiederholung —, ist der Zettel
-   kein Verweis und soll auch nicht wie einer aussehen. */
 .zettel.ruhig { cursor: default; opacity: .85; }
-
-
-/* Auf dunklem Grund muss die Schrift hell sein — sonst steht der
-   Untertitel in Grau auf Braun und ist nicht mehr zu lesen. */
-
-/* **Die vier Prüfungen als Leiste** (Rike, 28.08.2026): «Es wäre
-   denkbar, dass wir die nicht in so einem zwei mal zwei setzen,
-   sondern alle nebeneinander — wir haben ja eh Platz auf zwei
-   Spalten. Ich glaub, das wäre hübscher.»
-
-   `auto-fit` mit 13.5 rem Mindestbreite brach bei dieser Seitenbreite
-   auf zwei Reihen um. Vier feste Spalten halten sie in einer Zeile;
-   auf schmalen Geräten fallen sie geordnet auf zwei und dann auf eine
-   zurück. */
-/* **Über die ganze Breite**, nicht nur in der linken Spalte: Vier
-   Karten auf 36 rem gequetscht schnitten «Feedback» ab und legten den
-   Stationsnamen über das Bild. Der Kasten mit den Regeln und der
-   Browser-Hinweis bleiben nebeneinander; die Prüfungen bekommen
-   darunter die volle Zeile. */
 .ln > div:has(.stationen) { grid-column: 1 / -1; }
 .ln .stationen { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 62rem) {
@@ -1524,10 +1114,7 @@ table.fahrplan .praesenz { font-size: .917rem; }
 @media (max-width: 34rem) {
   .ln .stationen { grid-template-columns: minmax(0, 1fr); }
 }
-/* In der Leiste ist weniger Platz je Karte — der Titel darf umbrechen,
-   die Knöpfe rücken zusammen. */
 .ln .stationen .station { min-height: 9rem; padding: .75rem; }
-
 .hinweis .mehrdazu { margin: .75rem 0 0; }
 .hinweis .mehrdazu a { color: var(--kopfbraun); font-weight: 600;
   text-decoration: none; }

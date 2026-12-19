@@ -4,18 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ortslexikon · Zahl und Variable</title>
-<!-- PROTOTYP 19.12.2026 (Lars). Inhalt aus Lores Anhang Ortslexikon.tex
-     (gemeinsam/aus_lore.py -> gemeinsam/nachschlagen.js). Aufbau wie die Ausruestung:
-     links die Orte, in der Mitte der Ort mit seinen Begriffen; ein Begriff oeffnet ein Fenster.
-     Anker: ortslexikon.html#<ort> oder #<ort>/<begriff>. -->
 <link rel="stylesheet" href="gemeinsam/zv.css">
 <style>
 html, body { height: 100%; }
 body { display: flex; flex-direction: column; }
 main { flex: 1; min-height: 0; max-width: 78rem; width: 100%; margin: 0 auto; padding: 1rem 1.5rem 1.2rem;
   display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1.6rem; }
-
-/* Orte links */
 .orte { display: flex; flex-direction: column; min-height: 0; }
 .orte h2 { margin: 0 0 .5rem; font: 700 2.1rem/1 var(--hand); }
 .suche { display: flex; align-items: center; gap: .4rem; background: #fff; border: 1px solid var(--weg-rand); padding: .3rem .55rem; margin-bottom: .5rem; border-radius: 2px; }
@@ -29,8 +23,6 @@ main { flex: 1; min-height: 0; max-width: 78rem; width: 100%; margin: 0 auto; pa
 .liste button[aria-current="true"] { background: var(--weg); color: #fff; }
 .liste button small { color: var(--grau); font-size: .75rem; margin-left: .25rem; }
 .liste button[aria-current="true"] small { color: #fff; opacity: .8; }
-
-/* Ort rechts */
 .ort { display: flex; flex-direction: column; min-height: 0; }
 .ort .klein { color: var(--grau); font-size: .82rem; }
 .ort h3 { margin: .1rem 0 .15rem; font: 700 2.4rem/1 var(--hand); color: var(--weg-tief); }
@@ -51,8 +43,6 @@ main { flex: 1; min-height: 0; max-width: 78rem; width: 100%; margin: 0 auto; pa
 .zeichen .fa { font-size: .62rem; margin-right: .3rem; color: var(--weg); }
 .treffer { list-style: none; margin: .5rem 0 0; padding: 0; overflow: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .32rem .45rem; align-content: start; }
 .treffer .bg small { color: var(--grau); font-size: .74rem; display: block; }
-
-/* Fenster wie auf der Wanderungsseite */
 dialog.fenster { border: 0; padding: 0; width: min(38rem, 92vw); box-shadow: 0 1rem 3rem rgba(40,30,15,.35); border-radius: 2px; }
 dialog.fenster::backdrop { background: rgba(40,30,15,.3); }
 dialog.fenster .fk { background: var(--weg); color: #fff; padding: .6rem 1rem .5rem; display: flex; align-items: center; gap: .6rem; }
@@ -75,7 +65,8 @@ dialog.fenster .zu .kz { width: 1.4rem; height: 1.4rem; font-size: .7rem; }
 
 <header class="kopf schmal">
   <div class="innen">
-    <div>
+    <span class="wimmel" aria-hidden="true"></span>
+    <div class="titel-k">
       <div class="modul">MA01.05 · Frühjahrssemester 2027</div>
       <h1><a href="index.html">Zahl und Variable</a></h1>
     </div>
@@ -85,7 +76,6 @@ dialog.fenster .zu .kz { width: 1.4rem; height: 1.4rem; font-size: .7rem; }
       <a href="ausruestung.html"><span class="fa">&#xf6ec;</span>Ausrüstung</a>
       <a href="ortslexikon.html" aria-current="page"><span class="fa">&#xf3c5;</span>Ortslexikon</a>
     </nav>
-    <img class="marke" src="gemeinsam/bilder/wimmel-quadrat.jpg" alt="" title="Wimmelbild vom Deckblatt des Wanderführers">
   </div>
 </header>
 
@@ -117,21 +107,17 @@ function touren(s) {
 }
 const ohneTags = s => s.replace(/<[^>]*>/g, "");
 const ortNach = name => ORTE.find(o => o.name === name);
-
-// Liste der Orte, mit Anfangsbuchstaben
 const liste = document.getElementById("liste");
 let vorher = "";
 liste.innerHTML = ORTE.map(o => {
   const b = o.name[0]; const bu = b !== vorher ? b : ""; vorher = b;
   return `<li><span class="bu">${bu}</span><button data-ort="${o.key}">${o.name}<small>${o.begriffe.length}</small></button></li>`;
 }).join("");
-
 function chip(b, ort) {
   if (b.siehe) return `<button class="bg siehe" data-siehe="${b.siehe}" data-skey="${b.skey}">${b.name}<span class="fa">&#xf061;</span></button>`;
   const st = b.wk && WK[b.wk];
   return `<button class="bg" data-ort="${ort.key}" data-b="${b.key}" ${st ? `style="--c:${farbe(st.farbe)}"` : ""}>${b.name}${st ? `<span class="fa">${ICON[st.farbe]}</span>` : ""}</button>`;
 }
-
 function zeigeOrt(key) {
   const o = ORTE.find(x => x.key === key) || ORTE[0];
   const n = o.begriffe.length;
@@ -146,12 +132,10 @@ function zeigeOrt(key) {
   liste.querySelectorAll("button").forEach(x => x.setAttribute("aria-current", x.dataset.ort === o.key));
   return o;
 }
-
 const fenster = document.getElementById("fenster");
 fenster.querySelector(".fk button").onclick = () => fenster.close();
 fenster.addEventListener("click", e => { if (e.target === fenster) fenster.close(); });
 fenster.addEventListener("close", () => { const k = location.hash.slice(1).split("/")[0]; history.replaceState(null, "", "#" + k); });
-
 function zeigeBegriff(o, bkey) {
   const b = o.begriffe.find(x => x.key === bkey);
   if (!b) return;
@@ -170,7 +154,6 @@ function zeigeBegriff(o, bkey) {
   history.replaceState(null, "", `#${o.key}/${b.key}`);
   if (!fenster.open) fenster.showModal();
 }
-
 function geh(hash) {
   const [ok, bk] = decodeURIComponent(hash).split("/");
   document.getElementById("suche").value = "";
@@ -178,7 +161,6 @@ function geh(hash) {
   history.replaceState(null, "", "#" + o.key);
   if (bk) zeigeBegriff(o, bk);
 }
-
 document.addEventListener("click", e => {
   const t = e.target.closest("button[data-ort], button[data-siehe]");
   if (!t || t.closest("dialog")) return;
@@ -186,7 +168,6 @@ document.addEventListener("click", e => {
   if (t.dataset.b) { const o = ORTE.find(x => x.key === t.dataset.ort); if (t.closest(".treffer")) zeigeOrt(o.key); zeigeBegriff(o, t.dataset.b); return; }
   geh(t.dataset.ort);
 });
-
 // Suche ueber alle Orte und Begriffe
 document.getElementById("suche").addEventListener("input", e => {
   const q = e.target.value.trim().toLowerCase();
@@ -202,7 +183,6 @@ document.getElementById("suche").addEventListener("input", e => {
   document.getElementById("ort").innerHTML = `<div class="klein">Suche</div><h3>«${e.target.value.trim()}»</h3>
     <div class="besucht">${hits.length} ${hits.length === 1 ? "Treffer" : "Treffer"}</div><ul class="treffer">${hits.join("") || "<li class='klein'>Kein Begriff gefunden.</li>"}</ul>`;
 });
-
 addEventListener("hashchange", () => geh(location.hash.slice(1)));
 geh(location.hash.slice(1));
 </script>
