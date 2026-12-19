@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernumgebung 1.1 Buchstabenweg · Zahl und Variable</title>
+<link rel="stylesheet" href="../../gemeinsam/zv.css">
+<link rel="stylesheet" href="../../gemeinsam/loesungen.css">
+<style>
+.ap { display: grid; gap: .9rem; }
+.ap-k { display: grid; grid-template-columns: 3rem 1fr auto; gap: .9rem; align-items: center; background: #fff; border: 1px solid var(--weg-rand); border-radius: .6rem; padding: .8rem 1rem; scroll-margin-top: 1rem; }
+.ap-k:target { border-color: var(--weg); box-shadow: 0 0 0 3px var(--weg-hell); }
+.ap-k .ring { width: 3rem; height: 3rem; border-radius: 50%; border: 3px solid var(--c); color: var(--c); display: grid; place-items: center; font: 900 1.15rem "FA"; }
+.ap-k .et { font-size: .82rem; color: var(--grau); }
+.ap-k .et i { font-style: normal; color: var(--c); font-weight: 600; }
+.ap-k p { margin: .25rem 0 0; font-size: .9rem; color: var(--grau); line-height: 1.4; }
+.ap-k h2 { margin: .1rem 0 0; font: 700 1.5rem/1.1 var(--hand); color: var(--tinte); }
+.ap-k .los { background: #cbbd9f; color: #fff; border-radius: .4rem; padding: .45rem .9rem; font-weight: 500; white-space: nowrap; text-decoration: none; }
+.ap-k a.los { background: var(--weg); }
+.ap-k a.los:hover { background: var(--weg-tief); }
+</style>
+</head>
+<body class="loesungsseite">
+<header class="kopf schmal">
+  <div class="innen">
+    <span class="wimmel" aria-hidden="true"></span>
+    <div class="titel-k">
+      <div class="modul">MA01.05 · Frühjahrssemester 2027</div>
+      <h1><a href="../../index.html">Zahl und Variable</a></h1>
+    </div>
+    <nav aria-label="Nachschlagen">
+      <a href="../../index.html"><span class="fa">&#xf279;</span>Gelände</a>
+      <a href="../../sowandern.html"><span class="fa">&#xf14e;</span>So wandern Sie</a>
+      <a href="../../ausruestung.html"><span class="fa">&#xf6ec;</span>Ausrüstung</a>
+      <a href="../../ortslexikon.html"><span class="fa">&#xf3c5;</span>Ortslexikon</a>
+    </nav>
+  </div>
+</header>
+<main class="ls">
+  <nav class="ls-nav" aria-label="Lernumgebung">
+    <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#1.1">1.1 Buchstabenweg</a></div>
+    <a class="ls-zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span id="zurueck-text">Zurück zum PDF</span></a>
+    <h1>Lernumgebung</h1>
+    <p class="ls-hinweis">Die Lernumgebung zum Brückenschlag: Seiten aus einem Schulbuch. Aus Gründen des Urheberrechts liegen sie im Moodle-Kurs.</p>
+  </nav>
+  <div class="ls-inhalt"><div class="ap">
+    <section class="ap-k" id="lernumgebung" style="--c:#94743A"><span class="ring">&#xf1c1;</span><div><div class="et"><i>Brückenschlag</i></div><h2>Lernumgebung</h2><p>Seiten aus dem Schulbuch, im Moodle-Kurs.</p></div><span class="los">Link folgt</span></section>
+  </div></div>
+</main>
+<script>
+(function () {
+  var z = document.getElementById("zurueck");
+  var vonPdf = /\.pdf(\?|#|$)/i.test(document.referrer);
+  if (!vonPdf && history.length < 2) return;
+  if (!vonPdf) document.getElementById("zurueck-text").textContent = "Zurück";
+  z.hidden = false;
+  z.addEventListener("click", function (e) { e.preventDefault(); history.back(); });
+})();
+</script>
+</body>
+</html>
