@@ -160,7 +160,7 @@ var STUECKE = [
 "art": "Beweistypen",
 "text": "Ein einziger Fall, in dem eine Aussage über alle falsch ist, widerlegt sie. Beispiele, in denen sie stimmt, beweisen dagegen nichts.",
 "eingefuehrt": "1.3 Formelpfad, Etappe 1",
-"wieder": "▲ 1, 2.1, 2.3, 3.1, 3.3, ▲ 3, 4.2, 5.1, 6.1, ▲ 6"
+"wieder": "▲ 1, 2.1, 2.3, 3.1, 3.3, ▲ 3, 5.1, 6.1, ▲ 6"
 },
 {
 "farbe": "beweis",
@@ -213,7 +213,7 @@ var STUECKE = [
 "name": "Äquivalenzumformung",
 "art": "Verfahren",
 "text": "Eine Umformung, die die Lösungsmenge einer Gleichung nicht ändert, etwa auf beiden Seiten dasselbe addieren oder beide Seiten mit derselben Zahl ungleich <span class=\"m\">0</span> multiplizieren. Sie lässt sich rückgängig machen.",
-"eingefuehrt": "4.1 Schachtelpfad, Etappe 2",
+"eingefuehrt": "4.1 Schachtelpfad, Etappe 3",
 "wieder": "4.2, 4.3, 5.2"
 },
 {
@@ -222,8 +222,8 @@ var STUECKE = [
 "name": "Einschachteln",
 "art": "Verfahren",
 "text": "Eine gesuchte Zahl zwischen immer engere Grenzen bringen, etwa indem man das Intervall jedes Mal halbiert. Die Grenzen kommen der Zahl so nahe, wie man will.",
-"eingefuehrt": "6.2 Wurzelpfad, Etappe 3",
-"wieder": "6.3, ▲ 4"
+"eingefuehrt": "4.2 Doppelweg, Etappe 1",
+"wieder": "▲ 4, 6.2, 6.3"
 },
 {
 "farbe": "didaktik",
@@ -241,7 +241,7 @@ var STUECKE = [
 "art": "Didaktik",
 "text": "Aufgaben wählen, die mehrere Wege zulassen, die Wege sichtbar machen und vergleichen.",
 "eingefuehrt": "1.2 Hölzchenweg, Etappe 1",
-"wieder": "1.3, ▲ 2, 3.1"
+"wieder": "1.3, ▲ 2, 3.1, 4.2"
 },
 {
 "farbe": "didaktik",
@@ -419,6 +419,12 @@ var ORTE = [
 "name": "operatives Prinzip",
 "wk": "operativ",
 "fund": "2.2, Etappe 4; erklärt in 5.3, Etappe 2"
+},
+{
+"key": "vergleichsaufgaben",
+"name": "Vergleichsaufgaben",
+"text": "Lösungen oder Aufgaben, die sich in einem Punkt unterscheiden, stehen nebeneinander und werden beurteilt, statt neu gerechnet, etwa drei Ansätze für dasselbe Gleichungssystem: Welcher stimmt, welcher ist kürzer? Eine Form des intelligenten Übens.",
+"fund": "4.2, Etappe 3"
 }
 ]
 },
@@ -570,14 +576,14 @@ var ORTE = [
 {
 "key": "aequivalentegleichungen",
 "name": "äquivalente Gleichungen",
-"text": "Zwei Gleichungen heissen äquivalent bezüglich einer Grundmenge <span class=\"m\">G</span>, wenn sie dieselbe Lösungsmenge haben. Man schreibt <span class=\"m\">⇔</span> zwischen sie.",
-"fund": "4.1, Etappe 2"
+"text": "Zwei Gleichungen heissen äquivalent bezüglich einer Grundmenge <span class=\"m\">G</span>, wenn sie dieselbe Lösungsmenge haben. Man schreibt <span class=\"m\">⇔</span> zwischen sie. Ebenso heissen zwei Gleichungssysteme äquivalent, wenn sie dieselbe Lösungsmenge haben.",
+"fund": "4.1, Etappe 3"
 },
 {
 "key": "aequivalenzumformung",
 "name": "Äquivalenzumformung",
 "wk": "aequivalenz",
-"fund": "4.1, Etappe 2"
+"fund": "4.1, Etappe 3"
 },
 {
 "key": "cardanosformel",
@@ -601,7 +607,7 @@ var ORTE = [
 "key": "einschachteln",
 "name": "Einschachteln",
 "wk": "einschachteln",
-"fund": "6.2, Etappe 3"
+"fund": "4.2, Etappe 1"
 },
 {
 "key": "folgerung",
@@ -1370,6 +1376,12 @@ var ORTE = [
 "name": "Struktur eines Terms",
 "text": "Der letzte Bauschritt bestimmt die Struktur: Der Term ist eine Summe, eine Differenz, ein Produkt oder ein Quotient, und davon hängt ab, was man mit ihm tun darf. Man kann einen Term als Rechenablauf sehen (erst addieren, dann verdoppeln, dann 1 abziehen) oder als gegliedertes Gebilde (das Doppelte von etwas, weniger 1). Wer die Struktur sieht, packt eine Schachtel als Ganzes aus; wer Terme nur als Rechenablauf sieht, hat es in der Algebra auf Dauer schwerer.",
 "fund": "1.3, Etappe 1; 4.1, Etappe 4"
+},
+{
+"key": "strukturblick",
+"name": "Strukturblick",
+"wk": "struktur",
+"fund": "1.3, Etappe 1"
 },
 {
 "key": "summenformel",
