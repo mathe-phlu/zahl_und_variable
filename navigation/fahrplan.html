@@ -21,7 +21,7 @@
   <nav class="seite-nav" aria-label="Zurück">
     <a class="zur" href="index.html"><span class="fa">&#xf060;</span>Navigation</a>
     <h1>Fahrplan</h1>
-    <p>Was in welcher Woche dran ist: oben die Wanderungen, darunter Ihre Übung am Montag oder am Freitag. Schraffiert heisst: keine Übung.</p>
+    <p>Was in welcher Woche dran ist. Die Übung am Montag bespricht die Wanderungen der Vorwoche, die Übung am Freitag die Wanderungen derselben Woche. Schraffiert heisst: keine Übung.</p>
   </nav>
   <div class="blatt">
 
@@ -39,19 +39,23 @@
 <style>
 table.fp { width: 100%; border-collapse: separate; border-spacing: 3px; table-layout: fixed; }
 table.fp td { text-align: center; vertical-align: middle; padding: .3rem .2rem; font-size: .82rem; line-height: 1.2; }
-table.fp td.zk { width: 6.6rem; background: var(--weg-tief); color: #fff; font: 700 .9rem/1.1 var(--hand); }
+table.fp td.zk { width: 7.4rem; background: var(--weg-tief); color: #fff; font: 700 .95rem/1.05 var(--hand); }
+table.fp td.zk small { display: block; font: 400 .66rem/1.2 var(--text); opacity: .9; margin-top: .1rem; }
 table.fp td.wo { color: #fff; font-weight: 500; height: 2.3rem; }
 table.fp td.wo small { display: block; font-weight: 400; font-size: .72rem; opacity: .85; }
 table.fp .A { background: var(--weg); }  table.fp .hA { background: var(--weg-hell); }
 table.fp .B { background: var(--weg-tief); }  table.fp .hB { background: #EDE4D3; }
 table.fp .G { background: #8A857C; }  table.fp .hG { background: #ECEAE6; }
-table.fp td.wa { height: 3.6rem; color: var(--tinte); font-size: .78rem; }
+table.fp td.wa { height: 3.6rem; color: var(--tinte); font-size: .74rem; hyphens: auto; overflow-wrap: break-word; }
 table.fp td.wa b { display: block; font: 700 1.15rem/1 var(--hand); margin-top: .15rem; }
 table.fp td.wa a + a { margin-top: .3rem; }
-table.fp td.wa.schraffur, table.fp td.wa.pr { font: 700 1.15rem/1.1 var(--hand); }
+table.fp td.wa.schraffur, table.fp td.wa.pr { font: 700 .95rem/1.1 var(--hand); hyphens: manual; overflow-wrap: normal; }
+table.fp td.wa b { hyphens: manual; overflow-wrap: normal; white-space: nowrap; }
 table.fp td.wa a { color: inherit; text-decoration: none; display: block; }
 table.fp td.wa a:hover { text-decoration: underline; }
-table.fp td.ue { background: #fff; border: 1px solid #E2DED6; height: 1.9rem; }
+table.fp td.ue { background: #fff; border: 1px solid #E2DED6; height: 2.3rem; font-weight: 600; }
+table.fp td.ue small { display: block; font-weight: 400; font-size: .7rem; color: var(--grau); }
+table.fp td.ue.mo small::before { content: "\2190\00a0"; }
 table.fp td.pr { background: #F6D5DF; font-weight: 600; border-color: #F6D5DF; }
 table.fp td.ab { color: #8A857C; }
 table.fp td.schraffur { background: repeating-linear-gradient(45deg, rgba(120,120,120,.3) 0 1px, transparent 1px 6px), #fff; color: #6B6B6B; }
@@ -65,16 +69,18 @@ const d = s => { const [, m, t] = s.split("-"); return +t + "." + +m + "."; };
 const heute = new Date().toISOString().slice(0, 10);
 function wanderung(k) {
   if (k.startsWith("gipfel:")) return "<a><b>▲</b>Gipfeltour</a>";
-  if (k.startsWith("wdh:")) return '<a><b style="font-size:1rem">Wiederholung</b>Teil ' + k.slice(4) + "</a>";
+  if (k.startsWith("wdh:")) return '<a><b style="font-size:.85rem">Wiederholung</b>Teil ' + k.slice(4) + "</a>";
   return '<a href="../wanderung.html#' + k + '"><b>' + k + "</b>" + W[k][0] + "</a>";
 }
-function ue(x) {
+const kurz = k => k.startsWith("gipfel:") ? "▲" : k.startsWith("wdh:") ? "Wiederholung" : k;
+function ue(x, zu, mo) {
   if (x.startsWith("-")) return '<td class="ue schraffur">' + x.slice(1) + "</td>";
   if (x.startsWith("*")) return '<td class="ue pr">' + x.slice(1) + "</td>";
-  return '<td class="ue">' + x + "</td>";
+  return '<td class="ue' + (mo ? " mo" : "") + '">' + x + "<small>zu " + zu.map(kurz).join(" · ") + "</small></td>";
 }
+let vorwoche = [];
 function teil(id, wochen, ende) {
-  const z = [[""], ['<td class="zk">Wanderungen</td>'], ['<td class="zk">Übung Mo</td>'], ['<td class="zk">Übung Fr</td>']];
+  const z = [[""], ['<td class="zk">Wanderungen</td>'], ['<td class="zk">Übung Mo<small>zur Vorwoche</small></td>'], ['<td class="zk">Übung Fr<small>zur selben Woche</small></td>']];
   z[0][0] = "<td></td>";
   for (const w of wochen) {
     const jetzt = heute >= w.von && heute <= w.bis ? " jetzt" : "";
@@ -86,9 +92,10 @@ function teil(id, wochen, ende) {
     const f = w.w[0].startsWith("wdh") ? "G" : id === "teil-a" ? "A" : "B";
     z[0].push('<td class="wo ' + f + jetzt + '">' + d(w.von) + "–" + d(w.bis) + "<small>Woche " + w.nr + "</small></td>");
     z[1].push('<td class="wa h' + f + '">' + w.w.map(wanderung).join("") + "</td>");
-    z[2].push(ue(UEB[w.nr][0])); z[3].push(ue(UEB[w.nr][1]));
+    z[2].push(ue(UEB[w.nr][0], vorwoche, true)); z[3].push(ue(UEB[w.nr][1], w.w, false));
+    vorwoche = w.w;
   }
-  if (ende) { z[0].push('<td class="wo G">ab 7.6.</td>'); z[1].push('<td class="wa pr" rowspan="3">Prüfung B<br><small style="font:400 .78rem var(--text)">gemeinsam · Datum folgt</small></td>'); }
+  if (ende) { z[0].push('<td class="wo G">ab 7.6.</td>'); z[1].push('<td class="wa pr" rowspan="3">Prüfung B<br><small style="font:400 .78rem var(--text)">gemeinsam<br>Datum folgt</small></td>'); }
   document.getElementById(id).innerHTML = z.map(r => "<tr>" + r.join("") + "</tr>").join("");
 }
 const nr = w => typeof w.nr === "number" ? w.nr : 4.5;
