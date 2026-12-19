@@ -16,6 +16,7 @@ body { display: flex; flex-direction: column; }
 .blatt h2 { display: flex; align-items: center; gap: .7rem; margin: 0 0 .25rem; font: 700 2.2rem/1 var(--hand); color: var(--weg); }
 .lead-z { display: flex; align-items: flex-start; gap: 1rem; }
 .lead-z .lead { flex: 1; }
+.lead-z .film { margin-left: auto; }
 .film { flex: none; display: flex; align-items: center; gap: .55rem; background: #fff; border: 1px solid var(--weg-rand); padding: .3rem .7rem; text-decoration: none; color: inherit; font-size: .85rem; line-height: 1.2; }
 .film .fa { color: var(--weg); font-size: 1rem; }
 .film small { display: block; color: var(--grau); font-size: .75rem; }
@@ -23,7 +24,7 @@ body { display: flex; flex-direction: column; }
 a.film:hover { border-color: var(--weg); background: var(--weg-hell); }
 .blatt h2 .sq { width: 2.6rem; height: 2.6rem; font-size: 1.25rem; }
 .blatt .lead { margin: 0 0 1rem; color: #4a4640; max-width: 52rem; }
-.blatt .rest { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+.blatt .rest { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: safe center; }
 .leiste { flex: none; display: flex; align-items: center; justify-content: center; gap: .8rem; padding: .5rem 1rem .7rem; border-top: 1px solid var(--weg-rand); background: #fff; }
 .leiste button.pfeil { border: 1px solid var(--weg); background: var(--weg); color: #fff; border-radius: .45rem; padding: .4rem .9rem; font: 500 .9rem var(--text); cursor: pointer; display: flex; gap: .4rem; align-items: center; }
 .leiste button.pfeil:disabled { opacity: .3; cursor: default; }
@@ -31,17 +32,18 @@ a.film:hover { border-color: var(--weg); background: var(--weg-hell); }
 .punkte button { border: 1px solid var(--weg-rand); background: var(--weg-hell); color: var(--weg-tief); border-radius: 1rem; padding: .25rem .7rem; font: 400 .82rem var(--text); cursor: pointer; }
 .punkte button[aria-current] { background: var(--weg); border-color: var(--weg); color: #fff; }
 .wege { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); column-gap: 1.1rem; }
-.weg { grid-row: span 5; display: grid; grid-template-rows: subgrid; border: 1px solid var(--weg-rand); border-radius: .7rem; background: #fff; padding: 1rem 1.1rem .9rem; }
+.weg { grid-row: span 5; display: grid; grid-template-rows: subgrid; border: 1px solid var(--weg-rand); border-radius: .7rem; background: #fff; padding: .8rem 1.1rem .75rem; }
 .weg .bild { display: grid; place-items: center; }
-.weg .bild .sq { width: 4rem; height: 4rem; font-size: 1.9rem; border-radius: .5rem; }
-.weg h3 { margin: .5rem 0 0; text-align: center; font: 700 1.6rem/1.05 var(--hand); color: var(--weg-tief); white-space: nowrap; }
+.weg .bild .sq { width: 3.1rem; height: 3.1rem; font-size: 1.5rem; border-radius: .5rem; }
+.weg h3 { margin: .35rem 0 0; text-align: center; font: 700 1.6rem/1.05 var(--hand); color: var(--weg-tief); white-space: nowrap; }
 .weg .mit { text-align: center; font-size: .82rem; color: var(--grau); }
-.weg .wie { font-size: .93rem; padding: .7rem 0 .8rem; }
-.weg .fakten { display: grid; grid-template-columns: auto 1fr; gap: .45rem .6rem; align-items: start; border-top: 1.5px solid var(--weg-rand); padding-top: .7rem; font-size: .88rem; }
+.weg .wie { font-size: .93rem; padding: .55rem 0 .65rem; }
+.weg .fakten { display: grid; grid-template-columns: auto 1fr; gap: .45rem .6rem; align-items: start; border-top: 1.5px solid var(--weg-rand); padding-top: .55rem; font-size: .86rem; line-height: 1.38; }
 .weg .fakten + .fakten { border-top: 0; padding-top: .45rem; }
 .weg .fakten .fa { color: var(--weg); width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--weg-hell); display: grid; place-items: center; font-size: .8rem; }
+.weg .fakten b.hilfe { display: inline; text-transform: none; letter-spacing: 0; font-size: inherit; font-weight: 700; color: var(--weg-tief); }
 .weg .fakten b { display: block; font-weight: 500; color: var(--weg-tief); font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; }
-.rahmen { margin-top: 1rem; background: var(--weg-hell); border-radius: .5rem; padding: .6rem 1rem; font-size: .9rem; display: flex; gap: .7rem; align-items: center; }
+.rahmen { margin-top: .8rem; background: var(--weg-hell); border-radius: .5rem; padding: .6rem 1rem; font-size: .9rem; display: flex; gap: .7rem; align-items: center; }
 .rahmen .fa { color: var(--weg); font-size: 1.1rem; }
 .farben { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .8rem; }
 .farbe { border-radius: .6rem; background: #fff; border: 1px solid var(--weg-rand); border-top: 6px solid var(--c); padding: .8rem .8rem .9rem; display: flex; flex-direction: column; gap: .4rem; }
@@ -114,26 +116,26 @@ a.film:hover { border-color: var(--weg); background: var(--weg-hell); }
         <div class="weg">
           <div class="bild"><span class="sq fa">&#xf02d;</span></div>
           <div><h3>Auf eigene Faust</h3><div class="mit">mit dem Wanderführer</div></div>
-          <div class="wie">Wie mit einem Reiseführer: Sie gehen selbst. Sie lesen eine Etappe, bearbeiten jeden Auftrag dort, wo er steht, und vergleichen mit der Lösung. Brauchen Sie Hilfe, schalten Sie das Video der Etappe zu.</div>
-          <div class="fakten"><span class="fa">&#xf017;</span><span><b>Pro Woche</b>zwei Doppellektionen, eine pro Wanderung</span></div>
-          <div class="fakten"><span class="fa">&#xf4fc;</span><span><b>Passt, wenn Sie</b>gern lesen und im eigenen Tempo arbeiten</span></div>
+          <div class="wie">Wie mit einem Reiseführer: Sie gehen selbst, bearbeiten jeden Auftrag dort, wo er steht, und vergleichen mit der Lösung.</div>
+          <div class="fakten"><span class="fa">&#xf0ae;</span><span><b>So teilt sich die Arbeit</b>Sie lesen und arbeiten am Stück im Wanderführer, ein Termin pro Wanderung. Ein Video holen Sie nur dort dazu, wo Sie hängen bleiben.</span></div>
+          <div class="fakten"><span class="fa">&#xf4fc;</span><span><b>Passt, wenn Sie</b>gern lesen, selbst entscheiden, wo Sie länger bleiben, und Hilfe erst dann holen, wenn Sie sie brauchen.</span></div>
         </div>
         <div class="weg">
           <div class="bild"><span class="sq fa">&#xf500;</span></div>
           <div><h3>Geführte Wanderung</h3><div class="mit">in der Werkstatt</div></div>
-          <div class="wie">Wie mit einer Stadtführerin: Die Videos führen durch die Etappen und halten bei jedem Auftrag an. Wanderführer, Applets, Lösungen und Erklärungen zu Begriffen sind eingeblendet.</div>
-          <div class="fakten"><span class="fa">&#xf017;</span><span><b>Pro Woche</b>zwei Doppellektionen, die Videos eingerechnet</span></div>
-          <div class="fakten"><span class="fa">&#xf4fc;</span><span><b>Passt, wenn Sie</b>mit Bildern und Erklärungen besser zurechtkommen als mit Lesen</span></div>
+          <div class="wie">Wie mit einer Stadtführerin: Die Videos führen Sie durch die Etappen. Von allen drei Wegen bietet dieser die meiste Hilfe.</div>
+          <div class="fakten"><span class="fa">&#xf0ae;</span><span><b>So teilt sich die Arbeit</b>Video und Aufträge wechseln sich ab. Das Video hält an, Sie arbeiten, dann geht es weiter. Wo Sie hängen bleiben, blenden Sie die Hilfe direkt ein: die Seite im Führer, das Applet, die Lösung, die Erklärung eines Begriffs.</span></div>
+          <div class="fakten"><span class="fa">&#xf4fc;</span><span><b>Passt, wenn Sie</b><b class="hilfe">mehr Unterstützung möchten.</b> Hier ist die Hilfe immer gleich zur Hand. Auch gut, wenn Sie lieber zuschauen und zuhören als lesen.</span></div>
         </div>
         <div class="weg">
           <div class="bild"><span class="sq fa">&#xf008;</span></div>
           <div><h3>Erst der Reisefilm</h3><div class="mit">mit der Playlist</div></div>
-          <div class="wie">Sie schauen die Videos der Woche vorher in kleinen Portionen über mehrere Tage und bündeln die Arbeit an den Aufträgen in einem Termin oder zwei kürzeren.</div>
-          <div class="fakten"><span class="fa">&#xf017;</span><span><b>Pro Woche</b>etwa gleich viel Zeit, anders verteilt</span></div>
-          <div class="fakten"><span class="fa">&#xf4fc;</span><span><b>Passt, wenn Sie</b>sich kaum zwei längere Termine pro Woche freihalten können</span></div>
+          <div class="wie">Wie ein Film vor der Reise: Sie sehen zuerst, wohin es geht, und gehen dann selbst.</div>
+          <div class="fakten"><span class="fa">&#xf0ae;</span><span><b>So teilt sich die Arbeit</b>Zuerst schauen Sie die Videos der Woche in kleinen Portionen über mehrere Tage, auch unterwegs. Danach bearbeiten Sie alle Aufträge gebündelt mit dem Wanderführer, in einem längeren Termin oder zwei kürzeren.</span></div>
+          <div class="fakten"><span class="fa">&#xf4fc;</span><span><b>Passt, wenn Sie</b>unter der Woche nur kurze Lücken haben, aber einen Block freihalten können, oder wenn Sie erst sehen wollen, wohin es geht, bevor Sie losgehen.</span></div>
         </div>
       </div>
-      <div class="rahmen"><span class="fa">&#xf073;</span><span>Das Modul ist mit den Übungen auf 3 ECTS angelegt, rund 90 Stunden: pro Woche zwei Doppellektionen für die Wanderungen und eine in der <b>Übung</b>.</span></div>
+      <div class="rahmen"><span class="fa">&#xf073;</span><span>Das Modul ist mit den Übungen auf 3 ECTS angelegt, rund 90 Stunden: pro Woche zwei Doppellektionen für die Wanderungen, gleich auf welchem Weg, und eine in der <b>Übung</b>.</span></div>
     </div>
   </section>
 
