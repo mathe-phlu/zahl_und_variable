@@ -21,37 +21,79 @@
   <nav class="seite-nav" aria-label="Zurück">
     <a class="zur" href="index.html"><span class="fa">&#xf060;</span>Navigation</a>
     <h1>Fahrplan</h1>
-    <p>Was in welcher Woche dran ist: zwei Wanderungen pro Woche, dazu die Übungen und die Prüfungen.</p>
+    <p>Was in welcher Woche dran ist: oben die Wanderungen, darunter Ihre Übung am Montag oder am Freitag. Schraffiert heisst: keine Übung.</p>
   </nav>
   <div class="blatt">
 
     <section class="kasten">
-      <h3><span class="fa">&#xf073;</span>Frühjahrssemester 2027</h3>
-      <div class="inhalt">
-        <table class="plan" id="plan">
-          <tr><th>Woche</th><th>Daten</th><th>Wanderungen</th><th>Übung Mo</th><th>Übung Fr</th></tr>
-        </table>
-      </div>
+      <h3><span class="fa">&#xf3ed;</span>Teil A<small>Gebiete 1 bis 3 · Prüfung A in den Übungen</small></h3>
+      <div class="inhalt"><table class="fp" id="teil-a"></table></div>
+    </section>
+    <section class="kasten">
+      <h3><span class="fa">&#xf3ed;</span>Teil B<small>Gebiete 4 bis 6 · Prüfung B gemeinsam</small></h3>
+      <div class="inhalt"><table class="fp" id="teil-b"></table></div>
     </section>
   </div>
 </main>
 <script src="../gemeinsam/daten.js"></script>
+<style>
+table.fp { width: 100%; border-collapse: separate; border-spacing: 3px; table-layout: fixed; }
+table.fp td { text-align: center; vertical-align: middle; padding: .3rem .2rem; font-size: .82rem; line-height: 1.2; }
+table.fp td.zk { width: 6.6rem; background: var(--weg-tief); color: #fff; font: 700 .9rem/1.1 var(--hand); }
+table.fp td.wo { color: #fff; font-weight: 500; height: 2.3rem; }
+table.fp td.wo small { display: block; font-weight: 400; font-size: .72rem; opacity: .85; }
+table.fp .A { background: var(--weg); }  table.fp .hA { background: var(--weg-hell); }
+table.fp .B { background: var(--weg-tief); }  table.fp .hB { background: #EDE4D3; }
+table.fp .G { background: #8A857C; }  table.fp .hG { background: #ECEAE6; }
+table.fp td.wa { height: 3.6rem; color: var(--tinte); font-size: .78rem; }
+table.fp td.wa b { display: block; font: 700 1.15rem/1 var(--hand); margin-top: .15rem; }
+table.fp td.wa a + a { margin-top: .3rem; }
+table.fp td.wa.schraffur, table.fp td.wa.pr { font: 700 1.15rem/1.1 var(--hand); }
+table.fp td.wa a { color: inherit; text-decoration: none; display: block; }
+table.fp td.wa a:hover { text-decoration: underline; }
+table.fp td.ue { background: #fff; border: 1px solid #E2DED6; height: 1.9rem; }
+table.fp td.pr { background: #F6D5DF; font-weight: 600; border-color: #F6D5DF; }
+table.fp td.ab { color: #8A857C; }
+table.fp td.schraffur { background: repeating-linear-gradient(45deg, rgba(120,120,120,.3) 0 1px, transparent 1px 6px), #fff; color: #6B6B6B; }
+table.fp td.jetzt { outline: 3px solid var(--a); outline-offset: -3px; }
+</style>
 <script>
-const UEB = { 1: ["fällt aus", "5.3."], 2: ["8.3.", "12.3."], 3: ["15.3.", "19.3."], 4: ["22.3.", "!26.3. Karfreitag"],
+const UEB = { 1: ["-fällt aus", "5.3."], 2: ["8.3.", "12.3."], 3: ["15.3.", "19.3."], 4: ["22.3.", "-Karfreitag"],
   5: ["12.4.", "16.4."], 6: ["19.4.", "*Prüfung A"], 7: ["*Prüfung A", "30.4."], 8: ["3.5.", "7.5."], 9: ["10.5.", "14.5."],
-  10: ["!17.5. Pfingstmontag", "21.5."], 11: ["24.5.", "28.5."], 12: ["31.5.", "fällt aus"] };
+  10: ["-Pfingstmontag", "21.5."], 11: ["24.5.", "28.5."], 12: ["31.5.", "-fällt aus"] };
 const d = s => { const [, m, t] = s.split("-"); return +t + "." + +m + "."; };
-const zelle = s => s.startsWith("!") ? `<span class="ab">${s.slice(1)}</span>` : s.startsWith("*") ? `<span class="pr">${s.slice(1)}</span>` : s;
-const name = k => k.startsWith("gipfel:") ? "Gipfeltour ▲ (eine aus drei)" : k.startsWith("wdh:") ? "Wiederholung Teil " + k.slice(4)
-  : `<a href="../wanderung.html#${k}">${k} ${W[k][0]}</a>`;
 const heute = new Date().toISOString().slice(0, 10);
-const t = document.getElementById("plan");
-for (const w of WOCHEN) {
-  if (!UEB[w.nr]) { t.insertAdjacentHTML("beforeend", `<tr class="pause"><td></td><td>${d(w.von)}–${d(w.bis)}</td><td colspan="3">${w.nr}pause</td></tr>`); continue; }
-  const jetzt = heute >= w.von && heute <= w.bis ? ' class="jetzt"' : "";
-  t.insertAdjacentHTML("beforeend", `<tr${jetzt}><td class="nr">${w.nr}</td><td>${d(w.von)}–${d(w.bis)}</td><td>${w.w.map(name).join(" · ")}</td><td>${zelle(UEB[w.nr][0])}</td><td>${zelle(UEB[w.nr][1])}</td></tr>`);
+function wanderung(k) {
+  if (k.startsWith("gipfel:")) return "<a><b>▲</b>Gipfeltour</a>";
+  if (k.startsWith("wdh:")) return '<a><b style="font-size:1rem">Wiederholung</b>Teil ' + k.slice(4) + "</a>";
+  return '<a href="../wanderung.html#' + k + '"><b>' + k + "</b>" + W[k][0] + "</a>";
 }
-t.insertAdjacentHTML("beforeend", `<tr><td></td><td>ab 7.6.</td><td><span class="pr">Prüfung B</span>, gemeinsam für alle · <span class="folgt">Datum folgt</span></td><td></td><td></td></tr>`);
+function ue(x) {
+  if (x.startsWith("-")) return '<td class="ue schraffur">' + x.slice(1) + "</td>";
+  if (x.startsWith("*")) return '<td class="ue pr">' + x.slice(1) + "</td>";
+  return '<td class="ue">' + x + "</td>";
+}
+function teil(id, wochen, ende) {
+  const z = [[""], ['<td class="zk">Wanderungen</td>'], ['<td class="zk">Übung Mo</td>'], ['<td class="zk">Übung Fr</td>']];
+  z[0][0] = "<td></td>";
+  for (const w of wochen) {
+    const jetzt = heute >= w.von && heute <= w.bis ? " jetzt" : "";
+    if (!UEB[w.nr]) {
+      z[0].push('<td class="wo G' + jetzt + '">' + d(w.von) + "–" + d(w.bis) + "</td>");
+      z[1].push('<td class="wa schraffur" rowspan="3">' + w.nr + "pause</td>");
+      continue;
+    }
+    const f = w.w[0].startsWith("wdh") ? "G" : id === "teil-a" ? "A" : "B";
+    z[0].push('<td class="wo ' + f + jetzt + '">' + d(w.von) + "–" + d(w.bis) + "<small>Woche " + w.nr + "</small></td>");
+    z[1].push('<td class="wa h' + f + '">' + w.w.map(wanderung).join("") + "</td>");
+    z[2].push(ue(UEB[w.nr][0])); z[3].push(ue(UEB[w.nr][1]));
+  }
+  if (ende) { z[0].push('<td class="wo G">ab 7.6.</td>'); z[1].push('<td class="wa pr" rowspan="3">Prüfung B<br><small style="font:400 .78rem var(--text)">gemeinsam · Datum folgt</small></td>'); }
+  document.getElementById(id).innerHTML = z.map(r => "<tr>" + r.join("") + "</tr>").join("");
+}
+const nr = w => typeof w.nr === "number" ? w.nr : 4.5;
+teil("teil-a", WOCHEN.filter(w => nr(w) <= 6), false);
+teil("teil-b", WOCHEN.filter(w => nr(w) >= 7), true);
 </script>
 </body>
 </html>
