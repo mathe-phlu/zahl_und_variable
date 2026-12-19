@@ -1,0 +1,67 @@
+/* Gemeinsame Gestalt der Prototypseiten MA01.05 (Lars, 19.12.2026).
+   Farben und Zeichen wie im Wanderfuehrer (wanderfuehrer.tex, 0-titel-routen.tex). */
+@font-face { font-family: "RikeHand"; src: url(schriften/RikeHand-Bold.ttf); font-weight: 400 700; }
+@font-face { font-family: "Fira Sans"; src: url(schriften/fira-400-latin.woff2) format("woff2"); font-weight: 400; }
+@font-face { font-family: "Fira Sans"; src: url(schriften/fira-500-latin.woff2) format("woff2"); font-weight: 500; }
+@font-face { font-family: "FA"; src: url(schriften/FontAwesome5Free-Solid-900.otf); font-weight: 900; }
+@font-face { font-family: "FAR"; src: url(schriften/FontAwesome5Free-Regular-400.otf); font-weight: 400; }
+:root {
+  --weg: #94743A; --weg-tief: #6E5527; --weg-hell: #F5EFE4; --weg-rand: #E3D6BF;
+  --tinte: #24211C; --grau: #6B6B6B; --papier: #FFFFFF; --grund: #FBF9F5;
+  --fach: #0065A9; --zugang: #007D57; --beweis: #E09E5A; --beweis-text: #B4762F; --aktion: #9867A5; --didaktik: #A6083D;
+  --gV: #EFE2C3; --gVt: #957A42; --gD: #ECE6DA; --gDt: #857A68; --gT: #E2D2BD; --gTt: #8A6A4A;
+  --gL: #DCD9D3; --gLt: #6F6A60; --gE: #DCCBB4; --gEt: #86684A; --gU: #D3C8BB; --gUt: #6E6253;
+  --hand: "RikeHand", "Patrick Hand", cursive;
+  --text: "Fira Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--grund); color: var(--tinte); font: 400 1rem/1.5 var(--text); }
+a { color: inherit; }
+.fa { font-family: "FA"; font-weight: 900; font-style: normal; line-height: 1; }
+.far { font-family: "FAR"; font-weight: 400; font-style: normal; line-height: 1; }
+
+/* Kopf mit Wimmelbild */
+.kopf { background: var(--papier); border-bottom: 3px solid var(--weg); }
+/* Wimmelbild wie auf den Einstiegsseiten HS26 (bauen/gestalt/lernlandschaft.css .streifen):
+   rahmenlos aus NavigationMA01_05-FS27.pptx, nach rechts weiss ausgeblendet, Titel darin. */
+.kopf .streifen { height: 132px; background: url(bilder/streifen.png) center / cover; border-bottom: 1px solid var(--weg-rand); position: relative; overflow: hidden; }
+.kopf .streifen .grund { position: absolute; right: 0; top: 0; bottom: 0; width: min(620px, 72%);
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.72) 34%, rgba(255,255,255,.95) 62%, #fff 100%); }
+.kopf .streifen h1 { position: absolute; right: 30px; bottom: 14px; margin: 0; font: 700 44px/1 var(--hand); color: var(--tinte); }
+@media (max-width: 40rem) { .kopf .streifen { height: 104px; } .kopf .streifen h1 { font-size: 30px; right: 18px; } }
+.kopf .innen { max-width: 78rem; margin: 0 auto; padding: .55rem 1.5rem; display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+.kopf .modul { color: var(--grau); font-size: .85rem; }
+.kopf .modul a { text-decoration: none; }
+.kopf .modul a:hover { text-decoration: underline; }
+.kopf h1 a { text-decoration: none; }
+/* Unterseiten: kein Wimmelbild (wie bei Form und Raum nur auf der Einstiegsseite) */
+.kopf.schmal .innen { padding: .75rem 1.5rem .7rem; }
+.kopf.schmal .modul { display: none; }
+.kopf.schmal h1 { margin: 0; font: 700 1.7rem/1 var(--hand); color: var(--weg); }
+.kopf nav { margin-left: auto; display: flex; gap: .45rem; flex-wrap: wrap; }
+.kopf nav a { display: flex; align-items: center; gap: .45rem; text-decoration: none; font-size: .9rem; padding: .4rem .75rem; border: 1px solid var(--weg-rand); border-radius: .45rem; background: var(--weg-hell); color: var(--weg-tief); }
+.kopf nav a .fa { font-size: .95rem; color: var(--weg); }
+.kopf nav a:hover, .kopf nav a[aria-current] { background: var(--weg); color: #fff; border-color: var(--weg); }
+.kopf nav a:hover .fa, .kopf nav a[aria-current] .fa { color: #fff; }
+
+.flaeche { background: var(--papier); border: 1px solid var(--weg-rand); border-radius: .8rem; padding: 1rem 1.2rem 1.2rem; }
+h2.hand { margin: 0 0 .4rem; font: 700 1.6rem/1.1 var(--hand); color: var(--weg); }
+.hinweis { font-size: .8rem; color: var(--grau); margin: .6rem 0 0; }
+.platzhalter { opacity: .55; }
+.proto { position: fixed; right: .6rem; bottom: .6rem; background: var(--weg); color: #fff; font-size: .75rem; padding: .3rem .6rem; border-radius: .3rem; opacity: .85; z-index: 5; }
+.fuss { max-width: 78rem; margin: 0 auto; padding: 0 1.5rem 2rem; font-size: .8rem; color: var(--grau); }
+
+/* Zeichen in braunen Quadraten wie im Band (\iconsq) */
+.sq { display: inline-grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: .3rem; background: var(--weg); color: #fff; font-size: 1.05rem; flex: none; }
+/* Kompetenzzeichen in Farbe (\lz) */
+.kz { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: .25rem; color: #fff; font-size: .8rem; flex: none; }
+
+/* Wimmelbild als Quadrat rechts im Kopf, wie auf den Kapitelseiten HS26
+   (bauen/gestalt/lernlandschaft.css .kopf-portraet.quadrat). */
+.kopf .marke { width: 46px; height: 46px; border-radius: 4px; object-fit: cover; flex: none; box-shadow: 0 1px 3px rgba(60,40,10,.25); }
+.kopf.schmal nav { margin-left: auto; }
+
+/* Eckige Kaesten wie im Band (Rike, 19.12.2026: «Eckig»). Kreise bleiben rund. */
+:is(.flaeche, .kasten, .rand .kasten h3, .weg, .knoepfe button, dialog.fenster, .short, .akarte, .pknopf, .wkarte,
+  .farbe, .gross, .art, .schildgr, .rahmen, .route, .sq, .kz, .kopf nav a, .los, .leiste button.pfeil, .blaettern a, .wf .zeile a, .gelaende, .marke) { border-radius: 2px !important; }
+.weg .los { border-radius: 0 !important; }

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zahl &amp; Variable — Navigation (Prototyp)</title>
+<link rel="stylesheet" href="gemeinsam/schriften.css">
+<link rel="stylesheet" href="gemeinsam/navigation.css">
+<!-- PROTOTYP 19.12.2026 (Lars). Gebaut wird die Seite spaeter aus
+     semester.json; hier ist alles von Hand gesetzt. Streifen: Wimmelbild vom Deckblatt des Wanderfuehrers
+     (Lore, bilder/deckblatt/ma0105.png, 1126 px breit). -->
+<style>
+  body.m-zahl_und_variable { --streifen: url(bilder/streifen-zahl_und_variable.png); /* relativ zu navigation.css */ }
+  /* Rike, 19.12.: ihre Schrift statt Patrick Hand, wie im Material. */
+  @font-face { font-family: "RikeHand"; src: url(../gemeinsam/schriften/RikeHand-Bold.ttf); }
+  .kopf h1, .material b, .kachel span, .aktuelles > h2, .zettel b { font-family: "RikeHand", "Patrick Hand", cursive; font-weight: 700; }
+  /* Alles auf einen Bildschirm: Kopf schmaler, Abstaende knapper. */
+  .kopf { height: 5.5rem; }
+  .kopf::after { width: 34rem; height: 8rem; right: -4rem; background: radial-gradient(ellipse at center, #fff 42%, rgba(255,255,255,.85) 56%, rgba(255,255,255,0) 71%); }
+  .block--eins .kachel span { font-size: 1.05rem; }
+  .kopf h1 { font-size: 2.8rem; margin-right: 2.5rem; }
+  .blatt { padding: 1.3rem 2rem 1.5rem; }
+  .material { min-height: 6rem; }
+  .material img { width: 8.5rem; margin: -1rem 0 -1rem -1.5rem; }
+  .bloecke { grid-template-columns: 3fr 1fr; margin-top: 1.3rem; gap: 1rem var(--lücke); }
+  .bloecke .kacheln { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bloecke .block--eins .kacheln { grid-template-columns: 1fr; }
+  .kachel { min-height: 0; }
+  .kachel span { font-size: 1.25rem; }
+  .aktuelles { min-height: 0; }
+  /* Rike, 19.12.2026: optisch wie das Material. Eckige Kaesten, brauner Titelbalken
+     wie im Rand des Gelaendes, helles Feld, keine Schatten; unter «Material» keine Unterzeile. */
+  @font-face { font-family: "FA"; src: url(../gemeinsam/schriften/FontAwesome5Free-Solid-900.otf); font-weight: 900; }
+  body { --weg: #94743A; --weg-tief: #6E5527; --weg-hell: #F5EFE4; --weg-rand: #E3D6BF; background: #FBF9F5; }
+  .fa { font-family: "FA"; font-weight: 900; font-style: normal; line-height: 1; }
+  .material { background: #fff; border: 1.5px solid var(--weg); border-radius: 2px; box-shadow: none; border-left-width: 6px; }
+  .material b { color: var(--weg-tief); font-size: 2.6rem; }
+  .material:hover, .kachel:hover, .zettel:hover { transform: none; box-shadow: none; }
+  .material:hover { background: var(--weg-hell); }
+  .block { background: var(--weg-hell); border: 1px solid var(--weg-rand); border-radius: 2px; display: flex; flex-direction: column; }
+  .block > h2, .aktuelles > h2 { margin: 0; background: var(--weg); color: #fff; font: 700 1.4rem/1 "RikeHand", cursive;
+    letter-spacing: 0; text-transform: none; padding: .45rem .8rem .4rem; display: flex; align-items: center; gap: .5rem; }
+  .block > h2 .fa, .aktuelles > h2 .fa { font-size: 1rem; }
+  .block .kacheln { padding: .7rem; flex: 1; }
+  .kachel { border: 1px solid var(--weg-rand); border-radius: 2px; box-shadow: none; aspect-ratio: auto; height: 8.6rem; min-height: 0; }
+  .kachel img { max-height: 5.2rem; max-width: 80%; }
+  .kachel:hover { border-color: var(--weg); }
+  .aktuelles { padding: 0; background: var(--weg-hell); border: 1px solid var(--weg-rand); border-radius: 2px; align-self: start; }
+  .aktuelles > h2 { margin: 0 0 .7rem; }
+  .zettel { margin: 0 .7rem; border-radius: 2px; box-shadow: none; border-left: 4px solid var(--weg); }
+  .zettel:last-child { margin-bottom: .7rem; }
+  .zettel b { color: var(--weg-tief); }
+  .zettel:hover { background: var(--weg-hell); }
+  a:focus-visible .kachel, a:focus-visible .material { outline-color: var(--weg); }
+  .proto { position: fixed; right: .6rem; bottom: .6rem; background: #94743A; color: #fff;
+           font: 500 .75rem "Fira Sans", sans-serif; padding: .3rem .6rem; border-radius: .3rem; opacity: .85; }
+</style>
+</head>
+<body class="m-zahl_und_variable">
+
+<header class="kopf">
+  <h1>Zahl &amp; Variable</h1>
+</header>
+
+<div class="blatt">
+  <div class="tafel">
+
+    <div>
+      <a href="../index.html" target="_blank" rel="noopener">
+        <div class="material">
+          <img src="gemeinsam/symbole/material.png" alt="">
+          <div>
+            <b>Material</b>
+          </div>
+        </div>
+      </a>
+
+      <div class="bloecke">
+
+        <section class="block">
+          <h2><span class="fa">&#xf1cd;</span>Hilfe</h2>
+          <div class="kacheln">
+            <a href="#uebungen">
+              <div class="kachel">
+                <img src="gemeinsam/symbole/uebungen.png" alt="">
+                <span>Übungen</span>
+              </div>
+            </a>
+            <a href="#frageforum">
+              <div class="kachel">
+                <img src="gemeinsam/symbole/frageforum.png" alt="">
+                <span>Frageforum</span>
+              </div>
+            </a>
+            <a href="#fragestunde">
+              <div class="kachel">
+                <img src="gemeinsam/symbole/termine.png" alt="">
+                <span>Fragestunde</span>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <section class="block block--eins">
+          <h2><span class="fa">&#xf4fc;</span>Verpflichtungen</h2>
+          <div class="kacheln">
+            <!-- Rike, 19.12.: Leistungsnachweis und Studienleistung in einem Punkt,
+                 dahinter zwei Unterseiten: Was Sie fuer die Studienleistung tun,
+                 was fuer den Leistungsnachweis. -->
+            <a href="#verpflichtungen">
+              <div class="kachel">
+                <img src="gemeinsam/symbole/leistungsnachweis.png" alt="">
+                <span>Leistungsnachweis &amp; Studienleistung</span>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <section class="block">
+          <h2><span class="fa">&#xf073;</span>Organisation</h2>
+          <div class="kacheln">
+            <a href="#infos">
+              <div class="kachel">
+                <img src="gemeinsam/symbole/infos.png" alt="">
+                <span>Infos</span>
+              </div>
+            </a>
+            <a href="#fahrplan">
+              <div class="kachel">
+                <img src="gemeinsam/symbole/fahrplan.png" alt="">
+                <span>Fahrplan</span>
+              </div>
+            </a>
+            <a href="#ankuendigungen">
+              <div class="kachel">
+                <img src="gemeinsam/symbole/ankuendigungen.png" alt="">
+                <span>Ankündigungen</span>
+              </div>
+            </a>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <aside class="aktuelles">
+      <h2><span class="fa">&#xf08d;</span>Aktuelles</h2>
+      <a class="zettel" href="../index.html" target="_blank" rel="noopener">
+        <b>Diese Woche · Woche 1</b>
+        <span>1.1 Buchstabenweg · 1.2 Hölzchenweg</span>
+      </a>
+      <a class="zettel" href="#uebungen">
+        <b>Übungen</b>
+        <span>Start Fr 5. März · Montagsgruppen ab 8. März</span>
+      </a>
+      <a class="zettel" href="#infos">
+        <b>So wandern Sie</b>
+        <span>Drei Wege durch eine Wanderung</span>
+      </a>
+    </aside>
+
+  </div>
+</div>
+
+<div class="proto">Prototyp · nichts verlinkt</div>
+</body>
+</html>

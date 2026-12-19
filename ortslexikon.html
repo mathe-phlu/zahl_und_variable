@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ortslexikon · Zahl und Variable</title>
+<!-- PROTOTYP 19.12.2026 (Lars). Inhalt aus Lores Anhang Ortslexikon.tex
+     (gemeinsam/aus_lore.py -> gemeinsam/nachschlagen.js). Aufbau wie die Ausruestung:
+     links die Orte, in der Mitte der Ort mit seinen Begriffen; ein Begriff oeffnet ein Fenster.
+     Anker: ortslexikon.html#<ort> oder #<ort>/<begriff>. -->
+<link rel="stylesheet" href="gemeinsam/zv.css">
+<style>
+html, body { height: 100%; }
+body { display: flex; flex-direction: column; }
+main { flex: 1; min-height: 0; max-width: 78rem; width: 100%; margin: 0 auto; padding: 1rem 1.5rem 1.2rem;
+  display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1.6rem; }
+
+/* Orte links */
+.orte { display: flex; flex-direction: column; min-height: 0; }
+.orte h2 { margin: 0 0 .5rem; font: 700 2.1rem/1 var(--hand); }
+.suche { display: flex; align-items: center; gap: .4rem; background: #fff; border: 1px solid var(--weg-rand); padding: .3rem .55rem; margin-bottom: .5rem; border-radius: 2px; }
+.suche .fa { color: var(--weg); font-size: .8rem; }
+.suche input { border: 0; outline: 0; font: inherit; font-size: .9rem; width: 100%; background: none; }
+.liste { list-style: none; margin: 0; padding: 0; overflow: auto; min-height: 0; columns: 1; }
+.liste li { display: flex; align-items: baseline; }
+.liste .bu { width: 1.3rem; flex: none; font: 700 1rem var(--hand); color: var(--weg); }
+.liste button { all: unset; cursor: pointer; flex: 1; padding: .14rem .45rem; font-size: .92rem; border-radius: 2px; }
+.liste button:hover { background: var(--weg-hell); }
+.liste button[aria-current="true"] { background: var(--weg); color: #fff; }
+.liste button small { color: var(--grau); font-size: .75rem; margin-left: .25rem; }
+.liste button[aria-current="true"] small { color: #fff; opacity: .8; }
+
+/* Ort rechts */
+.ort { display: flex; flex-direction: column; min-height: 0; }
+.ort .klein { color: var(--grau); font-size: .82rem; }
+.ort h3 { margin: .1rem 0 .15rem; font: 700 2.4rem/1 var(--hand); color: var(--weg-tief); }
+.ort .besucht { font-size: .88rem; color: var(--grau); }
+.ort .besucht .fa { color: var(--weg); margin-right: .3rem; }
+.ort .besucht a { color: var(--weg-tief); }
+.ort .erkl { margin: .7rem 0 .2rem; padding: .1rem 0 .1rem .9rem; border-left: 3px solid var(--weg-rand); font-size: .98rem; max-width: 52rem; }
+.ort .erkl .fund { color: var(--grau); font-size: .8rem; white-space: nowrap; margin-left: .4rem; }
+.ort h4 { margin: .9rem 0 .45rem; font: 700 1.25rem/1 var(--hand); color: var(--weg); border-bottom: 1.5px solid var(--weg); padding-bottom: .25rem; display: flex; align-items: baseline; gap: .6rem; }
+.ort h4 small { font: 400 .8rem var(--text); color: var(--grau); }
+.begriffe { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .32rem .45rem; overflow: auto; align-content: start; }
+.bg { all: unset; box-sizing: border-box; cursor: pointer; --c: var(--weg); background: #fff; border: 1px solid var(--weg-rand); border-left: 3px solid var(--c);
+  padding: .25rem .55rem; font-size: .86rem; line-height: 1.3; border-radius: 2px; hyphens: auto; display: flex; align-items: center; gap: .4rem; }
+.bg:hover, .bg:focus-visible { background: color-mix(in srgb, var(--c) 9%, #fff); }
+.bg .fa { font-size: .62rem; color: var(--c); margin-left: auto; flex: none; }
+.bg.siehe { color: var(--grau); border-style: dashed; border-left-style: solid; }
+.zeichen { margin-top: .6rem; font-size: .78rem; color: var(--grau); display: flex; gap: 1.2rem; }
+.zeichen .fa { font-size: .62rem; margin-right: .3rem; color: var(--weg); }
+.treffer { list-style: none; margin: .5rem 0 0; padding: 0; overflow: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .32rem .45rem; align-content: start; }
+.treffer .bg small { color: var(--grau); font-size: .74rem; display: block; }
+
+/* Fenster wie auf der Wanderungsseite */
+dialog.fenster { border: 0; padding: 0; width: min(38rem, 92vw); box-shadow: 0 1rem 3rem rgba(40,30,15,.35); border-radius: 2px; }
+dialog.fenster::backdrop { background: rgba(40,30,15,.3); }
+dialog.fenster .fk { background: var(--weg); color: #fff; padding: .6rem 1rem .5rem; display: flex; align-items: center; gap: .6rem; }
+dialog.fenster .fk h3 { margin: 0; flex: 1; font: 700 1.5rem/1.1 var(--hand); }
+dialog.fenster .fk small { display: block; font: 400 .82rem var(--text); opacity: .9; }
+dialog.fenster .fk .sq { background: #fff; color: var(--weg); width: 2.2rem; height: 2.2rem; font-size: 1rem; }
+dialog.fenster .fk button { border: 0; background: none; color: #fff; font-size: 1.4rem; cursor: pointer; }
+dialog.fenster .fi { padding: .9rem 1.1rem 1rem; font-size: .95rem; }
+dialog.fenster .fi p { margin: 0; }
+dialog.fenster .fund { margin-top: .7rem; padding-top: .55rem; border-top: 1px solid var(--weg-rand); font-size: .85rem; color: var(--grau); }
+dialog.fenster .fund .fa { color: var(--weg); margin-right: .35rem; }
+dialog.fenster a { color: var(--weg-tief); }
+dialog.fenster .zu { display: inline-flex; align-items: center; gap: .45rem; margin-top: .2rem; padding: .35rem .7rem; background: var(--weg-hell); border: 1px solid var(--weg-rand); text-decoration: none; font-weight: 500; border-radius: 2px; }
+dialog.fenster .zu .kz { width: 1.4rem; height: 1.4rem; font-size: .7rem; }
+.m { font-style: italic; }
+@media (max-width: 62rem) { main { grid-template-columns: 1fr; } .begriffe { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+
+<header class="kopf schmal">
+  <div class="innen">
+    <div>
+      <div class="modul">MA01.05 · Frühjahrssemester 2027</div>
+      <h1><a href="index.html">Zahl und Variable</a></h1>
+    </div>
+    <nav aria-label="Nachschlagen">
+      <a href="index.html"><span class="fa">&#xf279;</span>Gelände</a>
+      <a href="sowandern.html"><span class="fa">&#xf14e;</span>So wandern Sie</a>
+      <a href="ausruestung.html"><span class="fa">&#xf6ec;</span>Ausrüstung</a>
+      <a href="ortslexikon.html" aria-current="page"><span class="fa">&#xf3c5;</span>Ortslexikon</a>
+    </nav>
+    <img class="marke" src="gemeinsam/bilder/wimmel-quadrat.jpg" alt="" title="Wimmelbild vom Deckblatt des Wanderführers">
+  </div>
+</header>
+
+<main>
+  <div class="orte">
+    <h2>Ortslexikon</h2>
+    <label class="suche"><span class="fa">&#xf002;</span><input id="suche" type="search" placeholder="Begriff suchen" aria-label="Begriff suchen"></label>
+    <ul class="liste" id="liste"></ul>
+  </div>
+  <section class="ort" id="ort" aria-live="polite"></section>
+</main>
+
+<dialog class="fenster" id="fenster" aria-labelledby="fenster-t">
+  <div class="fk"><span class="ic"></span><h3 id="fenster-t"></h3><button aria-label="Schliessen">×</button></div>
+  <div class="fi"></div>
+</dialog>
+
+
+<script src="gemeinsam/daten.js"></script>
+<script src="gemeinsam/freigabe.js"></script>
+<script src="gemeinsam/nachschlagen.js"></script>
+<script>
+const ICON = { fach: "\uf02b", zugang: "\uf06e", beweis: "\uf0eb", aktion: "\uf44b", didaktik: "\uf002" };
+const farbe = f => f === "beweis" ? "var(--beweis)" : `var(--${f})`;
+const WK = Object.fromEntries(STUECKE.map(s => [s.key, s]));
+function touren(s) {
+  return s.replace(/▲[\s\u202f]?(\d)/g, (m, g) => !frei(g) ? `▲\u202f${g}` : `<a href="wanderung.html#${g}.G" title="${W[g + ".G"] ? W[g + ".G"][0] : ""}">▲\u202f${g}</a>`)
+          .replace(/\b([1-6]\.[123])\b(?!\d)/g, (m, k) => !frei(k) ? k : `<a href="wanderung.html#${k}" title="${W[k] ? W[k][0] : ""}">${k}</a>`);
+}
+const ohneTags = s => s.replace(/<[^>]*>/g, "");
+const ortNach = name => ORTE.find(o => o.name === name);
+
+// Liste der Orte, mit Anfangsbuchstaben
+const liste = document.getElementById("liste");
+let vorher = "";
+liste.innerHTML = ORTE.map(o => {
+  const b = o.name[0]; const bu = b !== vorher ? b : ""; vorher = b;
+  return `<li><span class="bu">${bu}</span><button data-ort="${o.key}">${o.name}<small>${o.begriffe.length}</small></button></li>`;
+}).join("");
+
+function chip(b, ort) {
+  if (b.siehe) return `<button class="bg siehe" data-siehe="${b.siehe}" data-skey="${b.skey}">${b.name}<span class="fa">&#xf061;</span></button>`;
+  const st = b.wk && WK[b.wk];
+  return `<button class="bg" data-ort="${ort.key}" data-b="${b.key}" ${st ? `style="--c:${farbe(st.farbe)}"` : ""}>${b.name}${st ? `<span class="fa">${ICON[st.farbe]}</span>` : ""}</button>`;
+}
+
+function zeigeOrt(key) {
+  const o = ORTE.find(x => x.key === key) || ORTE[0];
+  const n = o.begriffe.length;
+  document.getElementById("ort").innerHTML = `
+    <div class="klein">Ort im Gelände</div>
+    <h3>${o.name}</h3>
+    <div class="besucht"><span class="fa">&#xf3c5;</span>Besucht in: ${touren(o.touren)}</div>
+    <div class="erkl">${o.text}<span class="fund">${touren(o.fund)}</span></div>
+    <h4>Begriffe an diesem Ort <small>${n} ${n === 1 ? "Begriff" : "Begriffe"} · ein Klick zeigt die Erklärung</small></h4>
+    <div class="begriffe">${o.begriffe.map(b => chip(b, o)).join("")}</div>
+    <div class="zeichen"><span><span class="fa">&#xf6ec;</span>farbig: erklärt in der Ausrüstung</span><span><span class="fa">&#xf061;</span>grau: erklärt an einem anderen Ort</span></div>`;
+  liste.querySelectorAll("button").forEach(x => x.setAttribute("aria-current", x.dataset.ort === o.key));
+  return o;
+}
+
+const fenster = document.getElementById("fenster");
+fenster.querySelector(".fk button").onclick = () => fenster.close();
+fenster.addEventListener("click", e => { if (e.target === fenster) fenster.close(); });
+fenster.addEventListener("close", () => { const k = location.hash.slice(1).split("/")[0]; history.replaceState(null, "", "#" + k); });
+
+function zeigeBegriff(o, bkey) {
+  const b = o.begriffe.find(x => x.key === bkey);
+  if (!b) return;
+  const st = b.wk && WK[b.wk];
+  let html;
+  if (st) {
+    html = `<p>${st.text}</p>
+      <p style="margin-top:.6rem"><a class="zu" href="ausruestung.html#${st.key}"><span class="kz fa" style="background:${farbe(st.farbe)}">${ICON[st.farbe]}</span>Zur Ausrüstung: ${st.name}</a></p>`;
+  } else html = `<p>${b.text}</p>`;
+  html += `<div class="fund"><span class="fa">&#xf3c5;</span>Eingeführt in ${touren(b.fund || (st ? st.eingefuehrt : ""))}</div>`;
+  fenster.querySelector(".ic").innerHTML = `<span class="sq fa">${st ? ICON[st.farbe] : "\uf3c5"}</span>`;
+  fenster.querySelector(".fk").style.background = st ? farbe(st.farbe) : "";
+  if (st) fenster.querySelector(".sq").style.color = farbe(st.farbe);
+  fenster.querySelector("h3").innerHTML = `${b.name}<small>${o.name}${st ? " · " + st.art : ""}</small>`;
+  fenster.querySelector(".fi").innerHTML = html;
+  history.replaceState(null, "", `#${o.key}/${b.key}`);
+  if (!fenster.open) fenster.showModal();
+}
+
+function geh(hash) {
+  const [ok, bk] = decodeURIComponent(hash).split("/");
+  document.getElementById("suche").value = "";
+  const o = zeigeOrt(ok);
+  history.replaceState(null, "", "#" + o.key);
+  if (bk) zeigeBegriff(o, bk);
+}
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("button[data-ort], button[data-siehe]");
+  if (!t || t.closest("dialog")) return;
+  if (t.dataset.siehe) { const o = ortNach(t.dataset.siehe); if (o) geh(o.key + "/" + t.dataset.skey); return; }
+  if (t.dataset.b) { const o = ORTE.find(x => x.key === t.dataset.ort); if (t.closest(".treffer")) zeigeOrt(o.key); zeigeBegriff(o, t.dataset.b); return; }
+  geh(t.dataset.ort);
+});
+
+// Suche ueber alle Orte und Begriffe
+document.getElementById("suche").addEventListener("input", e => {
+  const q = e.target.value.trim().toLowerCase();
+  if (!q) { geh(location.hash.slice(1).split("/")[0]); return; }
+  const hits = [];
+  ORTE.forEach(o => {
+    if (o.name.toLowerCase().includes(q)) hits.push(`<li><button class="bg" data-ort="${o.key}"><span><b>${o.name}</b><small>Ort</small></span></button></li>`);
+    o.begriffe.filter(b => !b.siehe && ohneTags(b.name).toLowerCase().includes(q)).forEach(b => {
+      const st = b.wk && WK[b.wk];
+      hits.push(`<li><button class="bg" data-ort="${o.key}" data-b="${b.key}" ${st ? `style="--c:${farbe(st.farbe)}"` : ""}><span>${b.name}<small>${o.name}</small></span></button></li>`);
+    });
+  });
+  document.getElementById("ort").innerHTML = `<div class="klein">Suche</div><h3>«${e.target.value.trim()}»</h3>
+    <div class="besucht">${hits.length} ${hits.length === 1 ? "Treffer" : "Treffer"}</div><ul class="treffer">${hits.join("") || "<li class='klein'>Kein Begriff gefunden.</li>"}</ul>`;
+});
+
+addEventListener("hashchange", () => geh(location.hash.slice(1)));
+geh(location.hash.slice(1));
+</script>
+</body>
+</html>

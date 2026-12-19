@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Material · Zahl und Variable</title>
+<!-- PROTOTYP 19.12.2026 (Lars). Karte nach Lores «Das Gelände»
+     (0-titel-routen.tex, gleiche Koordinaten), Texte nach «So wandern Sie»
+     (0-erklaerseite.tex), Fahrplan nach ZAHL-UND-VARIABLE-AUFBAU.md §8.
+     Spaeter wird alles aus semester.json und Lores Quellen gebaut. -->
+<link rel="stylesheet" href="gemeinsam/zv.css">
+<style>
+@font-face { font-family: "RikeHand"; src: url(gemeinsam/schriften/RikeHand-Bold.ttf); font-weight: 400 700; }
+@font-face { font-family: "Fira Sans"; src: url(gemeinsam/schriften/fira-400-latin.woff2) format("woff2"); font-weight: 400; }
+@font-face { font-family: "Fira Sans"; src: url(gemeinsam/schriften/fira-500-latin.woff2) format("woff2"); font-weight: 500; }
+:root {
+  --weg: #94743A; --weg-tief: #6E5527; --weg-hell: #F5EFE4; --weg-rand: #E3D6BF;
+  --tinte: #24211C; --grau: #6B6B6B; --papier: #FFFFFF; --grund: #FBF9F5;
+  --fach: #0065A9; --zugang: #007D57; --beweis: #C8843F; --aktion: #9867A5; --didaktik: #A6083D;
+  --gV: #EFE2C3; --gVt: #957A42; --gD: #ECE6DA; --gDt: #857A68; --gT: #E2D2BD; --gTt: #8A6A4A;
+  --gL: #DCD9D3; --gLt: #6F6A60; --gE: #DCCBB4; --gEt: #86684A; --gU: #D3C8BB; --gUt: #6E6253;
+  --hand: "RikeHand", "Patrick Hand", cursive;
+  --text: "Fira Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { font-size: 16px; }
+body { margin: 0; background: var(--grund); color: var(--tinte); font: 400 1rem/1.5 var(--text); }
+a { color: inherit; }
+
+/* Auf einem Rechner passt die ganze Seite in den Bildschirm (Rike, 19.12.):
+   Kopf als ein schmales Band, darunter Karte und Rand in der Resthoehe.
+   Die Karte nimmt die ganze Hoehe, ihre Breite folgt aus dem Seitenverhaeltnis;
+   der Rand bekommt den Rest. */
+html, body { height: 100%; }
+body { display: flex; flex-direction: column; }
+.kopf.band { height: 64px; flex: none; display: flex; align-items: center; gap: 1rem; padding: 0 1.5rem; background: #fff; }
+/* Wimmelbild zwischen Titel und Knoepfen, an beiden Enden ausgeblendet; kleine Teilchen, grosser Ausschnitt */
+.kopf.band .wimmel { flex: 1; align-self: stretch; background: url(gemeinsam/bilder/streifen.png) left center / auto 100% repeat-x;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%); }
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0, rgba(255,255,255,0) calc(100% - 64rem), rgba(255,255,255,.9) calc(100% - 56rem), #fff calc(100% - 52rem)), url(gemeinsam/bilder/streifen.png) left center / auto 150% repeat-x; }
+.kopf.band .titelfeld { display: flex; flex-direction: column; flex: none; }
+.kopf.band h1 { margin: 0; font: 700 2.3rem/1 var(--hand); color: var(--tinte); }
+.kopf.band .modul { font-size: .72rem; color: var(--grau); margin-top: .1rem; }
+.kopf.band nav { margin-left: 0; flex: none; }
+main { flex: 1; min-height: 0; width: 100%; max-width: 100rem; margin: 0 auto; padding: .8rem 1.5rem; display: grid; grid-template-columns: auto minmax(22rem, 1fr); grid-template-rows: minmax(0, 1fr); gap: 1.2rem; }
+main > .gelaende { height: 100%; aspect-ratio: 1450 / 1260; max-width: calc(100vw - 27rem); padding: .4rem; display: flex; }
+#karte { flex: 1; min-height: 0; width: 100%; height: 100%; }
+.fuss { display: none; }
+.legende-rand { display: flex; flex-wrap: wrap; gap: .2rem .9rem; font-size: .78rem; color: var(--grau); padding: 0 .3rem; }
+.legende-rand i { font-style: normal; color: var(--weg); }
+@media (max-width: 62rem), (max-height: 36rem) {
+  html, body { height: auto; } main { grid-template-columns: 1fr; } main > .gelaende { height: auto; max-width: none; } #karte { height: auto; } }
+#karte { display: block; }
+#karte .stn { cursor: pointer; }
+/* Noch nicht freigeschaltet (gemeinsam/freigabe.js): blass, nicht klickbar */
+#karte .folgt { opacity: .45; cursor: default; }
+#karte .folgt:hover circle.ring, #karte .folgt:focus circle.ring { fill: #fff; stroke-width: 5; }
+#karte .stn circle.ring { fill: #fff; stroke-width: 5; }
+#karte .stn text { font: 700 30px var(--hand); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+#karte .stn:hover circle.ring, #karte .stn:focus circle.ring { fill: var(--weg-hell); stroke-width: 7; }
+#karte .stn.jetzt circle.puls { fill: none; stroke: var(--weg); stroke-width: 4; opacity: .9; animation: puls 1.8s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes puls { from { transform: scale(1); opacity: .9 } to { transform: scale(1.7); opacity: 0 } }
+#karte .gipfel { cursor: pointer; }
+#karte .g-icon { font-family: "FA"; font-weight: 900; font-size: 30px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+#karte .gipfel:hover circle { fill: var(--weg-hell); stroke-width: 7; }
+#karte .gebiet { font: 700 46px var(--hand); text-anchor: middle; }
+#karte .rahmenlabel { font: 700 34px var(--hand); fill: var(--weg); }
+#karte .pruefung { cursor: pointer; }
+#karte .pruefung text { font: 700 40px var(--hand); fill: var(--weg); }
+#karte .pruefung:hover rect { fill: var(--weg-tief); }
+
+/* Rand: Kaesten wie im Wanderfuehrer (brauner Titelbalken, helles Feld) */
+.rand { display: flex; flex-direction: column; gap: .7rem; min-height: 0; max-width: 30rem; }
+.rand .kasten { background: var(--weg-hell); border-radius: .3rem; border: 1px solid var(--weg-rand); }
+.rand h3 { margin: 0; background: var(--weg); color: #fff; font: 700 1.4rem/1 var(--hand); padding: .45rem .8rem .4rem; border-radius: .3rem .3rem 0 0; display: flex; align-items: center; gap: .5rem; }
+.rand h3 .fa { font-size: 1rem; }
+.rand .inhalt { padding: .6rem .7rem .7rem; }
+.woche-kopf .wann { flex: 1; display: flex; align-items: baseline; gap: .5rem; }
+.woche-kopf .wann b { font: inherit; }
+.woche-kopf .wann span { font: 400 .78rem var(--text); opacity: .9; }
+.woche-kopf button { border: 1px solid rgba(255,255,255,.6); background: transparent; color: #fff; border-radius: .3rem; width: 1.7rem; height: 1.7rem; font-size: 1rem; cursor: pointer; padding: 0; }
+.woche-kopf button:hover:not(:disabled) { background: rgba(255,255,255,.2); }
+.woche-kopf button:disabled { opacity: .35; cursor: default; }
+.wkarten { display: flex; flex-direction: column; gap: .45rem; }
+.wkarte { height: 4.7rem; display: flex; gap: .7rem; align-items: center; text-align: left; width: 100%; border: 1px solid var(--weg-rand); border-left: 6px solid var(--gt, var(--weg)); background: #fff; border-radius: .45rem; padding: .5rem .6rem; cursor: pointer; font: inherit; color: inherit; box-shadow: 0 1px 3px rgba(60,40,10,.12); }
+.wkarte:hover { border-color: var(--weg); transform: translateY(-1px); box-shadow: 0 3px 8px rgba(60,40,10,.2); }
+.wkarte .k { flex: none; width: 2.7rem; height: 2.7rem; border-radius: 50%; border: 3px solid var(--weg); display: grid; place-items: center; font: 700 1.1rem var(--hand); background: var(--gf, #fff); color: var(--tinte); }
+.wkarte .n { display: block; font: 700 1.3rem/1.05 var(--hand); color: var(--tinte); }
+.wkarte .f { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: .15rem; font-size: .8rem; color: var(--grau); line-height: 1.3; }
+.wkarte .et { display: flex; gap: .25rem; margin-top: .25rem; }
+.wkarte .et span { width: 1.25rem; height: 1.25rem; border-radius: .2rem; color: #fff; font-size: .62rem; display: grid; place-items: center; }
+.wkarte .los { margin-left: auto; color: var(--weg); font-size: .9rem; }
+.wkarte.ohne { cursor: default; box-shadow: none; }
+.wkarte.ohne .k { border-style: dashed; }
+.hinweis { font-size: .78rem; color: var(--grau); margin: .45rem 0 0; }
+
+.pknoepfe { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.pknopf { display: flex; align-items: center; gap: .55rem; border-radius: .45rem; padding: .55rem .65rem; background: #fff; color: var(--weg-tief); cursor: pointer; border: 2px solid var(--weg); text-align: left; font: inherit; }
+.pknopf:hover { background: var(--weg); color: #fff; }
+.pknopf .turm { font-size: 1.25rem; line-height: 1; }
+.pknopf b { display: block; font: 700 1.25rem/1 var(--hand); white-space: nowrap; }
+.pknopf span span { display: block; font-size: .76rem; line-height: 1.3; opacity: .9; }
+.pknopf b { margin-bottom: .3rem; }
+.pknopf { padding: .75rem .7rem .65rem; }
+.wf .zeile { display: flex; align-items: center; gap: .45rem; padding: .35rem 0; border-top: 1px solid var(--weg-rand); }
+.wf .zeile:first-child { border-top: 0; padding-top: 0; }
+.wf .zeile .was { flex: 1; font-size: .88rem; line-height: 1.25; }
+.wf .zeile .was i { font-style: normal; color: var(--weg-rand); margin: 0 .45rem; }
+.wf .zeile .was b { display: inline; font: 700 1.2rem/1 var(--hand); color: var(--weg-tief); }
+.wf .zeile a { display: flex; align-items: center; gap: .35rem; text-decoration: none; font-size: .82rem; padding: .3rem .55rem; border-radius: .35rem; background: var(--weg); color: #fff; white-space: nowrap; }
+.wf .zeile a.zweit { background: #fff; color: var(--weg-tief); border: 1px solid var(--weg); }
+.platzhalter { opacity: .55; pointer-events: none; }
+
+/* So wandern Sie */
+.sws { grid-column: 1 / -1; }
+.wege { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: .8rem; }
+@media (max-width: 62rem) { .wege { grid-template-columns: 1fr; } }
+.weg { border: 1px solid var(--weg-rand); border-radius: .7rem; padding: .9rem 1rem; background: #fff; }
+.weg .sym { width: 2.4rem; height: 2.4rem; border-radius: .45rem; background: var(--weg); color: #fff; display: grid; place-items: center; font-size: 1.25rem; margin-bottom: .45rem; }
+.weg h4 { margin: 0 0 .1rem; font: 700 1.35rem/1.1 var(--hand); color: var(--weg-tief); }
+.weg .mit { font-size: .82rem; color: var(--grau); margin-bottom: .5rem; }
+.weg p { margin: 0 0 .5rem; font-size: .9rem; }
+.weg p b { color: var(--weg-tief); font-weight: 500; }
+.rahmen-satz { font-size: .92rem; margin: .2rem 0 0; }
+details.mehr { margin-top: 1rem; border-top: 1px solid var(--weg-rand); padding-top: .6rem; }
+details.mehr > summary { cursor: pointer; font: 700 1.2rem var(--hand); color: var(--weg); }
+.zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: .6rem; }
+@media (max-width: 62rem) { .zwei { grid-template-columns: 1fr; } }
+table.komp { width: 100%; border-collapse: collapse; font-size: .88rem; }
+table.komp th { text-align: left; background: var(--weg-hell); color: var(--weg-tief); font-weight: 500; padding: .3rem .5rem; }
+table.komp td { border-top: 1px solid var(--weg-rand); padding: .3rem .5rem; vertical-align: top; }
+table.komp td.kname { font: 700 1.1rem var(--hand); white-space: nowrap; }
+.mehr h5 { margin: .2rem 0 .3rem; font: 700 1.15rem var(--hand); color: var(--weg-tief); }
+.mehr p { font-size: .88rem; margin: 0 0 .5rem; }
+
+/* Wanderung (Vorschau) */
+dialog#wanderung { border: 0; border-radius: .9rem; padding: 0; width: min(44rem, 94vw); box-shadow: 0 1rem 3rem rgba(40, 30, 15, .35); }
+dialog::backdrop { background: rgba(40, 30, 15, .35); }
+.dk { padding: 1.1rem 1.3rem .9rem; border-bottom: 3px solid var(--weg); position: relative; }
+.dk .gebiet { font-size: .8rem; color: var(--grau); }
+.dk h3 { margin: .1rem 0 .1rem; font: 700 2rem/1.05 var(--hand); color: var(--weg); }
+.dk .frage { font-size: 1.05rem; }
+.dk .zu { position: absolute; right: .8rem; top: .7rem; border: 0; background: none; font-size: 1.5rem; cursor: pointer; color: var(--grau); }
+.db { padding: 1rem 1.3rem 1.3rem; }
+.short { display: flex; gap: .8rem; align-items: center; background: var(--weg-hell); border-radius: .6rem; padding: .6rem .8rem; font-size: .88rem; margin-bottom: .9rem; }
+.short .hoch { flex: none; width: 2.2rem; height: 3.6rem; border-radius: .3rem; background: var(--weg); color: #fff; display: grid; place-items: center; }
+.etappen { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+@media (max-width: 40rem) { .etappen { grid-template-columns: 1fr 1fr; } }
+.etappen li { border-top: 5px solid var(--c); background: #fff; border-left: 1px solid var(--weg-rand); border-right: 1px solid var(--weg-rand); border-bottom: 1px solid var(--weg-rand); border-radius: .3rem; padding: .4rem .5rem; font-size: .85rem; line-height: 1.3; }
+.etappen li b { display: block; font: 700 1rem var(--hand); color: var(--c); }
+.tueren { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+@media (max-width: 40rem) { .tueren { grid-template-columns: 1fr; } }
+.tuer { border: 2px solid var(--weg); border-radius: .7rem; padding: .7rem .8rem; background: #fff; }
+.tuer .sym { font-size: 1.3rem; }
+.tuer b { display: block; font: 700 1.2rem/1.1 var(--hand); color: var(--weg-tief); margin: .2rem 0; }
+.tuer span { font-size: .8rem; color: var(--grau); }
+.tuer.folgt { border-style: dashed; opacity: .75; }
+.tuer.folgt b::after { content: " · folgt"; font-size: .9rem; color: var(--grau); }
+.gemeinsam { margin-top: .9rem; font-size: .85rem; color: var(--grau); }
+.gemeinsam a { color: var(--weg-tief); }
+
+/* Pruefung (Vorschau) */
+dialog#pruefung { border: 0; border-radius: .9rem; padding: 0; width: min(36rem, 94vw); box-shadow: 0 1rem 3rem rgba(40, 30, 15, .35); }
+.db ul { padding-left: 1.2rem; margin: .3rem 0 .8rem; font-size: .92rem; }
+
+.proto { position: fixed; right: .6rem; bottom: .6rem; background: var(--weg); color: #fff; font-size: .75rem; padding: .3rem .6rem; border-radius: .3rem; opacity: .85; z-index: 5; }
+.fuss { max-width: 78rem; margin: 0 auto; padding: 0 1.5rem 2rem; font-size: .8rem; color: var(--grau); }
+</style>
+</head>
+<body>
+
+<header class="kopf schmal">
+  <div class="innen">
+    <div>
+      <div class="modul">MA01.05 · Frühjahrssemester 2027</div>
+      <h1>Zahl und Variable</h1>
+    </div>
+    <nav aria-label="Nachschlagen">
+      <a href="sowandern.html"><span class="fa"></span>So wandern Sie</a>
+      <a href="ausruestung.html"><span class="fa">&#xf6ec;</span>Ausrüstung</a>
+      <a href="ortslexikon.html"><span class="fa">&#xf3c5;</span>Ortslexikon</a>
+      <a href="navigation/index.html"><span class="fa"></span>Navigation</a>
+    </nav>
+    <img class="marke" src="gemeinsam/bilder/wimmel-quadrat.jpg" alt="" title="Wimmelbild vom Deckblatt des Wanderführers">
+  </div>
+</header>
+
+<main>
+  <section class="flaeche gelaende" aria-label="Das Gelände">
+    <svg id="karte" viewBox="15 -110 1450 1260" role="img" aria-label="Karte mit sechs Gebieten und allen Wanderungen"></svg>
+  </section>
+
+  <aside class="rand">
+    <section class="kasten" aria-labelledby="woche-t">
+      <h3 id="woche-t" class="woche-kopf"><span class="fa">&#xf073;</span><span class="wann"><b id="w-titel">Woche 1</b><span id="w-daten"></span></span>
+        <button id="w-zurueck" aria-label="Woche vorher">‹</button><button id="w-vor" aria-label="Woche danach">›</button></h3>
+      <div class="inhalt">
+        <div class="wkarten" id="w-karten"></div>
+        <p class="hinweis" id="w-hinweis" style="min-height:1.25em"></p>
+      </div>
+    </section>
+    <section class="kasten">
+      <h3><span class="fa">&#xf447;</span>Prüfungen</h3>
+      <div class="inhalt pknoepfe">
+        <button class="pknopf" data-pruefung="A"><span class="turm">♜</span><span><b>Prüfung A</b><span>Gebiete 1–3 · 23./26.4.</span></span></button>
+        <button class="pknopf" data-pruefung="B"><span class="turm">♜</span><span><b>Prüfung B</b><span>Gebiete 4–6 · Juni</span></span></button>
+      </div>
+    </section>
+    <section class="kasten wf">
+      <h3><span class="fa">&#xf02d;</span>Wanderführer</h3>
+      <div class="inhalt">
+        <div class="zeile"><span class="was"><b>Teil 1</b><i>|</i>Gebiete 1–3</span><a href="#" class="platzhalter"><span class="fa">&#xf02d;</span>Führer</a><a href="#" class="platzhalter zweit"><span class="fa">&#xf303;</span>Lösungen</a></div>
+        <div class="zeile"><span class="was"><b>Teil 2</b><i>|</i>Gebiete 4–6</span><a href="#" class="platzhalter"><span class="fa">&#xf02d;</span>Führer</a><a href="#" class="platzhalter zweit"><span class="fa">&#xf303;</span>Lösungen</a></div>
+      </div>
+    </section>
+    <div class="legende-rand"><span><i>◯</i> Pflichtwanderung</span><span><i class="fa" style="font-size:.7rem">&#xf6fc;</i> Gipfeltour</span><span><i>♜</i> Prüfung</span><span>Klick öffnet die Wanderung</span></div>
+  </aside>
+
+</main>
+
+<p class="fuss">MA01.05 Zahl und Variable · Henrike Allmendinger · PH Luzern</p>
+
+
+<dialog id="pruefung" aria-labelledby="p-name">
+  <div class="dk">
+    <div class="gebiet" id="p-sub"></div>
+    <h3 id="p-name"></h3>
+    <button class="zu" aria-label="Schliessen" onclick="this.closest('dialog').close()">×</button>
+  </div>
+  <div class="db" id="p-body"></div>
+</dialog>
+
+
+<script src="gemeinsam/daten.js"></script>
+<script src="gemeinsam/freigabe.js"></script>
+<script>
+// ---- Karte (Koordinaten wie in 0-titel-routen.tex) ----
+const NS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("karte");
+function el(tag, attrs, parent = svg) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  parent.appendChild(e); return e;
+}
+const css = n => getComputedStyle(document.documentElement).getPropertyValue("--" + n).trim();
+function insel(cx, cy, r, s) {
+  const pts = [];
+  for (let i = 0; i < 72; i++) {
+    const g = i * 5, rad = g * Math.PI / 180, d = Math.PI / 180;
+    const f = 1 + 0.08 * Math.sin((3 * g + s * 47) * d) + 0.04 * Math.cos((5 * g + s * 71) * d);
+    pts.push([cx + r * f * Math.cos(rad), cy + r * f * Math.sin(rad)]);
+  }
+  // Catmull-Rom -> Bezier, geschlossen
+  let p = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+  for (let i = 0; i < pts.length; i++) {
+    const p0 = pts[(i - 1 + 72) % 72], p1 = pts[i], p2 = pts[(i + 1) % 72], p3 = pts[(i + 2) % 72];
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    p += `C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
+  }
+  return p + "Z";
+}
+const INSELN = [[1, 700, 370, 240, 2], [2, 330, 470, 225, 1], [3, 560, 790, 240, 3], [4, 1095, 210, 232, 4], [5, 1160, 525, 236, 5], [6, 1000, 860, 252, 6]];
+const fl = el("g", {});
+for (const [g, x, y, r, s] of INSELN) el("path", { d: insel(x, y, r, s), fill: css(GEBIETE[g].f), style: "mix-blend-mode:multiply" }, fl);
+for (const [g, x, y, r, s] of INSELN) el("path", { d: insel(x, y, r, s), fill: "none", stroke: css(GEBIETE[g].f + "t"), "stroke-opacity": .45, "stroke-width": 2 }, fl);
+const NAMEN = [[1, 625, 232, ["1  Variable"]], [2, 300, 385, ["2  Zahl"]], [3, 415, 975, ["3  Teilbarkeit"]], [4, 1100, 85, ["4  Lösbarkeit"]], [5, 1405, 530, ["5  Abgeschlossen-", "heit"], "end", 40], [6, 1120, 1040, ["6  Unendlichkeit"]]];
+for (const [g, x, y, zeilen, anker, gr] of NAMEN) {
+  const t = el("text", { x, y, class: "gebiet", fill: css(GEBIETE[g].f + "t"), });
+  if (anker) t.style.textAnchor = anker;
+  if (gr) t.style.fontSize = gr + "px";
+  zeilen.forEach((z, i) => { const ts = el("tspan", { x, dy: i ? 48 : 0 }, t); ts.textContent = z; });
+}
+// Pruefungsrahmen
+const rahmen = { fill: "none", stroke: css("weg"), "stroke-width": 3, "stroke-dasharray": "18 8" };
+el("path", { d: "M40,-75 L770,-75 L770,560 L680,690 L680,1130 L40,1130 Z", ...rahmen });
+el("path", { d: "M800,-75 L1445,-75 L1445,1130 L710,1130 L710,700 L800,580 Z", ...rahmen });
+// Rike 19.12.: nur «A Gebiete 1 bis 3»; dass dort Pruefung A ist, zeigen Kasten und Turm.
+for (const [x, b, t] of [[75, "A", "Gebiete 1 bis 3"], [835, "B", "Gebiete 4 bis 6"]]) {
+  const luecke = el("rect", { x: x - 8, y: -100, width: 315, height: 50, fill: "#fff" });
+  el("rect", { x, y: -95, width: 40, height: 40, fill: css("weg"), rx: 3 });
+  const bt = el("text", { x: x + 20, y: -63, class: "rahmenlabel", fill: "#fff", "text-anchor": "middle" }); bt.textContent = b; bt.style.fill = "#fff";
+  const tt = el("text", { x: x + 55, y: -63, class: "rahmenlabel" }); tt.textContent = t;
+  // Luecke in der Linie so lang wie der Text, erst nach dem Laden der Schrift messen (Rike 19.12.)
+  document.fonts.ready.then(() => { const bb = tt.getBBox(); luecke.setAttribute("width", bb.x + bb.width + 16 - (x - 8)); });
+}
+// Routen
+const route = { fill: "none", stroke: css("weg"), "stroke-width": 4, "stroke-dasharray": "13 8", "stroke-linejoin": "round" };
+el("polyline", { points: "715,320 670,420 510,378 532,459 290,560 400,639 468,590 540,870 640,800 610,1060", ...route });
+el("polyline", { points: "937,284 1045,245 1091,398 1173,381 1000,550 1105,660 1100,800 1070,905 950,885 850,1060", ...route });
+const ab = { stroke: css("weg"), "stroke-width": 3, "stroke-dasharray": "6 5" };
+for (const [a, b, c, d] of [[510, 378, 560, 300], [400, 639, 300, 665], [640, 800, 630, 690], [1091, 398, 1160, 245], [1105, 660, 1190, 710], [950, 885, 777, 830]])
+  el("line", { x1: a, y1: b, x2: c, y2: d, ...ab });
+
+// Pruefungen
+for (const [x, y, b] of [[610, 1060, "A"], [850, 1060, "B"]]) {
+  const g = el("g", { class: "pruefung", tabindex: 0, role: "button", "aria-label": "Prüfung " + b });
+  el("rect", { x: x - 26, y: y - 30, width: 52, height: 60, rx: 6, fill: css("weg") }, g);
+  const t = el("text", { x, y: y + 12, "text-anchor": "middle" }, g); t.textContent = "♜"; t.style.fill = "#fff";
+  const l = el("text", { x: x + 36, y: y + 14 }, g); l.textContent = b;
+  g.addEventListener("click", () => zeigePruefung(b));
+}
+// Gipfeltouren
+const GIPFEL = { "1.G": [560, 300], "2.G": [300, 665], "3.G": [630, 690], "4.G": [1160, 245], "5.G": [1190, 710], "6.G": [777, 830] };
+for (const [k, [x, y]] of Object.entries(GIPFEL)) {
+  const g = el("g", { class: "gipfel", tabindex: 0, role: "button", "aria-label": "Gipfeltour " + W[k][0] });
+  // Rike 19.12.2026: Gipfel im Kreis wie die Stationen, Berg in der Farbe des Gebiets.
+  el("circle", { cx: x, cy: y, r: 34, fill: "#fff", stroke: css(GEBIETE[k[0]].f + "t"), "stroke-width": 5 }, g);
+  const ic = el("text", { x, y: y + 1, class: "g-icon" }, g); ic.textContent = "\uf6fc"; ic.style.fill = css(GEBIETE[k[0]].f + "t");
+  el("title", {}, g).textContent = "▲ " + W[k][0];
+  if (!frei(k)) { g.classList.add("folgt"); g.querySelector("title").textContent += " · folgt"; }
+  g.addEventListener("click", () => zeigeWanderung(k));
+}
+// Stationen
+const STN = { "1.1": [715, 320], "1.2": [670, 420], "1.3": [510, 378], "2.1": [532, 459], "2.2": [290, 560], "2.3": [400, 639], "3.1": [468, 590], "3.2": [540, 870], "3.3": [640, 800],
+  "4.1": [937, 284], "4.2": [1045, 245], "4.3": [1091, 398], "5.1": [1173, 381], "5.2": [1000, 550], "5.3": [1105, 660], "6.1": [1100, 800], "6.2": [1070, 905], "6.3": [950, 885] };
+const stnEl = {};
+for (const [k, [x, y]] of Object.entries(STN)) {
+  const farbe = css(GEBIETE[k[0]].f + "t");
+  const g = el("g", { class: "stn", tabindex: 0, role: "button", "aria-label": k + " " + W[k][0] });
+  el("circle", { cx: x, cy: y, r: 34, class: "puls" }, g);
+  el("circle", { cx: x, cy: y, r: 34, class: "ring", stroke: farbe }, g);
+  const t = el("text", { x, y: y + 2, fill: farbe }, g); t.textContent = k;
+  el("title", {}, g).textContent = k + " " + W[k][0];
+  g.addEventListener("click", () => zeigeWanderung(k));
+  g.addEventListener("keydown", e => { if (e.key === "Enter") zeigeWanderung(k); });
+  if (!frei(k)) { g.classList.add("folgt"); g.querySelector("title").textContent += " · folgt"; g.setAttribute("aria-disabled", "true"); }
+  stnEl[k] = g;
+}
+
+// ---- Wanderung (Vorschau der Wanderungsseite) ----
+function zeigeWanderung(k) { if (frei(k)) location.href = "wanderung.html#" + k; }
+function zeigePruefung(b) {
+  const A = b === "A";
+  document.getElementById("p-name").textContent = "Prüfung " + b;
+  document.getElementById("p-sub").textContent = A ? "Gebiete 1 bis 3 · Wochen 1 bis 6" : "Gebiete 4 bis 6 · Wochen 7 bis 12";
+  document.getElementById("p-body").innerHTML = `
+    <p><b>Wann:</b> ${A ? "in der Übung, Freitagsgruppe Fr 23. April, Montagsgruppen Mo 26. April" : "Kollektivprüfung, etwa eine Woche nach Semesterende (Datum folgt)"}.</p>
+    <p><b>Was drankommt:</b> je eine Aufgabe aus jedem Gebiet und eine zu Ihrer Gipfeltour, alle aus Aufträgen und Brückenschlägen, die Sie unterwegs gesehen haben.</p>
+    <p><b>Vorbereiten:</b></p>
+    <ul><li>Wiederholungswoche (Woche ${A ? 6 : 12}): so wiederholen Sie <i>folgt</i></li>
+        <li>Prüfungsähnliche Aufgaben mit Lösung <i>folgt</i></li>
+        <li>Was Sie sicher können sollten: die Lernziele aller Wanderungen ${A ? "1.1 bis 3.3" : "4.1 bis 6.3"}</li></ul>
+    <p class="hinweis">Termine, Bestehen, Einsicht und Nachprüfung stehen beim Leistungsnachweis in der Navigation.</p>`;
+  document.getElementById("pruefung").showModal();
+}
+document.querySelectorAll("[data-pruefung]").forEach(b => b.addEventListener("click", () => zeigePruefung(b.dataset.pruefung)));
+for (const d of document.querySelectorAll("dialog")) d.addEventListener("click", e => { if (e.target === d) d.close(); });
+
+// ---- Diese Woche ----
+const fmt = s => { const d = new Date(s + "T12:00"); return d.toLocaleDateString("de-CH", { day: "numeric", month: "numeric" }); };
+const heute = new URLSearchParams(location.search).get("datum") || new Date().toISOString().slice(0, 10);
+let idx = WOCHEN.findIndex(w => heute <= w.bis); if (idx < 0) idx = WOCHEN.length - 1;
+const vorStart = heute < WOCHEN[0].von;
+const ETI = { fach: "\uf02b", zugang: "\uf06e", beweis: "\uf0eb", aktion: "\uf44b", didaktik: "\uf002" };
+function zeigeWoche() {
+  const w = WOCHEN[idx];
+  document.getElementById("w-titel").textContent = typeof w.nr === "number" ? "Woche " + w.nr : "Osterpause";
+  document.getElementById("w-daten").textContent = fmt(w.von) + " – " + fmt(w.bis);
+  const box = document.getElementById("w-karten"); box.innerHTML = "";
+  Object.values(stnEl).forEach(g => g.classList.remove("jetzt"));
+  for (const k of w.w) {
+    const b = document.createElement("button"); b.className = "wkarte";
+    if (k.startsWith("gipfel:")) {
+      const h = k.endsWith("A") ? ["1", "2", "3"] : ["4", "5", "6"];
+      b.classList.add("ohne");
+      b.innerHTML = `<span class="k">▲</span><span><span class="n">Gipfeltour</span><span class="f">eine aus drei: ${h.map(g => W[g + ".G"][0]).join(", ")}</span></span>`;
+    } else if (k.startsWith("wdh:")) {
+      b.classList.add("ohne");
+      b.innerHTML = `<span class="k">↺</span><span><span class="n">Wiederholen</span><span class="f">dann Prüfung ${k.slice(-1)}</span></span>`;
+      b.addEventListener("click", () => zeigePruefung(k.slice(-1))); b.style.cursor = "pointer";
+    } else {
+      b.style.color = css(GEBIETE[k[0]].f + "t");
+      b.style.setProperty("--gf", css(GEBIETE[k[0]].f)); b.style.setProperty("--gt", css(GEBIETE[k[0]].f + "t"));
+      b.innerHTML = `<span class="k">${k}</span><span><span class="n">${W[k][0]}</span><span class="f">${W[k][1]}</span></span>${frei(k) ? `<span class="los fa">&#xf054;</span>` : `<span class="los">folgt</span>`}`;
+      if (frei(k)) b.addEventListener("click", () => zeigeWanderung(k)); else { b.style.cursor = "default"; b.style.opacity = ".6"; }
+      stnEl[k].classList.add("jetzt");
+    }
+    box.appendChild(b);
+  }
+  const h = [];
+  if (vorStart && idx === 0) h.push("Das Semester beginnt am Mo 1. März.");
+  if (w.hinweis) h.push(w.hinweis);
+  document.getElementById("w-hinweis").textContent = h.join(" ");
+  document.getElementById("w-zurueck").disabled = idx === 0;
+  document.getElementById("w-vor").disabled = idx === WOCHEN.length - 1;
+}
+document.getElementById("w-zurueck").onclick = () => { idx--; zeigeWoche(); };
+document.getElementById("w-vor").onclick = () => { idx++; zeigeWoche(); };
+zeigeWoche();
+</script>
+</body>
+</html>

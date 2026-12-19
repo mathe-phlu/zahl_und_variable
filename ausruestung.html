@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ausrüstung · Zahl und Variable</title>
+<!-- PROTOTYP 19.12.2026 (Lars). Rike: «Werkzeugkasten» heisst im Material «Ausrüstung».
+     Inhalt aus Lores Anhang Werkzeugkasten.tex (gemeinsam/aus_lore.py -> gemeinsam/nachschlagen.js).
+     Links von den Ausruestungskarten der Wanderungen: ausruestung.html#<Name> (oder #<Schluessel>). -->
+<link rel="stylesheet" href="gemeinsam/zv.css">
+<style>
+html, body { height: 100%; }
+body { display: flex; flex-direction: column; }
+main { flex: 1; min-height: 0; max-width: 78rem; width: 100%; margin: 0 auto; padding: 1rem 1.5rem 1.2rem;
+  display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 1.4rem; }
+.links { display: flex; flex-direction: column; min-height: 0; }
+.links h2 { margin: 0; font: 700 2.1rem/1 var(--hand); }
+.links .unter { color: var(--grau); margin: .2rem 0 .8rem; }
+.arten { display: grid; gap: .55rem; }
+.art { --c: var(--weg); }
+.art h3 { margin: 0 0 .3rem; display: flex; align-items: center; gap: .5rem; font: 700 1.25rem/1 var(--hand); color: var(--c); border-bottom: 1.5px solid var(--c); padding-bottom: .25rem; }
+.art h3 .kz { background: var(--c); width: 1.5rem; height: 1.5rem; font-size: .75rem; }
+.art h3 small { font: 400 .8rem var(--text); color: var(--grau); margin-left: .3rem; }
+.chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .3rem .4rem; }
+.chip { all: unset; box-sizing: border-box; cursor: pointer; background: color-mix(in srgb, var(--c) 7%, #fff); border-left: 3px solid var(--c);
+  padding: .22rem .45rem; font-size: .86rem; line-height: 1.3; font-weight: 500; border-radius: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chip:hover, .chip:focus-visible { background: color-mix(in srgb, var(--c) 16%, #fff); }
+.chip[aria-current="true"] { background: var(--c); color: #fff; }
+.chip .fa { font-size: .62rem; margin-left: .3rem; opacity: .7; }
+
+/* Eintrag rechts */
+.eintrag { --c: var(--weg); background: #fff; border: 1px solid var(--weg-rand); border-top: 5px solid var(--c); border-radius: 2px;
+  display: flex; flex-direction: column; min-height: 0; }
+.eintrag .ek { display: flex; align-items: center; gap: .7rem; padding: .8rem 1.1rem .5rem; }
+.eintrag .ek .kz { background: var(--c); width: 2.2rem; height: 2.2rem; font-size: 1rem; }
+.eintrag .ek small { display: block; color: var(--c); font-size: .82rem; font-weight: 500; }
+.eintrag .ek h3 { margin: 0; font: 700 1.75rem/1.05 var(--hand); }
+.eintrag .et { padding: .2rem 1.1rem .8rem; font-size: .95rem; overflow: auto; }
+.eintrag .et p { margin: 0 0 .45rem; line-height: 1.45; }
+.eintrag .et p.lead { font-size: .97rem; font-weight: 500; color: var(--tinte); padding-left: .7rem; border-left: 3px solid var(--c); }
+.eintrag .wo { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem .3rem; }
+.eintrag .wo a { display: inline-block; text-decoration: none; background: var(--weg-hell); border: 1px solid var(--weg-rand); padding: 0 .4rem; border-radius: 2px; font-size: .8rem; color: var(--weg-tief); }
+.eintrag .wo a:hover { border-color: var(--weg); }
+.eintrag .wo .aus { display: inline-block; border: 1px dashed var(--weg-rand); padding: 0 .4rem; font-size: .8rem; color: var(--grau); border-radius: 2px; }
+.eintrag .wo .rest { font-size: .8rem; color: var(--grau); }
+.eintrag dl { margin: 0; padding: .7rem 1.1rem .9rem; border-top: 1px solid var(--weg-rand); font-size: .88rem; display: grid; grid-template-columns: 1fr; gap: .15rem; margin-top: auto; }
+.eintrag dd + dt { margin-top: .4rem; }
+.eintrag dt { color: var(--grau); white-space: nowrap; }
+.eintrag dt .fa { width: 1rem; color: var(--weg); }
+.eintrag dd { margin: 0; }
+.eintrag dd a { color: var(--weg-tief); }
+.eintrag .pdf { padding: 0 1.1rem .6rem; font-size: .8rem; color: var(--grau); }
+.m { font-style: italic; white-space: nowrap; }
+@media (max-width: 62rem) { main { grid-template-columns: 1fr; } .chips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+
+<header class="kopf schmal">
+  <div class="innen">
+    <div>
+      <div class="modul">MA01.05 · Frühjahrssemester 2027</div>
+      <h1><a href="index.html">Zahl und Variable</a></h1>
+    </div>
+    <nav aria-label="Nachschlagen">
+      <a href="index.html"><span class="fa">&#xf279;</span>Gelände</a>
+      <a href="sowandern.html"><span class="fa">&#xf14e;</span>So wandern Sie</a>
+      <a href="ausruestung.html" aria-current="page"><span class="fa">&#xf6ec;</span>Ausrüstung</a>
+      <a href="ortslexikon.html"><span class="fa">&#xf3c5;</span>Ortslexikon</a>
+    </nav>
+    <img class="marke" src="gemeinsam/bilder/wimmel-quadrat.jpg" alt="" title="Wimmelbild vom Deckblatt des Wanderführers">
+  </div>
+</header>
+
+<main>
+  <div class="links">
+    <h2>Ausrüstung</h2>
+    <p class="unter">Was Sie unterwegs einpacken: fünf Arten, jede in ihrer Farbe. Ein Klick zeigt das Stück mit Erklärung und den Wanderungen, in denen es vorkommt.</p>
+    <div class="arten" id="arten"></div>
+  </div>
+  <article class="eintrag" id="eintrag" aria-live="polite"></article>
+</main>
+
+
+<script src="gemeinsam/daten.js"></script>
+<script src="gemeinsam/freigabe.js"></script>
+<script src="gemeinsam/nachschlagen.js"></script>
+<script>
+const ICON = { fach: "\uf02b", zugang: "\uf06e", beweis: "\uf0eb", aktion: "\uf44b", didaktik: "\uf002" };
+const farbe = f => f === "beweis" ? "var(--beweis)" : `var(--${f})`;
+const textfarbe = f => f === "beweis" ? "var(--beweis-text)" : `var(--${f})`;
+// Wanderungen im Text als Links: «1.2» -> 1.2 Hölzchenweg, «▲ 4» -> Gipfeltour 4
+function touren(s) {
+  return s.replace(/▲[\s\u202f]?(\d)/g, (m, g) => !frei(g) ? `▲\u202f${g}` : `<a href="wanderung.html#${g}.G" title="${W[g + ".G"] ? W[g + ".G"][0] : ""}">▲\u202f${g}</a>`)
+          .replace(/\b([1-6]\.[123])\b(?!\d)/g, (m, k) => !frei(k) ? k : `<a href="wanderung.html#${k}" title="${W[k] ? W[k][0] : ""}">${k}</a>`);
+}
+// Rike 19.12.: Beschreibung uebersichtlicher. Der erste Satz als Kernsatz, der Rest in kurzen Absaetzen
+// (je zwei Saetze); «Kommt wieder» als Liste kleiner Wanderungs-Kaertchen mit Namen.
+function absaetze(text) {
+  const saetze = text.split(/(?<=[.?!])\s+(?=[A-ZÄÖÜ«])(?![^<]*<\/span>)/);
+  let h = `<p class="lead">${saetze.shift()}</p>`;
+  for (let i = 0; i < saetze.length; i += 2) h += `<p>${saetze.slice(i, i + 2).join(" ")}</p>`;
+  return h;
+}
+function tourliste(s) {
+  const teile = s.split(/,\s*(?![^()]*\))/);
+  return `<span class="wo">${teile.map(x => {
+    const m = x.trim().match(/^(▲[\s\u202f]?(\d)|([1-6]\.[123]))(.*)$/);
+    if (!m) return `<span class="rest">${x.trim()}</span>`;
+    const k = m[2] ? m[2] + ".G" : m[3];
+    const name = W[k] ? W[k][0] : "";
+    if (name && m[4].trim().startsWith(name)) m[4] = m[4].trim().slice(name.length);
+    if (!frei(k)) return `<span class="aus" title="folgt">${m[2] ? "▲\u202f" + m[2] : k} ${name}${m[4] ? `<span class="rest">${m[4]}</span>` : ""}</span>`;
+    return `<a href="wanderung.html#${k}" title="${name}${m[4] ? " " + m[4].trim() : ""}">${m[2] ? "▲\u202f" + m[2] : k} ${name}${m[4] ? `<span class="rest">${m[4]}</span>` : ""}</a>`;
+  }).join("")}</span>`;
+}
+const arten = document.getElementById("arten");
+ARTEN.forEach(a => {
+  const st = STUECKE.filter(s => s.art === a.titel);
+  const d = document.createElement("section");
+  d.className = "art"; d.style.setProperty("--c", textfarbe(a.farbe));
+  d.innerHTML = `<h3><span class="kz fa" style="background:${farbe(a.farbe)}">${ICON[a.farbe]}</span>${a.titel}<small>${a.satz}</small></h3>
+    <div class="chips">${st.map(s => `<button class="chip" data-key="${s.key}" style="--c:${farbe(s.farbe)}" title="${s.name}">${s.name}</button>`).join("")}</div>`;
+  arten.appendChild(d);
+});
+function zeige(key) {
+  const s = STUECKE.find(x => x.key === key || x.name === key) || STUECKE[0];
+  const e = document.getElementById("eintrag");
+  e.style.setProperty("--c", farbe(s.farbe));
+  e.innerHTML = `<div class="ek"><span class="kz fa">${ICON[s.farbe]}</span><div><small style="color:${textfarbe(s.farbe)}">${s.art}</small><h3>${s.name}</h3></div></div>
+    <div class="et">${absaetze(s.text)}</div>
+    <dl><dt><span class="fa">&#xf3c5;</span>Eingeführt</dt><dd>${tourliste(s.eingefuehrt)}</dd>
+        <dt><span class="fa">&#xf4d7;</span>Kommt wieder</dt><dd>${tourliste(s.wieder)}</dd></dl>
+    <div class="pdf">Im Wanderführer: Anhang hinten in Teil 1 und Teil 2.</div>`;
+  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-current", c.dataset.key === s.key));
+  history.replaceState(null, "", "#" + s.key);
+}
+arten.addEventListener("click", ev => { const c = ev.target.closest(".chip"); if (c) zeige(c.dataset.key); });
+const vonHash = () => zeige(decodeURIComponent(location.hash.slice(1)));
+addEventListener("hashchange", vonHash);
+vonHash();
+</script>
+</body>
+</html>
