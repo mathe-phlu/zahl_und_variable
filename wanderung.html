@@ -19,7 +19,7 @@ main > .links { min-width: 0; padding-top: 1.1rem; }
 .titel h2 { margin: 0; font: 700 2.6rem/1 var(--hand); color: var(--tinte); }
 .titel h2 .gipfel { color: var(--weg); font-size: 2.2rem; vertical-align: middle; margin-right: .4rem; }
 .titel .frage { font-size: 1.15rem; color: #4a4640; margin-top: .1rem; }
-.route { border: 1.5px solid var(--weg); border-radius: .3rem; background: #fff; padding: .5rem .6rem .4rem; display: flex; flex-direction: column; height: calc(100vh - 6rem); max-height: 46rem; min-height: 30rem; position: sticky; top: .5rem; }
+.route { border: 1.5px solid var(--weg); border-radius: .3rem; background: #fff; padding: .5rem .6rem .4rem; display: flex; flex-direction: column; height: calc(100vh - 7.1rem); max-height: 46rem; min-height: 30rem; position: sticky; top: .5rem; margin-top: 1.1rem; } 
 .route svg { flex: 1; min-height: 0; width: 100%; display: block; }
 .route .ort { font: 700 1.15rem/1.2 var(--hand); color: #b39a6d; margin: 0 0 .2rem; }
 .route .lab { font: 700 20px var(--hand); fill: var(--tinte); }
@@ -64,20 +64,20 @@ main > .links { min-width: 0; padding-top: 1.1rem; }
 .akarte .bek { color: var(--grau); font-size: .78rem; margin-top: .2rem; }
 .einblenden { display: flex; gap: .6rem; flex-wrap: wrap; }
 .einblenden details { flex: 1 1 22rem; }
-.knoepfe { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: 1.2rem 0 0; }
+.knoepfe { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.6rem 0 0; }
 .knoepfe button { display: flex; align-items: center; gap: .7rem; border: 1px solid var(--weg-rand); background: var(--weg-hell); border-radius: .6rem; padding: .7rem .9rem; cursor: pointer; text-align: left; font: inherit; color: var(--tinte); }
 .knoepfe button:hover { border-color: var(--weg); background: #fff; }
 .knoepfe button .sq { width: 2.3rem; height: 2.3rem; font-size: 1rem; }
 .knoepfe button b { display: block; font: 700 1.35rem/1 var(--hand); color: var(--weg-tief); }
 .knoepfe button small { color: var(--grau); font-size: .8rem; }
-.wege-k { display: flex; align-items: flex-end; gap: 1rem; margin: 1.6rem 0 .5rem; }
+.wege-k { display: flex; align-items: flex-end; gap: 1rem; margin: 2.2rem 0 .8rem; }
 .wege-t { margin: 0; flex: 1; font: 700 1.7rem var(--hand); color: var(--weg); }
 .film { display: flex; align-items: center; gap: .55rem; background: #fff; border: 1px solid var(--weg-rand); padding: .3rem .7rem; text-decoration: none; color: inherit; font-size: .85rem; line-height: 1.2; }
 .film .fa { color: var(--weg); font-size: 1rem; }
 .film small { display: block; color: var(--grau); font-size: .75rem; }
 .film.folgt { border-style: dashed; color: var(--grau); }
 a.film:hover { border-color: var(--weg); background: var(--weg-hell); }
-.wege { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+.wege { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 @media (max-width: 52rem) { .wege, .knoepfe { grid-template-columns: 1fr; } }
 .weg { border: 1px solid var(--weg-rand); border-radius: .7rem; background: #fff; overflow: hidden; display: flex; flex-direction: column; }
 .weg .oben { display: flex; flex-direction: column; align-items: center; gap: .35rem; padding: 1rem .8rem .7rem; text-align: center; }
@@ -185,9 +185,11 @@ function route(k) {
     z.forEach((w, j) => { s += `<text class="lab" x="${X[i] + 62}" y="${y0 + j * 22}">${esc(w)}</text>`; });
     s += `</g>`;
   });
+  s += `<g class="stn" tabindex="0" role="button" data-br="1" aria-label="Brückenschlag">`;
   s += `<circle cx="${X[4]}" cy="${Y[4]}" r="${R}" fill="#fff" stroke="${css("weg")}" stroke-width="3.5"/>`;
+  s += `<circle cx="${X[4]}" cy="${Y[4]}" r="${R - 2}" fill="${css("weg")}22"/>`;
   s += `<text class="icon" x="${X[4]}" y="${Y[4]}" font-size="25" fill="${css("weg")}">&#xf557;</text>`;
-  s += `<text class="lab" x="${X[4] + 44}" y="${Y[4] + 7}">Brückenschlag</text></svg>`;
+  s += `<text class="lab" x="${X[4] + 44}" y="${Y[4] + 7}">Brückenschlag</text></g></svg>`;
   return s;
 }
 function etappenSatz(kp, n) {
@@ -240,7 +242,7 @@ function folgtSeite(k) {
   document.title = `${k} ${name} · Zahl und Variable`;
   document.getElementById("seite").innerHTML = `<div class="links"><div class="pfad"><a href="index.html">Gelände</a> › <span>Gebiet ${k[0]} · ${g.name}</span></div>
     <div class="kopfzeile"><div class="titel"><h2>${esc(name)}</h2><div class="frage">${esc(frage)}</div></div></div>
-    <p style="font-size:1.05rem">Diese Wanderung gehört zu Teil 2 und folgt später im Semester.</p>
+    <p style="font-size:1.05rem">Diese Wanderung gehört zu Teil B und folgt später im Semester.</p>
     <p><a href="index.html" style="color:var(--weg-tief)">‹ Zurück zum Gelände</a></p></div>`;
 }
 function zeige() {
@@ -292,6 +294,10 @@ function zeige() {
   document.querySelectorAll(".route .stn").forEach(g => {
     const auf = () => {
       if (g.dataset.abst) return fenster(esc(kp.abst[0] || "Abstecher"), `<p style="margin:0">Zweigt nach Etappe ${kp.abstAn} ab. Freiwillig und nicht prüfungsrelevant; er führt weiter, als der Weg geht.</p><p class="klein">Im Wanderführer kündigt ihn ein Kasten am Ende der Etappe an.</p>`, "&#xf005;", "Abstecher · freiwillig");
+      if (g.dataset.br) {
+        const b = BRUECKE[k] || {}, z = kp.ziele.find(x => x[0] === "weg");
+        return fenster(b.titel || "Brückenschlag", `${b.satz ? `<p style="margin:0">${b.satz}</p>` : ""}${z ? `<p class="klein"><b>Am Ende</b> können Sie ${esc(z[1])}</p>` : ""}<p class="klein">Die Lernumgebung dazu finden Sie im Wanderführer auf der letzten Seite der Wanderung. Online folgt sie.</p>`, "&#xf557;", "Brückenschlag · zur Schule");
+      }
       const i = +g.dataset.et, [f, tt] = et[i];
       fenster(esc(tt), `<p style="margin:0">${etappenSatz(kp, i + 1)}</p>${kp.ziele[i] ? `<p class="klein"><b>Am Ende der Etappe</b> können Sie ${esc(kp.ziele[i][1])}</p>` : ""}`, ICON[f], `Etappe ${i + 1} · ${KNAME[f]}`);
       document.querySelector("#fenster .fk .sq").style.color = css(f);

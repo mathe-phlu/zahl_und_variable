@@ -11,29 +11,31 @@ body { display: flex; flex-direction: column; }
 main { flex: 1; min-height: 0; max-width: 78rem; width: 100%; margin: 0 auto; padding: 1rem 1.5rem 1.2rem;
   display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1.6rem; }
 .orte { display: flex; flex-direction: column; min-height: 0; }
-.orte h2 { margin: 0 0 .5rem; font: 700 2.1rem/1 var(--hand); }
-.suche { display: flex; align-items: center; gap: .4rem; background: #fff; border: 1px solid var(--weg-rand); padding: .3rem .55rem; margin-bottom: .5rem; border-radius: 2px; }
+.orte h2 { margin: 0 0 .6rem; font: 700 2.1rem/1 var(--hand); }
+.suche { display: flex; align-items: center; gap: .4rem; background: #fff; border: 1px solid var(--weg-rand); padding: .3rem .55rem; margin-bottom: .7rem; border-radius: 2px; }
 .suche .fa { color: var(--weg); font-size: .8rem; }
 .suche input { border: 0; outline: 0; font: inherit; font-size: .9rem; width: 100%; background: none; }
-.liste { list-style: none; margin: 0; padding: 0; overflow: auto; min-height: 0; columns: 1; }
+.liste { list-style: none; margin: 0; padding: 0; overflow-y: auto; overflow-x: hidden; min-height: 0; columns: 1; }
 .liste li { display: flex; align-items: baseline; }
+.liste li.neu-b { margin-top: .3rem; }
 .liste .bu { width: 1.3rem; flex: none; font: 700 1rem var(--hand); color: var(--weg); }
-.liste button { all: unset; cursor: pointer; flex: 1; padding: .14rem .45rem; font-size: .92rem; border-radius: 2px; }
+.liste button { all: unset; cursor: pointer; flex: 1; padding: .08rem .45rem; font-size: .92rem; border-radius: 2px; }
 .liste button:hover { background: var(--weg-hell); }
 .liste button[aria-current="true"] { background: var(--weg); color: #fff; }
 .liste button small { color: var(--grau); font-size: .75rem; margin-left: .25rem; }
 .liste button[aria-current="true"] small { color: #fff; opacity: .8; }
 .ort { display: flex; flex-direction: column; min-height: 0; }
-.ort .klein { color: var(--grau); font-size: .82rem; }
-.ort h3 { margin: .1rem 0 .15rem; font: 700 2.4rem/1 var(--hand); color: var(--weg-tief); }
+.ort .klein { color: var(--weg); font-size: .85rem; font-weight: 500; display: flex; align-items: center; gap: .45rem; margin-bottom: .45rem; }
+.ort .klein .kz { background: var(--weg); width: 1.5rem; height: 1.5rem; font-size: .72rem; }
+.ort h3 { margin: 0 0 .6rem; padding: .45rem 1rem .4rem; background: var(--weg); color: #fff; font: 700 2rem/1.1 var(--hand); }
 .ort .besucht { font-size: .88rem; color: var(--grau); }
 .ort .besucht .fa { color: var(--weg); margin-right: .3rem; }
 .ort .besucht a { color: var(--weg-tief); }
-.ort .erkl { margin: .7rem 0 .2rem; padding: .1rem 0 .1rem .9rem; border-left: 3px solid var(--weg-rand); font-size: .98rem; max-width: 52rem; }
+.ort .erkl { margin: .9rem 0 .3rem; padding: .1rem 0 .1rem .9rem; border-left: 3px solid var(--weg-rand); font-size: .98rem; max-width: 52rem; }
 .ort .erkl .fund { color: var(--grau); font-size: .8rem; white-space: nowrap; margin-left: .4rem; }
-.ort h4 { margin: .9rem 0 .45rem; font: 700 1.25rem/1 var(--hand); color: var(--weg); border-bottom: 1.5px solid var(--weg); padding-bottom: .25rem; display: flex; align-items: baseline; gap: .6rem; }
+.ort h4 { margin: 1.5rem 0 .6rem; font: 700 1.25rem/1 var(--hand); color: var(--weg); border-bottom: 1.5px solid var(--weg); padding-bottom: .25rem; display: flex; align-items: baseline; gap: .6rem; }
 .ort h4 small { font: 400 .8rem var(--text); color: var(--grau); }
-.begriffe { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .32rem .45rem; overflow: auto; align-content: start; }
+.begriffe { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem .5rem; overflow: auto; align-content: start; }
 .bg { all: unset; box-sizing: border-box; cursor: pointer; --c: var(--weg); background: #fff; border: 1px solid var(--weg-rand); border-left: 3px solid var(--c);
   padding: .25rem .55rem; font-size: .86rem; line-height: 1.3; border-radius: 2px; hyphens: auto; display: flex; align-items: center; gap: .4rem; }
 .bg:hover, .bg:focus-visible { background: color-mix(in srgb, var(--c) 9%, #fff); }
@@ -111,7 +113,7 @@ const liste = document.getElementById("liste");
 let vorher = "";
 liste.innerHTML = ORTE.map(o => {
   const b = o.name[0]; const bu = b !== vorher ? b : ""; vorher = b;
-  return `<li><span class="bu">${bu}</span><button data-ort="${o.key}">${o.name}<small>${o.begriffe.length}</small></button></li>`;
+  return `<li${bu && o !== ORTE[0] ? ' class="neu-b"' : ""}><span class="bu">${bu}</span><button data-ort="${o.key}">${o.name}<small>${o.begriffe.length}</small></button></li>`;
 }).join("");
 function chip(b, ort) {
   if (b.siehe) return `<button class="bg siehe" data-siehe="${b.siehe}" data-skey="${b.skey}">${b.name}<span class="fa">&#xf061;</span></button>`;
@@ -122,7 +124,7 @@ function zeigeOrt(key) {
   const o = ORTE.find(x => x.key === key) || ORTE[0];
   const n = o.begriffe.length;
   document.getElementById("ort").innerHTML = `
-    <div class="klein">Ort im Gelände</div>
+    <div class="klein"><span class="kz fa">&#xf3c5;</span>Ort im Gelände</div>
     <h3>${o.name}</h3>
     <div class="besucht"><span class="fa">&#xf3c5;</span>Besucht in: ${touren(o.touren)}</div>
     <div class="erkl">${o.text}<span class="fund">${touren(o.fund)}</span></div>

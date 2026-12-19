@@ -462,8 +462,8 @@ var ORTE = [
 {
 "key": "pascalzahl",
 "name": "Pascalsches Dreieck, Pascal-Zahl <span class=\"m\">(n über k)</span>, Binomialkoeffizient",
-"text": "Im Pascalschen Dreieck steht am Rand immer 1, jede andere Zahl ist die Summe der beiden Zahlen schräg darüber. Die Zahl an der Stelle <span class=\"m\">k</span> in Zeile <span class=\"m\">n</span>, beide ab 0 gezählt, heisst Pascal-Zahl <span class=\"m\">(n über k)</span>, gelesen «<span class=\"m\">n</span> über <span class=\"m\">k</span>»; für <span class=\"m\">k > n</span> ist <span class=\"m\">(n über k) = 0</span>. In der Kombinatorik heissen die Pascal-Zahlen Binomialkoeffizienten.",
-"fund": "▲ 1, Etappe 2"
+"text": "Im Pascalschen Dreieck steht am Rand immer 1, jede andere Zahl ist die Summe der beiden Zahlen schräg darüber. Die Zahl an der Stelle <span class=\"m\">k</span> in Zeile <span class=\"m\">n</span>, beide ab 0 gezählt, heisst Pascal-Zahl <span class=\"m\">(n über k)</span>, gelesen «<span class=\"m\">n</span> über <span class=\"m\">k</span>»; für <span class=\"m\">k > n</span> ist <span class=\"m\">(n über k) = 0</span>. Zeile <span class=\"m\">n</span> enthält die Zahlen vor den Summanden von <span class=\"m\">(a + b)<sup>n</sup></span>. In der Kombinatorik heissen die Pascal-Zahlen Binomialkoeffizienten.",
+"fund": "▲ 1, Etappe 1 und 2"
 },
 {
 "key": "rekursivdirekt",
@@ -1308,8 +1308,8 @@ var ORTE = [
 {
 "key": "binomischeformeln",
 "name": "Binomische Formeln",
-"text": "<span class=\"m\">(a + b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup></span>, <span class=\"m\">(a - b)<sup>2</sup> = a<sup>2</sup> - 2ab + b<sup>2</sup></span>, <span class=\"m\">(a + b)(a - b) = a<sup>2</sup> - b<sup>2</sup></span>. Die Rechengesetze sichern sie für alle Zahlen, das Bild zeigt für positive Längen, warum sie stimmen.",
-"fund": "1.3, Etappe 3"
+"text": "<span class=\"m\">(a + b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup></span>, <span class=\"m\">(a - b)<sup>2</sup> = a<sup>2</sup> - 2ab + b<sup>2</sup></span>, <span class=\"m\">(a + b)(a - b) = a<sup>2</sup> - b<sup>2</sup></span>. Die Rechengesetze sichern sie für alle Zahlen, das Bild zeigt für positive Längen, warum sie stimmen. Für höhere Potenzen liefert Zeile <span class=\"m\">n</span> des Pascalschen Dreiecks die Zahlen vor den Summanden von <span class=\"m\">(a + b)<sup>n</sup></span>.",
+"fund": "1.3, Etappe 3; ▲ 1, Etappe 1"
 },
 {
 "key": "faktorisieren",
@@ -1554,3 +1554,101 @@ var ORTE = [
 ]
 }
 ];
+var BRUECKE = {
+"1.1": {
+"titel": "Stolpersteine bei Figurenfolgen",
+"satz": "Sie untersuchen, wie eine Lernumgebung Variablen einführt und wo Lernende stolpern könnten."
+},
+"1.2": {
+"titel": "Dreiecks- und Quadratzahlen",
+"satz": "Sie untersuchen, wie ein Schulbuch Lernende gliedern und mit Skizzen begründen lässt."
+},
+"1.3": {
+"titel": "Wo kippen Gleise und Strecken?",
+"satz": "Sie beurteilen zwei Schulbuchmodelle für Termumformungen."
+},
+"1.G": {
+"titel": "Was steckt im Deckstein?",
+"satz": "Sie finden in einer Zahlenmauer das Pascalsche Dreieck und das Verfahren dieser Tour wieder."
+},
+"2.1": {
+"titel": "Abgemacht oder begründet?",
+"satz": "Sie untersuchen, wo eine Schulbuchseite Regeln begründet, wo sie sie festlegt und wo das Begründen aufhört."
+},
+"2.2": {
+"titel": "Was leistet der Stellenwert?",
+"satz": "Sie untersuchen an einer Lernumgebung, welche Eigenschaften des Stellenwerts sie nutzt und wo Lernende stolpern."
+},
+"2.3": {
+"titel": "Wird die Festlegung sichtbar?",
+"satz": "Sie untersuchen, wie eine Lernumgebung negative Exponenten einführt und ob die Festlegung als Festlegung sichtbar wird."
+},
+"2.G": {
+"titel": "Immer durch 6?",
+"satz": "Sie begründen eine «immer»-Aussage wie Lernende und ordnen ein, welche Begründung dort ein Beweis ist."
+},
+"3.1": {
+"titel": "Beschreiben oder begründen?",
+"satz": "Sie untersuchen, ob Lernende in mb2 E6 eine Teilbarkeitsregel nur beschreiben oder auch begründen können."
+},
+"3.2": {
+"titel": "Wo treffen sich die Sprünge?",
+"satz": "Sie erkunden, wie das mathbuch ggT und kgV am Zahlenstrahl zeigt, und vergleichen mit den Darstellungen dieser Wanderung."
+},
+"3.3": {
+"titel": "Wiederholt sich der Kalender?",
+"satz": "Sie erkunden, wie eine Lernumgebung den Kalender mit Resten erschliesst, und finden die Mathematik dieser Wanderung darin wieder."
+},
+"3.G": {
+"titel": "Die Caesar-Scheibe",
+"satz": "Sie erkunden, welche Mathematik Lernende beim Verschlüsseln mit einer Caesar-Scheibe benutzen."
+},
+"4.1": {
+"titel": "Knack die Box mit Duvals Brille",
+"satz": "Sie untersuchen, welche Darstellungswechsel eine Lernumgebung verlangt und wo sie vom Verstehen zum Umformen übergeht."
+},
+"4.2": {
+"titel": "Wie viele Wege bleiben offen?",
+"satz": "Sie untersuchen eine Lernumgebung auf Lösungswege, Darstellungen und Vergleichsanlässe."
+},
+"4.3": {
+"titel": "Gleichungen ohne Formel?",
+"satz": "Sie untersuchen, welche Lösungswege eine Lernumgebung der 3. Sek anlegt und wo Lösungen verloren gehen."
+},
+"4.G": {
+"titel": "Würfel aus Würfeln",
+"satz": "Sie untersuchen, was ein zerlegter Würfel Lernenden der Sekundarstufe I zeigen kann und wo das Bild aufhört."
+},
+"5.1": {
+"titel": "Auf welchem Weg kommen die neuen Zahlen?",
+"satz": "Sie untersuchen, auf welchem Weg eine Lernumgebung neue Zahlen einführt und was sie den Lernenden zumutet."
+},
+"5.2": {
+"titel": "Warum gibt jedes Malkreuz 72?",
+"satz": "Sie untersuchen, wie eine Lernumgebung Minus mal Minus begründet und wie sie mit dem Hindernis umgeht."
+},
+"5.3": {
+"titel": "Trägt jedes Modell jede Rechnung?",
+"satz": "Sie untersuchen, welche Bruchmodelle eine Lernumgebung für welche Rechenart einsetzt und wo Fehlvorstellungen entstehen könnten."
+},
+"5.G": {
+"titel": "Die Wurzelschnecke",
+"satz": "Sie erkunden, welche Zahlen Lernende in einer bekannten Schulkonstruktion bauen."
+},
+"6.1": {
+"titel": "Wo bleiben die Perioden?",
+"satz": "Sie untersuchen, wo in einer Lernumgebung periodische Dezimalbrüche entstehen und wie sie damit umgeht."
+},
+"6.2": {
+"titel": "Wie genau ist <span class=\"m\"> 2</span> in mb2 E1–E2?",
+"satz": "Sie untersuchen, wie eine Lernumgebung zur Wurzel führt und wo Fehlvorstellungen entstehen oder bearbeitet werden."
+},
+"6.3": {
+"titel": "Gibt es eine nächste Zahl nach 0,3?",
+"satz": "Sie suchen Unendlichkeit in einer Lernumgebung zu Dezimalzahlen."
+},
+"6.G": {
+"titel": "Unendlich viele Primzahlen im Unterricht",
+"satz": "Sie bereiten Euklids Beweis für Lernende der Sekundarstufe I auf."
+}
+};
