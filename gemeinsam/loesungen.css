@@ -42,3 +42,15 @@ img.fm { display: inline; max-width: none; width: auto; }
   border-radius: .4rem; background: var(--weg); color: #fff; font-weight: 600; font-size: .88rem; text-decoration: none; }
 .ls-zurueck:hover { background: var(--weg-tief); }
 .ls-zurueck[hidden] { display: none; }
+.loesung .aufgabe { display: flex; gap: .7rem; align-items: flex-start; margin: .9rem 0 .7rem;
+  padding: .55rem .8rem; border: 1px solid var(--weg-rand); border-left: 4px solid var(--weg);
+  border-radius: .35rem; background: #fff; font-size: .92rem; color: #3d3d3d; }
+.loesung .aufgabe.einl { display: block; }
+.loesung .aufgabe .ak { font-size: .72rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--weg-tief); margin-bottom: .15rem; }
+.loesung .aufgabe p { margin: .25rem 0; }
+.loesung .aufgabe .atext { flex: 1; min-width: 0; }
+.loesung .buchst { flex: none; font: 700 1.5rem/1 var(--hand); color: var(--weg-tief); padding-top: .1rem; }
+.loesung .aufgabe ol.teile { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .3rem; }
+.loesung .aufgabe ol.teile li { display: flex; gap: .6rem; }
+.loesung .lteil + .lteil { margin-top: 1.6rem; padding-top: .4rem; border-top: 2px solid var(--weg-rand); }
+.loesung .lsg { padding: 0 .2rem; }
