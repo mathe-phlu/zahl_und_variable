@@ -188,8 +188,8 @@ dialog#pruefung { border: 0; border-radius: .9rem; padding: 0; width: min(36rem,
     <section class="kasten wf">
       <h3><span class="fa">&#xf02d;</span>Wanderführer</h3>
       <div class="inhalt">
-        <div class="zeile"><span class="was" title="Gebiete 1 bis 3"><b>Teil A</b></span><a href="#" class="platzhalter"><span class="fa">&#xf02d;</span>Führer</a><a href="#" class="platzhalter zweit"><span class="fa">&#xf303;</span>Lösungen</a></div>
-        <div class="zeile"><span class="was" title="Gebiete 4 bis 6"><b>Teil B</b></span><a href="#" class="platzhalter"><span class="fa">&#xf02d;</span>Führer</a><a href="#" class="platzhalter zweit"><span class="fa">&#xf303;</span>Lösungen</a></div>
+        <div class="zeile"><span class="was" title="Gebiete 1 bis 3"><b>Teil A</b></span><a href="#" class="platzhalter" data-fuehrer="A"><span class="fa">&#xf02d;</span>Führer</a><a href="#" class="platzhalter zweit"><span class="fa">&#xf303;</span>Lösungen</a></div>
+        <div class="zeile"><span class="was" title="Gebiete 4 bis 6"><b>Teil B</b></span><a href="#" class="platzhalter" data-fuehrer="B"><span class="fa">&#xf02d;</span>Führer</a><a href="#" class="platzhalter zweit"><span class="fa">&#xf303;</span>Lösungen</a></div>
       </div>
     </section>
     <div class="legende-rand"><span><i>◯</i> Pflichtwanderung</span><span><i class="fa" style="font-size:.7rem">&#xf6fc;</i> Gipfeltour</span><span><i>♜</i> Prüfung</span><span>Klick öffnet die Wanderung</span></div>
@@ -352,6 +352,10 @@ function zeigeWoche() {
 document.getElementById("w-zurueck").onclick = () => { idx--; zeigeWoche(); };
 document.getElementById("w-vor").onclick = () => { idx++; zeigeWoche(); };
 zeigeWoche();
+</script>
+<script>
+document.querySelectorAll("[data-fuehrer]").forEach(a => { const f = FREI.fuehrer[a.dataset.fuehrer];
+  if (f) { a.href = f; a.target = "_blank"; a.rel = "noopener"; a.classList.remove("platzhalter"); } });
 </script>
 </body>
 </html>
