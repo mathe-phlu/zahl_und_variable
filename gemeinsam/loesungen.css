@@ -35,3 +35,10 @@ body.loesungsseite { height: 100vh; display: flex; flex-direction: column; overf
   .ls { grid-template-columns: 1fr; }
   .ls-inhalt { overflow: visible; }
 }
+img.fm { display: inline; max-width: none; width: auto; }
+.loesung .formel img.fm { display: block; margin: 0 auto; }
+.ls-nav a.aktiv img.fm { filter: brightness(0) invert(1); }
+.ls-zurueck { display: inline-flex; align-items: center; gap: .45rem; margin: .5rem 0 0; padding: .4rem .75rem;
+  border-radius: .4rem; background: var(--weg); color: #fff; font-weight: 600; font-size: .88rem; text-decoration: none; }
+.ls-zurueck:hover { background: var(--weg-tief); }
+.ls-zurueck[hidden] { display: none; }

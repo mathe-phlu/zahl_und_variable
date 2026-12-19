@@ -6,16 +6,6 @@
 <title>Lösungen 2.1 Zaehlpfad · Zahl und Variable</title>
 <link rel="stylesheet" href="../../gemeinsam/zv.css">
 <link rel="stylesheet" href="../../gemeinsam/loesungen.css">
-<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],
-  displayMath:[['\\[','\\]'],['$$','$$']],processEscapes:true,
-  macros:{ggT:'\\operatorname{ggT}',kgV:'\\operatorname{kgV}',md:['\\ (\\text{mod}\\ #1)',1],bnr:['\\textbf{\\color[RGB]{148,116,58}{#1}}',1],cc:'\\mathbb{C}',rr:'\\mathbb{R}',nn:'\\mathbb{N}',
-          zz:'\\mathbb{Z}',qq:'\\mathbb{Q}',cis:'\\operatorname{cis}',
-          Log:'\\operatorname{Log}',dd:'\\mathrm{d}',
-          glqq:'\\text{„}',grqq:'\\text{“}',
-          equalhat:'\\mathrel{\\stackrel{\\wedge}{=}}',
-          vv:['\\overrightarrow{#1}',1]}},
-  options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
-<script defer src="../../gemeinsam/fremd/tex-svg.js"></script>
 </head>
 <body class="loesungsseite">
 <header class="kopf schmal">
@@ -36,6 +26,7 @@
 <main class="ls">
   <nav class="ls-nav" aria-label="Aufträge">
     <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#2.1">2.1 Zaehlpfad</a></div>
+    <a class="ls-zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span id="zurueck-text">Zurück zum PDF</span></a>
     <h1>Lösungen</h1>
     <p class="ls-hinweis">Schauen Sie erst nach, wenn Sie den Auftrag selbst bearbeitet haben. Eine Lösung ist ein Vorschlag: Andere Wege sind oft genauso richtig.</p>
     <ol>
@@ -52,12 +43,12 @@
       <h2>Auftrag 1 <span>· Das Rezept des Zahlenteufels und viele Bilder</span></h2>
       <p><b class="teil">a)</b>  Man sucht im Rezept, was der Teufel voraussetzt und was er immer wieder tut. Zum Beispiel:</p>
       <figure class="bild"><img src="bild-01.svg" alt="" style="width:270px"></figure>
-      <p class="ergebnis"><span class="fa">&#xf061;</span>Ausser der Eins braucht der Zahlenteufel eine Vorschrift für «die nächste», das Weiterzählen.</p>
+      <p class="ergebnis"><span class="fa">&#xf061;</span><span>Ausser der Eins braucht der Zahlenteufel eine Vorschrift für «die nächste», das Weiterzählen.</span></p>
 <p><b class="teil">b)</b>  Ein Bild passt, wenn man darin beim Anfang beginnt, mit jedem Schritt etwas Neues erreicht und so jedes Element erreicht, aber nichts anderes.</p>
       <figure class="bild"><img src="bild-02.svg" alt="" style="width:521px"></figure>
       <p><b class="teil">c)</b>  Man prüft jedes Bild mit den beiden Regeln aus a).</p>
 <p><b class="schritt">Prüfen.</b>  Alle vier Bilder haben einen Anfang, und in allen gibt es zu jedem Element ein nächstes. Die Regeln gelten also auch für die Uhr und den Zahlenstrahl.</p>
-<p class="ergebnis"><span class="fa">&#xf061;</span>Die Regeln sind zu schwach: Sie lassen Bilder zu, die nicht die natürlichen Zahlen sind.</p>
+<p class="ergebnis"><span class="fa">&#xf061;</span><span>Die Regeln sind zu schwach: Sie lassen Bilder zu, die nicht die natürlichen Zahlen sind.</span></p>
     </article>
     <article class="loesung" id="auftrag-2" data-titel="Auftrag 2">
       <p class="ort">2.1 Zaehlpfad · Etappe 2 · Das Fundament</p>
@@ -66,7 +57,7 @@
       <figure class="bild"><img src="bild-03.svg" alt="" style="width:599px"></figure>
       <p>Das Rezept aus Auftrag 1 enthält meist nur die ersten beiden Zeilen. Es fehlen drei Verbote: nie zurück zum Anfang (P2), nie zwei auf dieselbe Perle (P3), nichts daneben (P4). Am häufigsten fehlen P3 und P4, weil man sich die Kette ohnehin gerade vorstellt.</p>
 <p><b class="teil">b)</b>  Nein. Der Anfang ist irgendein ausgezeichnetes Element; wie es heisst, ist gleichgültig. Wer mit der Eins beginnt, erhält die Zahlen ab 1, und die Axiome gelten mit «1» statt «0» genauso.</p>
-<p class="ergebnis"><span class="fa">&#xf061;</span>Ob die $0$ zu $\mathbb{N}$ gehört, ist eine Abmachung.</p>
+<p class="ergebnis"><span class="fa">&#xf061;</span><span>Ob die <img class="fm" src="formel-001.svg" alt="0" style="height:0.774em;vertical-align:-0.059em"> zu <img class="fm" src="formel-002.svg" alt="\mathbb{N}" style="height:0.723em;vertical-align:-0.045em"> gehört, ist eine Abmachung.</span></p>
 <p><b class="teil">c)</b>  Robert meint: Entweder man kann bis dorthin zählen, oder es ist nicht unendlich. Beides stimmt zugleich.</p>
 <p><b class="schritt">P4:</b>  Jede einzelne Zahl wird vom Anfang aus erreicht.</p>
 <p><b class="schritt">P1 bis P3:</b>  Nach jeder Zahl kommt eine nächste, und die Kette läuft weder zum Anfang zurück noch in sich hinein. Das Zählen hört also nie auf.</p>
@@ -74,34 +65,34 @@
     <article class="loesung" id="auftrag-3" data-titel="Auftrag 3">
       <p class="ort">2.1 Zaehlpfad · Etappe 3 · Was leisten die vier Regeln?</p>
       <h2>Auftrag 3 <span>· Ketten prüfen</span></h2>
-      <p><b class="teil">a)</b>  Man geht die Axiome einzeln durch und schaut am Bild: Wohin führen die Pfeile (P1), führt einer zur $0$ (P2), zeigen zwei auf dieselbe Perle (P3), kommt man von $0$ aus überall vorbei (P4)? Markiert ist, woran es scheitert.</p>
+      <p><b class="teil">a)</b>  Man geht die Axiome einzeln durch und schaut am Bild: Wohin führen die Pfeile (P1), führt einer zur <img class="fm" src="formel-001.svg" alt="0" style="height:0.774em;vertical-align:-0.059em"> (P2), zeigen zwei auf dieselbe Perle (P3), kommt man von <img class="fm" src="formel-001.svg" alt="0" style="height:0.774em;vertical-align:-0.059em"> aus überall vorbei (P4)? Markiert ist, woran es scheitert.</p>
       <figure class="bild"><img src="bild-04.svg" alt="" style="width:509px"></figure>
       <figure class="bild"><img src="bild-05.svg" alt="" style="width:399px"></figure>
       <p><b class="schritt">E, gewundene Kette.</b>  Die Pfeile laufen wie bei der gewöhnlichen Kette, nur ist sie anders hingelegt. Auf die Form kommt es nicht an.</p>
-<p><b class="schritt">F, zweite Kette.</b>  Auf den Anfang der zweiten Kette zeigt kein Pfeil, und er ist nicht die $0$; also gelten P2 und P3, auch P1. Von $0$ aus kommt man aber nie zur zweiten Kette: Die erste Kette besteht beide Prüfungen von P4 und ist nicht alles.</p>
-<p><b class="schritt">G, beidseitig unendlich.</b>  Die Perle links der $0$ hat die $0$ als Nachfolger (P2). Die Perlen links der $0$ erreicht man von $0$ aus nie (P4).</p>
+<p><b class="schritt">F, zweite Kette.</b>  Auf den Anfang der zweiten Kette zeigt kein Pfeil, und er ist nicht die <img class="fm" src="formel-001.svg" alt="0" style="height:0.774em;vertical-align:-0.059em">; also gelten P2 und P3, auch P1. Von <img class="fm" src="formel-001.svg" alt="0" style="height:0.774em;vertical-align:-0.059em"> aus kommt man aber nie zur zweiten Kette: Die erste Kette besteht beide Prüfungen von P4 und ist nicht alles.</p>
+<p><b class="schritt">G, beidseitig unendlich.</b>  Die Perle links der <img class="fm" src="formel-001.svg" alt="0" style="height:0.774em;vertical-align:-0.059em"> hat die <img class="fm" src="formel-001.svg" alt="0" style="height:0.774em;vertical-align:-0.059em"> als Nachfolger (P2). Die Perlen links der <img class="fm" src="formel-001.svg" alt="0" style="height:0.774em;vertical-align:-0.059em"> erreicht man von <img class="fm" src="formel-001.svg" alt="0" style="height:0.774em;vertical-align:-0.059em"> aus nie (P4).</p>
 <p><b class="schritt">H, Verzweigung.</b>  Eine Perle hat zwei Nachfolger. Damit ist schon die Grundannahme verletzt, dass jede Zahl genau einen Nachfolger hat. Die Axiome sprechen von «dem» Nachfolger und lassen sich hier nicht sinnvoll prüfen.</p>
 <p><b class="teil">b)</b>  Nicht genau ein Axiom verletzt ist in drei Bildern.</p>
-<p class="ergebnis"><span class="fa">&#xf061;</span>E verletzt keines, G verletzt zwei, H verletzt die Grundannahme. Nur F verletzt genau eines, P4.</p>
+<p class="ergebnis"><span class="fa">&#xf061;</span><span>E verletzt keines, G verletzt zwei, H verletzt die Grundannahme. Nur F verletzt genau eines, P4.</span></p>
     </article>
     <article class="loesung" id="auftrag-4" data-titel="Auftrag 4">
       <p class="ort">2.1 Zaehlpfad · Etappe 3 · Was leisten die vier Regeln?</p>
       <h2>Auftrag 4 <span>· Von Neumanns Mengen</span></h2>
-      <p><b class="teil">a)</b>  Man wendet die Vorschrift $S(M) = M \cup \{M\}$ Schritt für Schritt an: Zur Menge kommt sie selbst als neues Element dazu.</p>
-<div class="formel">\[ \begin{aligned}
+      <p><b class="teil">a)</b>  Man wendet die Vorschrift <img class="fm" src="formel-003.svg" alt="S(M) = M \cup \{M\}" style="height:1.242em;vertical-align:-0.229em"> Schritt für Schritt an: Zur Menge kommt sie selbst als neues Element dazu.</p>
+<div class="formel"><img class="fm" src="formel-004.svg" alt="\begin{aligned}
 M_1 &amp;= M_0 \cup \{M_0\} = \{\emptyset\}\\
 M_2 &amp;= M_1 \cup \{M_1\} = \bigl\{\emptyset, \{\emptyset\}\bigr\}\\
 M_3 &amp;= M_2 \cup \{M_2\} = \bigl\{\emptyset, \{\emptyset\}, \{\emptyset, \{\emptyset\}\}\bigr\}\\
 M_4 &amp;= M_3 \cup \{M_3\} = \{M_0, M_1, M_2, M_3\}
-\end{aligned} \]</div>
-<p class="ergebnis"><span class="fa">&#xf061;</span>$M_4$ hat 4 Elemente. Bei jedem Schritt kommt genau eines dazu, also hat $M_n$ genau $n$ Elemente.</p>
+\end{aligned}" style="height:7.349em;vertical-align:-3.316em"></div>
+<p class="ergebnis"><span class="fa">&#xf061;</span><span><img class="fm" src="formel-005.svg" alt="M_4" style="height:1.017em;vertical-align:-0.293em"> hat 4 Elemente. Bei jedem Schritt kommt genau eines dazu, also hat <img class="fm" src="formel-006.svg" alt="M_n" style="height:0.934em;vertical-align:-0.209em"> genau <img class="fm" src="formel-007.svg" alt="n" style="height:0.569em;vertical-align:-0.056em"> Elemente.</span></p>
 <p><b class="teil">b)</b>  Man zeichnet jede Menge als Perle und einen Pfeil zu ihrem Nachfolger.</p>
       <figure class="bild"><img src="bild-06.svg" alt="" style="width:334px"></figure>
       <p>Es ist die gerade Kette, wie die gewöhnliche Perlenkette und wie Bild E. Alle vier Axiome gelten:</p>
-<p><b class="schritt">P1.</b>  Der Nachfolger von $M_n$ ist $M_{n+1}$, wieder eine Menge der Kette.</p>
-<p><b class="schritt">P2.</b>  $S(M)$ enthält $M$, ist also nie leer und darum nie $M_0 = \emptyset$.</p>
-<p><b class="schritt">P3.</b>  Verschiedene $M_m$ und $M_n$ haben verschieden viele Elemente, ihre Nachfolger also auch ($m + 1$ und $n + 1$). Zwei verschiedene Mengen haben nie denselben Nachfolger.</p>
-<p><b class="schritt">P4.</b>  Es gibt nur die Mengen $M_n$, die man von $M_0$ aus mit $S$ erreicht.</p>
+<p><b class="schritt">P1.</b>  Der Nachfolger von <img class="fm" src="formel-006.svg" alt="M_n" style="height:0.934em;vertical-align:-0.209em"> ist <img class="fm" src="formel-008.svg" alt="M_{n+1}" style="height:1.043em;vertical-align:-0.319em">, wieder eine Menge der Kette.</p>
+<p><b class="schritt">P2.</b>  <img class="fm" src="formel-009.svg" alt="S(M)" style="height:1.144em;vertical-align:-0.131em"> enthält <img class="fm" src="formel-010.svg" alt="M" style="height:0.784em;vertical-align:-0.059em">, ist also nie leer und darum nie <img class="fm" src="formel-011.svg" alt="M_0 = \emptyset" style="height:1.108em;vertical-align:-0.323em">.</p>
+<p><b class="schritt">P3.</b>  Verschiedene <img class="fm" src="formel-012.svg" alt="M_m" style="height:0.936em;vertical-align:-0.212em"> und <img class="fm" src="formel-006.svg" alt="M_n" style="height:0.934em;vertical-align:-0.209em"> haben verschieden viele Elemente, ihre Nachfolger also auch (<img class="fm" src="formel-013.svg" alt="m + 1" style="height:0.769em;vertical-align:-0.071em"> und <img class="fm" src="formel-014.svg" alt="n + 1" style="height:0.769em;vertical-align:-0.071em">). Zwei verschiedene Mengen haben nie denselben Nachfolger.</p>
+<p><b class="schritt">P4.</b>  Es gibt nur die Mengen <img class="fm" src="formel-006.svg" alt="M_n" style="height:0.934em;vertical-align:-0.209em">, die man von <img class="fm" src="formel-015.svg" alt="M_0" style="height:1.047em;vertical-align:-0.323em"> aus mit <img class="fm" src="formel-016.svg" alt="S" style="height:0.762em;vertical-align:-0.059em"> erreicht.</p>
     </article>
     <article class="loesung" id="auftrag-5" data-titel="Auftrag 5">
       <p class="ort">2.1 Zaehlpfad · Etappe 4 · Wofür Zahlen gebraucht werden</p>
@@ -113,7 +104,7 @@ M_4 &amp;= M_3 \cup \{M_3\} = \{M_0, M_1, M_2, M_3\}
 <p><b class="schritt">Satz 7.</b>  5 Minuten ist eine Masszahl und zugleich eine Anzahl von Minuten (kardinal).</p>
 <p><b class="schritt">Satz 8.</b>  Die Rückennummer ist ein Name, ordnet im Fussball aber oft eine Position zu.</p>
 <p><b class="teil">c)</b>  Mit 6003 zählt und rechnet man nicht: Vor allem ist die Postleitzahl ein Name (Codierung).</p>
-<p class="ergebnis"><span class="fa">&#xf061;</span>Ganz beliebig ist sie nicht: Die erste Ziffer steht für eine Region der Schweiz, und benachbarte Nummern bezeichnen oft benachbarte Orte. Es steckt eine Ordnung darin, aber keine Reihenfolge im Sinn des Zählens.</p>
+<p class="ergebnis"><span class="fa">&#xf061;</span><span>Ganz beliebig ist sie nicht: Die erste Ziffer steht für eine Region der Schweiz, und benachbarte Nummern bezeichnen oft benachbarte Orte. Es steckt eine Ordnung darin, aber keine Reihenfolge im Sinn des Zählens.</span></p>
     </article>
   </div>
 </main>
@@ -133,6 +124,17 @@ function zeige() {
   document.title = el.dataset.titel + " · Lösungen 2.1 · Zahl und Variable";
 }
 window.addEventListener("hashchange", zeige);
+document.querySelectorAll(".ls-nav a[data-id]").forEach(function (a) {
+  a.addEventListener("click", function (e) { e.preventDefault(); history.replaceState(null, "", "#" + a.dataset.id); zeige(); });
+});
+(function () {
+  var z = document.getElementById("zurueck");
+  var vonPdf = /\.pdf(\?|#|$)/i.test(document.referrer);
+  if (!vonPdf && history.length < 2) return;   
+  if (!vonPdf) document.getElementById("zurueck-text").textContent = "Zurück";
+  z.hidden = false;
+  z.addEventListener("click", function (e) { e.preventDefault(); history.back(); });
+})();
 zeige();
 </script>
 </body>

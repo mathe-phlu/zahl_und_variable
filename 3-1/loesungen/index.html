@@ -6,16 +6,6 @@
 <title>Lösungen 3.1 Quersummensteig · Zahl und Variable</title>
 <link rel="stylesheet" href="../../gemeinsam/zv.css">
 <link rel="stylesheet" href="../../gemeinsam/loesungen.css">
-<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],
-  displayMath:[['\\[','\\]'],['$$','$$']],processEscapes:true,
-  macros:{ggT:'\\operatorname{ggT}',kgV:'\\operatorname{kgV}',md:['\\ (\\text{mod}\\ #1)',1],bnr:['\\textbf{\\color[RGB]{148,116,58}{#1}}',1],cc:'\\mathbb{C}',rr:'\\mathbb{R}',nn:'\\mathbb{N}',
-          zz:'\\mathbb{Z}',qq:'\\mathbb{Q}',cis:'\\operatorname{cis}',
-          Log:'\\operatorname{Log}',dd:'\\mathrm{d}',
-          glqq:'\\text{„}',grqq:'\\text{“}',
-          equalhat:'\\mathrel{\\stackrel{\\wedge}{=}}',
-          vv:['\\overrightarrow{#1}',1]}},
-  options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
-<script defer src="../../gemeinsam/fremd/tex-svg.js"></script>
 </head>
 <body class="loesungsseite">
 <header class="kopf schmal">
@@ -36,6 +26,7 @@
 <main class="ls">
   <nav class="ls-nav" aria-label="Aufträge">
     <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#3.1">3.1 Quersummensteig</a></div>
+    <a class="ls-zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span id="zurueck-text">Zurück zum PDF</span></a>
     <h1>Lösungen</h1>
     <p class="ls-hinweis">Schauen Sie erst nach, wenn Sie den Auftrag selbst bearbeitet haben. Eine Lösung ist ein Vorschlag: Andere Wege sind oft genauso richtig.</p>
     <ol>
@@ -61,13 +52,13 @@
       <h2>Auftrag 2 <span>· Mit Säckchen begründen</span></h2>
       <p>Man prüft für jede Stufenzahl, ob ihr Säckchen gleichmässig in die Kästen geht. Säckchen, die aufgehen, spielen für die Teilbarkeit keine Rolle; entscheiden müssen die übrigen.</p>
       <figure class="bild"><img src="bild-02.svg" alt="" style="width:529px"></figure>
-      <p><b class="teil">a)</b>  Ab den Hundertern geht jedes Säckchen in vier Kästen auf, denn $100 = 4 \cdot 25$, und $1000, 10\,000, \ldots$ sind Vielfache von 100. Übrig bleiben nur die Zehnersäckchen und die Einer, zusammen die Zahl aus den letzten zwei Ziffern.</p>
-<p class="ergebnis"><span class="fa">&#xf061;</span>Die Zahl ist genau dann durch 4 teilbar, wenn die Zahl aus ihren letzten zwei Ziffern es ist.</p>
-<p><b class="teil">b)</b>  Ab den Tausendern geht jedes Säckchen in acht Kästen auf, denn $1000 = 8 \cdot 125$. Die Hunderter- und Zehnersäckchen gehen nicht auf. Übrig bleiben Hunderter, Zehner und Einer, zusammen die Zahl aus den letzten drei Ziffern.</p>
-<p class="ergebnis"><span class="fa">&#xf061;</span>Die Zahl ist genau dann durch 8 teilbar, wenn die Zahl aus ihren letzten drei Ziffern es ist.</p>
+      <p><b class="teil">a)</b>  Ab den Hundertern geht jedes Säckchen in vier Kästen auf, denn <img class="fm" src="formel-001.svg" alt="100 = 4 \cdot 25" style="height:0.774em;vertical-align:-0.059em">, und <img class="fm" src="formel-002.svg" alt="1000, 10\,000, \ldots" style="height:0.877em;vertical-align:-0.163em"> sind Vielfache von 100. Übrig bleiben nur die Zehnersäckchen und die Einer, zusammen die Zahl aus den letzten zwei Ziffern.</p>
+<p class="ergebnis"><span class="fa">&#xf061;</span><span>Die Zahl ist genau dann durch 4 teilbar, wenn die Zahl aus ihren letzten zwei Ziffern es ist.</span></p>
+<p><b class="teil">b)</b>  Ab den Tausendern geht jedes Säckchen in acht Kästen auf, denn <img class="fm" src="formel-003.svg" alt="1000 = 8 \cdot 125" style="height:0.774em;vertical-align:-0.059em">. Die Hunderter- und Zehnersäckchen gehen nicht auf. Übrig bleiben Hunderter, Zehner und Einer, zusammen die Zahl aus den letzten drei Ziffern.</p>
+<p class="ergebnis"><span class="fa">&#xf061;</span><span>Die Zahl ist genau dann durch 8 teilbar, wenn die Zahl aus ihren letzten drei Ziffern es ist.</span></p>
 <p><b class="teil">c)</b>  Man sucht zwei Zahlen mit denselben letzten Ziffern, von denen nur eine durch 3 teilbar ist.</p>
-<p><b class="schritt">Zwei Zahlen, die gleich enden.</b>  Zum Beispiel 12 und 112:  $12 = 3 \cdot 4$ ist durch 3 teilbar, $112 = 3 \cdot 37 + 1$ nicht.</p>
-<p><b class="schritt">Warum.</b>  Bei drei Kästen geht kein Säckchen auf: $10 = 3 \cdot 3 + 1$,  $100 = 3 \cdot 33 + 1$. Das Hundertersäckchen, das 112 mehr hat als 12, lässt einen Punkt übrig. Darum entscheiden bei 3 alle Ziffern mit.</p>
+<p><b class="schritt">Zwei Zahlen, die gleich enden.</b>  Zum Beispiel 12 und 112:  <img class="fm" src="formel-004.svg" alt="12 = 3 \cdot 4" style="height:0.774em;vertical-align:-0.059em"> ist durch 3 teilbar, <img class="fm" src="formel-005.svg" alt="112 = 3 \cdot 37 + 1" style="height:0.786em;vertical-align:-0.071em"> nicht.</p>
+<p><b class="schritt">Warum.</b>  Bei drei Kästen geht kein Säckchen auf: <img class="fm" src="formel-006.svg" alt="10 = 3 \cdot 3 + 1" style="height:0.786em;vertical-align:-0.071em">,  <img class="fm" src="formel-007.svg" alt="100 = 3 \cdot 33 + 1" style="height:0.786em;vertical-align:-0.071em">. Das Hundertersäckchen, das 112 mehr hat als 12, lässt einen Punkt übrig. Darum entscheiden bei 3 alle Ziffern mit.</p>
     </article>
     <article class="loesung" id="auftrag-3" data-titel="Auftrag 3">
       <p class="ort">3.1 Quersummensteig · Etappe 2 · Zeigen, dass die Regeln stimmen</p>
@@ -86,61 +77,61 @@
       <h2>Auftrag 4 <span>· Elf</span></h2>
       <p><b class="teil">a)</b>  Man nimmt aus jedem Säckchen das grösste Vielfache von 11, das hineinpasst; der Rest bleibt übrig.</p>
       <figure class="bild"><img src="bild-04.svg" alt="" style="width:226px"></figure>
-      <p class="ergebnis"><span class="fa">&#xf061;</span>Von rechts bleiben bei den Stellen $1, 10, 1, 10, 1$ Punkte pro Säckchen übrig.</p>
-<p><b class="teil">b)</b>  Jede Ziffer zählt so oft, wie ihr Säckchen übrig lässt. Bei $42\,313$, von rechts:</p>
-<div class="formel">\[ 3 \cdot 1 + 1 \cdot 10 + 3 \cdot 1 + 2 \cdot 10 + 4 \cdot 1 = 40 = 11 \cdot 3 + 7 \]</div>
+      <p class="ergebnis"><span class="fa">&#xf061;</span><span>Von rechts bleiben bei den Stellen <img class="fm" src="formel-008.svg" alt="1, 10, 1, 10, 1" style="height:0.877em;vertical-align:-0.163em"> Punkte pro Säckchen übrig.</span></p>
+<p><b class="teil">b)</b>  Jede Ziffer zählt so oft, wie ihr Säckchen übrig lässt. Bei <img class="fm" src="formel-009.svg" alt="42\,313" style="height:0.774em;vertical-align:-0.059em">, von rechts:</p>
+<div class="formel"><img class="fm" src="formel-010.svg" alt="3 \cdot 1 + 1 \cdot 10 + 3 \cdot 1 + 2 \cdot 10 + 4 \cdot 1 = 40 = 11 \cdot 3 + 7" style="height:0.925em;vertical-align:-0.077em"></div>
 <p>Der Reststapel hat den Elferrest 7. Zum Vergleich teilt man die Zahl selbst:</p>
-<div class="formel">\[ 42\,313 = 11 \cdot 3846 + 7 \]</div>
-<p class="ergebnis"><span class="fa">&#xf061;</span>Ja: Zahl und Reststapel haben denselben Elferrest 7.</p>
+<div class="formel"><img class="fm" src="formel-011.svg" alt="42\,313 = 11 \cdot 3846 + 7" style="height:0.929em;vertical-align:-0.077em"></div>
+<p class="ergebnis"><span class="fa">&#xf061;</span><span>Ja: Zahl und Reststapel haben denselben Elferrest 7.</span></p>
     </article>
     <article class="loesung" id="auftrag-5" data-titel="Auftrag 5">
       <p class="ort">3.1 Quersummensteig · Etappe 3 · Neue Regeln finden</p>
       <h2>Auftrag 5 <span>· Zwei Richtungen</span></h2>
       <p><b class="teil">a)</b>  Man liest am Gewicht der Zehnerstelle ab, welcher Teiler in Frage kommt, und begründet dann jedes Gewicht.</p>
-<p><b class="schritt">Welche Zahl?</b>  Das Gewicht 3 der Zehnerstelle heisst: Nimmt man von 10 ein Vielfaches des Teilers weg, bleiben 3. Also teilt der Teiler $10 - 3 = 7$. Ein Rest 3 ist kleiner als der Teiler, also bleibt nur die 7. Probe an der Hunderterstelle: $100 - 2 = 98 = 7 \cdot 14$.</p>
+<p><b class="schritt">Welche Zahl?</b>  Das Gewicht 3 der Zehnerstelle heisst: Nimmt man von 10 ein Vielfaches des Teilers weg, bleiben 3. Also teilt der Teiler <img class="fm" src="formel-012.svg" alt="10 - 3 = 7" style="height:0.774em;vertical-align:-0.059em">. Ein Rest 3 ist kleiner als der Teiler, also bleibt nur die 7. Probe an der Hunderterstelle: <img class="fm" src="formel-013.svg" alt="100 - 2 = 98 = 7 \cdot 14" style="height:0.778em;vertical-align:-0.059em">.</p>
 <p><b class="schritt">Die Gewichte begründen.</b>  Für jede Stufenzahl sucht man das nächste Vielfache von 7:</p>
       <figure class="bild"><img src="bild-05.svg" alt="" style="width:387px"></figure>
-      <p><b class="schritt">Nach der sechsten Stelle.</b>  $1\,000\,000 = 7 \cdot 142\,857 + 1$ hat wieder das Gewicht 1. Jede Stufenzahl ist das Zehnfache der vorigen; ihr Gewicht ist darum das Zehnfache des vorigen Gewichts, auf das nächste Vielfache von 7 gebracht ($10 \cdot 3 = 30 = 28 + 2$,  $10 \cdot 2 = 20 = 21 - 1$, …). Nach dem Gewicht 1 wiederholt sich also alles:</p>
-<div class="formel">\[ 1, \ 3, \ 2, \ -1, \ -3, \ -2, \ 1, \ 3, \ 2, \ \ldots \]</div>
+      <p><b class="schritt">Nach der sechsten Stelle.</b>  <img class="fm" src="formel-014.svg" alt="1\,000\,000 = 7 \cdot 142\,857 + 1" style="height:0.786em;vertical-align:-0.071em"> hat wieder das Gewicht 1. Jede Stufenzahl ist das Zehnfache der vorigen; ihr Gewicht ist darum das Zehnfache des vorigen Gewichts, auf das nächste Vielfache von 7 gebracht (<img class="fm" src="formel-015.svg" alt="10 \cdot 3 = 30 = 28 + 2" style="height:0.786em;vertical-align:-0.071em">,  <img class="fm" src="formel-016.svg" alt="10 \cdot 2 = 20 = 21 - 1" style="height:0.774em;vertical-align:-0.059em">, …). Nach dem Gewicht 1 wiederholt sich also alles:</p>
+<div class="formel"><img class="fm" src="formel-017.svg" alt="1, \ 3, \ 2, \ -1, \ -3, \ -2, \ 1, \ 3, \ 2, \ \ldots" style="height:1.035em;vertical-align:-0.186em"></div>
 <p><b class="teil">b)</b>  Man bestimmt die Gewichte wie in a) und prüft sie an der Zahl.</p>
 <p><b class="schritt">Die Gewichte für 13.</b>  Für jede Stufenzahl das nächste Vielfache von 13:</p>
       <figure class="bild"><img src="bild-06.svg" alt="" style="width:386px"></figure>
-      <p>Danach wiederholt es sich: $1\,000\,000 = 13 \cdot 76\,923 + 1$ hat wieder das Gewicht 1.</p>
-<p><b class="schritt">Probe an $123\,456$.</b>  Ziffern von rechts mal Gewicht:</p>
-<div class="formel">\[ \begin{aligned}
+      <p>Danach wiederholt es sich: <img class="fm" src="formel-018.svg" alt="1\,000\,000 = 13 \cdot 76\,923 + 1" style="height:0.790em;vertical-align:-0.071em"> hat wieder das Gewicht 1.</p>
+<p><b class="schritt">Probe an <img class="fm" src="formel-019.svg" alt="123\,456" style="height:0.778em;vertical-align:-0.059em">.</b>  Ziffern von rechts mal Gewicht:</p>
+<div class="formel"><img class="fm" src="formel-020.svg" alt="\begin{aligned}
 6 \cdot 1 + 5 \cdot (-3) + 4 \cdot (-4) + 3 \cdot (-1) + 2 \cdot 3 + 1 \cdot 4 &amp;= 6 - 15 - 16 - 3 + 6 + 4 = -18\\
 -18 + 2 \cdot 13 &amp;= 8
-\end{aligned} \]</div>
-<p>Der Reststapel hat den Dreizehnerrest 8, und tatsächlich ist $123\,456 = 13 \cdot 9496 + 8$.</p>
+\end{aligned}" style="height:3.537em;vertical-align:-1.410em"></div>
+<p>Der Reststapel hat den Dreizehnerrest 8, und tatsächlich ist <img class="fm" src="formel-021.svg" alt="123\,456 = 13 \cdot 9496 + 8" style="height:0.790em;vertical-align:-0.071em">.</p>
     </article>
     <article class="loesung" id="auftrag-6" data-titel="Auftrag 6">
       <p class="ort">3.1 Quersummensteig · Etappe 4 · Mit den Regeln begründen</p>
       <h2>Auftrag 6 <span>· Zusammengesetzte Teiler</span></h2>
       <p>Man nimmt Zahlen, die beide Bedingungen erfüllen, und prüft, ob sie durch das Produkt teilbar sind.</p>
-<p><b class="schritt"><b class="bnr">1</b> durch 2 und 3 $\to$ durch 6: stimmt.</b>  Die Zahlen, die durch 2 und durch 3 teilbar sind, sind $6, 12, 18, 24, 30, \ldots$, alle durch 6 teilbar. Der Grund: Eine Zahl, die durch 3 teilbar ist, ist $3m$. Ist sie gerade, muss $m$ gerade sein, denn 3 mal eine ungerade Zahl ist ungerade. Also ist $m = 2j$ und die Zahl $3 \cdot 2j = 6j$.</p>
-<p><b class="schritt"><b class="bnr">2</b> durch 3 und 5 $\to$ durch 15: stimmt.</b>  Die Zahlen sind $15, 30, 45, \ldots$, alle durch 15 teilbar. Der Grund: Eine Zahl, die durch 5 teilbar ist, ist $5m$. Lässt $m$ beim Teilen durch 3 den Rest 1 oder 2, dann lässt $5m$ den Rest 2 bzw. 1 (denn $5 = 3 + 2$ und $10 = 9 + 1$). Ist $5m$ durch 3 teilbar, muss also $m = 3j$ sein, und die Zahl ist $15j$.</p>
-<p><b class="schritt"><b class="bnr">3</b> durch 4 und 6 $\to$ durch 24: falsch.</b>  Gegenbeispiel: $12 = 4 \cdot 3 = 6 \cdot 2$ ist durch 4 und durch 6 teilbar, aber nicht durch 24. Ebenso $36$ und $60$.</p>
+<p><b class="schritt"><b class="bnr">1</b> durch 2 und 3 <img class="fm" src="formel-022.svg" alt="\to" style="height:0.600em;vertical-align:-0.045em"> durch 6: stimmt.</b>  Die Zahlen, die durch 2 und durch 3 teilbar sind, sind <img class="fm" src="formel-023.svg" alt="6, 12, 18, 24, 30, \ldots" style="height:0.881em;vertical-align:-0.163em">, alle durch 6 teilbar. Der Grund: Eine Zahl, die durch 3 teilbar ist, ist <img class="fm" src="formel-024.svg" alt="3m" style="height:0.774em;vertical-align:-0.059em">. Ist sie gerade, muss <img class="fm" src="formel-025.svg" alt="m" style="height:0.604em;vertical-align:-0.059em"> gerade sein, denn 3 mal eine ungerade Zahl ist ungerade. Also ist <img class="fm" src="formel-026.svg" alt="m = 2j" style="height:0.990em;vertical-align:-0.296em"> und die Zahl <img class="fm" src="formel-027.svg" alt="3 \cdot 2j = 6j" style="height:1.015em;vertical-align:-0.296em">.</p>
+<p><b class="schritt"><b class="bnr">2</b> durch 3 und 5 <img class="fm" src="formel-022.svg" alt="\to" style="height:0.600em;vertical-align:-0.045em"> durch 15: stimmt.</b>  Die Zahlen sind <img class="fm" src="formel-028.svg" alt="15, 30, 45, \ldots" style="height:0.877em;vertical-align:-0.163em">, alle durch 15 teilbar. Der Grund: Eine Zahl, die durch 5 teilbar ist, ist <img class="fm" src="formel-029.svg" alt="5m" style="height:0.747em;vertical-align:-0.059em">. Lässt <img class="fm" src="formel-025.svg" alt="m" style="height:0.604em;vertical-align:-0.059em"> beim Teilen durch 3 den Rest 1 oder 2, dann lässt <img class="fm" src="formel-029.svg" alt="5m" style="height:0.747em;vertical-align:-0.059em"> den Rest 2 bzw. 1 (denn <img class="fm" src="formel-030.svg" alt="5 = 3 + 2" style="height:0.786em;vertical-align:-0.071em"> und <img class="fm" src="formel-031.svg" alt="10 = 9 + 1" style="height:0.790em;vertical-align:-0.071em">). Ist <img class="fm" src="formel-029.svg" alt="5m" style="height:0.747em;vertical-align:-0.059em"> durch 3 teilbar, muss also <img class="fm" src="formel-032.svg" alt="m = 3j" style="height:1.011em;vertical-align:-0.296em"> sein, und die Zahl ist <img class="fm" src="formel-033.svg" alt="15j" style="height:0.994em;vertical-align:-0.296em">.</p>
+<p><b class="schritt"><b class="bnr">3</b> durch 4 und 6 <img class="fm" src="formel-022.svg" alt="\to" style="height:0.600em;vertical-align:-0.045em"> durch 24: falsch.</b>  Gegenbeispiel: <img class="fm" src="formel-034.svg" alt="12 = 4 \cdot 3 = 6 \cdot 2" style="height:0.778em;vertical-align:-0.059em"> ist durch 4 und durch 6 teilbar, aber nicht durch 24. Ebenso <img class="fm" src="formel-035.svg" alt="36" style="height:0.778em;vertical-align:-0.059em"> und <img class="fm" src="formel-036.svg" alt="60" style="height:0.778em;vertical-align:-0.059em">.</p>
     </article>
     <article class="loesung" id="auftrag-7" data-titel="Auftrag 7">
       <p class="ort">3.1 Quersummensteig · Etappe 4 · Mit den Regeln begründen</p>
       <h2>Auftrag 7 <span>· Beweisen oder widerlegen</span></h2>
       <p>Man schreibt die Zahl als Term in Zehnerpotenzen und versucht, den Teiler auszuklammern. Gelingt das nicht, sucht man ein Gegenbeispiel.</p>
-<p><b class="teil">a)</b>  Falsch. Gegenbeispiel: $131 = 11 \cdot 11 + 10$ ist nicht durch 11 teilbar.</p>
-<p><b class="schritt">Mit der Regel.</b>  Die Wechselquersumme von $\overline{aba}$ ist $a - b + a = 2a - b$. Sie ist nur manchmal durch 11 teilbar, bei 242 ja ($4 - 4 = 0$), bei 131 nicht ($2 - 3 = -1$).</p>
+<p><b class="teil">a)</b>  Falsch. Gegenbeispiel: <img class="fm" src="formel-037.svg" alt="131 = 11 \cdot 11 + 10" style="height:0.786em;vertical-align:-0.071em"> ist nicht durch 11 teilbar.</p>
+<p><b class="schritt">Mit der Regel.</b>  Die Wechselquersumme von <img class="fm" src="formel-038.svg" alt="\overline{aba}" style="height:1.101em;vertical-align:-0.059em"> ist <img class="fm" src="formel-039.svg" alt="a - b + a = 2a - b" style="height:0.824em;vertical-align:-0.071em">. Sie ist nur manchmal durch 11 teilbar, bei 242 ja (<img class="fm" src="formel-040.svg" alt="4 - 4 = 0" style="height:0.774em;vertical-align:-0.059em">), bei 131 nicht (<img class="fm" src="formel-041.svg" alt="2 - 3 = -1" style="height:0.774em;vertical-align:-0.059em">).</p>
 <p><b class="teil">b)</b>  Wahr. Man schreibt die Zahl in Zehnerpotenzen und klammert 101 aus:</p>
-<div class="formel">\[ \begin{aligned}
+<div class="formel"><img class="fm" src="formel-042.svg" alt="\begin{aligned}
 \overline{abab} &amp;= 1000a + 100b + 10a + b\\
 &amp;= 1010a + 101b\\
 &amp;= 101 \cdot (10a + b)
-\end{aligned} \]</div>
-<p>Zum Beispiel $4747 = 101 \cdot 47$.</p>
+\end{aligned}" style="height:5.560em;vertical-align:-2.422em"></div>
+<p>Zum Beispiel <img class="fm" src="formel-043.svg" alt="4747 = 101 \cdot 47" style="height:0.774em;vertical-align:-0.059em">.</p>
 <p><b class="teil">c)</b>  Wahr. Man zieht die Terme voneinander ab und klammert 99 aus:</p>
-<div class="formel">\[ \begin{aligned}
+<div class="formel"><img class="fm" src="formel-044.svg" alt="\begin{aligned}
 \overline{abc} - \overline{cba} &amp;= (100a + 10b + c) - (100c + 10b + a)\\
 &amp;= 99a - 99c\\
 &amp;= 99 \cdot (a - c)
-\end{aligned} \]</div>
-<p>Zum Beispiel $752 - 257 = 495 = 99 \cdot 5$.</p>
+\end{aligned}" style="height:5.560em;vertical-align:-2.422em"></div>
+<p>Zum Beispiel <img class="fm" src="formel-045.svg" alt="752 - 257 = 495 = 99 \cdot 5" style="height:0.778em;vertical-align:-0.059em">.</p>
 <p><b class="schritt">Mit Regeln.</b>  Beide Zahlen haben dieselbe Quersumme und dieselbe Wechselquersumme. Die Differenz ist darum durch 9 und durch 11 teilbar, also durch 99, weil 9 und 11 keinen gemeinsamen Teiler ausser 1 haben.</p>
     </article>
   </div>
@@ -161,6 +152,17 @@ function zeige() {
   document.title = el.dataset.titel + " · Lösungen 3.1 · Zahl und Variable";
 }
 window.addEventListener("hashchange", zeige);
+document.querySelectorAll(".ls-nav a[data-id]").forEach(function (a) {
+  a.addEventListener("click", function (e) { e.preventDefault(); history.replaceState(null, "", "#" + a.dataset.id); zeige(); });
+});
+(function () {
+  var z = document.getElementById("zurueck");
+  var vonPdf = /\.pdf(\?|#|$)/i.test(document.referrer);
+  if (!vonPdf && history.length < 2) return;   
+  if (!vonPdf) document.getElementById("zurueck-text").textContent = "Zurück";
+  z.hidden = false;
+  z.addEventListener("click", function (e) { e.preventDefault(); history.back(); });
+})();
 zeige();
 </script>
 </body>

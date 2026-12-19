@@ -6,16 +6,6 @@
 <title>Lösungen 2.G Dominograt · Zahl und Variable</title>
 <link rel="stylesheet" href="../../gemeinsam/zv.css">
 <link rel="stylesheet" href="../../gemeinsam/loesungen.css">
-<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],
-  displayMath:[['\\[','\\]'],['$$','$$']],processEscapes:true,
-  macros:{ggT:'\\operatorname{ggT}',kgV:'\\operatorname{kgV}',md:['\\ (\\text{mod}\\ #1)',1],bnr:['\\textbf{\\color[RGB]{148,116,58}{#1}}',1],cc:'\\mathbb{C}',rr:'\\mathbb{R}',nn:'\\mathbb{N}',
-          zz:'\\mathbb{Z}',qq:'\\mathbb{Q}',cis:'\\operatorname{cis}',
-          Log:'\\operatorname{Log}',dd:'\\mathrm{d}',
-          glqq:'\\text{„}',grqq:'\\text{“}',
-          equalhat:'\\mathrel{\\stackrel{\\wedge}{=}}',
-          vv:['\\overrightarrow{#1}',1]}},
-  options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
-<script defer src="../../gemeinsam/fremd/tex-svg.js"></script>
 </head>
 <body class="loesungsseite">
 <header class="kopf schmal">
@@ -36,6 +26,7 @@
 <main class="ls">
   <nav class="ls-nav" aria-label="Aufträge">
     <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#2.G">▲2 Dominograt</a></div>
+    <a class="ls-zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span id="zurueck-text">Zurück zum PDF</span></a>
     <h1>Lösungen</h1>
     <p class="ls-hinweis">Schauen Sie erst nach, wenn Sie den Auftrag selbst bearbeitet haben. Eine Lösung ist ein Vorschlag: Andere Wege sind oft genauso richtig.</p>
     <ol>
@@ -43,7 +34,7 @@
       <li><a href="#auftrag-2" data-id="auftrag-2"><span class="nr">2</span>Die Hölzchenhäuser</a></li>
       <li><a href="#auftrag-3" data-id="auftrag-3"><span class="nr">3</span>Die Summe der Kubikzahlen</a></li>
       <li><a href="#auftrag-4" data-id="auftrag-4"><span class="nr">4</span>Behauptung 2 mit Induktion</a></li>
-      <li><a href="#auftrag-5" data-id="auftrag-5"><span class="nr">5</span>$3^n$ gegen $n^3$</a></li>
+      <li><a href="#auftrag-5" data-id="auftrag-5"><span class="nr">5</span><img class="fm" src="formel-038.svg" alt="3^n" style="height:0.876em;vertical-align:-0.059em"> gegen <img class="fm" src="formel-039.svg" alt="n^3" style="height:1.035em;vertical-align:-0.056em"></a></li>
     </ol>
   </nav>
   <div class="ls-inhalt">
@@ -54,97 +45,97 @@
       <figure class="bild"><img src="bild-01.svg" alt="" style="width:354px"></figure>
       <p><b class="schritt">Die zwei Bedingungen.</b>  Ein <b>erster</b> Stein fällt (Anfang), und <b>jeder</b> fallende Stein wirft seinen Nachfolger um (Schritt). Dann fallen alle Steine ab dem ersten.</p>
 <p><b class="schritt">Reihe <b class="bnr">4</b> ändern.</b>  Stösst man zusätzlich Stein 2 an, fallen auch die Steine 2, 4, 6, …, also alle.</p>
-<p class="ergebnis"><span class="fa">&#xf061;</span>Woran es bei jeder Reihe liegt, ordnet der Text gleich nach dem Auftrag ein.</p>
+<p class="ergebnis"><span class="fa">&#xf061;</span><span>Woran es bei jeder Reihe liegt, ordnet der Text gleich nach dem Auftrag ein.</span></p>
     </article>
     <article class="loesung" id="auftrag-2" data-titel="Auftrag 2">
       <p class="ort">▲2 Dominograt · Etappe 1 · Warum fallen alle?</p>
       <h2>Auftrag 2 <span>· Die Hölzchenhäuser</span></h2>
-      <p>Zu beweisen ist die Aussage $A(n)$:  $a_n = 3n + 3$  für jede Nummer $n \geq 1$.</p>
-<p><b class="schritt">I. Induktionsanfang.</b>  Für $n = 1$ vergleicht man die Anzahl im ersten Haus mit dem Wert des Terms:</p>
-<div class="formel">\[ a_1 = 6 = 3 \cdot 1 + 3 \]</div>
-<p><b class="schritt">II. Induktionsvoraussetzung und Ziel.</b>  Es gelte $a_n = 3n + 3$ für ein $n \geq 1$. Zu zeigen ist $A(n + 1)$, also überall $n + 1$ statt $n$:</p>
-<div class="formel">\[ a_{n + 1} = 3(n + 1) + 3 \]</div>
-<p><b class="schritt">III. Induktionsschritt.</b>  Man beginnt mit der rekursiven Regel, ersetzt $a_n$ nach der Voraussetzung und formt um, bis das Ziel dasteht:</p>
-<div class="formel">\[ \begin{aligned}
+      <p>Zu beweisen ist die Aussage <img class="fm" src="formel-001.svg" alt="A(n)" style="height:1.144em;vertical-align:-0.131em">:  <img class="fm" src="formel-002.svg" alt="a_n = 3n + 3" style="height:0.924em;vertical-align:-0.209em">  für jede Nummer <img class="fm" src="formel-003.svg" alt="n \geq 1" style="height:0.823em;vertical-align:-0.125em">.</p>
+<p><b class="schritt">I. Induktionsanfang.</b>  Für <img class="fm" src="formel-004.svg" alt="n = 1" style="height:0.757em;vertical-align:-0.059em"> vergleicht man die Anzahl im ersten Haus mit dem Wert des Terms:</p>
+<div class="formel"><img class="fm" src="formel-005.svg" alt="a_1 = 6 = 3 \cdot 1 + 3" style="height:1.135em;vertical-align:-0.282em"></div>
+<p><b class="schritt">II. Induktionsvoraussetzung und Ziel.</b>  Es gelte <img class="fm" src="formel-002.svg" alt="a_n = 3n + 3" style="height:0.924em;vertical-align:-0.209em"> für ein <img class="fm" src="formel-003.svg" alt="n \geq 1" style="height:0.823em;vertical-align:-0.125em">. Zu zeigen ist <img class="fm" src="formel-006.svg" alt="A(n + 1)" style="height:1.144em;vertical-align:-0.131em">, also überall <img class="fm" src="formel-007.svg" alt="n + 1" style="height:0.769em;vertical-align:-0.071em"> statt <img class="fm" src="formel-008.svg" alt="n" style="height:0.569em;vertical-align:-0.056em">:</p>
+<div class="formel"><img class="fm" src="formel-009.svg" alt="a_{n + 1} = 3(n + 1) + 3" style="height:1.498em;vertical-align:-0.292em"></div>
+<p><b class="schritt">III. Induktionsschritt.</b>  Man beginnt mit der rekursiven Regel, ersetzt <img class="fm" src="formel-010.svg" alt="a_n" style="height:0.720em;vertical-align:-0.209em"> nach der Voraussetzung und formt um, bis das Ziel dasteht:</p>
+<div class="formel"><img class="fm" src="formel-011.svg" alt="\begin{aligned}
 a_{n + 1} &amp;= a_n + 3 &amp;&amp; \text{rekursive Regel}\\
 &amp;= (3n + 3) + 3 &amp;&amp; \text{Induktionsvoraussetzung}\\
 &amp;= 3(n + 1) + 3 &amp;&amp; \text{Distributivgesetz: } 3n + 3 = 3(n + 1)
-\end{aligned} \]</div>
-<p>Damit gilt $A(n + 1)$, und nach der Methode der vollständigen Induktion gilt $a_n = 3n + 3$ für jede Nummer $n \geq 1$.</p>
+\end{aligned}" style="height:5.617em;vertical-align:-2.450em"></div>
+<p>Damit gilt <img class="fm" src="formel-006.svg" alt="A(n + 1)" style="height:1.144em;vertical-align:-0.131em">, und nach der Methode der vollständigen Induktion gilt <img class="fm" src="formel-002.svg" alt="a_n = 3n + 3" style="height:0.924em;vertical-align:-0.209em"> für jede Nummer <img class="fm" src="formel-003.svg" alt="n \geq 1" style="height:0.823em;vertical-align:-0.125em">.</p>
 <p><b class="schritt">Anfang und Schritt bei den Häusern.</b>  Der Anfang ist das erste Haus mit 6 Hölzchen. Der Schritt ist die Regel «immer 3 dazu»: Sie führt von jedem Haus zum nächsten.</p>
     </article>
     <article class="loesung" id="auftrag-3" data-titel="Auftrag 3">
       <p class="ort">▲2 Dominograt · Etappe 2 · Was kommt dazu?</p>
       <h2>Auftrag 3 <span>· Die Summe der Kubikzahlen</span></h2>
-      <p><b class="teil">a)</b>  Man liest die Seiten ab: $D_3 = 1 + 2 + 3 = 6$ und $D_4 = 1 + 2 + 3 + 4 = 10$. Der Haken ist der Teil des grossen Quadrats, der nicht im kleinen liegt.</p>
+      <p><b class="teil">a)</b>  Man liest die Seiten ab: <img class="fm" src="formel-012.svg" alt="D_3 = 1 + 2 + 3 = 6" style="height:1.054em;vertical-align:-0.323em"> und <img class="fm" src="formel-013.svg" alt="D_4 = 1 + 2 + 3 + 4 = 10" style="height:1.024em;vertical-align:-0.293em">. Der Haken ist der Teil des grossen Quadrats, der nicht im kleinen liegt.</p>
       <figure class="bild"><img src="bild-02.svg" alt="" style="width:412px"></figure>
-      <p class="ergebnis"><span class="fa">&#xf061;</span>Der Haken ist $D_4 - D_3 = 4$ Kästchen breit und hat $64 = 4^3$ Kästchen.</p>
-<p><b class="teil">b)</b>  Der Haken ist das grosse Quadrat ohne das kleine, also $D_{n + 1}^2 - D_n^2$. Man braucht zwei Tatsachen aus 1.2: $D_{n + 1}$ entsteht aus $D_n$, indem man $n + 1$ dazuzählt, also $D_{n + 1} - D_n = n + 1$. Und zwei aufeinanderfolgende Dreieckszahlen ergeben eine Quadratzahl: $D_n + D_{n + 1} = (n + 1)^2$.</p>
-<div class="formel">\[ \begin{aligned}
+      <p class="ergebnis"><span class="fa">&#xf061;</span><span>Der Haken ist <img class="fm" src="formel-014.svg" alt="D_4 - D_3 = 4" style="height:1.054em;vertical-align:-0.323em"> Kästchen breit und hat <img class="fm" src="formel-015.svg" alt="64 = 4^3" style="height:1.038em;vertical-align:-0.059em"> Kästchen.</span></p>
+<p><b class="teil">b)</b>  Der Haken ist das grosse Quadrat ohne das kleine, also <img class="fm" src="formel-016.svg" alt="D_{n + 1}^2 - D_n^2" style="height:1.297em;vertical-align:-0.335em">. Man braucht zwei Tatsachen aus 1.2: <img class="fm" src="formel-017.svg" alt="D_{n + 1}" style="height:1.050em;vertical-align:-0.319em"> entsteht aus <img class="fm" src="formel-018.svg" alt="D_n" style="height:0.941em;vertical-align:-0.209em">, indem man <img class="fm" src="formel-007.svg" alt="n + 1" style="height:0.769em;vertical-align:-0.071em"> dazuzählt, also <img class="fm" src="formel-019.svg" alt="D_{n + 1} - D_n = n + 1" style="height:1.050em;vertical-align:-0.319em">. Und zwei aufeinanderfolgende Dreieckszahlen ergeben eine Quadratzahl: <img class="fm" src="formel-020.svg" alt="D_n + D_{n + 1} = (n + 1)^2" style="height:1.332em;vertical-align:-0.319em">.</p>
+<div class="formel"><img class="fm" src="formel-021.svg" alt="\begin{aligned}
 D_{n + 1}^2 - D_n^2 &amp;= (D_{n + 1} - D_n)(D_{n + 1} + D_n) &amp;&amp; \text{dritte binomische Formel}\\
 &amp;= (n + 1) \cdot (n + 1)^2 &amp;&amp; \text{die zwei Tatsachen aus 1.2}\\
 &amp;= (n + 1)^3
-\end{aligned} \]</div>
-<p>Im Bild sind das die beiden Streifen: Breite $n + 1$, Länge $D_{n + 1} + D_n$ zusammen.</p>
-<p><b class="teil">c)</b>  b) ist genau der Induktionsschritt. Zu beweisen ist $A(n)$:  $1^3 + 2^3 + \ldots + n^3 = D_n^2$  für alle $n \geq 1$.</p>
-<p><b class="schritt">I. Induktionsanfang.</b>  $1^3 = 1 = 1^2 = D_1^2$.</p>
-<p><b class="schritt">II. Induktionsvoraussetzung und Ziel.</b>  Es gelte $1^3 + \ldots + n^3 = D_n^2$ für ein $n \geq 1$. Zu zeigen ist</p>
-<div class="formel">\[ 1^3 + \ldots + n^3 + (n + 1)^3 = D_{n + 1}^2. \]</div>
-<p><b class="schritt">III. Induktionsschritt.</b>  Man ersetzt die ersten $n$ Summanden nach der Voraussetzung und den letzten nach b):</p>
-<div class="formel">\[ \begin{aligned}
+\end{aligned}" style="height:5.695em;vertical-align:-2.489em"></div>
+<p>Im Bild sind das die beiden Streifen: Breite <img class="fm" src="formel-007.svg" alt="n + 1" style="height:0.769em;vertical-align:-0.071em">, Länge <img class="fm" src="formel-022.svg" alt="D_{n + 1} + D_n" style="height:1.050em;vertical-align:-0.319em"> zusammen.</p>
+<p><b class="teil">c)</b>  b) ist genau der Induktionsschritt. Zu beweisen ist <img class="fm" src="formel-001.svg" alt="A(n)" style="height:1.144em;vertical-align:-0.131em">:  <img class="fm" src="formel-023.svg" alt="1^3 + 2^3 + \ldots + n^3 = D_n^2" style="height:1.188em;vertical-align:-0.209em">  für alle <img class="fm" src="formel-003.svg" alt="n \geq 1" style="height:0.823em;vertical-align:-0.125em">.</p>
+<p><b class="schritt">I. Induktionsanfang.</b>  <img class="fm" src="formel-024.svg" alt="1^3 = 1 = 1^2 = D_1^2" style="height:1.304em;vertical-align:-0.325em">.</p>
+<p><b class="schritt">II. Induktionsvoraussetzung und Ziel.</b>  Es gelte <img class="fm" src="formel-025.svg" alt="1^3 + \ldots + n^3 = D_n^2" style="height:1.188em;vertical-align:-0.209em"> für ein <img class="fm" src="formel-003.svg" alt="n \geq 1" style="height:0.823em;vertical-align:-0.125em">. Zu zeigen ist</p>
+<div class="formel"><img class="fm" src="formel-026.svg" alt="1^3 + \ldots + n^3 + (n + 1)^3 = D_{n + 1}^2." style="height:1.516em;vertical-align:-0.309em"></div>
+<p><b class="schritt">III. Induktionsschritt.</b>  Man ersetzt die ersten <img class="fm" src="formel-008.svg" alt="n" style="height:0.569em;vertical-align:-0.056em"> Summanden nach der Voraussetzung und den letzten nach b):</p>
+<div class="formel"><img class="fm" src="formel-027.svg" alt="\begin{aligned}
 \underbrace{1^3 + \ldots + n^3}_{\text{nach } A(n)} + (n + 1)^3 &amp;= D_n^2 + (n + 1)^3 &amp;&amp; \\
 &amp;= D_n^2 + \bigl(D_{n + 1}^2 - D_n^2\bigr) &amp;&amp; \text{nach b)}\\
 &amp;= D_{n + 1}^2
-\end{aligned} \]</div>
-<p class="ergebnis"><span class="fa">&#xf061;</span>Anfang und Schritt sind gezeigt, also gilt Behauptung <b class="bnr">1</b> für alle $n \geq 1$. Im Bild ist der Anfang das einzelne Kästchen, der Schritt der Haken.</p>
+\end{aligned}" style="height:6.451em;vertical-align:-2.867em"></div>
+<p class="ergebnis"><span class="fa">&#xf061;</span><span>Anfang und Schritt sind gezeigt, also gilt Behauptung <b class="bnr">1</b> für alle <img class="fm" src="formel-003.svg" alt="n \geq 1" style="height:0.823em;vertical-align:-0.125em">. Im Bild ist der Anfang das einzelne Kästchen, der Schritt der Haken.</span></p>
     </article>
     <article class="loesung" id="auftrag-4" data-titel="Auftrag 4">
       <p class="ort">▲2 Dominograt · Etappe 3 · Teilbar für jedes $n$?</p>
       <h2>Auftrag 4 <span>· Behauptung 2 mit Induktion</span></h2>
-      <p><b class="teil">a)</b>  Ziel ist, im Term für $n + 1$ den Term $n^3 - n$ für $n$ sichtbar zu machen. Man multipliziert $(n + 1)^3$ aus und ordnet:</p>
-<div class="formel">\[ \begin{aligned}
+      <p><b class="teil">a)</b>  Ziel ist, im Term für <img class="fm" src="formel-007.svg" alt="n + 1" style="height:0.769em;vertical-align:-0.071em"> den Term <img class="fm" src="formel-028.svg" alt="n^3 - n" style="height:1.035em;vertical-align:-0.056em"> für <img class="fm" src="formel-008.svg" alt="n" style="height:0.569em;vertical-align:-0.056em"> sichtbar zu machen. Man multipliziert <img class="fm" src="formel-029.svg" alt="(n + 1)^3" style="height:1.144em;vertical-align:-0.131em"> aus und ordnet:</p>
+<div class="formel"><img class="fm" src="formel-030.svg" alt="\begin{aligned}
 (n + 1)^3 &amp;= (n + 1)^2 \cdot (n + 1) = (n^2 + 2n + 1)(n + 1)\\
 &amp;= n^3 + n^2 + 2n^2 + 2n + n + 1 = n^3 + 3n^2 + 3n + 1\\[1mm]
 (n + 1)^3 - (n + 1) &amp;= n^3 + 3n^2 + 3n + 1 - n - 1\\
 &amp;= (n^3 - n) + 3n^2 + 3n\\
 &amp;= (n^3 - n) + 3n(n + 1)
-\end{aligned} \]</div>
-<p class="ergebnis"><span class="fa">&#xf061;</span>Übrig bleibt $3n(n + 1)$.</p>
-<p><b class="teil">b)</b>  Von den zwei aufeinanderfolgenden Zahlen $n$ und $n + 1$ ist eine gerade. Darum ist ihr Produkt gerade, $n(n + 1) = 2k$ für eine natürliche Zahl $k$, und</p>
-<div class="formel">\[ 3n(n + 1) = 3 \cdot 2k = 6k. \]</div>
-<p class="ergebnis"><span class="fa">&#xf061;</span>Der Rest $3n(n + 1)$ ist durch 6 teilbar.</p>
-<p><b class="schritt">Der ganze Beweis.</b>  Zu beweisen ist $A(n)$:  $n^3 - n$ ist durch 6 teilbar, für alle $n \geq 1$.</p>
-<p><b class="schritt">I. Induktionsanfang.</b>  Für $n = 1$:  $1^3 - 1 = 0 = 6 \cdot 0$, durch 6 teilbar.</p>
-<p><b class="schritt">II. Induktionsvoraussetzung und Ziel.</b>  Es sei $n^3 - n$ durch 6 teilbar, für ein $n \geq 1$. Zu zeigen ist: $(n + 1)^3 - (n + 1)$ ist durch 6 teilbar.</p>
+\end{aligned}" style="height:9.763em;vertical-align:-4.523em"></div>
+<p class="ergebnis"><span class="fa">&#xf061;</span><span>Übrig bleibt <img class="fm" src="formel-031.svg" alt="3n(n + 1)" style="height:1.144em;vertical-align:-0.131em">.</span></p>
+<p><b class="teil">b)</b>  Von den zwei aufeinanderfolgenden Zahlen <img class="fm" src="formel-008.svg" alt="n" style="height:0.569em;vertical-align:-0.056em"> und <img class="fm" src="formel-007.svg" alt="n + 1" style="height:0.769em;vertical-align:-0.071em"> ist eine gerade. Darum ist ihr Produkt gerade, <img class="fm" src="formel-032.svg" alt="n(n + 1) = 2k" style="height:1.144em;vertical-align:-0.131em"> für eine natürliche Zahl <img class="fm" src="formel-033.svg" alt="k" style="height:0.812em;vertical-align:-0.059em">, und</p>
+<div class="formel"><img class="fm" src="formel-034.svg" alt="3n(n + 1) = 3 \cdot 2k = 6k." style="height:1.355em;vertical-align:-0.148em"></div>
+<p class="ergebnis"><span class="fa">&#xf061;</span><span>Der Rest <img class="fm" src="formel-031.svg" alt="3n(n + 1)" style="height:1.144em;vertical-align:-0.131em"> ist durch 6 teilbar.</span></p>
+<p><b class="schritt">Der ganze Beweis.</b>  Zu beweisen ist <img class="fm" src="formel-001.svg" alt="A(n)" style="height:1.144em;vertical-align:-0.131em">:  <img class="fm" src="formel-028.svg" alt="n^3 - n" style="height:1.035em;vertical-align:-0.056em"> ist durch 6 teilbar, für alle <img class="fm" src="formel-003.svg" alt="n \geq 1" style="height:0.823em;vertical-align:-0.125em">.</p>
+<p><b class="schritt">I. Induktionsanfang.</b>  Für <img class="fm" src="formel-004.svg" alt="n = 1" style="height:0.757em;vertical-align:-0.059em">:  <img class="fm" src="formel-035.svg" alt="1^3 - 1 = 0 = 6 \cdot 0" style="height:1.038em;vertical-align:-0.059em">, durch 6 teilbar.</p>
+<p><b class="schritt">II. Induktionsvoraussetzung und Ziel.</b>  Es sei <img class="fm" src="formel-028.svg" alt="n^3 - n" style="height:1.035em;vertical-align:-0.056em"> durch 6 teilbar, für ein <img class="fm" src="formel-003.svg" alt="n \geq 1" style="height:0.823em;vertical-align:-0.125em">. Zu zeigen ist: <img class="fm" src="formel-036.svg" alt="(n + 1)^3 - (n + 1)" style="height:1.144em;vertical-align:-0.131em"> ist durch 6 teilbar.</p>
 <p><b class="schritt">III. Induktionsschritt.</b>  Nach a) ist</p>
-<div class="formel">\[ (n + 1)^3 - (n + 1) = (n^3 - n) + 3n(n + 1). \]</div>
+<div class="formel"><img class="fm" src="formel-037.svg" alt="(n + 1)^3 - (n + 1) = (n^3 - n) + 3n(n + 1)." style="height:1.355em;vertical-align:-0.148em"></div>
 <p>Der erste Summand ist nach der Voraussetzung durch 6 teilbar, der zweite nach b). Also ist auch die Summe durch 6 teilbar.</p>
     </article>
     <article class="loesung" id="auftrag-5" data-titel="Auftrag 5">
       <p class="ort">▲2 Dominograt · Etappe 4 · Ab wann?</p>
-      <h2>Auftrag 5 <span>· $3^n$ gegen $n^3$</span></h2>
+      <h2>Auftrag 5 <span>· <img class="fm" src="formel-038.svg" alt="3^n" style="height:0.876em;vertical-align:-0.059em"> gegen <img class="fm" src="formel-039.svg" alt="n^3" style="height:1.035em;vertical-align:-0.056em"></span></h2>
       <p><b class="teil">a)</b>  Man vergleicht die Werte aus Etappe 1:</p>
       <figure class="bild"><img src="bild-03.svg" alt="" style="width:222px"></figure>
-      <p class="ergebnis"><span class="fa">&#xf061;</span>Behauptung: Für alle natürlichen Zahlen $n \geq 4$ gilt $3^n &gt; n^3$.</p>
-<p><b class="teil">b)</b>  Man beweist die Behauptung mit Induktion und Anfang $n = 4$.</p>
-<p><b class="schritt">I. Induktionsanfang.</b>  $3^4 = 81 &gt; 64 = 4^3$.</p>
-<p><b class="schritt">II. Induktionsvoraussetzung und Ziel.</b>  Es gelte $3^n &gt; n^3$ für ein $n \geq 4$. Zu zeigen ist $3^{n + 1} &gt; (n + 1)^3$.</p>
-<p><b class="schritt">III. Induktionsschritt.</b>  Man stellt $3^n$ her, setzt die Voraussetzung ein und schätzt ab. Dabei braucht man die Hilfsungleichung $2n^3 \geq 3n^2 + 3n + 1$ (unten bewiesen) und $(n + 1)^3 = n^3 + 3n^2 + 3n + 1$ (ausmultipliziert):</p>
-<div class="formel">\[ \begin{aligned}
+      <p class="ergebnis"><span class="fa">&#xf061;</span><span>Behauptung: Für alle natürlichen Zahlen <img class="fm" src="formel-040.svg" alt="n \geq 4" style="height:0.803em;vertical-align:-0.125em"> gilt <img class="fm" src="formel-041.svg" alt="3^n &gt; n^3" style="height:1.044em;vertical-align:-0.065em">.</span></p>
+<p><b class="teil">b)</b>  Man beweist die Behauptung mit Induktion und Anfang <img class="fm" src="formel-042.svg" alt="n = 4" style="height:0.737em;vertical-align:-0.059em">.</p>
+<p><b class="schritt">I. Induktionsanfang.</b>  <img class="fm" src="formel-043.svg" alt="3^4 = 81 &gt; 64 = 4^3" style="height:1.044em;vertical-align:-0.065em">.</p>
+<p><b class="schritt">II. Induktionsvoraussetzung und Ziel.</b>  Es gelte <img class="fm" src="formel-041.svg" alt="3^n &gt; n^3" style="height:1.044em;vertical-align:-0.065em"> für ein <img class="fm" src="formel-040.svg" alt="n \geq 4" style="height:0.803em;vertical-align:-0.125em">. Zu zeigen ist <img class="fm" src="formel-044.svg" alt="3^{n + 1} &gt; (n + 1)^3" style="height:1.144em;vertical-align:-0.131em">.</p>
+<p><b class="schritt">III. Induktionsschritt.</b>  Man stellt <img class="fm" src="formel-038.svg" alt="3^n" style="height:0.876em;vertical-align:-0.059em"> her, setzt die Voraussetzung ein und schätzt ab. Dabei braucht man die Hilfsungleichung <img class="fm" src="formel-045.svg" alt="2n^3 \geq 3n^2 + 3n + 1" style="height:1.104em;vertical-align:-0.125em"> (unten bewiesen) und <img class="fm" src="formel-046.svg" alt="(n + 1)^3 = n^3 + 3n^2 + 3n + 1" style="height:1.144em;vertical-align:-0.131em"> (ausmultipliziert):</p>
+<div class="formel"><img class="fm" src="formel-047.svg" alt="\begin{aligned}
 3^{n + 1} &amp;= 3 \cdot 3^n &amp;&amp; \\
 &amp;&gt; 3n^3 &amp;&amp; \text{Induktionsvoraussetzung}\\
 &amp;= n^3 + 2n^3 &amp;&amp; \\
 &amp;\geq n^3 + 3n^2 + 3n + 1 &amp;&amp; \text{Hilfsungleichung}\\
 &amp;= (n + 1)^3
-\end{aligned} \]</div>
-<p><b class="schritt">Die Hilfsungleichung.</b>  Für $n \geq 3$ gilt $n^2 \geq 3n$ und $2n \geq 6$; damit schätzt man Stück für Stück ab:</p>
-<div class="formel">\[ \begin{aligned}
+\end{aligned}" style="height:9.091em;vertical-align:-4.187em"></div>
+<p><b class="schritt">Die Hilfsungleichung.</b>  Für <img class="fm" src="formel-048.svg" alt="n \geq 3" style="height:0.839em;vertical-align:-0.125em"> gilt <img class="fm" src="formel-049.svg" alt="n^2 \geq 3n" style="height:1.087em;vertical-align:-0.125em"> und <img class="fm" src="formel-050.svg" alt="2n \geq 6" style="height:0.843em;vertical-align:-0.125em">; damit schätzt man Stück für Stück ab:</p>
+<div class="formel"><img class="fm" src="formel-051.svg" alt="\begin{aligned}
 2n^3 = 2n \cdot n^2 &amp;\geq 6n^2 &amp;&amp; \text{weil } 2n \geq 6\\
 &amp;= 3n^2 + 3n^2 &amp;&amp; \\
 &amp;\geq 3n^2 + 9n &amp;&amp; \text{weil } n^2 \geq 3n\\
 &amp;= 3n^2 + 3n + 6n &gt; 3n^2 + 3n + 1 &amp;&amp; \text{weil } 6n &gt; 1
-\end{aligned} \]</div>
-<p><b class="teil">c)</b>  Die Kette reisst zwischen 2 und 3: $3^2 = 9 &gt; 8 = 2^3$ stimmt, aber $3^3 = 27 = 3^3$. Der Schritt von 2 nach 3 trägt also nicht. Im Beweis sieht man das an der Hilfsungleichung: Sie gilt für $n = 1$ und $n = 2$ nicht ($2 &lt; 7$ und $16 &lt; 19$). Bei 3 steht der Stein, darum kann die Kette frühestens bei 4 beginnen.</p>
+\end{aligned}" style="height:7.102em;vertical-align:-3.192em"></div>
+<p><b class="teil">c)</b>  Die Kette reisst zwischen 2 und 3: <img class="fm" src="formel-052.svg" alt="3^2 = 9 &gt; 8 = 2^3" style="height:1.044em;vertical-align:-0.065em"> stimmt, aber <img class="fm" src="formel-053.svg" alt="3^3 = 27 = 3^3" style="height:1.038em;vertical-align:-0.059em">. Der Schritt von 2 nach 3 trägt also nicht. Im Beweis sieht man das an der Hilfsungleichung: Sie gilt für <img class="fm" src="formel-004.svg" alt="n = 1" style="height:0.757em;vertical-align:-0.059em"> und <img class="fm" src="formel-054.svg" alt="n = 2" style="height:0.753em;vertical-align:-0.059em"> nicht (<img class="fm" src="formel-055.svg" alt="2 &lt; 7" style="height:0.771em;vertical-align:-0.059em"> und <img class="fm" src="formel-056.svg" alt="16 &lt; 19" style="height:0.778em;vertical-align:-0.059em">). Bei 3 steht der Stein, darum kann die Kette frühestens bei 4 beginnen.</p>
     </article>
   </div>
 </main>
@@ -164,6 +155,17 @@ function zeige() {
   document.title = el.dataset.titel + " · Lösungen 2.G · Zahl und Variable";
 }
 window.addEventListener("hashchange", zeige);
+document.querySelectorAll(".ls-nav a[data-id]").forEach(function (a) {
+  a.addEventListener("click", function (e) { e.preventDefault(); history.replaceState(null, "", "#" + a.dataset.id); zeige(); });
+});
+(function () {
+  var z = document.getElementById("zurueck");
+  var vonPdf = /\.pdf(\?|#|$)/i.test(document.referrer);
+  if (!vonPdf && history.length < 2) return;   
+  if (!vonPdf) document.getElementById("zurueck-text").textContent = "Zurück";
+  z.hidden = false;
+  z.addEventListener("click", function (e) { e.preventDefault(); history.back(); });
+})();
 zeige();
 </script>
 </body>

@@ -6,16 +6,6 @@
 <title>Lösungen 3.2 Euklidpfad · Zahl und Variable</title>
 <link rel="stylesheet" href="../../gemeinsam/zv.css">
 <link rel="stylesheet" href="../../gemeinsam/loesungen.css">
-<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],
-  displayMath:[['\\[','\\]'],['$$','$$']],processEscapes:true,
-  macros:{ggT:'\\operatorname{ggT}',kgV:'\\operatorname{kgV}',md:['\\ (\\text{mod}\\ #1)',1],bnr:['\\textbf{\\color[RGB]{148,116,58}{#1}}',1],cc:'\\mathbb{C}',rr:'\\mathbb{R}',nn:'\\mathbb{N}',
-          zz:'\\mathbb{Z}',qq:'\\mathbb{Q}',cis:'\\operatorname{cis}',
-          Log:'\\operatorname{Log}',dd:'\\mathrm{d}',
-          glqq:'\\text{„}',grqq:'\\text{“}',
-          equalhat:'\\mathrel{\\stackrel{\\wedge}{=}}',
-          vv:['\\overrightarrow{#1}',1]}},
-  options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
-<script defer src="../../gemeinsam/fremd/tex-svg.js"></script>
 </head>
 <body class="loesungsseite">
 <header class="kopf schmal">
@@ -36,6 +26,7 @@
 <main class="ls">
   <nav class="ls-nav" aria-label="Aufträge">
     <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#3.2">3.2 Euklidpfad</a></div>
+    <a class="ls-zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span id="zurueck-text">Zurück zum PDF</span></a>
     <h1>Lösungen</h1>
     <p class="ls-hinweis">Schauen Sie erst nach, wenn Sie den Auftrag selbst bearbeitet haben. Eine Lösung ist ein Vorschlag: Andere Wege sind oft genauso richtig.</p>
     <ol>
@@ -51,54 +42,54 @@
       <h2>Auftrag 1 <span>· Rechteck und Zahnräder</span></h2>
       <p><b class="teil">a)</b>  Eine Quadratseite passt, wenn sie in 24 <em>und</em> in 18 ganz oft aufgeht. Das tun 1, 2, 3 und 6; die 4 zum Beispiel geht in 24 auf, aber nicht in 18.</p>
       <figure class="bild"><img src="bild-01.svg" alt="" style="width:196px"></figure>
-      <p class="ergebnis"><span class="fa">&#xf061;</span>Es passen Quadrate mit der Seite 1, 2, 3 oder 6 cm. Das grösste hat die Seite 6 cm; man braucht $4 \cdot 3 = 12$ davon.</p>
+      <p class="ergebnis"><span class="fa">&#xf061;</span><span>Es passen Quadrate mit der Seite 1, 2, 3 oder 6 cm. Das grösste hat die Seite 6 cm; man braucht <img class="fm" src="formel-001.svg" alt="4 \cdot 3 = 12" style="height:0.774em;vertical-align:-0.059em"> davon.</span></p>
 <p><b class="teil">b)</b>  Der markierte Zahn von Rad A steht nach 24, 48, 72, … Zähnen wieder am Anfang, die markierte Lücke von Rad B nach 18, 36, 54, 72, … Zähnen. Gesucht ist die erste Zahl, die in beiden Listen steht.</p>
-<p class="ergebnis"><span class="fa">&#xf061;</span>Nach 72 Zähnen. Rad A hat dann 3 Umdrehungen gemacht, Rad B 4.</p>
-<p><b class="teil">c)</b>  Man geht die Vielfachen von 25 durch, bis eines auch ein Vielfaches von 24 ist: 25, 50, 75, … Das erste ist $24 \cdot 25 = 600$.</p>
-<p class="ergebnis"><span class="fa">&#xf061;</span>Nach 600 Zähnen. Auffällig: Das ist das ganze Produkt $24 \cdot 25$. Bei 24 und 18 kam man mit 72 viel früher an als beim Produkt $24 \cdot 18 = 432$.</p>
+<p class="ergebnis"><span class="fa">&#xf061;</span><span>Nach 72 Zähnen. Rad A hat dann 3 Umdrehungen gemacht, Rad B 4.</span></p>
+<p><b class="teil">c)</b>  Man geht die Vielfachen von 25 durch, bis eines auch ein Vielfaches von 24 ist: 25, 50, 75, … Das erste ist <img class="fm" src="formel-002.svg" alt="24 \cdot 25 = 600" style="height:0.778em;vertical-align:-0.059em">.</p>
+<p class="ergebnis"><span class="fa">&#xf061;</span><span>Nach 600 Zähnen. Auffällig: Das ist das ganze Produkt <img class="fm" src="formel-003.svg" alt="24 \cdot 25" style="height:0.753em;vertical-align:-0.059em">. Bei 24 und 18 kam man mit 72 viel früher an als beim Produkt <img class="fm" src="formel-004.svg" alt="24 \cdot 18 = 432" style="height:0.774em;vertical-align:-0.059em">.</span></p>
 <p>Was dahintersteckt, steht im Text nach dem Auftrag.</p>
     </article>
     <article class="loesung" id="auftrag-2" data-titel="Auftrag 2">
       <p class="ort">3.2 Euklidpfad · Etappe 2 · Ein Weg ohne Zerlegen</p>
       <h2>Auftrag 2 <span>· Ohne Zerlegen</span></h2>
-      <p><b class="teil">a)</b>  Man teilt mit Rest, dann jeweils den bisherigen Teiler durch den Rest, bis der Rest 0 ist. Den Quotienten findet man mit einem Überschlag, etwa in der zweiten Zeile: $30 \cdot 134 = 4020$ ist schon zu gross, also passt 134 nur 29-mal.</p>
-<div class="formel">\[ \begin{aligned}
-\bbox[#F9EDE1,1pt,border:1px solid #E09E5A]{4087} &amp;= 1 \cdot \bbox[#ECE3EE,1pt,border:1px solid #9867A5]{3953} + \bbox[#D1E3EF,1pt,border:1px solid #0065A9]{134}\\
-\bbox[#ECE3EE,1pt,border:1px solid #9867A5]{3953} &amp;= 29 \cdot \bbox[#D1E3EF,1pt,border:1px solid #0065A9]{134} + \bbox[#D1E7E0,1pt,border:1px solid #007D57]{67}\\
-\bbox[#D1E3EF,1pt,border:1px solid #0065A9]{134} &amp;= 2 \cdot \bbox[#D1E7E0,1pt,border:1px solid #007D57]{67} + 0
-\end{aligned} \]</div>
-<p class="ergebnis"><span class="fa">&#xf061;</span>Der letzte Rest, der nicht 0 ist, ist 67:  $\ggT(4087, 3953) = 67$.</p>
-<p><b class="teil">b)</b>  Ohne Zerlegen hilft die Erkenntnis aus Etappe 2, $\ggT(a, b) \cdot \kgV(a, b) = a \cdot b$. Man teilt also das Produkt durch den ggT. Am einfachsten teilt man zuerst einen der Faktoren durch 67, nämlich $4087 : 67 = 61$:</p>
-<div class="formel">\[ \kgV(4087, 3953) = \frac{4087 \cdot 3953}{67} = 61 \cdot 3953 = 241\,133 \]</div>
-<p>Probe: $241\,133 = 61 \cdot 3953 = 59 \cdot 4087$ ist ein Vielfaches beider Zahlen.</p>
-<p class="ergebnis"><span class="fa">&#xf061;</span>$\kgV(4087, 3953) = 241\,133$.</p>
+      <p><b class="teil">a)</b>  Man teilt mit Rest, dann jeweils den bisherigen Teiler durch den Rest, bis der Rest 0 ist. Den Quotienten findet man mit einem Überschlag, etwa in der zweiten Zeile: <img class="fm" src="formel-005.svg" alt="30 \cdot 134 = 4020" style="height:0.774em;vertical-align:-0.059em"> ist schon zu gross, also passt 134 nur 29-mal.</p>
+<div class="formel"><img class="fm" src="formel-006.svg" alt="\begin{aligned}
+\fz{beweis}{4087} &amp;= 1 \cdot \fz{aktion}{3953} + \fz{fach}{134}\\
+\fz{aktion}{3953} &amp;= 29 \cdot \fz{fach}{134} + \fz{zugang}{67}\\
+\fz{fach}{134} &amp;= 2 \cdot \fz{zugang}{67} + 0
+\end{aligned}" style="height:5.281em;vertical-align:-2.282em"></div>
+<p class="ergebnis"><span class="fa">&#xf061;</span><span>Der letzte Rest, der nicht 0 ist, ist 67:  <img class="fm" src="formel-007.svg" alt="\ggT(4087, 3953) = 67" style="height:1.418em;vertical-align:-0.405em">.</span></p>
+<p><b class="teil">b)</b>  Ohne Zerlegen hilft die Erkenntnis aus Etappe 2, <img class="fm" src="formel-008.svg" alt="\ggT(a, b) \cdot \kgV(a, b) = a \cdot b" style="height:1.418em;vertical-align:-0.405em">. Man teilt also das Produkt durch den ggT. Am einfachsten teilt man zuerst einen der Faktoren durch 67, nämlich <img class="fm" src="formel-009.svg" alt="4087 : 67 = 61" style="height:0.778em;vertical-align:-0.059em">:</p>
+<div class="formel"><img class="fm" src="formel-010.svg" alt="\kgV(4087, 3953) = \frac{4087 \cdot 3953}{67} = 61 \cdot 3953 = 241\,133" style="height:2.492em;vertical-align:-0.803em"></div>
+<p>Probe: <img class="fm" src="formel-011.svg" alt="241\,133 = 61 \cdot 3953 = 59 \cdot 4087" style="height:0.778em;vertical-align:-0.059em"> ist ein Vielfaches beider Zahlen.</p>
+<p class="ergebnis"><span class="fa">&#xf061;</span><span><img class="fm" src="formel-012.svg" alt="\kgV(4087, 3953) = 241\,133" style="height:1.418em;vertical-align:-0.405em">.</span></p>
     </article>
     <article class="loesung" id="auftrag-3" data-titel="Auftrag 3">
       <p class="ort">3.2 Euklidpfad · Etappe 3 · Warum der Algorithmus aufgeht</p>
       <h2>Auftrag 3 <span>· Rückwärts</span></h2>
       <p><b class="teil">a)</b>  Ziel ist, den ggT 67 nur mit 4087 und 3953 zu schreiben. Man löst dazu die Zeilen aus Etappe 2 nach ihrem Rest auf:</p>
-<div class="formel">\[ \bbox[#D1E7E0,1pt,border:1px solid #007D57]{67} = \bbox[#ECE3EE,1pt,border:1px solid #9867A5]{3953} - 29 \cdot \bbox[#D1E3EF,1pt,border:1px solid #0065A9]{134} \qquad\qquad \bbox[#D1E3EF,1pt,border:1px solid #0065A9]{134} = \bbox[#F9EDE1,1pt,border:1px solid #E09E5A]{4087} - \bbox[#ECE3EE,1pt,border:1px solid #9867A5]{3953} \]</div>
+<div class="formel"><img class="fm" src="formel-013.svg" alt="\fz{zugang}{67} = \fz{aktion}{3953} - 29 \cdot \fz{fach}{134} \qquad\qquad \fz{fach}{134} = \fz{beweis}{4087} - \fz{aktion}{3953}" style="height:1.152em;vertical-align:-0.180em"></div>
 <p><b class="schritt">Einsetzen von unten nach oben.</b>  Man beginnt mit der Zeile, in der 67 entsteht, und ersetzt die 134 (unterstrichen) durch die Zeile darüber. Dann fasst man die Vielfachen von 3953 zusammen:</p>
-<div class="formel">\[ \begin{aligned}
-\bbox[#D1E7E0,1pt,border:1px solid #007D57]{67} &amp;= \bbox[#ECE3EE,1pt,border:1px solid #9867A5]{3953} - 29 \cdot \underline{\bbox[#D1E3EF,1pt,border:1px solid #0065A9]{134}}\\
-&amp;= \bbox[#ECE3EE,1pt,border:1px solid #9867A5]{3953} - 29 \cdot (\bbox[#F9EDE1,1pt,border:1px solid #E09E5A]{4087} - \bbox[#ECE3EE,1pt,border:1px solid #9867A5]{3953}) = 30 \cdot \bbox[#ECE3EE,1pt,border:1px solid #9867A5]{3953} - 29 \cdot \bbox[#F9EDE1,1pt,border:1px solid #E09E5A]{4087}
-\end{aligned} \]</div>
-<p class="ergebnis"><span class="fa">&#xf061;</span>$67 = (-29) \cdot 4087 + 30 \cdot 3953$, also $s = -29$ und $t = 30$.</p>
-<p><b class="schritt">Probe.</b>  $30 \cdot 3953 = 118\,590$ und $29 \cdot 4087 = 118\,523$; die Differenz ist $67$.</p>
-<p><b class="teil">b)</b>  Man fragt, welche Mengen man überhaupt abmessen kann. Leert man ein Gefäss $s$-mal ins Becken und schöpft mit dem anderen $t$-mal heraus (oder umgekehrt), liegt im Becken eine Menge der Form $s \cdot 24 + t \cdot 18$ mit ganzen $s$ und $t$. Weil 6 beide Gefässgrössen teilt, kann man 6 ausklammern:</p>
-<div class="formel">\[ s \cdot 24 + t \cdot 18 = 6 \cdot (4s + 3t) \]</div>
+<div class="formel"><img class="fm" src="formel-014.svg" alt="\begin{aligned}
+\fz{zugang}{67} &amp;= \fz{aktion}{3953} - 29 \cdot \underline{\fz{fach}{134}}\\
+&amp;= \fz{aktion}{3953} - 29 \cdot (\fz{beweis}{4087} - \fz{aktion}{3953}) = 30 \cdot \fz{aktion}{3953} - 29 \cdot \fz{beweis}{4087}
+\end{aligned}" style="height:3.646em;vertical-align:-1.464em"></div>
+<p class="ergebnis"><span class="fa">&#xf061;</span><span><img class="fm" src="formel-015.svg" alt="67 = (-29) \cdot 4087 + 30 \cdot 3953" style="height:1.144em;vertical-align:-0.131em">, also <img class="fm" src="formel-016.svg" alt="s = -29" style="height:0.778em;vertical-align:-0.059em"> und <img class="fm" src="formel-017.svg" alt="t = 30" style="height:0.774em;vertical-align:-0.059em">.</span></p>
+<p><b class="schritt">Probe.</b>  <img class="fm" src="formel-018.svg" alt="30 \cdot 3953 = 118\,590" style="height:0.778em;vertical-align:-0.059em"> und <img class="fm" src="formel-019.svg" alt="29 \cdot 4087 = 118\,523" style="height:0.778em;vertical-align:-0.059em">; die Differenz ist <img class="fm" src="formel-020.svg" alt="67" style="height:0.778em;vertical-align:-0.059em">.</p>
+<p><b class="teil">b)</b>  Man fragt, welche Mengen man überhaupt abmessen kann. Leert man ein Gefäss <img class="fm" src="formel-021.svg" alt="s" style="height:0.597em;vertical-align:-0.059em">-mal ins Becken und schöpft mit dem anderen <img class="fm" src="formel-022.svg" alt="t" style="height:0.747em;vertical-align:-0.059em">-mal heraus (oder umgekehrt), liegt im Becken eine Menge der Form <img class="fm" src="formel-023.svg" alt="s \cdot 24 + t \cdot 18" style="height:0.783em;vertical-align:-0.071em"> mit ganzen <img class="fm" src="formel-021.svg" alt="s" style="height:0.597em;vertical-align:-0.059em"> und <img class="fm" src="formel-022.svg" alt="t" style="height:0.747em;vertical-align:-0.059em">. Weil 6 beide Gefässgrössen teilt, kann man 6 ausklammern:</p>
+<div class="formel"><img class="fm" src="formel-024.svg" alt="s \cdot 24 + t \cdot 18 = 6 \cdot (4s + 3t)" style="height:1.355em;vertical-align:-0.148em"></div>
 <p>Jede abgemessene Menge ist also ein Vielfaches von 6 dl, und 1 ist kein Vielfaches von 6.</p>
-<p class="ergebnis"><span class="fa">&#xf061;</span>Nein. Mit 24 dl und 18 dl misst man nur Vielfache von 6 dl ab, 1 dl nicht.</p>
+<p class="ergebnis"><span class="fa">&#xf061;</span><span>Nein. Mit 24 dl und 18 dl misst man nur Vielfache von 6 dl ab, 1 dl nicht.</span></p>
     </article>
     <article class="loesung" id="auftrag-4" data-titel="Auftrag 4">
       <p class="ort">3.2 Euklidpfad · Etappe 4 · Wenn es nie aufhört</p>
       <h2>Auftrag 4 <span>· Schere und A4-Blatt</span></h2>
       <p><b class="teil">a)</b>  Faltet man die kurze Seite auf die lange, entsteht ein Quadrat mit der Seite 210 mm; die Faltkante ist seine Diagonale. Nach Pythagoras ist sie</p>
-<div class="formel">\[ \sqrt{210^2 + 210^2}\ \text{mm} = \sqrt{88\,200}\ \text{mm} \approx 297\ \text{mm}. \]</div>
-<p class="ergebnis"><span class="fa">&#xf061;</span>Die Diagonale des Quadrats über der kurzen Seite ist etwa 297 mm lang, so lang wie die lange Seite.</p>
-<p><b class="teil">b)</b>  Ein Rest hat die Form eines A-Blatts, wenn lange und kurze Seite im Verhältnis $297 : 210 \approx 1{,}41$ stehen. Das Bild zeigt die ersten sechs Schnitte; dick umrandet sind die Reste nach dem 2., 4. und 6. Schnitt.</p>
+<div class="formel"><img class="fm" src="formel-025.svg" alt="\sqrt{210^2 + 210^2}\ \text{mm} = \sqrt{88\,200}\ \text{mm} \approx 297\ \text{mm}." style="height:1.568em;vertical-align:-0.196em"></div>
+<p class="ergebnis"><span class="fa">&#xf061;</span><span>Die Diagonale des Quadrats über der kurzen Seite ist etwa 297 mm lang, so lang wie die lange Seite.</span></p>
+<p><b class="teil">b)</b>  Ein Rest hat die Form eines A-Blatts, wenn lange und kurze Seite im Verhältnis <img class="fm" src="formel-026.svg" alt="297 : 210 \approx 1{,}41" style="height:0.881em;vertical-align:-0.163em"> stehen. Das Bild zeigt die ersten sechs Schnitte; dick umrandet sind die Reste nach dem 2., 4. und 6. Schnitt.</p>
       <figure class="bild"><img src="bild-02.svg" alt="" style="width:542px"></figure>
-      <p class="ergebnis"><span class="fa">&#xf061;</span>Nach dem 2., 4. und 6. Schnitt, also nach je zwei Schnitten, liegt wieder ein kleines A-Blatt vor. Danach stimmt das Verhältnis nicht mehr, und nach dem 10. Schnitt bleibt ein Quadrat: Es hört auf, weil die Masse gerundet sind.</p>
+      <p class="ergebnis"><span class="fa">&#xf061;</span><span>Nach dem 2., 4. und 6. Schnitt, also nach je zwei Schnitten, liegt wieder ein kleines A-Blatt vor. Danach stimmt das Verhältnis nicht mehr, und nach dem 10. Schnitt bleibt ein Quadrat: Es hört auf, weil die Masse gerundet sind.</span></p>
 <p><b class="teil">c)</b>  Vermutung: Beim idealen A-Blatt kommt nach je zwei Schnitten wieder ein kleineres A-Blatt, ohne Ende; das Abschneiden hört nie auf. Warum das so ist, zeigt der Text nach dem Auftrag.</p>
     </article>
   </div>
@@ -119,6 +110,17 @@ function zeige() {
   document.title = el.dataset.titel + " · Lösungen 3.2 · Zahl und Variable";
 }
 window.addEventListener("hashchange", zeige);
+document.querySelectorAll(".ls-nav a[data-id]").forEach(function (a) {
+  a.addEventListener("click", function (e) { e.preventDefault(); history.replaceState(null, "", "#" + a.dataset.id); zeige(); });
+});
+(function () {
+  var z = document.getElementById("zurueck");
+  var vonPdf = /\.pdf(\?|#|$)/i.test(document.referrer);
+  if (!vonPdf && history.length < 2) return;   
+  if (!vonPdf) document.getElementById("zurueck-text").textContent = "Zurück";
+  z.hidden = false;
+  z.addEventListener("click", function (e) { e.preventDefault(); history.back(); });
+})();
 zeige();
 </script>
 </body>
