@@ -16,7 +16,7 @@ var FREI = {
   werkstatt: {},    
   playlist: {},     
   fuehrer: { A: "fuehrer/wanderfuehrer-teil-a.pdf" },
-  loesungsband: { A: "fuehrer/loesungsband-teil-a.pdf" },
+  loesungsband: { A: "fuehrer/Loesungsband-Teil1.pdf" },  
   stand: { A: "Vorversion · Stand 19.12.2026" },
   film: "",         
 };
