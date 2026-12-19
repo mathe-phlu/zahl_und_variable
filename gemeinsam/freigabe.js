@@ -4,5 +4,6 @@ var FREI = {
   pdf: {},          
   werkstatt: {},    
   playlist: {},     
+  film: "",         
 };
 function frei(k) { return FREI.gebiete.indexOf(+String(k)[0]) >= 0; }

@@ -18,18 +18,18 @@ main { flex: 1; min-height: 0; max-width: 78rem; width: 100%; margin: 0 auto; pa
 .art h3 { margin: 0 0 .3rem; display: flex; align-items: center; gap: .5rem; font: 700 1.25rem/1 var(--hand); color: var(--c); border-bottom: 1.5px solid var(--c); padding-bottom: .25rem; }
 .art h3 .kz { background: var(--c); width: 1.5rem; height: 1.5rem; font-size: .75rem; }
 .art h3 small { font: 400 .8rem var(--text); color: var(--grau); margin-left: .3rem; }
-.chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .3rem .4rem; }
+.chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(12.2rem, 1fr)); gap: .3rem .4rem; }
 .chip { all: unset; box-sizing: border-box; cursor: pointer; background: color-mix(in srgb, var(--c) 7%, #fff); border-left: 3px solid var(--c);
-  padding: .22rem .45rem; font-size: .86rem; line-height: 1.3; font-weight: 500; border-radius: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  padding: .22rem .45rem; font-size: .86rem; line-height: 1.3; font-weight: 500; border-radius: 2px; white-space: nowrap; }
 .chip:hover, .chip:focus-visible { background: color-mix(in srgb, var(--c) 16%, #fff); }
 .chip[aria-current="true"] { background: var(--c); color: #fff; }
 .chip .fa { font-size: .62rem; margin-left: .3rem; opacity: .7; }
-.eintrag { --c: var(--weg); background: #fff; border: 1px solid var(--weg-rand); border-top: 5px solid var(--c); border-radius: 2px;
+.eintrag { --c: var(--weg); background: #fff; border: 1px solid var(--weg-rand); border-radius: 2px;
   display: flex; flex-direction: column; min-height: 0; }
-.eintrag .ek { display: flex; align-items: center; gap: .7rem; padding: .8rem 1.1rem .5rem; }
-.eintrag .ek .kz { background: var(--c); width: 2.2rem; height: 2.2rem; font-size: 1rem; }
-.eintrag .ek small { display: block; color: var(--c); font-size: .82rem; font-weight: 500; }
-.eintrag .ek h3 { margin: 0; font: 700 1.75rem/1.05 var(--hand); }
+.eintrag .ek { padding: .75rem 1.1rem .7rem; }
+.eintrag .ek .art-z { display: flex; align-items: center; gap: .45rem; font-size: .85rem; font-weight: 500; margin-bottom: .45rem; }
+.eintrag .ek .art-z .kz { background: var(--c); width: 1.5rem; height: 1.5rem; font-size: .72rem; }
+.eintrag .ek h3 { margin: 0 -1.1rem; padding: .45rem 1.1rem .4rem; background: var(--c); color: #fff; font: 700 1.6rem/1.1 var(--hand); overflow-wrap: anywhere; }
 .eintrag .et { padding: .2rem 1.1rem .8rem; font-size: .95rem; overflow: auto; }
 .eintrag .et p { margin: 0 0 .45rem; line-height: 1.45; }
 .eintrag .et p.lead { font-size: .97rem; font-weight: 500; color: var(--tinte); padding-left: .7rem; border-left: 3px solid var(--c); }
@@ -119,11 +119,10 @@ function zeige(key) {
   const s = STUECKE.find(x => x.key === key || x.name === key) || STUECKE[0];
   const e = document.getElementById("eintrag");
   e.style.setProperty("--c", farbe(s.farbe));
-  e.innerHTML = `<div class="ek"><span class="kz fa">${ICON[s.farbe]}</span><div><small style="color:${textfarbe(s.farbe)}">${s.art}</small><h3>${s.name}</h3></div></div>
+  e.innerHTML = `<div class="ek"><div class="art-z" style="color:${textfarbe(s.farbe)}"><span class="kz fa">${ICON[s.farbe]}</span>${s.art}</div><h3>${s.name}</h3></div>
     <div class="et">${absaetze(s.text)}</div>
     <dl><dt><span class="fa">&#xf3c5;</span>Eingeführt</dt><dd>${tourliste(s.eingefuehrt)}</dd>
-        <dt><span class="fa">&#xf4d7;</span>Kommt wieder</dt><dd>${tourliste(s.wieder)}</dd></dl>
-    <div class="pdf">Im Wanderführer: Anhang hinten in Teil 1 und Teil 2.</div>`;
+        <dt><span class="fa">&#xf4d7;</span>Kommt wieder</dt><dd>${tourliste(s.wieder)}</dd></dl>`;
   document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-current", c.dataset.key === s.key));
   history.replaceState(null, "", "#" + s.key);
 }
