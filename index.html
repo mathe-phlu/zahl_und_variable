@@ -92,6 +92,7 @@ main > .gelaende { height: 100%; aspect-ratio: 1450 / 1260; max-width: calc(min(
 .wf .zeile:first-child { border-top: 0; padding-top: 0; }
 .wf .zeile .was { flex: 1; font-size: .88rem; line-height: 1.25; }
 .wf .zeile .was i { font-style: normal; color: var(--weg-rand); margin: 0 .45rem; }
+.wf .zeile .was .stand { display: block; font-size: .72rem; color: var(--grau); margin-top: .15rem; }
 .wf .zeile .was b { display: inline; font: 700 1.2rem/1 var(--hand); color: var(--weg-tief); }
 .wf .zeile a { display: flex; align-items: center; gap: .35rem; text-decoration: none; font-size: .82rem; padding: .3rem .55rem; border-radius: .35rem; background: var(--weg); color: #fff; white-space: nowrap; }
 .wf .zeile a.zweit { background: #fff; color: var(--weg-tief); border: 1px solid var(--weg); }
@@ -178,18 +179,11 @@ dialog#pruefung { border: 0; border-radius: .9rem; padding: 0; width: min(36rem,
         <p class="hinweis" id="w-hinweis" style="min-height:1.25em"></p>
       </div>
     </section>
-    <section class="kasten">
-      <h3><span class="fa">&#xf447;</span>Prüfungen</h3>
-      <div class="inhalt pknoepfe">
-        <button class="pknopf" data-pruefung="A"><span class="turm">♜</span><span><b>Prüfung A</b><span>Gebiete 1 bis 3</span></span></button>
-        <button class="pknopf" data-pruefung="B"><span class="turm">♜</span><span><b>Prüfung B</b><span>Gebiete 4 bis 6</span></span></button>
-      </div>
-    </section>
     <section class="kasten wf">
       <h3><span class="fa">&#xf02d;</span>Wanderführer</h3>
       <div class="inhalt">
-        <div class="zeile"><span class="was" title="Gebiete 1 bis 3"><b>Teil A</b></span><a href="#" class="platzhalter" data-fuehrer="A"><span class="fa">&#xf02d;</span>Führer</a><a href="#" class="platzhalter zweit"><span class="fa">&#xf303;</span>Lösungen</a></div>
-        <div class="zeile"><span class="was" title="Gebiete 4 bis 6"><b>Teil B</b></span><a href="#" class="platzhalter" data-fuehrer="B"><span class="fa">&#xf02d;</span>Führer</a><a href="#" class="platzhalter zweit"><span class="fa">&#xf303;</span>Lösungen</a></div>
+        <div class="zeile"><span class="was" title="Gebiete 1 bis 3"><b>Teil A</b><small class="stand" data-stand="A"></small></span><a href="#" class="platzhalter" data-fuehrer="A"><span class="fa">&#xf02d;</span>Führer</a><a href="#" class="platzhalter zweit" data-loesungsband="A"><span class="fa">&#xf303;</span>Lösungen</a></div>
+        <div class="zeile"><span class="was" title="Gebiete 4 bis 6"><b>Teil B</b></span><a href="#" class="platzhalter" data-fuehrer="B"><span class="fa">&#xf02d;</span>Führer</a><a href="#" class="platzhalter zweit" data-loesungsband="B"><span class="fa">&#xf303;</span>Lösungen</a></div>
       </div>
     </section>
     <div class="legende-rand"><span><i>◯</i> Pflichtwanderung</span><span><i class="fa" style="font-size:.7rem">&#xf6fc;</i> Gipfeltour</span><span><i>♜</i> Prüfung</span><span>Klick öffnet die Wanderung</span></div>
@@ -354,6 +348,9 @@ document.getElementById("w-vor").onclick = () => { idx++; zeigeWoche(); };
 zeigeWoche();
 </script>
 <script>
+document.querySelectorAll("[data-stand]").forEach(s => { s.textContent = (FREI.stand || {})[s.dataset.stand] || ""; });
+document.querySelectorAll("[data-loesungsband]").forEach(a => { const f = (FREI.loesungsband || {})[a.dataset.loesungsband];
+  if (f) { a.href = f; a.target = "_blank"; a.rel = "noopener"; a.classList.remove("platzhalter"); } });
 document.querySelectorAll("[data-fuehrer]").forEach(a => { const f = FREI.fuehrer[a.dataset.fuehrer];
   if (f) { a.href = f; a.target = "_blank"; a.rel = "noopener"; a.classList.remove("platzhalter"); } });
 </script>
