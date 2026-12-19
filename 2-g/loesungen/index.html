@@ -34,7 +34,7 @@
       <li><a href="#auftrag-2" data-id="auftrag-2"><span class="nr">2</span>Die Hölzchenhäuser</a></li>
       <li><a href="#auftrag-3" data-id="auftrag-3"><span class="nr">3</span>Die Summe der Kubikzahlen</a></li>
       <li><a href="#auftrag-4" data-id="auftrag-4"><span class="nr">4</span>Behauptung 2 mit Induktion</a></li>
-      <li><a href="#auftrag-5" data-id="auftrag-5"><span class="nr">5</span><img class="fm" src="formel-044.svg" alt="3^n" style="height:0.876em;vertical-align:-0.059em"> gegen <img class="fm" src="formel-045.svg" alt="n^3" style="height:1.035em;vertical-align:-0.056em"></a></li>
+      <li><a href="#auftrag-5" data-id="auftrag-5"><span class="nr">5</span><img class="fm" src="formel-049.svg" alt="3^n" style="height:0.876em;vertical-align:-0.059em"> gegen <img class="fm" src="formel-050.svg" alt="n^3" style="height:1.035em;vertical-align:-0.056em"></a></li>
     </ol>
   </nav>
   <div class="ls-inhalt">
@@ -90,23 +90,24 @@ a_{n + 1} &amp;= a_n + 3 &amp;&amp; \text{rekursive Regel}\\
 </div></section>
       <section class="lteil" id="auftrag-3-b"><div class="aufgabe"><span class="buchst">b)</span><div class="atext">Zeigen Sie allgemein: Der Haken vom Quadrat mit der Seite <img class="fm" src="formel-019.svg" alt="D_n" style="height:0.941em;vertical-align:-0.209em"> zum Quadrat mit der Seite <img class="fm" src="formel-020.svg" alt="D_{n + 1}" style="height:1.050em;vertical-align:-0.319em"> hat <img class="fm" src="formel-021.svg" alt="(n + 1)^3" style="height:1.144em;vertical-align:-0.131em"> Kästchen. Tipp: dritte binomische Formel.</div></div><div class="lsg">
 <p>Der Haken ist das grosse Quadrat ohne das kleine, also <img class="fm" src="formel-026.svg" alt="D_{n + 1}^2 - D_n^2" style="height:1.297em;vertical-align:-0.335em">. Man braucht zwei Tatsachen aus 1.2: <img class="fm" src="formel-020.svg" alt="D_{n + 1}" style="height:1.050em;vertical-align:-0.319em"> entsteht aus <img class="fm" src="formel-019.svg" alt="D_n" style="height:0.941em;vertical-align:-0.209em">, indem man <img class="fm" src="formel-010.svg" alt="n + 1" style="height:0.769em;vertical-align:-0.071em"> dazuzählt, also <img class="fm" src="formel-027.svg" alt="D_{n + 1} - D_n = n + 1" style="height:1.050em;vertical-align:-0.319em">. Und zwei aufeinanderfolgende Dreieckszahlen ergeben eine Quadratzahl: <img class="fm" src="formel-028.svg" alt="D_n + D_{n + 1} = (n + 1)^2" style="height:1.332em;vertical-align:-0.319em">.</p>
-<div class="formel"><img class="fm" src="formel-029.svg" alt="\begin{aligned}
+<details class="erklaerung"><summary><span class="fa">&#xf128;</span>Warum ist <img class="fm" src="formel-028.svg" alt="D_n + D_{n + 1} = (n + 1)^2" style="height:1.332em;vertical-align:-0.319em">?</summary><div>In 1.2 zerfällt das Quadrat mit der Seite <img class="fm" src="formel-011.svg" alt="n" style="height:0.569em;vertical-align:-0.056em"> längs einer Treppe in zwei aufeinanderfolgende Dreiecke: <img class="fm" src="formel-029.svg" alt="n^2 = D_n + D_{n - 1}" style="height:1.271em;vertical-align:-0.309em">. Das gilt für jede Seitenlänge, also auch für das Quadrat mit der Seite <img class="fm" src="formel-010.svg" alt="n + 1" style="height:0.769em;vertical-align:-0.071em">. Dort heissen die beiden Dreiecke <img class="fm" src="formel-020.svg" alt="D_{n + 1}" style="height:1.050em;vertical-align:-0.319em"> und <img class="fm" src="formel-019.svg" alt="D_n" style="height:0.941em;vertical-align:-0.209em">.</div></details>
+<div class="formel"><img class="fm" src="formel-030.svg" alt="\begin{aligned}
 D_{n + 1}^2 - D_n^2 &amp;= (D_{n + 1} - D_n)(D_{n + 1} + D_n) &amp;&amp; \text{dritte binomische Formel}\\
 &amp;= (n + 1) \cdot (n + 1)^2 &amp;&amp; \text{die zwei Tatsachen aus 1.2}\\
 &amp;= (n + 1)^3
 \end{aligned}" style="height:5.695em;vertical-align:-2.489em"></div>
-<p>Im Bild sind das die beiden Streifen: Breite <img class="fm" src="formel-010.svg" alt="n + 1" style="height:0.769em;vertical-align:-0.071em">, Länge <img class="fm" src="formel-030.svg" alt="D_{n + 1} + D_n" style="height:1.050em;vertical-align:-0.319em"> zusammen.</p>
+<p>Im Bild sind das die beiden Streifen: Breite <img class="fm" src="formel-010.svg" alt="n + 1" style="height:0.769em;vertical-align:-0.071em">, Länge <img class="fm" src="formel-031.svg" alt="D_{n + 1} + D_n" style="height:1.050em;vertical-align:-0.319em"> zusammen.</p>
 </div></section>
       <section class="lteil" id="auftrag-3-c"><div class="aufgabe"><span class="buchst">c)</span><div class="atext">Warum ist Behauptung <b class="bnr">1</b> damit bewiesen? Wo sind Anfang und Schritt?</div></div><div class="lsg">
 <p>b) ist genau der Induktionsschritt. Zu beweisen ist <img class="fm" src="formel-005.svg" alt="A(n)" style="height:1.144em;vertical-align:-0.131em">:  <img class="fm" src="formel-015.svg" alt="1^3 + 2^3 + \ldots + n^3 = D_n^2" style="height:1.188em;vertical-align:-0.209em">  für alle <img class="fm" src="formel-006.svg" alt="n \geq 1" style="height:0.823em;vertical-align:-0.125em">.</p>
 <h4 class="schritt">I. Induktionsanfang.</h4>
-<p><img class="fm" src="formel-031.svg" alt="1^3 = 1 = 1^2 = D_1^2" style="height:1.304em;vertical-align:-0.325em">.</p>
+<p><img class="fm" src="formel-032.svg" alt="1^3 = 1 = 1^2 = D_1^2" style="height:1.304em;vertical-align:-0.325em">.</p>
 <h4 class="schritt">II. Induktionsvoraussetzung und Ziel.</h4>
-<p>Es gelte <img class="fm" src="formel-032.svg" alt="1^3 + \ldots + n^3 = D_n^2" style="height:1.188em;vertical-align:-0.209em"> für ein <img class="fm" src="formel-006.svg" alt="n \geq 1" style="height:0.823em;vertical-align:-0.125em">. Zu zeigen ist</p>
-<div class="formel"><img class="fm" src="formel-033.svg" alt="1^3 + \ldots + n^3 + (n + 1)^3 = D_{n + 1}^2." style="height:1.516em;vertical-align:-0.309em"></div>
+<p>Es gelte <img class="fm" src="formel-033.svg" alt="1^3 + \ldots + n^3 = D_n^2" style="height:1.188em;vertical-align:-0.209em"> für ein <img class="fm" src="formel-006.svg" alt="n \geq 1" style="height:0.823em;vertical-align:-0.125em">. Zu zeigen ist</p>
+<div class="formel"><img class="fm" src="formel-034.svg" alt="1^3 + \ldots + n^3 + (n + 1)^3 = D_{n + 1}^2." style="height:1.516em;vertical-align:-0.309em"></div>
 <h4 class="schritt">III. Induktionsschritt.</h4>
 <p>Man ersetzt die ersten <img class="fm" src="formel-011.svg" alt="n" style="height:0.569em;vertical-align:-0.056em"> Summanden nach der Voraussetzung und den letzten nach b):</p>
-<div class="formel"><img class="fm" src="formel-034.svg" alt="\begin{aligned}
+<div class="formel"><img class="fm" src="formel-035.svg" alt="\begin{aligned}
 \underbrace{1^3 + \ldots + n^3}_{\text{nach } A(n)} + (n + 1)^3 &amp;= D_n^2 + (n + 1)^3 &amp;&amp; \\
 &amp;= D_n^2 + \bigl(D_{n + 1}^2 - D_n^2\bigr) &amp;&amp; \text{nach b)}\\
 &amp;= D_{n + 1}^2
@@ -116,55 +117,56 @@ D_{n + 1}^2 - D_n^2 &amp;= (D_{n + 1} - D_n)(D_{n + 1} + D_n) &amp;&amp; \text{d
     <article class="loesung" id="auftrag-4" data-titel="Auftrag 4">
       <p class="ort">▲2 Dominograt · Etappe 3 · Teilbar für jedes $n$?</p>
       <h2>Auftrag 4 <span>· Behauptung 2 mit Induktion</span></h2>
-      <div class="aufgabe einl"><div class="ak">Der Auftrag</div><p>Beweisen Sie Behauptung <b class="bnr">2</b> mit vollständiger Induktion: Für jede natürliche Zahl <img class="fm" src="formel-006.svg" alt="n \geq 1" style="height:0.823em;vertical-align:-0.125em"> ist <img class="fm" src="formel-035.svg" alt="n^3 - n" style="height:1.035em;vertical-align:-0.056em"> durch 6 teilbar.</p></div>
-      <div class="lsg"><div class="aufgabe einl lfrage"><div class="ak">Der Auftrag</div><p>Beweisen Sie Behauptung <b class="bnr">2</b> mit vollständiger Induktion: Für jede natürliche Zahl <img class="fm" src="formel-006.svg" alt="n \geq 1" style="height:0.823em;vertical-align:-0.125em"> ist <img class="fm" src="formel-035.svg" alt="n^3 - n" style="height:1.035em;vertical-align:-0.056em"> durch 6 teilbar.</p></div>
+      <div class="aufgabe einl"><div class="ak">Der Auftrag</div><p>Beweisen Sie Behauptung <b class="bnr">2</b> mit vollständiger Induktion: Für jede natürliche Zahl <img class="fm" src="formel-006.svg" alt="n \geq 1" style="height:0.823em;vertical-align:-0.125em"> ist <img class="fm" src="formel-036.svg" alt="n^3 - n" style="height:1.035em;vertical-align:-0.056em"> durch 6 teilbar.</p></div>
+      <div class="lsg"><div class="aufgabe einl lfrage"><div class="ak">Der Auftrag</div><p>Beweisen Sie Behauptung <b class="bnr">2</b> mit vollständiger Induktion: Für jede natürliche Zahl <img class="fm" src="formel-006.svg" alt="n \geq 1" style="height:0.823em;vertical-align:-0.125em"> ist <img class="fm" src="formel-036.svg" alt="n^3 - n" style="height:1.035em;vertical-align:-0.056em"> durch 6 teilbar.</p></div>
 </div>
-      <section class="lteil" id="auftrag-4-a"><div class="aufgabe"><span class="buchst">a)</span><div class="atext">Schreiben Sie <img class="fm" src="formel-036.svg" alt="(n + 1)^3 - (n + 1)" style="height:1.144em;vertical-align:-0.131em"> so, dass <img class="fm" src="formel-035.svg" alt="n^3 - n" style="height:1.035em;vertical-align:-0.056em"> darin vorkommt. Was bleibt übrig?</div></div><div class="lsg">
-<p>Ziel ist, im Term für <img class="fm" src="formel-010.svg" alt="n + 1" style="height:0.769em;vertical-align:-0.071em"> den Term <img class="fm" src="formel-035.svg" alt="n^3 - n" style="height:1.035em;vertical-align:-0.056em"> für <img class="fm" src="formel-011.svg" alt="n" style="height:0.569em;vertical-align:-0.056em"> sichtbar zu machen. Man multipliziert <img class="fm" src="formel-021.svg" alt="(n + 1)^3" style="height:1.144em;vertical-align:-0.131em"> aus und ordnet:</p>
-<div class="formel"><img class="fm" src="formel-037.svg" alt="\begin{aligned}
+      <section class="lteil" id="auftrag-4-a"><div class="aufgabe"><span class="buchst">a)</span><div class="atext">Schreiben Sie <img class="fm" src="formel-037.svg" alt="(n + 1)^3 - (n + 1)" style="height:1.144em;vertical-align:-0.131em"> so, dass <img class="fm" src="formel-036.svg" alt="n^3 - n" style="height:1.035em;vertical-align:-0.056em"> darin vorkommt. Was bleibt übrig?</div></div><div class="lsg">
+<p>Ziel ist, im Term für <img class="fm" src="formel-010.svg" alt="n + 1" style="height:0.769em;vertical-align:-0.071em"> den Term <img class="fm" src="formel-036.svg" alt="n^3 - n" style="height:1.035em;vertical-align:-0.056em"> für <img class="fm" src="formel-011.svg" alt="n" style="height:0.569em;vertical-align:-0.056em"> sichtbar zu machen. Man multipliziert <img class="fm" src="formel-021.svg" alt="(n + 1)^3" style="height:1.144em;vertical-align:-0.131em"> aus und ordnet:</p>
+<div class="formel"><img class="fm" src="formel-038.svg" alt="\begin{aligned}
 (n + 1)^3 &amp;= (n + 1)^2 \cdot (n + 1) = (n^2 + 2n + 1)(n + 1)\\
 &amp;= n^3 + n^2 + 2n^2 + 2n + n + 1 = n^3 + 3n^2 + 3n + 1\\[1mm]
 (n + 1)^3 - (n + 1) &amp;= n^3 + 3n^2 + 3n + 1 - n - 1\\
 &amp;= (n^3 - n) + 3n^2 + 3n\\
 &amp;= (n^3 - n) + 3n(n + 1)
 \end{aligned}" style="height:9.763em;vertical-align:-4.523em"></div>
-<p class="ergebnis"><span class="fa">&#xf061;</span><span>Übrig bleibt <img class="fm" src="formel-038.svg" alt="3n(n + 1)" style="height:1.144em;vertical-align:-0.131em">.</span></p>
+<p class="ergebnis"><span class="fa">&#xf061;</span><span>Übrig bleibt <img class="fm" src="formel-039.svg" alt="3n(n + 1)" style="height:1.144em;vertical-align:-0.131em">.</span></p>
 </div></section>
       <section class="lteil" id="auftrag-4-b"><div class="aufgabe"><span class="buchst">b)</span><div class="atext">Warum ist der Rest durch 6 teilbar? Tipp: Von zwei aufeinanderfolgenden Zahlen ist eine gerade.</div></div><div class="lsg">
-<p>Von den zwei aufeinanderfolgenden Zahlen <img class="fm" src="formel-011.svg" alt="n" style="height:0.569em;vertical-align:-0.056em"> und <img class="fm" src="formel-010.svg" alt="n + 1" style="height:0.769em;vertical-align:-0.071em"> ist eine gerade. Darum ist ihr Produkt gerade, <img class="fm" src="formel-039.svg" alt="n(n + 1) = 2k" style="height:1.144em;vertical-align:-0.131em"> für eine natürliche Zahl <img class="fm" src="formel-040.svg" alt="k" style="height:0.812em;vertical-align:-0.059em">, und</p>
-<div class="formel"><img class="fm" src="formel-041.svg" alt="3n(n + 1) = 3 \cdot 2k = 6k." style="height:1.355em;vertical-align:-0.148em"></div>
-<p class="ergebnis"><span class="fa">&#xf061;</span><span>Der Rest <img class="fm" src="formel-038.svg" alt="3n(n + 1)" style="height:1.144em;vertical-align:-0.131em"> ist durch 6 teilbar.</span></p>
+<p>Von den zwei aufeinanderfolgenden Zahlen <img class="fm" src="formel-011.svg" alt="n" style="height:0.569em;vertical-align:-0.056em"> und <img class="fm" src="formel-010.svg" alt="n + 1" style="height:0.769em;vertical-align:-0.071em"> ist eine gerade. Darum ist ihr Produkt gerade, <img class="fm" src="formel-040.svg" alt="n(n + 1) = 2k" style="height:1.144em;vertical-align:-0.131em"> für eine natürliche Zahl <img class="fm" src="formel-041.svg" alt="k" style="height:0.812em;vertical-align:-0.059em">, und</p>
+<div class="formel"><img class="fm" src="formel-042.svg" alt="3n(n + 1) = 3 \cdot 2k = 6k." style="height:1.355em;vertical-align:-0.148em"></div>
+<p class="ergebnis"><span class="fa">&#xf061;</span><span>Der Rest <img class="fm" src="formel-039.svg" alt="3n(n + 1)" style="height:1.144em;vertical-align:-0.131em"> ist durch 6 teilbar.</span></p>
 <h4 class="schritt">Der ganze Beweis.</h4>
-<p>Zu beweisen ist <img class="fm" src="formel-005.svg" alt="A(n)" style="height:1.144em;vertical-align:-0.131em">:  <img class="fm" src="formel-035.svg" alt="n^3 - n" style="height:1.035em;vertical-align:-0.056em"> ist durch 6 teilbar, für alle <img class="fm" src="formel-006.svg" alt="n \geq 1" style="height:0.823em;vertical-align:-0.125em">.</p>
+<p>Zu beweisen ist <img class="fm" src="formel-005.svg" alt="A(n)" style="height:1.144em;vertical-align:-0.131em">:  <img class="fm" src="formel-036.svg" alt="n^3 - n" style="height:1.035em;vertical-align:-0.056em"> ist durch 6 teilbar, für alle <img class="fm" src="formel-006.svg" alt="n \geq 1" style="height:0.823em;vertical-align:-0.125em">.</p>
 <h4 class="schritt">I. Induktionsanfang.</h4>
-<p>Für <img class="fm" src="formel-007.svg" alt="n = 1" style="height:0.757em;vertical-align:-0.059em">:  <img class="fm" src="formel-042.svg" alt="1^3 - 1 = 0 = 6 \cdot 0" style="height:1.038em;vertical-align:-0.059em">, durch 6 teilbar.</p>
+<p>Für <img class="fm" src="formel-007.svg" alt="n = 1" style="height:0.757em;vertical-align:-0.059em">:  <img class="fm" src="formel-043.svg" alt="1^3 - 1 = 0 = 6 \cdot 0" style="height:1.038em;vertical-align:-0.059em">, durch 6 teilbar.</p>
 <h4 class="schritt">II. Induktionsvoraussetzung und Ziel.</h4>
-<p>Es sei <img class="fm" src="formel-035.svg" alt="n^3 - n" style="height:1.035em;vertical-align:-0.056em"> durch 6 teilbar, für ein <img class="fm" src="formel-006.svg" alt="n \geq 1" style="height:0.823em;vertical-align:-0.125em">. Zu zeigen ist: <img class="fm" src="formel-036.svg" alt="(n + 1)^3 - (n + 1)" style="height:1.144em;vertical-align:-0.131em"> ist durch 6 teilbar.</p>
+<p>Es sei <img class="fm" src="formel-036.svg" alt="n^3 - n" style="height:1.035em;vertical-align:-0.056em"> durch 6 teilbar, für ein <img class="fm" src="formel-006.svg" alt="n \geq 1" style="height:0.823em;vertical-align:-0.125em">. Zu zeigen ist: <img class="fm" src="formel-037.svg" alt="(n + 1)^3 - (n + 1)" style="height:1.144em;vertical-align:-0.131em"> ist durch 6 teilbar.</p>
 <h4 class="schritt">III. Induktionsschritt.</h4>
 <p>Nach a) ist</p>
-<div class="formel"><img class="fm" src="formel-043.svg" alt="(n + 1)^3 - (n + 1) = (n^3 - n) + 3n(n + 1)." style="height:1.355em;vertical-align:-0.148em"></div>
-<p>Der erste Summand ist nach der Voraussetzung durch 6 teilbar, der zweite nach b). Also ist auch die Summe durch 6 teilbar.</p></div></section>
+<div class="formel"><img class="fm" src="formel-044.svg" alt="(n + 1)^3 - (n + 1) = (n^3 - n) + 3n(n + 1)." style="height:1.355em;vertical-align:-0.148em"></div>
+<p>Der erste Summand ist nach der Voraussetzung durch 6 teilbar, der zweite nach b). Also ist auch die Summe durch 6 teilbar.</p>
+<details class="erklaerung"><summary><span class="fa">&#xf128;</span>Warum ist die Summe zweier Vielfacher von 6 wieder durch 6 teilbar?</summary><div>Nach der Voraussetzung ist <img class="fm" src="formel-045.svg" alt="n^3 - n = 6a" style="height:1.038em;vertical-align:-0.059em"> für eine natürliche Zahl <img class="fm" src="formel-046.svg" alt="a" style="height:0.570em;vertical-align:-0.059em">, nach b) ist <img class="fm" src="formel-047.svg" alt="3n(n + 1) = 6k" style="height:1.144em;vertical-align:-0.131em">. Dann ist <img class="fm" src="formel-048.svg" alt="(n + 1)^3 - (n + 1) = 6a + 6k = 6(a + k)" style="height:1.144em;vertical-align:-0.131em"> nach dem Distributivgesetz. Das ist ein Vielfaches von 6.</div></details></div></section>
     </article>
     <article class="loesung" id="auftrag-5" data-titel="Auftrag 5">
       <p class="ort">▲2 Dominograt · Etappe 4 · Ab wann?</p>
-      <h2>Auftrag 5 <span>· <img class="fm" src="formel-044.svg" alt="3^n" style="height:0.876em;vertical-align:-0.059em"> gegen <img class="fm" src="formel-045.svg" alt="n^3" style="height:1.035em;vertical-align:-0.056em"></span></h2>
-      <div class="aufgabe einl"><div class="ak">Der Auftrag</div><p>Jetzt ohne Tipp: Behauptung <b class="bnr">3</b> sagt <img class="fm" src="formel-046.svg" alt="3^n &gt; n^3" style="height:1.044em;vertical-align:-0.065em">.</p></div>
-      <div class="lsg"><div class="aufgabe einl lfrage"><div class="ak">Der Auftrag</div><p>Jetzt ohne Tipp: Behauptung <b class="bnr">3</b> sagt <img class="fm" src="formel-046.svg" alt="3^n &gt; n^3" style="height:1.044em;vertical-align:-0.065em">.</p></div>
+      <h2>Auftrag 5 <span>· <img class="fm" src="formel-049.svg" alt="3^n" style="height:0.876em;vertical-align:-0.059em"> gegen <img class="fm" src="formel-050.svg" alt="n^3" style="height:1.035em;vertical-align:-0.056em"></span></h2>
+      <div class="aufgabe einl"><div class="ak">Der Auftrag</div><p>Jetzt ohne Tipp: Behauptung <b class="bnr">3</b> sagt <img class="fm" src="formel-051.svg" alt="3^n &gt; n^3" style="height:1.044em;vertical-align:-0.065em">.</p></div>
+      <div class="lsg"><div class="aufgabe einl lfrage"><div class="ak">Der Auftrag</div><p>Jetzt ohne Tipp: Behauptung <b class="bnr">3</b> sagt <img class="fm" src="formel-051.svg" alt="3^n &gt; n^3" style="height:1.044em;vertical-align:-0.065em">.</p></div>
 </div>
       <section class="lteil" id="auftrag-5-a"><div class="aufgabe"><span class="buchst">a)</span><div class="atext">Formulieren Sie die Behauptung so, dass sie stimmt, mit Anfang.</div></div><div class="lsg">
 <p>Man vergleicht die Werte aus Etappe 1:</p>
 <figure class="bild"><img src="bild-03.svg" alt="" style="width:222px"></figure>
-<p class="ergebnis"><span class="fa">&#xf061;</span><span>Behauptung: Für alle natürlichen Zahlen <img class="fm" src="formel-048.svg" alt="n \geq 4" style="height:0.803em;vertical-align:-0.125em"> gilt <img class="fm" src="formel-046.svg" alt="3^n &gt; n^3" style="height:1.044em;vertical-align:-0.065em">.</span></p>
+<p class="ergebnis"><span class="fa">&#xf061;</span><span>Behauptung: Für alle natürlichen Zahlen <img class="fm" src="formel-053.svg" alt="n \geq 4" style="height:0.803em;vertical-align:-0.125em"> gilt <img class="fm" src="formel-051.svg" alt="3^n &gt; n^3" style="height:1.044em;vertical-align:-0.065em">.</span></p>
 </div></section>
       <section class="lteil" id="auftrag-5-b"><div class="aufgabe"><span class="buchst">b)</span><div class="atext">Beweisen Sie sie mit vollständiger Induktion.</div></div><div class="lsg">
-<p>Man beweist die Behauptung mit Induktion und Anfang <img class="fm" src="formel-049.svg" alt="n = 4" style="height:0.737em;vertical-align:-0.059em">.</p>
+<p>Man beweist die Behauptung mit Induktion und Anfang <img class="fm" src="formel-054.svg" alt="n = 4" style="height:0.737em;vertical-align:-0.059em">.</p>
 <h4 class="schritt">I. Induktionsanfang.</h4>
-<p><img class="fm" src="formel-050.svg" alt="3^4 = 81 &gt; 64 = 4^3" style="height:1.044em;vertical-align:-0.065em">.</p>
+<p><img class="fm" src="formel-055.svg" alt="3^4 = 81 &gt; 64 = 4^3" style="height:1.044em;vertical-align:-0.065em">.</p>
 <h4 class="schritt">II. Induktionsvoraussetzung und Ziel.</h4>
-<p>Es gelte <img class="fm" src="formel-046.svg" alt="3^n &gt; n^3" style="height:1.044em;vertical-align:-0.065em"> für ein <img class="fm" src="formel-048.svg" alt="n \geq 4" style="height:0.803em;vertical-align:-0.125em">. Zu zeigen ist <img class="fm" src="formel-051.svg" alt="3^{n + 1} &gt; (n + 1)^3" style="height:1.144em;vertical-align:-0.131em">.</p>
+<p>Es gelte <img class="fm" src="formel-051.svg" alt="3^n &gt; n^3" style="height:1.044em;vertical-align:-0.065em"> für ein <img class="fm" src="formel-053.svg" alt="n \geq 4" style="height:0.803em;vertical-align:-0.125em">. Zu zeigen ist <img class="fm" src="formel-056.svg" alt="3^{n + 1} &gt; (n + 1)^3" style="height:1.144em;vertical-align:-0.131em">.</p>
 <h4 class="schritt">III. Induktionsschritt.</h4>
-<p>Man stellt <img class="fm" src="formel-044.svg" alt="3^n" style="height:0.876em;vertical-align:-0.059em"> her, setzt die Voraussetzung ein und schätzt ab. Dabei braucht man die Hilfsungleichung <img class="fm" src="formel-052.svg" alt="2n^3 \geq 3n^2 + 3n + 1" style="height:1.104em;vertical-align:-0.125em"> (unten bewiesen) und <img class="fm" src="formel-053.svg" alt="(n + 1)^3 = n^3 + 3n^2 + 3n + 1" style="height:1.144em;vertical-align:-0.131em"> (ausmultipliziert):</p>
-<div class="formel"><img class="fm" src="formel-054.svg" alt="\begin{aligned}
+<p>Man stellt <img class="fm" src="formel-049.svg" alt="3^n" style="height:0.876em;vertical-align:-0.059em"> her, setzt die Voraussetzung ein und schätzt ab. Dabei braucht man die Hilfsungleichung <img class="fm" src="formel-057.svg" alt="2n^3 \geq 3n^2 + 3n + 1" style="height:1.104em;vertical-align:-0.125em"> (unten bewiesen) und <img class="fm" src="formel-058.svg" alt="(n + 1)^3 = n^3 + 3n^2 + 3n + 1" style="height:1.144em;vertical-align:-0.131em"> (ausmultipliziert):</p>
+<div class="formel"><img class="fm" src="formel-059.svg" alt="\begin{aligned}
 3^{n + 1} &amp;= 3 \cdot 3^n &amp;&amp; \\
 &amp;&gt; 3n^3 &amp;&amp; \text{Induktionsvoraussetzung}\\
 &amp;= n^3 + 2n^3 &amp;&amp; \\
@@ -172,16 +174,16 @@ D_{n + 1}^2 - D_n^2 &amp;= (D_{n + 1} - D_n)(D_{n + 1} + D_n) &amp;&amp; \text{d
 &amp;= (n + 1)^3
 \end{aligned}" style="height:9.091em;vertical-align:-4.187em"></div>
 <h4 class="schritt">Die Hilfsungleichung.</h4>
-<p>Für <img class="fm" src="formel-055.svg" alt="n \geq 3" style="height:0.839em;vertical-align:-0.125em"> gilt <img class="fm" src="formel-056.svg" alt="n^2 \geq 3n" style="height:1.087em;vertical-align:-0.125em"> und <img class="fm" src="formel-057.svg" alt="2n \geq 6" style="height:0.843em;vertical-align:-0.125em">; damit schätzt man Stück für Stück ab:</p>
-<div class="formel"><img class="fm" src="formel-058.svg" alt="\begin{aligned}
+<p>Für <img class="fm" src="formel-060.svg" alt="n \geq 3" style="height:0.839em;vertical-align:-0.125em"> gilt <img class="fm" src="formel-061.svg" alt="n^2 \geq 3n" style="height:1.087em;vertical-align:-0.125em"> und <img class="fm" src="formel-062.svg" alt="2n \geq 6" style="height:0.843em;vertical-align:-0.125em">; damit schätzt man Stück für Stück ab:</p>
+<div class="formel"><img class="fm" src="formel-063.svg" alt="\begin{aligned}
 2n^3 = 2n \cdot n^2 &amp;\geq 6n^2 &amp;&amp; \text{weil } 2n \geq 6\\
 &amp;= 3n^2 + 3n^2 &amp;&amp; \\
 &amp;\geq 3n^2 + 9n &amp;&amp; \text{weil } n^2 \geq 3n\\
 &amp;= 3n^2 + 3n + 6n &gt; 3n^2 + 3n + 1 &amp;&amp; \text{weil } 6n &gt; 1
 \end{aligned}" style="height:7.102em;vertical-align:-3.192em"></div>
 </div></section>
-      <section class="lteil" id="auftrag-5-c"><div class="aufgabe"><span class="buchst">c)</span><div class="atext">Für <img class="fm" src="formel-007.svg" alt="n = 1" style="height:0.757em;vertical-align:-0.059em"> und <img class="fm" src="formel-047.svg" alt="n = 2" style="height:0.753em;vertical-align:-0.059em"> stimmt <img class="fm" src="formel-046.svg" alt="3^n &gt; n^3" style="height:1.044em;vertical-align:-0.065em"> auch. Warum kann man den Beweis trotzdem nicht bei 1 beginnen? Wo trägt der Schritt nicht?</div></div><div class="lsg">
-<p>Die Kette reisst zwischen 2 und 3: <img class="fm" src="formel-059.svg" alt="3^2 = 9 &gt; 8 = 2^3" style="height:1.044em;vertical-align:-0.065em"> stimmt, aber <img class="fm" src="formel-060.svg" alt="3^3 = 27 = 3^3" style="height:1.038em;vertical-align:-0.059em">. Der Schritt von 2 nach 3 trägt also nicht. Im Beweis sieht man das an der Hilfsungleichung: Sie gilt für <img class="fm" src="formel-007.svg" alt="n = 1" style="height:0.757em;vertical-align:-0.059em"> und <img class="fm" src="formel-047.svg" alt="n = 2" style="height:0.753em;vertical-align:-0.059em"> nicht (<img class="fm" src="formel-061.svg" alt="2 &lt; 7" style="height:0.771em;vertical-align:-0.059em"> und <img class="fm" src="formel-062.svg" alt="16 &lt; 19" style="height:0.778em;vertical-align:-0.059em">). Bei 3 steht der Stein, darum kann die Kette frühestens bei 4 beginnen.</p></div></section>
+      <section class="lteil" id="auftrag-5-c"><div class="aufgabe"><span class="buchst">c)</span><div class="atext">Für <img class="fm" src="formel-007.svg" alt="n = 1" style="height:0.757em;vertical-align:-0.059em"> und <img class="fm" src="formel-052.svg" alt="n = 2" style="height:0.753em;vertical-align:-0.059em"> stimmt <img class="fm" src="formel-051.svg" alt="3^n &gt; n^3" style="height:1.044em;vertical-align:-0.065em"> auch. Warum kann man den Beweis trotzdem nicht bei 1 beginnen? Wo trägt der Schritt nicht?</div></div><div class="lsg">
+<p>Die Kette reisst zwischen 2 und 3: <img class="fm" src="formel-064.svg" alt="3^2 = 9 &gt; 8 = 2^3" style="height:1.044em;vertical-align:-0.065em"> stimmt, aber <img class="fm" src="formel-065.svg" alt="3^3 = 27 = 3^3" style="height:1.038em;vertical-align:-0.059em">. Der Schritt von 2 nach 3 trägt also nicht. Im Beweis sieht man das an der Hilfsungleichung: Sie gilt für <img class="fm" src="formel-007.svg" alt="n = 1" style="height:0.757em;vertical-align:-0.059em"> und <img class="fm" src="formel-052.svg" alt="n = 2" style="height:0.753em;vertical-align:-0.059em"> nicht (<img class="fm" src="formel-066.svg" alt="2 &lt; 7" style="height:0.771em;vertical-align:-0.059em"> und <img class="fm" src="formel-067.svg" alt="16 &lt; 19" style="height:0.778em;vertical-align:-0.059em">). Bei 3 steht der Stein, darum kann die Kette frühestens bei 4 beginnen.</p></div></section>
     </article>
   </div>
 </main>
