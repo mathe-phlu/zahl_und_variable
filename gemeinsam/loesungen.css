@@ -54,3 +54,12 @@ img.fm { display: inline; max-width: none; width: auto; }
 .loesung .aufgabe ol.teile li { display: flex; gap: .6rem; }
 .loesung .lteil + .lteil { margin-top: 1.6rem; padding-top: .4rem; border-top: 2px solid var(--weg-rand); }
 .loesung .lsg { padding: 0 .2rem; }
+.lsg h4.schritt { font: 600 .95rem/1.3 var(--text, inherit); color: var(--tinte); margin: 1rem 0 .35rem; padding-top: .65rem; border-top: 2px dotted var(--weg-rand); }
+.lsg > h4.schritt:first-child { border-top: 0; padding-top: 0; margin-top: .2rem; }
+details.erklaerung { margin: .7rem 0; border: 1px solid var(--weg-rand); border-radius: .45rem; background: #fff; }
+details.erklaerung summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: .55rem; padding: .45rem .75rem; font-weight: 600; color: var(--weg-tief); }
+details.erklaerung summary::-webkit-details-marker { display: none; }
+details.erklaerung summary .fa { flex: none; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--weg); color: #fff; display: grid; place-items: center; font-size: .75rem; }
+details.erklaerung summary::after { content: "\f078"; font-family: "FA"; font-weight: 900; font-size: .7rem; margin-left: auto; color: var(--weg); transition: transform .2s; }
+details.erklaerung[open] summary::after { transform: rotate(180deg); }
+details.erklaerung > div { padding: 0 .85rem .7rem 2.75rem; }

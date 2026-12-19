@@ -32,12 +32,12 @@ a.film:hover { border-color: var(--weg); background: var(--weg-hell); }
 .punkte { display: flex; gap: .35rem; }
 .punkte button { border: 1px solid var(--weg-rand); background: var(--weg-hell); color: var(--weg-tief); border-radius: 1rem; padding: .25rem .7rem; font: 400 .82rem var(--text); cursor: pointer; }
 .punkte button[aria-current] { background: var(--weg); border-color: var(--weg); color: #fff; }
-.wege { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); column-gap: 1.1rem; }
-.weg { grid-row: span 5; display: grid; grid-template-rows: subgrid; border: 1px solid var(--weg-rand); border-radius: .7rem; background: #fff; padding: .8rem 1.1rem .75rem; }
-.weg .bild { display: grid; place-items: center; }
-.weg .bild .sq { width: 3.1rem; height: 3.1rem; font-size: 1.5rem; border-radius: .5rem; }
-.weg h3 { margin: .35rem 0 0; text-align: center; font: 700 1.6rem/1.05 var(--hand); color: var(--weg-tief); white-space: nowrap; }
-.weg .mit { text-align: center; font-size: .82rem; color: var(--grau); }
+.wege { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); column-gap: 1.1rem; }
+.weg { grid-row: span 4; display: grid; grid-template-rows: subgrid; border: 1px solid var(--weg-rand); border-radius: .7rem; background: #fff; padding: .8rem 1.1rem .75rem; }
+.weg .kopf { display: flex; align-items: center; justify-content: center; gap: .7rem; }
+.weg .kopf .sq { flex: none; width: 2.6rem; height: 2.6rem; font-size: 1.25rem; border-radius: .5rem; }
+.weg h3 { margin: 0; text-align: left; font: 700 1.6rem/1.05 var(--hand); color: var(--weg-tief); white-space: nowrap; }
+.weg .mit { text-align: left; font-size: .82rem; color: var(--grau); }
 .weg .wie { font-size: .93rem; padding: .55rem 0 .65rem; }
 .weg .fakten { display: grid; grid-template-columns: auto 1fr; gap: .45rem .6rem; align-items: start; border-top: 1.5px solid var(--weg-rand); padding-top: .55rem; font-size: .86rem; line-height: 1.38; }
 .weg .fakten + .fakten { border-top: 0; padding-top: .45rem; }
@@ -116,22 +116,19 @@ a.film:hover { border-color: var(--weg); background: var(--weg-hell); }
     <div class="rest">
       <div class="wege">
         <div class="weg">
-          <div class="bild"><span class="sq fa">&#xf02d;</span></div>
-          <div><h3>Auf eigene Faust</h3><div class="mit">mit dem Wanderführer</div></div>
+          <div class="kopf"><span class="sq fa">&#xf02d;</span><div><h3>Auf eigene Faust</h3><div class="mit">mit dem Wanderführer</div></div></div>
           <div class="wie">Wie mit einem Reiseführer: Sie gehen selbst, bearbeiten jeden Auftrag dort, wo er steht, und vergleichen mit der Lösung.</div>
           <div class="fakten"><span class="fa">&#xf0ae;</span><span><b>So teilt sich die Arbeit</b>Sie lesen und arbeiten am Stück im Wanderführer, ein Termin pro Wanderung. Ein Video holen Sie nur dort dazu, wo Sie hängen bleiben.</span></div>
           <div class="fakten"><span class="fa">&#xf4fc;</span><span><b>Passt, wenn Sie</b>gern lesen, selbst entscheiden, wo Sie länger bleiben, und Hilfe erst dann holen, wenn Sie sie brauchen.</span></div>
         </div>
         <div class="weg">
-          <div class="bild"><span class="sq fa">&#xf500;</span></div>
-          <div><h3>Geführte Wanderung</h3><div class="mit">in der Werkstatt</div></div>
+          <div class="kopf"><span class="sq fa">&#xf500;</span><div><h3>Geführte Wanderung</h3><div class="mit">in der Werkstatt</div></div></div>
           <div class="wie">Wie mit einer Stadtführerin: Die Videos führen Sie durch die Etappen. Von allen drei Wegen bietet dieser die meiste Hilfe.</div>
           <div class="fakten"><span class="fa">&#xf0ae;</span><span><b>So teilt sich die Arbeit</b>Video und Aufträge wechseln sich ab. Das Video hält an, Sie arbeiten, dann geht es weiter. Wo Sie hängen bleiben, blenden Sie die Hilfe direkt ein: die Seite im Führer, das Applet, die Lösung, die Erklärung eines Begriffs.</span></div>
           <div class="fakten"><span class="fa">&#xf4fc;</span><span><b>Passt, wenn Sie</b><b class="hilfe">mehr Unterstützung möchten.</b> Hier ist die Hilfe immer gleich zur Hand. Auch gut, wenn Sie lieber zuschauen und zuhören als lesen.</span></div>
         </div>
         <div class="weg">
-          <div class="bild"><span class="sq fa">&#xf008;</span></div>
-          <div><h3>Erst der Reisefilm</h3><div class="mit">mit der Playlist</div></div>
+          <div class="kopf"><span class="sq fa">&#xf008;</span><div><h3>Erst der Reisefilm</h3><div class="mit">mit der Playlist</div></div></div>
           <div class="wie">Wie ein Film vor der Reise: Sie sehen zuerst, wohin es geht, und gehen dann selbst.</div>
           <div class="fakten"><span class="fa">&#xf0ae;</span><span><b>So teilt sich die Arbeit</b>Zuerst schauen Sie die Videos der Woche in kleinen Portionen über mehrere Tage, auch unterwegs. Danach bearbeiten Sie alle Aufträge gebündelt mit dem Wanderführer, in einem längeren Termin oder zwei kürzeren.</span></div>
           <div class="fakten"><span class="fa">&#xf4fc;</span><span><b>Passt, wenn Sie</b>unter der Woche nur kurze Lücken haben, aber einen Block freihalten können, oder wenn Sie erst sehen wollen, wohin es geht, bevor Sie losgehen.</span></div>
