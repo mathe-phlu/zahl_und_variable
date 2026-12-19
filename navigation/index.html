@@ -43,6 +43,18 @@ a.ein .f { display: block; font-size: .78rem; color: var(--grau); line-height: 1
 a.ein .pf { margin-left: auto; color: var(--weg); }
 a.ein.wo .k { flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 3px solid var(--weg); display: grid; place-items: center; font: 700 1.05rem var(--hand); background: #fff; }
 .hinweis { margin: 0; font-size: .8rem; color: var(--grau); }
+body { background: #F4F2EE; }
+.kasten { background: #fff; border: 1px solid #E2DED6; border-top: 4px solid var(--a); border-radius: .5rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.kasten h3 { background: none; color: var(--tinte); padding: .6rem .85rem .2rem; font-size: 1.45rem; }
+.kasten h3 .fa { color: var(--a); font-size: 1.05rem; }
+a.ein { background: #fff; border: 1px solid #E2DED6; border-left: 4px solid var(--a); border-radius: .35rem; }
+a.ein:hover { border-color: var(--a); background: color-mix(in srgb, var(--a) 6%, #fff); }
+a.ein .pf { color: #9A968E; }
+a.ein:hover .pf { color: var(--a); }
+a.ein .sy { background: var(--a); border-radius: .3rem; }
+a.ein.wo .k { border-color: var(--a); color: var(--a); }
+.hinweis { color: #6B6B6B; }
 @media (max-width: 60rem) { html, body { height: auto; } main, .gel { grid-template-columns: 1fr; } .breit { grid-column: auto; } }
 </style>
 </head>
@@ -59,14 +71,14 @@ a.ein.wo .k { flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; bor
 </header>
 
 <main>
-  <section class="kasten">
+  <section style="--a:var(--weg)" class="kasten">
     <h3><span class="fa">&#xf6fc;</span>Ins Gelände</h3>
     <div class="inhalt">
       <a class="ein karte" href="../index.html"><span class="sy fa">&#xf6fc;</span><span><span class="n">Zur Karte</span><span class="f">Alle Wanderungen und Prüfungen</span></span><span class="pf fa">&#xf054;</span></a>
     </div>
   </section>
 
-  <section class="kasten breit">
+  <section style="--a:#0065A9" class="kasten breit">
     <h3><span class="fa">&#xf073;</span>Diese Woche und Aktuelles</h3>
     <div class="inhalt zwei">
       <div class="spalte">
@@ -80,7 +92,7 @@ a.ein.wo .k { flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; bor
     </div>
   </section>
 
-  <section class="kasten">
+  <section style="--a:#007D57" class="kasten">
     <h3><span class="fa">&#xf1cd;</span>Hilfe holen</h3>
     <div class="inhalt">
         <a class="ein" href="#uebungen"><img src="gemeinsam/symbole/uebungen.png" alt=""><span><span class="n">Übungen</span><span class="f">Start Fr 5. März · Montagsgruppen ab 8. März</span></span><span class="pf fa">&#xf054;</span></a>
@@ -89,7 +101,7 @@ a.ein.wo .k { flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; bor
     </div>
   </section>
 
-  <section class="kasten">
+  <section style="--a:#A6083D" class="kasten">
     <h3><span class="fa">&#xf4fc;</span>Was gilt</h3>
     <div class="inhalt">
         <a class="ein" href="#verpflichtungen"><img src="gemeinsam/symbole/leistungsnachweis.png" alt=""><span><span class="n">Verpflichtungen</span><span class="f">Leistungsnachweis und Studienleistung</span></span><span class="pf fa">&#xf054;</span></a>
@@ -97,7 +109,7 @@ a.ein.wo .k { flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; bor
     </div>
   </section>
 
-  <section class="kasten">
+  <section style="--a:#9867A5" class="kasten">
     <h3><span class="fa">&#xf0a1;</span>Informiert bleiben</h3>
     <div class="inhalt">
         <a class="ein" href="#infos"><img src="gemeinsam/symbole/infos.png" alt=""><span><span class="n">Infos</span><span class="f">Wie das Modul aufgebaut ist</span></span><span class="pf fa">&#xf054;</span></a>
