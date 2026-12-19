@@ -17,6 +17,7 @@ body { display: flex; flex-direction: column; }
 .lead-z { display: flex; align-items: flex-start; gap: 1rem; }
 .lead-z .lead { flex: 1; }
 .lead-z .film { margin-left: auto; }
+.lead-z .film + .film { margin-left: 0; }
 .film { flex: none; display: flex; align-items: center; gap: .55rem; background: #fff; border: 1px solid var(--weg-rand); padding: .3rem .7rem; text-decoration: none; color: inherit; font-size: .85rem; line-height: 1.2; }
 .film .fa { color: var(--weg); font-size: 1rem; }
 .film small { display: block; color: var(--grau); font-size: .75rem; }
@@ -110,7 +111,8 @@ a.film:hover { border-color: var(--weg); background: var(--weg-hell); }
   <section class="blatt" id="b1" aria-label="Drei Wege durch eine Wanderung">
     <h2><span class="sq fa">&#xf14e;</span>Drei Wege durch eine Wanderung</h2>
     <div class="lead-z"><p class="lead">Wie Sie wandern, wählen Sie selbst. Alle drei Wege haben dieselben vier Etappen und dieselben Aufträge.</p>
-      <div class="film folgt" id="film"><span class="fa">&#xf008;</span><span><b>Film: So wandern Sie</b><small>die drei Wege in wenigen Minuten · folgt</small></span></div></div>
+      <div class="film folgt" id="film"><span class="fa">&#xf008;</span><span><b>Film: So wandern Sie</b><small>die drei Wege in wenigen Minuten · folgt</small></span></div>
+      <a class="film folgt" id="sw-pdf" href="#"><span class="fa">&#xf1c1;</span><span><b>Zum Ausdrucken</b><small>Etappen, Farben, Schilder · PDF, 2 Seiten</small></span></a></div>
     <div class="rest">
       <div class="wege">
         <div class="weg">
@@ -247,6 +249,8 @@ gehe((parseInt(location.hash.slice(1)) || 1) - 1);
 </script>
 <script src="gemeinsam/freigabe.js"></script>
 <script>
+if (FREI.sowandern) { const p = document.getElementById("sw-pdf"); p.href = FREI.sowandern; p.target = "_blank"; p.classList.remove("folgt"); }
+else document.getElementById("sw-pdf").removeAttribute("href");
 if (FREI.film) { const f = document.getElementById("film"); const a = document.createElement("a");
   a.className = "film"; a.href = FREI.film; a.target = "_blank"; a.rel = "noopener";
   a.innerHTML = f.innerHTML.replace(" · folgt", ""); f.replaceWith(a); }

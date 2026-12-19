@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lösungen 2.G Dominograt · Zahl und Variable</title>
+<link rel="stylesheet" href="../../gemeinsam/zv.css">
+<link rel="stylesheet" href="../../gemeinsam/loesungen.css">
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],
+  displayMath:[['\\[','\\]'],['$$','$$']],processEscapes:true,
+  macros:{ggT:'\\operatorname{ggT}',kgV:'\\operatorname{kgV}',md:['\\ (\\text{mod}\\ #1)',1],bnr:['\\textbf{\\color[RGB]{148,116,58}{#1}}',1],cc:'\\mathbb{C}',rr:'\\mathbb{R}',nn:'\\mathbb{N}',
+          zz:'\\mathbb{Z}',qq:'\\mathbb{Q}',cis:'\\operatorname{cis}',
+          Log:'\\operatorname{Log}',dd:'\\mathrm{d}',
+          glqq:'\\text{„}',grqq:'\\text{“}',
+          equalhat:'\\mathrel{\\stackrel{\\wedge}{=}}',
+          vv:['\\overrightarrow{#1}',1]}},
+  options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
+<script defer src="../../gemeinsam/fremd/tex-svg.js"></script>
+</head>
+<body class="loesungsseite">
+<header class="kopf schmal">
+  <div class="innen">
+    <span class="wimmel" aria-hidden="true"></span>
+    <div class="titel-k">
+      <div class="modul">MA01.05 · Frühjahrssemester 2027</div>
+      <h1><a href="../../index.html">Zahl und Variable</a></h1>
+    </div>
+    <nav aria-label="Nachschlagen">
+      <a href="../../index.html"><span class="fa">&#xf279;</span>Gelände</a>
+      <a href="../../sowandern.html"><span class="fa">&#xf14e;</span>So wandern Sie</a>
+      <a href="../../ausruestung.html"><span class="fa">&#xf6ec;</span>Ausrüstung</a>
+      <a href="../../ortslexikon.html"><span class="fa">&#xf3c5;</span>Ortslexikon</a>
+    </nav>
+  </div>
+</header>
+<main class="ls">
+  <nav class="ls-nav" aria-label="Aufträge">
+    <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#2.G">▲2 Dominograt</a></div>
+    <h1>Lösungen</h1>
+    <p class="ls-hinweis">Schauen Sie erst nach, wenn Sie den Auftrag selbst bearbeitet haben. Eine Lösung ist ein Vorschlag: Andere Wege sind oft genauso richtig.</p>
+    <ol>
+      <li><a href="#auftrag-1" data-id="auftrag-1"><span class="nr">1</span>Dominoreihen</a></li>
+      <li><a href="#auftrag-2" data-id="auftrag-2"><span class="nr">2</span>Die Hölzchenhäuser</a></li>
+      <li><a href="#auftrag-3" data-id="auftrag-3"><span class="nr">3</span>Die Summe der Kubikzahlen</a></li>
+      <li><a href="#auftrag-4" data-id="auftrag-4"><span class="nr">4</span>Behauptung 2 mit Induktion</a></li>
+      <li><a href="#auftrag-5" data-id="auftrag-5"><span class="nr">5</span>$3^n$ gegen $n^3$</a></li>
+    </ol>
+  </nav>
+  <div class="ls-inhalt">
+    <article class="loesung" id="auftrag-1" data-titel="Auftrag 1">
+      <p class="ort">▲2 Dominograt · Etappe 1 · Warum fallen alle?</p>
+      <h2>Auftrag 1 <span>· Dominoreihen</span></h2>
+      <p>Man verfolgt in jeder Reihe, welcher Stein zuerst fällt und wohin der Stoss weitergeht.</p>
+      <figure class="bild"><img src="bild-01.svg" alt="" style="width:354px"></figure>
+      <p><b class="schritt">Die zwei Bedingungen.</b>  Ein <b>erster</b> Stein fällt (Anfang), und <b>jeder</b> fallende Stein wirft seinen Nachfolger um (Schritt). Dann fallen alle Steine ab dem ersten.</p>
+<p><b class="schritt">Reihe <b class="bnr">4</b> ändern.</b>  Stösst man zusätzlich Stein 2 an, fallen auch die Steine 2, 4, 6, …, also alle.</p>
+<p class="ergebnis"><span class="fa">&#xf061;</span>Woran es bei jeder Reihe liegt, ordnet der Text gleich nach dem Auftrag ein.</p>
+    </article>
+    <article class="loesung" id="auftrag-2" data-titel="Auftrag 2">
+      <p class="ort">▲2 Dominograt · Etappe 1 · Warum fallen alle?</p>
+      <h2>Auftrag 2 <span>· Die Hölzchenhäuser</span></h2>
+      <p>Zu beweisen ist die Aussage $A(n)$:  $a_n = 3n + 3$  für jede Nummer $n \geq 1$.</p>
+<p><b class="schritt">I. Induktionsanfang.</b>  Für $n = 1$ vergleicht man die Anzahl im ersten Haus mit dem Wert des Terms:</p>
+<div class="formel">\[ a_1 = 6 = 3 \cdot 1 + 3 \]</div>
+<p><b class="schritt">II. Induktionsvoraussetzung und Ziel.</b>  Es gelte $a_n = 3n + 3$ für ein $n \geq 1$. Zu zeigen ist $A(n + 1)$, also überall $n + 1$ statt $n$:</p>
+<div class="formel">\[ a_{n + 1} = 3(n + 1) + 3 \]</div>
+<p><b class="schritt">III. Induktionsschritt.</b>  Man beginnt mit der rekursiven Regel, ersetzt $a_n$ nach der Voraussetzung und formt um, bis das Ziel dasteht:</p>
+<div class="formel">\[ \begin{aligned}
+a_{n + 1} &amp;= a_n + 3 &amp;&amp; \text{rekursive Regel}\\
+&amp;= (3n + 3) + 3 &amp;&amp; \text{Induktionsvoraussetzung}\\
+&amp;= 3(n + 1) + 3 &amp;&amp; \text{Distributivgesetz: } 3n + 3 = 3(n + 1)
+\end{aligned} \]</div>
+<p>Damit gilt $A(n + 1)$, und nach der Methode der vollständigen Induktion gilt $a_n = 3n + 3$ für jede Nummer $n \geq 1$.</p>
+<p><b class="schritt">Anfang und Schritt bei den Häusern.</b>  Der Anfang ist das erste Haus mit 6 Hölzchen. Der Schritt ist die Regel «immer 3 dazu»: Sie führt von jedem Haus zum nächsten.</p>
+    </article>
+    <article class="loesung" id="auftrag-3" data-titel="Auftrag 3">
+      <p class="ort">▲2 Dominograt · Etappe 2 · Was kommt dazu?</p>
+      <h2>Auftrag 3 <span>· Die Summe der Kubikzahlen</span></h2>
+      <p><b class="teil">a)</b>  Man liest die Seiten ab: $D_3 = 1 + 2 + 3 = 6$ und $D_4 = 1 + 2 + 3 + 4 = 10$. Der Haken ist der Teil des grossen Quadrats, der nicht im kleinen liegt.</p>
+      <figure class="bild"><img src="bild-02.svg" alt="" style="width:412px"></figure>
+      <p class="ergebnis"><span class="fa">&#xf061;</span>Der Haken ist $D_4 - D_3 = 4$ Kästchen breit und hat $64 = 4^3$ Kästchen.</p>
+<p><b class="teil">b)</b>  Der Haken ist das grosse Quadrat ohne das kleine, also $D_{n + 1}^2 - D_n^2$. Man braucht zwei Tatsachen aus 1.2: $D_{n + 1}$ entsteht aus $D_n$, indem man $n + 1$ dazuzählt, also $D_{n + 1} - D_n = n + 1$. Und zwei aufeinanderfolgende Dreieckszahlen ergeben eine Quadratzahl: $D_n + D_{n + 1} = (n + 1)^2$.</p>
+<div class="formel">\[ \begin{aligned}
+D_{n + 1}^2 - D_n^2 &amp;= (D_{n + 1} - D_n)(D_{n + 1} + D_n) &amp;&amp; \text{dritte binomische Formel}\\
+&amp;= (n + 1) \cdot (n + 1)^2 &amp;&amp; \text{die zwei Tatsachen aus 1.2}\\
+&amp;= (n + 1)^3
+\end{aligned} \]</div>
+<p>Im Bild sind das die beiden Streifen: Breite $n + 1$, Länge $D_{n + 1} + D_n$ zusammen.</p>
+<p><b class="teil">c)</b>  b) ist genau der Induktionsschritt. Zu beweisen ist $A(n)$:  $1^3 + 2^3 + \ldots + n^3 = D_n^2$  für alle $n \geq 1$.</p>
+<p><b class="schritt">I. Induktionsanfang.</b>  $1^3 = 1 = 1^2 = D_1^2$.</p>
+<p><b class="schritt">II. Induktionsvoraussetzung und Ziel.</b>  Es gelte $1^3 + \ldots + n^3 = D_n^2$ für ein $n \geq 1$. Zu zeigen ist</p>
+<div class="formel">\[ 1^3 + \ldots + n^3 + (n + 1)^3 = D_{n + 1}^2. \]</div>
+<p><b class="schritt">III. Induktionsschritt.</b>  Man ersetzt die ersten $n$ Summanden nach der Voraussetzung und den letzten nach b):</p>
+<div class="formel">\[ \begin{aligned}
+\underbrace{1^3 + \ldots + n^3}_{\text{nach } A(n)} + (n + 1)^3 &amp;= D_n^2 + (n + 1)^3 &amp;&amp; \\
+&amp;= D_n^2 + \bigl(D_{n + 1}^2 - D_n^2\bigr) &amp;&amp; \text{nach b)}\\
+&amp;= D_{n + 1}^2
+\end{aligned} \]</div>
+<p class="ergebnis"><span class="fa">&#xf061;</span>Anfang und Schritt sind gezeigt, also gilt Behauptung <b class="bnr">1</b> für alle $n \geq 1$. Im Bild ist der Anfang das einzelne Kästchen, der Schritt der Haken.</p>
+    </article>
+    <article class="loesung" id="auftrag-4" data-titel="Auftrag 4">
+      <p class="ort">▲2 Dominograt · Etappe 3 · Teilbar für jedes $n$?</p>
+      <h2>Auftrag 4 <span>· Behauptung 2 mit Induktion</span></h2>
+      <p><b class="teil">a)</b>  Ziel ist, im Term für $n + 1$ den Term $n^3 - n$ für $n$ sichtbar zu machen. Man multipliziert $(n + 1)^3$ aus und ordnet:</p>
+<div class="formel">\[ \begin{aligned}
+(n + 1)^3 &amp;= (n + 1)^2 \cdot (n + 1) = (n^2 + 2n + 1)(n + 1)\\
+&amp;= n^3 + n^2 + 2n^2 + 2n + n + 1 = n^3 + 3n^2 + 3n + 1\\[1mm]
+(n + 1)^3 - (n + 1) &amp;= n^3 + 3n^2 + 3n + 1 - n - 1\\
+&amp;= (n^3 - n) + 3n^2 + 3n\\
+&amp;= (n^3 - n) + 3n(n + 1)
+\end{aligned} \]</div>
+<p class="ergebnis"><span class="fa">&#xf061;</span>Übrig bleibt $3n(n + 1)$.</p>
+<p><b class="teil">b)</b>  Von den zwei aufeinanderfolgenden Zahlen $n$ und $n + 1$ ist eine gerade. Darum ist ihr Produkt gerade, $n(n + 1) = 2k$ für eine natürliche Zahl $k$, und</p>
+<div class="formel">\[ 3n(n + 1) = 3 \cdot 2k = 6k. \]</div>
+<p class="ergebnis"><span class="fa">&#xf061;</span>Der Rest $3n(n + 1)$ ist durch 6 teilbar.</p>
+<p><b class="schritt">Der ganze Beweis.</b>  Zu beweisen ist $A(n)$:  $n^3 - n$ ist durch 6 teilbar, für alle $n \geq 1$.</p>
+<p><b class="schritt">I. Induktionsanfang.</b>  Für $n = 1$:  $1^3 - 1 = 0 = 6 \cdot 0$, durch 6 teilbar.</p>
+<p><b class="schritt">II. Induktionsvoraussetzung und Ziel.</b>  Es sei $n^3 - n$ durch 6 teilbar, für ein $n \geq 1$. Zu zeigen ist: $(n + 1)^3 - (n + 1)$ ist durch 6 teilbar.</p>
+<p><b class="schritt">III. Induktionsschritt.</b>  Nach a) ist</p>
+<div class="formel">\[ (n + 1)^3 - (n + 1) = (n^3 - n) + 3n(n + 1). \]</div>
+<p>Der erste Summand ist nach der Voraussetzung durch 6 teilbar, der zweite nach b). Also ist auch die Summe durch 6 teilbar.</p>
+    </article>
+    <article class="loesung" id="auftrag-5" data-titel="Auftrag 5">
+      <p class="ort">▲2 Dominograt · Etappe 4 · Ab wann?</p>
+      <h2>Auftrag 5 <span>· $3^n$ gegen $n^3$</span></h2>
+      <p><b class="teil">a)</b>  Man vergleicht die Werte aus Etappe 1:</p>
+      <figure class="bild"><img src="bild-03.svg" alt="" style="width:222px"></figure>
+      <p class="ergebnis"><span class="fa">&#xf061;</span>Behauptung: Für alle natürlichen Zahlen $n \geq 4$ gilt $3^n &gt; n^3$.</p>
+<p><b class="teil">b)</b>  Man beweist die Behauptung mit Induktion und Anfang $n = 4$.</p>
+<p><b class="schritt">I. Induktionsanfang.</b>  $3^4 = 81 &gt; 64 = 4^3$.</p>
+<p><b class="schritt">II. Induktionsvoraussetzung und Ziel.</b>  Es gelte $3^n &gt; n^3$ für ein $n \geq 4$. Zu zeigen ist $3^{n + 1} &gt; (n + 1)^3$.</p>
+<p><b class="schritt">III. Induktionsschritt.</b>  Man stellt $3^n$ her, setzt die Voraussetzung ein und schätzt ab. Dabei braucht man die Hilfsungleichung $2n^3 \geq 3n^2 + 3n + 1$ (unten bewiesen) und $(n + 1)^3 = n^3 + 3n^2 + 3n + 1$ (ausmultipliziert):</p>
+<div class="formel">\[ \begin{aligned}
+3^{n + 1} &amp;= 3 \cdot 3^n &amp;&amp; \\
+&amp;&gt; 3n^3 &amp;&amp; \text{Induktionsvoraussetzung}\\
+&amp;= n^3 + 2n^3 &amp;&amp; \\
+&amp;\geq n^3 + 3n^2 + 3n + 1 &amp;&amp; \text{Hilfsungleichung}\\
+&amp;= (n + 1)^3
+\end{aligned} \]</div>
+<p><b class="schritt">Die Hilfsungleichung.</b>  Für $n \geq 3$ gilt $n^2 \geq 3n$ und $2n \geq 6$; damit schätzt man Stück für Stück ab:</p>
+<div class="formel">\[ \begin{aligned}
+2n^3 = 2n \cdot n^2 &amp;\geq 6n^2 &amp;&amp; \text{weil } 2n \geq 6\\
+&amp;= 3n^2 + 3n^2 &amp;&amp; \\
+&amp;\geq 3n^2 + 9n &amp;&amp; \text{weil } n^2 \geq 3n\\
+&amp;= 3n^2 + 3n + 6n &gt; 3n^2 + 3n + 1 &amp;&amp; \text{weil } 6n &gt; 1
+\end{aligned} \]</div>
+<p><b class="teil">c)</b>  Die Kette reisst zwischen 2 und 3: $3^2 = 9 &gt; 8 = 2^3$ stimmt, aber $3^3 = 27 = 3^3$. Der Schritt von 2 nach 3 trägt also nicht. Im Beweis sieht man das an der Hilfsungleichung: Sie gilt für $n = 1$ und $n = 2$ nicht ($2 &lt; 7$ und $16 &lt; 19$). Bei 3 steht der Stein, darum kann die Kette frühestens bei 4 beginnen.</p>
+    </article>
+  </div>
+</main>
+<script>
+var ALT = {"2.G-l:a1": "auftrag-1", "G2-l:a1": "auftrag-1", "l:a1": "auftrag-1", "2.G-l:a2": "auftrag-2", "G2-l:a2": "auftrag-2", "l:a2": "auftrag-2", "2.G-l:a5": "auftrag-3", "G2-l:a5": "auftrag-3", "l:a5": "auftrag-3", "2.G-l:a8": "auftrag-4", "G2-l:a8": "auftrag-4", "l:a8": "auftrag-4", "2.G-l:a12": "auftrag-5", "G2-l:a12": "auftrag-5", "l:a12": "auftrag-5"};
+function zeige() {
+  var h = decodeURIComponent(location.hash.slice(1));
+  if (ALT[h]) { history.replaceState(null, "", "#" + ALT[h]); h = ALT[h]; }
+  var el = document.getElementById(h);
+  if (!el || !el.classList.contains("loesung")) el = document.querySelector(".loesung");
+  document.querySelectorAll(".loesung").forEach(function (x) { x.hidden = x !== el; });
+  document.querySelectorAll(".ls-nav a[data-id]").forEach(function (a) {
+    a.classList.toggle("aktiv", a.dataset.id === el.id);
+    if (a.dataset.id === el.id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+  });
+  document.querySelector(".ls-inhalt").scrollTop = 0;
+  document.title = el.dataset.titel + " · Lösungen 2.G · Zahl und Variable";
+}
+window.addEventListener("hashchange", zeige);
+zeige();
+</script>
+</body>
+</html>

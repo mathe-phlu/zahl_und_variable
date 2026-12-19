@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lösungen 1.2 Hoelzchenweg · Zahl und Variable</title>
+<link rel="stylesheet" href="../../gemeinsam/zv.css">
+<link rel="stylesheet" href="../../gemeinsam/loesungen.css">
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],
+  displayMath:[['\\[','\\]'],['$$','$$']],processEscapes:true,
+  macros:{ggT:'\\operatorname{ggT}',kgV:'\\operatorname{kgV}',md:['\\ (\\text{mod}\\ #1)',1],bnr:['\\textbf{\\color[RGB]{148,116,58}{#1}}',1],cc:'\\mathbb{C}',rr:'\\mathbb{R}',nn:'\\mathbb{N}',
+          zz:'\\mathbb{Z}',qq:'\\mathbb{Q}',cis:'\\operatorname{cis}',
+          Log:'\\operatorname{Log}',dd:'\\mathrm{d}',
+          glqq:'\\text{„}',grqq:'\\text{“}',
+          equalhat:'\\mathrel{\\stackrel{\\wedge}{=}}',
+          vv:['\\overrightarrow{#1}',1]}},
+  options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
+<script defer src="../../gemeinsam/fremd/tex-svg.js"></script>
+</head>
+<body class="loesungsseite">
+<header class="kopf schmal">
+  <div class="innen">
+    <span class="wimmel" aria-hidden="true"></span>
+    <div class="titel-k">
+      <div class="modul">MA01.05 · Frühjahrssemester 2027</div>
+      <h1><a href="../../index.html">Zahl und Variable</a></h1>
+    </div>
+    <nav aria-label="Nachschlagen">
+      <a href="../../index.html"><span class="fa">&#xf279;</span>Gelände</a>
+      <a href="../../sowandern.html"><span class="fa">&#xf14e;</span>So wandern Sie</a>
+      <a href="../../ausruestung.html"><span class="fa">&#xf6ec;</span>Ausrüstung</a>
+      <a href="../../ortslexikon.html"><span class="fa">&#xf3c5;</span>Ortslexikon</a>
+    </nav>
+  </div>
+</header>
+<main class="ls">
+  <nav class="ls-nav" aria-label="Aufträge">
+    <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#1.2">1.2 Hoelzchenweg</a></div>
+    <h1>Lösungen</h1>
+    <p class="ls-hinweis">Schauen Sie erst nach, wenn Sie den Auftrag selbst bearbeitet haben. Eine Lösung ist ein Vorschlag: Andere Wege sind oft genauso richtig.</p>
+    <ol>
+      <li><a href="#auftrag-1" data-id="auftrag-1"><span class="nr">1</span>Wie hat der Erfinder gezählt?</a></li>
+      <li><a href="#auftrag-2" data-id="auftrag-2"><span class="nr">2</span>Becken und Würfelfiguren</a></li>
+      <li><a href="#auftrag-3" data-id="auftrag-3"><span class="nr">3</span>Sechseck- und Siebeneckzahlen vorhersagen</a></li>
+    </ol>
+  </nav>
+  <div class="ls-inhalt">
+    <article class="loesung" id="auftrag-1" data-titel="Auftrag 1">
+      <p class="ort">1.2 Hoelzchenweg · Etappe 1 · Das Bild strukturieren</p>
+      <h2>Auftrag 1 <span>· Wie hat der Erfinder gezählt?</span></h2>
+      <p><b class="teil">a)</b>  Man sucht zu jedem Summanden die Hölzchen, die er zählt, und färbt sie in der 4. Figur gleich ein.</p>
+      <figure class="bild"><img src="bild-01.svg" alt="" style="width:557px"></figure>
+      <p><b class="schritt"><b class="bnr">1</b> $n + n + (n - 1) + 4$:</b>  waagrecht der <span style="color:#007D57">Boden</span> ($n$), der <span style="color:#0065A9">Deckel</span> ($n$) und das <span style="color:#B4762F">Dach oben</span> ($n - 1$), dazu die <span style="color:#9867A5">zwei Wände und zwei Schrägen</span> (4).</p>
+<p><b class="schritt"><b class="bnr">2</b> $(2n + 1) + (n + 2)$:</b>  das <span style="color:#B4762F">Dach als Trapez</span> mit dem Deckel als Grundseite: Deckel ($n$), Dach oben ($n - 1$) und zwei Schrägen, zusammen $2n + 1$. Dazu das <span style="color:#007D57">«U»</span> aus Boden und zwei Wänden: $n + 2$.</p>
+<p><b class="schritt"><b class="bnr">3</b> $6n - 3 \cdot (n - 1)$:</b>  $n$ einzelne Häuser mit je 6 Hölzchen nebeneinander, also $6n$. An jeder der $n - 1$ Nahtstellen stehen dann <span style="color:#9867A5">zwei Wände und zwei Schrägen</span>, wo die gebaute Figur nur ein waagrechtes Dachhölzchen hat: 3 zu viel pro Naht. Man zählt zu viel und zieht wieder ab.</p>
+<p><b class="schritt"><b class="bnr">4</b> $3n + 3$:</b>  $n$ gleiche Teile zu je 3 Hölzchen, nämlich Boden, Deckel und ein Dachhölzchen (beim ersten Teil die linke Schräge), abwechselnd <span style="color:#007D57">grün</span> und <span style="color:#0065A9">blau</span>. Übrig bleiben <span style="color:#9867A5">3 Hölzchen</span>: die zwei Wände und die rechte Schräge.</p>
+<p><b class="teil">b)</b>  Zum Beispiel diese drei Gliederungen, alle an der 4. Figur:</p>
+      <figure class="bild"><img src="bild-02.svg" alt="" style="width:574px"></figure>
+      <p>Ausgerechnet ergibt jede Gliederung $3n + 3$, so wie die vier Terme aus a):</p>
+<div class="formel">\[ 3\,(n + 1) = 3n + 3 \qquad 6 + 3\,(n - 1) = 6 + 3n - 3 = 3n + 3 \qquad (2n + 3) + n = 3n + 3 \]</div>
+    </article>
+    <article class="loesung" id="auftrag-2" data-titel="Auftrag 2">
+      <p class="ort">1.2 Hoelzchenweg · Etappe 1 · Das Bild strukturieren</p>
+      <h2>Auftrag 2 <span>· Becken und Würfelfiguren</span></h2>
+      <p><b class="teil">a)</b>  Man zählt zuerst die Platten der ersten Figuren und sucht dann Teile, die mit der Nummer $n$ wachsen. Figur $n$ hat ein Becken mit Seite $n$.</p>
+      <figure class="bild"><img src="bild-03.svg" alt="" style="width:402px"></figure>
+      <p><b class="schritt">Seiten und Ecken.</b>  Vier <span style="color:#0065A9">Seiten</span> mit je $n$ Platten und vier <span style="color:#9867A5">Ecken</span>: $4n + 4$.</p>
+<p><b class="schritt">Vier gleiche Streifen.</b>  «Im Kreis herum» vier Streifen mit je $n + 1$ Platten, abwechselnd <span style="color:#007D57">grün</span> und <span style="color:#B4762F">gelb</span>: $4 \cdot (n + 1)$.</p>
+<p><b class="schritt">Lange und kurze Seiten.</b>  Zwei lange Seiten mit $n + 2$ und zwei kurze mit $n$ Platten: $2 \cdot (n + 2) + 2n$.</p>
+<p><b class="schritt">Ergänzen.</b>  Das grosse Quadrat mit Seite $n + 2$ ohne das Becken: $(n + 2)^2 - n^2$.</p>
+<p class="ergebnis"><span class="fa">&#xf061;</span>Für $n = 10$ ergibt jeder Term 44 Platten, etwa $4 \cdot 10 + 4 = 44$ und $12^2 - 10^2 = 144 - 100 = 44$.</p>
+<p><b class="teil">b)</b>  Figur $n$ ist ein Quader aus $(n + 1) \cdot (n + 1) \cdot n$ Würfeln (Grundfläche $(n + 1) \times (n + 1)$, Höhe $n$), dem vorne rechts eine Säule fehlt.</p>
+      <figure class="bild"><img src="bild-04.svg" alt="" style="width:199px"></figure>
+      <p><b class="schritt">Ergänzen.</b>  Zum vollen Quader ergänzen und die fehlende Säule aus $n$ Würfeln abziehen:</p>
+<div class="formel">\[ n\,(n + 1)^2 - n \qquad n = 10\text{: } \ 10 \cdot 121 - 10 = 1200 \]</div>
+<p><b class="schritt">In Schichten.</b>  $n$ Schichten, jede ein Quadrat aus $(n + 1)^2$ Würfeln ohne die Ecke:</p>
+<div class="formel">\[ n\,\bigl((n + 1)^2 - 1\bigr) \qquad n = 10\text{: } \ 10 \cdot 120 = 1200 \]</div>
+<p><b class="schritt">Zerlegen.</b>  Ein Würfel $n \times n \times n$ hinten links und zwei Platten aus je $n \times n$ Würfeln, vorne und rechts:</p>
+<div class="formel">\[ n^3 + 2n^2 \qquad n = 10\text{: } \ 1000 + 200 = 1200 \]</div>
+    </article>
+    <article class="loesung" id="auftrag-3" data-titel="Auftrag 3">
+      <p class="ort">1.2 Hoelzchenweg · Etappe 2 · Rückblick und Systematik</p>
+      <h2>Auftrag 3 <span>· Sechseck- und Siebeneckzahlen vorhersagen</span></h2>
+      <p><b class="teil">a)</b>  Man überträgt, was im Text für Dreieck, Quadrat und Fünfeck gilt, auf das Sechseck: eine Ecke mehr als das Fünfeck.</p>
+<p><b class="schritt">Was dazukommt.</b>  Beim Sechseck legt man vier Seiten an: ein Punkt und vier Stücke mit je $n - 1$ Punkten.</p>
+<div class="formel">\[ 4\,(n - 1) + 1 = 4n - 3\text{: } \quad 1, \ 5, \ 9, \ 13, \ \ldots \]</div>
+<p>Der Zuwachs wächst also um 4.</p>
+<p><b class="schritt">Aus Dreiecken.</b>  Jede Ecke mehr bringt ein Dreieck $D_{n - 1}$ mehr. Das Fünfeck ist $D_n + 2 \cdot D_{n - 1}$, also ist</p>
+<div class="formel">\[ S_n = D_n + 3 \cdot D_{n - 1}. \]</div>
+<p><b class="schritt">Kurzer Term.</b>  Man setzt den kleinen Gauss ein und fasst zusammen:</p>
+<div class="formel">\[ \begin{aligned}
+S_n &amp;= \frac{n(n + 1)}{2} + 3 \cdot \frac{(n - 1)n}{2} = \frac{n^2 + n + 3n^2 - 3n}{2}\\
+&amp;= \frac{4n^2 - 2n}{2} = 2n^2 - n = n\,(2n - 1)
+\end{aligned} \]</div>
+<p><b class="schritt">Prüfen.</b>  Der Term gibt $1, 6, 15, 28$, und genau so viele Punkte haben die ersten vier Sechsecke (links). Mit dem Zuwachs: $1$, $1 + 5 = 6$, $6 + 9 = 15$, $15 + 13 = 28$.</p>
+      <figure class="bild"><img src="bild-05.svg" alt="" style="width:552px"></figure>
+      <p><b class="schritt">Das Haus.</b>  Zwei der vier Dreiecke ($D_n$ und $D_{n - 1}$) bilden wieder das <span style="color:#0065A9">Quadrat</span> $n^2$. Die beiden anderen Dreiecke $D_{n - 1}$ werden zum <span style="color:#B4762F">Dach</span> und zu einem gleichen <span style="color:#B4762F">Keller</span> (rechts):</p>
+<div class="formel">\[ n^2 + 2 \cdot D_{n - 1} = n^2 + n\,(n - 1) = 2n^2 - n \]</div>
+<p><b class="teil">b)</b>  Das Siebeneck hat noch eine Ecke mehr; man sagt ebenso voraus.</p>
+<p><b class="schritt">Was dazukommt.</b>  Fünf Seiten werden angelegt: $5\,(n - 1) + 1 = 5n - 4$, also $1, 6, 11, 16, \ldots$ Der Zuwachs wächst um 5.</p>
+<p><b class="schritt">Aus Dreiecken.</b>  Zum Dreieck $D_n$ kommen vier Dreiecke $D_{n - 1}$:</p>
+<div class="formel">\[ \begin{aligned}
+D_n + 4 \cdot D_{n - 1} &amp;= \frac{n(n + 1)}{2} + 4 \cdot \frac{(n - 1)n}{2} = \frac{n^2 + n + 4n^2 - 4n}{2}\\
+&amp;= \frac{5n^2 - 3n}{2} = \frac{n\,(5n - 3)}{2}
+\end{aligned} \]</div>
+<p class="ergebnis"><span class="fa">&#xf061;</span>Siebeneckzahlen $1, 7, 18, 34, 55, \ldots$ Probe mit dem Zuwachs: $1 + 6 = 7$, $7 + 11 = 18$, $18 + 16 = 34$, $34 + 21 = 55$.</p>
+    </article>
+  </div>
+</main>
+<script>
+var ALT = {"1.2-l:a1": "auftrag-1", "l:a1": "auftrag-1", "1.2-l:a2": "auftrag-2", "l:a2": "auftrag-2", "1.2-l:a6": "auftrag-3", "l:a6": "auftrag-3"};
+function zeige() {
+  var h = decodeURIComponent(location.hash.slice(1));
+  if (ALT[h]) { history.replaceState(null, "", "#" + ALT[h]); h = ALT[h]; }
+  var el = document.getElementById(h);
+  if (!el || !el.classList.contains("loesung")) el = document.querySelector(".loesung");
+  document.querySelectorAll(".loesung").forEach(function (x) { x.hidden = x !== el; });
+  document.querySelectorAll(".ls-nav a[data-id]").forEach(function (a) {
+    a.classList.toggle("aktiv", a.dataset.id === el.id);
+    if (a.dataset.id === el.id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+  });
+  document.querySelector(".ls-inhalt").scrollTop = 0;
+  document.title = el.dataset.titel + " · Lösungen 1.2 · Zahl und Variable";
+}
+window.addEventListener("hashchange", zeige);
+zeige();
+</script>
+</body>
+</html>

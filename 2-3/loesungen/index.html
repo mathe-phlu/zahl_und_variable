@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lösungen 2.3 Potenzweg · Zahl und Variable</title>
+<link rel="stylesheet" href="../../gemeinsam/zv.css">
+<link rel="stylesheet" href="../../gemeinsam/loesungen.css">
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],
+  displayMath:[['\\[','\\]'],['$$','$$']],processEscapes:true,
+  macros:{ggT:'\\operatorname{ggT}',kgV:'\\operatorname{kgV}',md:['\\ (\\text{mod}\\ #1)',1],bnr:['\\textbf{\\color[RGB]{148,116,58}{#1}}',1],cc:'\\mathbb{C}',rr:'\\mathbb{R}',nn:'\\mathbb{N}',
+          zz:'\\mathbb{Z}',qq:'\\mathbb{Q}',cis:'\\operatorname{cis}',
+          Log:'\\operatorname{Log}',dd:'\\mathrm{d}',
+          glqq:'\\text{„}',grqq:'\\text{“}',
+          equalhat:'\\mathrel{\\stackrel{\\wedge}{=}}',
+          vv:['\\overrightarrow{#1}',1]}},
+  options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
+<script defer src="../../gemeinsam/fremd/tex-svg.js"></script>
+</head>
+<body class="loesungsseite">
+<header class="kopf schmal">
+  <div class="innen">
+    <span class="wimmel" aria-hidden="true"></span>
+    <div class="titel-k">
+      <div class="modul">MA01.05 · Frühjahrssemester 2027</div>
+      <h1><a href="../../index.html">Zahl und Variable</a></h1>
+    </div>
+    <nav aria-label="Nachschlagen">
+      <a href="../../index.html"><span class="fa">&#xf279;</span>Gelände</a>
+      <a href="../../sowandern.html"><span class="fa">&#xf14e;</span>So wandern Sie</a>
+      <a href="../../ausruestung.html"><span class="fa">&#xf6ec;</span>Ausrüstung</a>
+      <a href="../../ortslexikon.html"><span class="fa">&#xf3c5;</span>Ortslexikon</a>
+    </nav>
+  </div>
+</header>
+<main class="ls">
+  <nav class="ls-nav" aria-label="Aufträge">
+    <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#2.3">2.3 Potenzweg</a></div>
+    <h1>Lösungen</h1>
+    <p class="ls-hinweis">Schauen Sie erst nach, wenn Sie den Auftrag selbst bearbeitet haben. Eine Lösung ist ein Vorschlag: Andere Wege sind oft genauso richtig.</p>
+    <ol>
+      <li><a href="#auftrag-1" data-id="auftrag-1"><span class="nr">1</span>Stellenwerte als Potenzen</a></li>
+      <li><a href="#auftrag-2" data-id="auftrag-2"><span class="nr">2</span>Fehler mit Potenzen</a></li>
+      <li><a href="#auftrag-3" data-id="auftrag-3"><span class="nr">3</span>Die Leitern nach unten</a></li>
+      <li><a href="#auftrag-4" data-id="auftrag-4"><span class="nr">4</span>Was die Gesetze verlangen</a></li>
+      <li><a href="#auftrag-5" data-id="auftrag-5"><span class="nr">5</span>Minus 2 gleich 2</a></li>
+    </ol>
+  </nav>
+  <div class="ls-inhalt">
+    <article class="loesung" id="auftrag-1" data-titel="Auftrag 1">
+      <p class="ort">2.3 Potenzweg · Etappe 1 · Potenzen und Stellenwerte</p>
+      <h2>Auftrag 1 <span>· Stellenwerte als Potenzen</span></h2>
+      <p>Jede Stufe ist $b$-mal so viel wert wie die rechts daneben. Man zählt darum, wie oft der Faktor $b$ in der Stufe steckt.</p>
+<p><b class="teil">a)</b>  und <span style="color:#94743A">b)</span></p>
+      <figure class="bild"><img src="bild-01.svg" alt="" style="width:450px"></figure>
+      <p><b class="teil">c)</b>  Jede Ziffer gibt an, wie oft ihre Stufe vorkommt:</p>
+<div class="formel">\[ \begin{aligned}
+3405 &amp;= 3 \cdot 10^3 + 4 \cdot 10^2 + 0 \cdot 10^1 + 5\\
+4312_{(5)} &amp;= 4 \cdot 5^3 + 3 \cdot 5^2 + 1 \cdot 5^1 + 2
+\end{aligned} \]</div>
+<p class="ergebnis"><span class="fa">&#xf061;</span>Die Einerstelle ist keine Potenz: $1$ ist kein Produkt aus $n \geq 1$ Faktoren $10$ oder $5$.</p>
+    </article>
+    <article class="loesung" id="auftrag-2" data-titel="Auftrag 2">
+      <p class="ort">2.3 Potenzweg · Etappe 2 · Warum gelten die Potenzgesetze?</p>
+      <h2>Auftrag 2 <span>· Fehler mit Potenzen</span></h2>
+      <p><b class="schritt">Welche stimmen?</b>  Man rechnet jede Seite nach, indem man die Faktoren ausschreibt. Richtig ist nur <b class="bnr">6</b>.</p>
+      <figure class="bild"><img src="bild-02.svg" alt="" style="width:461px"></figure>
+      <p><b class="schritt">Regel zu <b class="bnr">6</b>.</b>  Gleicher Exponent, verschiedene Basen: Man darf die Basen multiplizieren.</p>
+<div class="formel">\[ 2^3 \cdot 5^3 = 2 \cdot 2 \cdot 2 \cdot 5 \cdot 5 \cdot 5 = (2 \cdot 5) \cdot (2 \cdot 5) \cdot (2 \cdot 5) = 10^3 \]</div>
+<p class="ergebnis"><span class="fa">&#xf061;</span>$a^n \cdot b^n = (a \cdot b)^n$: Die $n$ Faktoren $a$ und die $n$ Faktoren $b$ lassen sich zu $n$ Paaren $a \cdot b$ ordnen. Der allgemeine Beweis folgt im Text nach dem Auftrag (Gesetz II).</p>
+    </article>
+    <article class="loesung" id="auftrag-3" data-titel="Auftrag 3">
+      <p class="ort">2.3 Potenzweg · Etappe 3 · Hoch null, hoch minus</p>
+      <h2>Auftrag 3 <span>· Die Leitern nach unten</span></h2>
+      <p><b class="teil">a)</b>  Man schaut, was sich von Zeile zu Zeile ändert, und setzt das Muster fort: Links wird der Exponent um $1$ kleiner, rechts wird der Wert durch $10$ geteilt.</p>
+      <figure class="bild"><img src="bild-03.svg" alt="" style="width:152px"></figure>
+      <p><b class="teil">b)</b>  Aus der Leiter liest man ab:</p>
+<div class="formel">\[ 10^0 = 1 \qquad\qquad 10^{-1} = 0{,}1 \]</div>
+<p class="ergebnis"><span class="fa">&#xf061;</span>$10^0$ ist die Einerstelle, $10^{-1}$ die Zehntelstelle: Die Stellenwerttafel setzt sich nach rechts mit $10^{-1}, 10^{-2}, \text{…}$ fort.</p>
+<p><b class="teil">c)</b>  Bei der Zweierleiter wird der Wert bei jedem Schritt nach unten durch $2$ geteilt:</p>
+<div class="formel">\[ 2^3 = 8 \xrightarrow{\;:2\;} 2^2 = 4 \xrightarrow{\;:2\;} 2^1 = 2 \xrightarrow{\;:2\;} 2^0 = 1 \xrightarrow{\;:2\;} 2^{-1} = \tfrac12 \xrightarrow{\;:2\;} 2^{-2} = \tfrac14 \xrightarrow{\;:2\;} 2^{-3} = \tfrac18 \]</div>
+<p class="ergebnis"><span class="fa">&#xf061;</span>Das Muster legt $2^0 = 1$, $2^{-1} = \tfrac12$ und $2^{-3} = \tfrac18$ nahe.</p>
+    </article>
+    <article class="loesung" id="auftrag-4" data-titel="Auftrag 4">
+      <p class="ort">2.3 Potenzweg · Etappe 3 · Hoch null, hoch minus</p>
+      <h2>Auftrag 4 <span>· Was die Gesetze verlangen</span></h2>
+      <p><b class="teil">a)</b>  Man schreibt die Faktoren aus und kürzt gleiche Faktoren oben und unten:</p>
+<div class="formel">\[ 2^3 : 2^3 = \frac{2 \cdot 2 \cdot 2}{2 \cdot 2 \cdot 2} = 1 \qquad\qquad 2^3 : 2^6 = \frac{2 \cdot 2 \cdot 2}{2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2} = \frac{1}{2 \cdot 2 \cdot 2} = \frac18 \]</div>
+<p><b class="teil">b)</b>  Man zieht die Exponenten ab, als gälte die Regel auch für $m \leq n$:</p>
+<div class="formel">\[ 2^3 : 2^3 = 2^{3-3} = 2^0 \qquad\qquad 2^3 : 2^6 = 2^{3-6} = 2^{-3} \]</div>
+<p><b class="teil">c)</b>  Beide Wege rechnen denselben Quotienten aus; soll die Regel gelten, müssen die Ergebnisse gleich sein.</p>
+<p class="ergebnis"><span class="fa">&#xf061;</span>$2^0 = 1$ und $2^{-3} = \tfrac18$.</p>
+<p><b class="schritt">Probe mit Gesetz I.</b></p>
+<div class="formel">\[ \begin{aligned}
+2^3 \cdot 2^0 &amp;= 2^{3+0} = 2^3, &amp;&amp;\text{also } 8 \cdot 2^0 = 8 \text{ und } 2^0 = 1\\
+2^3 \cdot 2^{-3} &amp;= 2^{3-3} = 2^0 = 1, &amp;&amp;\text{also } 8 \cdot 2^{-3} = 1 \text{ und } 2^{-3} = \tfrac18
+\end{aligned} \]</div>
+    </article>
+    <article class="loesung" id="auftrag-5" data-titel="Auftrag 5">
+      <p class="ort">2.3 Potenzweg · Etappe 4 · Brüche im Exponenten</p>
+      <h2>Auftrag 5 <span>· Minus 2 gleich 2</span></h2>
+      <p><b class="teil">a)</b>  Falsch ist dieses Gleichheitszeichen:</p>
+<div class="formel">\[ (-8)^{\frac13} = (-8)^{\frac26} \]</div>
+<p class="ergebnis"><span class="fa">&#xf061;</span>$\frac13$ und $\frac26$ sind zwei Namen derselben Zahl. Bei der negativen Basis $-8$ hängt das Ergebnis aber vom Namen ab: Mit $\frac13$ kommt $-2$ heraus, mit $\frac26$ kommt $2$ heraus. Was daraus folgt, wird im Text gleich nach dem Auftrag besprochen.</p>
+<p><b class="teil">b)</b>  Die Rechnung eignet sich als produktiver Fehler: Das falsche Ergebnis $-2 = 2$ ist offensichtlich, der Fehler aber versteckt.</p>
+<p><b class="schritt">Selbst suchen lassen.</b>  Die Lernenden prüfen jedes Gleichheitszeichen einzeln.</p>
+<p><b class="schritt">Nach der Regel fragen.</b>  Bei jedem Schritt: Welche Regel wird hier benutzt, und unter welcher Bedingung gilt sie?</p>
+<p><b class="schritt">Festhalten.</b>  Bei negativer Basis hängt $(-8)^{m/n}$ vom Namen des Bruchs ab. Darum legt man gebrochene Exponenten nur für positive Basen fest.</p>
+    </article>
+  </div>
+</main>
+<script>
+var ALT = {"2.3-l:a1": "auftrag-1", "l:a1": "auftrag-1", "2.3-l:a3": "auftrag-2", "l:a3": "auftrag-2", "2.3-l:a5": "auftrag-3", "l:a5": "auftrag-3", "2.3-l:a6": "auftrag-4", "l:a6": "auftrag-4", "2.3-l:a9": "auftrag-5", "l:a9": "auftrag-5"};
+function zeige() {
+  var h = decodeURIComponent(location.hash.slice(1));
+  if (ALT[h]) { history.replaceState(null, "", "#" + ALT[h]); h = ALT[h]; }
+  var el = document.getElementById(h);
+  if (!el || !el.classList.contains("loesung")) el = document.querySelector(".loesung");
+  document.querySelectorAll(".loesung").forEach(function (x) { x.hidden = x !== el; });
+  document.querySelectorAll(".ls-nav a[data-id]").forEach(function (a) {
+    a.classList.toggle("aktiv", a.dataset.id === el.id);
+    if (a.dataset.id === el.id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+  });
+  document.querySelector(".ls-inhalt").scrollTop = 0;
+  document.title = el.dataset.titel + " · Lösungen 2.3 · Zahl und Variable";
+}
+window.addEventListener("hashchange", zeige);
+zeige();
+</script>
+</body>
+</html>

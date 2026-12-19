@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lösungen 1.1 Buchstabenweg · Zahl und Variable</title>
+<link rel="stylesheet" href="../../gemeinsam/zv.css">
+<link rel="stylesheet" href="../../gemeinsam/loesungen.css">
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],
+  displayMath:[['\\[','\\]'],['$$','$$']],processEscapes:true,
+  macros:{ggT:'\\operatorname{ggT}',kgV:'\\operatorname{kgV}',md:['\\ (\\text{mod}\\ #1)',1],bnr:['\\textbf{\\color[RGB]{148,116,58}{#1}}',1],cc:'\\mathbb{C}',rr:'\\mathbb{R}',nn:'\\mathbb{N}',
+          zz:'\\mathbb{Z}',qq:'\\mathbb{Q}',cis:'\\operatorname{cis}',
+          Log:'\\operatorname{Log}',dd:'\\mathrm{d}',
+          glqq:'\\text{„}',grqq:'\\text{“}',
+          equalhat:'\\mathrel{\\stackrel{\\wedge}{=}}',
+          vv:['\\overrightarrow{#1}',1]}},
+  options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
+<script defer src="../../gemeinsam/fremd/tex-svg.js"></script>
+</head>
+<body class="loesungsseite">
+<header class="kopf schmal">
+  <div class="innen">
+    <span class="wimmel" aria-hidden="true"></span>
+    <div class="titel-k">
+      <div class="modul">MA01.05 · Frühjahrssemester 2027</div>
+      <h1><a href="../../index.html">Zahl und Variable</a></h1>
+    </div>
+    <nav aria-label="Nachschlagen">
+      <a href="../../index.html"><span class="fa">&#xf279;</span>Gelände</a>
+      <a href="../../sowandern.html"><span class="fa">&#xf14e;</span>So wandern Sie</a>
+      <a href="../../ausruestung.html"><span class="fa">&#xf6ec;</span>Ausrüstung</a>
+      <a href="../../ortslexikon.html"><span class="fa">&#xf3c5;</span>Ortslexikon</a>
+    </nav>
+  </div>
+</header>
+<main class="ls">
+  <nav class="ls-nav" aria-label="Aufträge">
+    <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#1.1">1.1 Buchstabenweg</a></div>
+    <h1>Lösungen</h1>
+    <p class="ls-hinweis">Schauen Sie erst nach, wenn Sie den Auftrag selbst bearbeitet haben. Eine Lösung ist ein Vorschlag: Andere Wege sind oft genauso richtig.</p>
+    <ol>
+      <li><a href="#auftrag-1" data-id="auftrag-1"><span class="nr">1</span>Drei Aufgaben zum Ankommen</a></li>
+      <li><a href="#auftrag-2" data-id="auftrag-2"><span class="nr">2</span>Studierende und Professoren</a></li>
+      <li><a href="#auftrag-3" data-id="auftrag-3"><span class="nr">3</span>Aspekte auf einer Schulbuchseite</a></li>
+    </ol>
+  </nav>
+  <div class="ls-inhalt">
+    <article class="loesung" id="auftrag-1" data-titel="Auftrag 1">
+      <p class="ort">1.1 Buchstabenweg · Etappe 1 · Was leistet die Algebra?</p>
+      <h2>Auftrag 1 <span>· Drei Aufgaben zum Ankommen</span></h2>
+      <p><b class="teil">a)</b>  Man löst jede Aufgabe zuerst so, wie es naheliegt, und achtet darauf, wo ein Buchstabe nötig wird.</p>
+<p><b class="schritt">Zahlentrick.</b>  Mit Beispielen sieht man, <em>dass</em> es klappt, etwa $5 \to 10 \to 16 \to 8 \to 3$ oder $100 \to 200 \to 206 \to 103 \to 3$. <em>Warum</em> es immer klappt, zeigt erst ein Buchstabe für die gedachte Zahl, hier $n$:</p>
+<div class="formel">\[ n \;\to\; 2n \;\to\; 2n + 6 \;\to\; (2n + 6) \mathbin{:} 2 = n + 3 \;\to\; n + 3 - n = 3 \]</div>
+<p>Beim Halbieren entsteht wieder $n$, dazu 3. Die gedachte Zahl wird am Schluss abgezogen, übrig bleibt 3.</p>
+<p class="ergebnis"><span class="fa">&#xf061;</span>Es kommt für jede Zahl 3 heraus; begründen kann man das nur mit dem Buchstaben.</p>
+<p><b class="schritt">Treppe.</b>  Die Stufenhöhe ist bekannt, also setzt man $s = 17$ in die Formel ein:</p>
+<div class="formel">\[ 2 \cdot 17 + a = 63, \qquad a = 63 - 34 = 29 \]</div>
+<p>Werden die Stufen 1 cm höher, wächst $2s$ um 2 cm. Damit die Summe 63 bleibt, muss $a$ um 2 cm kleiner werden, bei jeder Stufenhöhe.</p>
+<p class="ergebnis"><span class="fa">&#xf061;</span>Die Stufe ist 29 cm tief. Jeder Zentimeter mehr Höhe kostet 2 cm Tiefe. Die Formel mit Buchstaben ist gegeben; man setzt nur ein.</p>
+<p><b class="schritt">Zahlenrätsel.</b>  Ohne Buchstaben probiert man: Man vergleicht «Zahl plus 15» mit «dreimal die Zahl minus 9».</p>
+      <figure class="bild"><img src="bild-01.svg" alt="" style="width:212px"></figure>
+      <p>Rückwärtsrechnen geht nicht, weil man kein Ergebnis kennt, von dem man zurückgehen könnte: Die gesuchte Zahl steckt auf beiden Seiten. Mit einem Buchstaben $x$ für die Zahl kann man dagegen direkt rechnen:</p>
+<div class="formel">\[ \begin{aligned}
+x + 15 &amp;= 3x - 9 &amp;&amp;\mid -x,\ +9\\
+24 &amp;= 2x &amp;&amp;\mid \mathbin{:} 2\\
+x &amp;= 12
+\end{aligned} \]</div>
+<p class="ergebnis"><span class="fa">&#xf061;</span>Die Zahl ist 12. Durch Probieren findet man sie ohne Buchstaben, mit $x$ findet man sie sicher.</p>
+<p><b class="teil">b)</b>  Zum Beispiel: Beim Zahlentrick zeigt der Term, dass es für <em>jede</em> Zahl klappt. Die Treppenformel gilt für alle Treppen und zeigt, wie Höhe und Tiefe zusammenhängen. Im Rätsel rechnet man mit der gesuchten Zahl, als wäre sie schon bekannt. Der Text bespricht das direkt nach dem Auftrag («Wofür ist Algebra gut?»).</p>
+    </article>
+    <article class="loesung" id="auftrag-2" data-titel="Auftrag 2">
+      <p class="ort">1.1 Buchstabenweg · Etappe 3 · Stolpersteine beim Übergang</p>
+      <h2>Auftrag 2 <span>· Studierende und Professoren</span></h2>
+      <p><b class="teil">a)</b>  Es gibt sechsmal so viele Studierende wie Professorinnen und Professoren. Also muss man die kleinere Anzahl $P$ mit 6 multiplizieren, um die grössere $S$ zu erhalten:</p>
+<div class="formel">\[ S = 6P \]</div>
+<p class="ergebnis"><span class="fa">&#xf061;</span>Probe mit $P = 10$: $S = 6 \cdot 10 = 60$. Bei 10 Professorinnen und Professoren gibt es 60 Studierende, das passt.</p>
+<p><b class="teil">b)</b>  Man prüft die Gleichung $6S = P$ ebenso mit $P = 10$:</p>
+<div class="formel">\[ 6S = 10, \qquad S = \tfrac{10}{6} \]</div>
+<p>Das wären weniger Studierende als Professoren, die Gleichung kann nicht stimmen. Was sich die Person dabei gedacht hat (wörtliches Übersetzen), steht im Text direkt nach dem Auftrag.</p>
+<p><b class="schritt">Wie man helfen kann.</b>  Eine Zahl einsetzen und prüfen lassen, wie in a). Und die Gleichung als Aussage über Anzahlen vorlesen lassen: «Die Anzahl Studierende ist sechsmal die Anzahl Professoren.»</p>
+    </article>
+    <article class="loesung" id="auftrag-3" data-titel="Auftrag 3">
+      <p class="ort">1.1 Buchstabenweg · Etappe 4 · Was ist eine Variable?</p>
+      <h2>Auftrag 3 <span>· Aspekte auf einer Schulbuchseite</span></h2>
+      <p>Man fragt bei jedem Teil: Wofür steht die Variable, und was tut man mit ihr? Eine Zahl, die man nicht kennt (Gegenstand), ein Platz für viele Zahlen (Einsetzen) oder ein Zeichen, mit dem man nach Regeln rechnet (Kalkül)?</p>
+      <figure class="bild"><img src="bild-02.svg" alt="" style="width:580px"></figure>
+      <p>Andere Zuordnungen sind möglich, wenn sie begründet sind. Oft spielen mehrere Aspekte zusammen.</p>
+    </article>
+  </div>
+</main>
+<script>
+var ALT = {"1.1-l:a1": "auftrag-1", "l:a1": "auftrag-1", "1.1-l:a6": "auftrag-2", "l:a6": "auftrag-2", "1.1-l:a8": "auftrag-3", "l:a8": "auftrag-3"};
+function zeige() {
+  var h = decodeURIComponent(location.hash.slice(1));
+  if (ALT[h]) { history.replaceState(null, "", "#" + ALT[h]); h = ALT[h]; }
+  var el = document.getElementById(h);
+  if (!el || !el.classList.contains("loesung")) el = document.querySelector(".loesung");
+  document.querySelectorAll(".loesung").forEach(function (x) { x.hidden = x !== el; });
+  document.querySelectorAll(".ls-nav a[data-id]").forEach(function (a) {
+    a.classList.toggle("aktiv", a.dataset.id === el.id);
+    if (a.dataset.id === el.id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+  });
+  document.querySelector(".ls-inhalt").scrollTop = 0;
+  document.title = el.dataset.titel + " · Lösungen 1.1 · Zahl und Variable";
+}
+window.addEventListener("hashchange", zeige);
+zeige();
+</script>
+</body>
+</html>

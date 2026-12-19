@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lösungen 2.1 Zaehlpfad · Zahl und Variable</title>
+<link rel="stylesheet" href="../../gemeinsam/zv.css">
+<link rel="stylesheet" href="../../gemeinsam/loesungen.css">
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],
+  displayMath:[['\\[','\\]'],['$$','$$']],processEscapes:true,
+  macros:{ggT:'\\operatorname{ggT}',kgV:'\\operatorname{kgV}',md:['\\ (\\text{mod}\\ #1)',1],bnr:['\\textbf{\\color[RGB]{148,116,58}{#1}}',1],cc:'\\mathbb{C}',rr:'\\mathbb{R}',nn:'\\mathbb{N}',
+          zz:'\\mathbb{Z}',qq:'\\mathbb{Q}',cis:'\\operatorname{cis}',
+          Log:'\\operatorname{Log}',dd:'\\mathrm{d}',
+          glqq:'\\text{„}',grqq:'\\text{“}',
+          equalhat:'\\mathrel{\\stackrel{\\wedge}{=}}',
+          vv:['\\overrightarrow{#1}',1]}},
+  options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
+<script defer src="../../gemeinsam/fremd/tex-svg.js"></script>
+</head>
+<body class="loesungsseite">
+<header class="kopf schmal">
+  <div class="innen">
+    <span class="wimmel" aria-hidden="true"></span>
+    <div class="titel-k">
+      <div class="modul">MA01.05 · Frühjahrssemester 2027</div>
+      <h1><a href="../../index.html">Zahl und Variable</a></h1>
+    </div>
+    <nav aria-label="Nachschlagen">
+      <a href="../../index.html"><span class="fa">&#xf279;</span>Gelände</a>
+      <a href="../../sowandern.html"><span class="fa">&#xf14e;</span>So wandern Sie</a>
+      <a href="../../ausruestung.html"><span class="fa">&#xf6ec;</span>Ausrüstung</a>
+      <a href="../../ortslexikon.html"><span class="fa">&#xf3c5;</span>Ortslexikon</a>
+    </nav>
+  </div>
+</header>
+<main class="ls">
+  <nav class="ls-nav" aria-label="Aufträge">
+    <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#2.1">2.1 Zaehlpfad</a></div>
+    <h1>Lösungen</h1>
+    <p class="ls-hinweis">Schauen Sie erst nach, wenn Sie den Auftrag selbst bearbeitet haben. Eine Lösung ist ein Vorschlag: Andere Wege sind oft genauso richtig.</p>
+    <ol>
+      <li><a href="#auftrag-1" data-id="auftrag-1"><span class="nr">1</span>Das Rezept des Zahlenteufels und viele Bilder</a></li>
+      <li><a href="#auftrag-2" data-id="auftrag-2"><span class="nr">2</span>Zurück zum Zahlenteufel</a></li>
+      <li><a href="#auftrag-3" data-id="auftrag-3"><span class="nr">3</span>Ketten prüfen</a></li>
+      <li><a href="#auftrag-4" data-id="auftrag-4"><span class="nr">4</span>Von Neumanns Mengen</a></li>
+      <li><a href="#auftrag-5" data-id="auftrag-5"><span class="nr">5</span>Wofür Zahlen gebraucht werden</a></li>
+    </ol>
+  </nav>
+  <div class="ls-inhalt">
+    <article class="loesung" id="auftrag-1" data-titel="Auftrag 1">
+      <p class="ort">2.1 Zaehlpfad · Etappe 1 · Was ist eine natürliche Zahl?</p>
+      <h2>Auftrag 1 <span>· Das Rezept des Zahlenteufels und viele Bilder</span></h2>
+      <p><b class="teil">a)</b>  Man sucht im Rezept, was der Teufel voraussetzt und was er immer wieder tut. Zum Beispiel:</p>
+      <figure class="bild"><img src="bild-01.svg" alt="" style="width:270px"></figure>
+      <p class="ergebnis"><span class="fa">&#xf061;</span>Ausser der Eins braucht der Zahlenteufel eine Vorschrift für «die nächste», das Weiterzählen.</p>
+<p><b class="teil">b)</b>  Ein Bild passt, wenn man darin beim Anfang beginnt, mit jedem Schritt etwas Neues erreicht und so jedes Element erreicht, aber nichts anderes.</p>
+      <figure class="bild"><img src="bild-02.svg" alt="" style="width:521px"></figure>
+      <p><b class="teil">c)</b>  Man prüft jedes Bild mit den beiden Regeln aus a).</p>
+<p><b class="schritt">Prüfen.</b>  Alle vier Bilder haben einen Anfang, und in allen gibt es zu jedem Element ein nächstes. Die Regeln gelten also auch für die Uhr und den Zahlenstrahl.</p>
+<p class="ergebnis"><span class="fa">&#xf061;</span>Die Regeln sind zu schwach: Sie lassen Bilder zu, die nicht die natürlichen Zahlen sind.</p>
+    </article>
+    <article class="loesung" id="auftrag-2" data-titel="Auftrag 2">
+      <p class="ort">2.1 Zaehlpfad · Etappe 2 · Das Fundament</p>
+      <h2>Auftrag 2 <span>· Zurück zum Zahlenteufel</span></h2>
+      <p><b class="teil">a)</b>  Man übersetzt jede Regel in die Sprache von Anfang und Nachfolger und sucht das Axiom, das dasselbe sagt.</p>
+      <figure class="bild"><img src="bild-03.svg" alt="" style="width:599px"></figure>
+      <p>Das Rezept aus Auftrag 1 enthält meist nur die ersten beiden Zeilen. Es fehlen drei Verbote: nie zurück zum Anfang (P2), nie zwei auf dieselbe Perle (P3), nichts daneben (P4). Am häufigsten fehlen P3 und P4, weil man sich die Kette ohnehin gerade vorstellt.</p>
+<p><b class="teil">b)</b>  Nein. Der Anfang ist irgendein ausgezeichnetes Element; wie es heisst, ist gleichgültig. Wer mit der Eins beginnt, erhält die Zahlen ab 1, und die Axiome gelten mit «1» statt «0» genauso.</p>
+<p class="ergebnis"><span class="fa">&#xf061;</span>Ob die $0$ zu $\mathbb{N}$ gehört, ist eine Abmachung.</p>
+<p><b class="teil">c)</b>  Robert meint: Entweder man kann bis dorthin zählen, oder es ist nicht unendlich. Beides stimmt zugleich.</p>
+<p><b class="schritt">P4:</b>  Jede einzelne Zahl wird vom Anfang aus erreicht.</p>
+<p><b class="schritt">P1 bis P3:</b>  Nach jeder Zahl kommt eine nächste, und die Kette läuft weder zum Anfang zurück noch in sich hinein. Das Zählen hört also nie auf.</p>
+    </article>
+    <article class="loesung" id="auftrag-3" data-titel="Auftrag 3">
+      <p class="ort">2.1 Zaehlpfad · Etappe 3 · Was leisten die vier Regeln?</p>
+      <h2>Auftrag 3 <span>· Ketten prüfen</span></h2>
+      <p><b class="teil">a)</b>  Man geht die Axiome einzeln durch und schaut am Bild: Wohin führen die Pfeile (P1), führt einer zur $0$ (P2), zeigen zwei auf dieselbe Perle (P3), kommt man von $0$ aus überall vorbei (P4)? Markiert ist, woran es scheitert.</p>
+      <figure class="bild"><img src="bild-04.svg" alt="" style="width:509px"></figure>
+      <figure class="bild"><img src="bild-05.svg" alt="" style="width:399px"></figure>
+      <p><b class="schritt">E, gewundene Kette.</b>  Die Pfeile laufen wie bei der gewöhnlichen Kette, nur ist sie anders hingelegt. Auf die Form kommt es nicht an.</p>
+<p><b class="schritt">F, zweite Kette.</b>  Auf den Anfang der zweiten Kette zeigt kein Pfeil, und er ist nicht die $0$; also gelten P2 und P3, auch P1. Von $0$ aus kommt man aber nie zur zweiten Kette: Die erste Kette besteht beide Prüfungen von P4 und ist nicht alles.</p>
+<p><b class="schritt">G, beidseitig unendlich.</b>  Die Perle links der $0$ hat die $0$ als Nachfolger (P2). Die Perlen links der $0$ erreicht man von $0$ aus nie (P4).</p>
+<p><b class="schritt">H, Verzweigung.</b>  Eine Perle hat zwei Nachfolger. Damit ist schon die Grundannahme verletzt, dass jede Zahl genau einen Nachfolger hat. Die Axiome sprechen von «dem» Nachfolger und lassen sich hier nicht sinnvoll prüfen.</p>
+<p><b class="teil">b)</b>  Nicht genau ein Axiom verletzt ist in drei Bildern.</p>
+<p class="ergebnis"><span class="fa">&#xf061;</span>E verletzt keines, G verletzt zwei, H verletzt die Grundannahme. Nur F verletzt genau eines, P4.</p>
+    </article>
+    <article class="loesung" id="auftrag-4" data-titel="Auftrag 4">
+      <p class="ort">2.1 Zaehlpfad · Etappe 3 · Was leisten die vier Regeln?</p>
+      <h2>Auftrag 4 <span>· Von Neumanns Mengen</span></h2>
+      <p><b class="teil">a)</b>  Man wendet die Vorschrift $S(M) = M \cup \{M\}$ Schritt für Schritt an: Zur Menge kommt sie selbst als neues Element dazu.</p>
+<div class="formel">\[ \begin{aligned}
+M_1 &amp;= M_0 \cup \{M_0\} = \{\emptyset\}\\
+M_2 &amp;= M_1 \cup \{M_1\} = \bigl\{\emptyset, \{\emptyset\}\bigr\}\\
+M_3 &amp;= M_2 \cup \{M_2\} = \bigl\{\emptyset, \{\emptyset\}, \{\emptyset, \{\emptyset\}\}\bigr\}\\
+M_4 &amp;= M_3 \cup \{M_3\} = \{M_0, M_1, M_2, M_3\}
+\end{aligned} \]</div>
+<p class="ergebnis"><span class="fa">&#xf061;</span>$M_4$ hat 4 Elemente. Bei jedem Schritt kommt genau eines dazu, also hat $M_n$ genau $n$ Elemente.</p>
+<p><b class="teil">b)</b>  Man zeichnet jede Menge als Perle und einen Pfeil zu ihrem Nachfolger.</p>
+      <figure class="bild"><img src="bild-06.svg" alt="" style="width:334px"></figure>
+      <p>Es ist die gerade Kette, wie die gewöhnliche Perlenkette und wie Bild E. Alle vier Axiome gelten:</p>
+<p><b class="schritt">P1.</b>  Der Nachfolger von $M_n$ ist $M_{n+1}$, wieder eine Menge der Kette.</p>
+<p><b class="schritt">P2.</b>  $S(M)$ enthält $M$, ist also nie leer und darum nie $M_0 = \emptyset$.</p>
+<p><b class="schritt">P3.</b>  Verschiedene $M_m$ und $M_n$ haben verschieden viele Elemente, ihre Nachfolger also auch ($m + 1$ und $n + 1$). Zwei verschiedene Mengen haben nie denselben Nachfolger.</p>
+<p><b class="schritt">P4.</b>  Es gibt nur die Mengen $M_n$, die man von $M_0$ aus mit $S$ erreicht.</p>
+    </article>
+    <article class="loesung" id="auftrag-5" data-titel="Auftrag 5">
+      <p class="ort">2.1 Zaehlpfad · Etappe 4 · Wofür Zahlen gebraucht werden</p>
+      <h2>Auftrag 5 <span>· Wofür Zahlen gebraucht werden</span></h2>
+      <p><b class="teil">a)</b>  Man fragt bei jedem Satz: Was sagt die Zahl hier? Ihre Gruppen dürfen anders heissen; zum Beispiel:</p>
+      <figure class="bild"><img src="bild-07.svg" alt="" style="width:509px"></figure>
+      <p><b class="teil">b)</b>  Man sucht Sätze, in denen die Zahl mehr als eines sagt.</p>
+<p><b class="schritt">Satz 6.</b>  Zimmer 214 ist ein Name, verrät aber oft das Stockwerk und die Lage im Gang (ordinal).</p>
+<p><b class="schritt">Satz 7.</b>  5 Minuten ist eine Masszahl und zugleich eine Anzahl von Minuten (kardinal).</p>
+<p><b class="schritt">Satz 8.</b>  Die Rückennummer ist ein Name, ordnet im Fussball aber oft eine Position zu.</p>
+<p><b class="teil">c)</b>  Mit 6003 zählt und rechnet man nicht: Vor allem ist die Postleitzahl ein Name (Codierung).</p>
+<p class="ergebnis"><span class="fa">&#xf061;</span>Ganz beliebig ist sie nicht: Die erste Ziffer steht für eine Region der Schweiz, und benachbarte Nummern bezeichnen oft benachbarte Orte. Es steckt eine Ordnung darin, aber keine Reihenfolge im Sinn des Zählens.</p>
+    </article>
+  </div>
+</main>
+<script>
+var ALT = {"2.1-l:a1": "auftrag-1", "l:a1": "auftrag-1", "2.1-l:a3": "auftrag-2", "l:a3": "auftrag-2", "2.1-l:a4": "auftrag-3", "l:a4": "auftrag-3", "2.1-l:a5": "auftrag-4", "l:a5": "auftrag-4", "2.1-l:a7": "auftrag-5", "l:a7": "auftrag-5"};
+function zeige() {
+  var h = decodeURIComponent(location.hash.slice(1));
+  if (ALT[h]) { history.replaceState(null, "", "#" + ALT[h]); h = ALT[h]; }
+  var el = document.getElementById(h);
+  if (!el || !el.classList.contains("loesung")) el = document.querySelector(".loesung");
+  document.querySelectorAll(".loesung").forEach(function (x) { x.hidden = x !== el; });
+  document.querySelectorAll(".ls-nav a[data-id]").forEach(function (a) {
+    a.classList.toggle("aktiv", a.dataset.id === el.id);
+    if (a.dataset.id === el.id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+  });
+  document.querySelector(".ls-inhalt").scrollTop = 0;
+  document.title = el.dataset.titel + " · Lösungen 2.1 · Zahl und Variable";
+}
+window.addEventListener("hashchange", zeige);
+zeige();
+</script>
+</body>
+</html>

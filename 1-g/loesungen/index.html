@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lösungen 1.G Zahlendreiecke · Zahl und Variable</title>
+<link rel="stylesheet" href="../../gemeinsam/zv.css">
+<link rel="stylesheet" href="../../gemeinsam/loesungen.css">
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],
+  displayMath:[['\\[','\\]'],['$$','$$']],processEscapes:true,
+  macros:{ggT:'\\operatorname{ggT}',kgV:'\\operatorname{kgV}',md:['\\ (\\text{mod}\\ #1)',1],bnr:['\\textbf{\\color[RGB]{148,116,58}{#1}}',1],cc:'\\mathbb{C}',rr:'\\mathbb{R}',nn:'\\mathbb{N}',
+          zz:'\\mathbb{Z}',qq:'\\mathbb{Q}',cis:'\\operatorname{cis}',
+          Log:'\\operatorname{Log}',dd:'\\mathrm{d}',
+          glqq:'\\text{„}',grqq:'\\text{“}',
+          equalhat:'\\mathrel{\\stackrel{\\wedge}{=}}',
+          vv:['\\overrightarrow{#1}',1]}},
+  options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
+<script defer src="../../gemeinsam/fremd/tex-svg.js"></script>
+</head>
+<body class="loesungsseite">
+<header class="kopf schmal">
+  <div class="innen">
+    <span class="wimmel" aria-hidden="true"></span>
+    <div class="titel-k">
+      <div class="modul">MA01.05 · Frühjahrssemester 2027</div>
+      <h1><a href="../../index.html">Zahl und Variable</a></h1>
+    </div>
+    <nav aria-label="Nachschlagen">
+      <a href="../../index.html"><span class="fa">&#xf279;</span>Gelände</a>
+      <a href="../../sowandern.html"><span class="fa">&#xf14e;</span>So wandern Sie</a>
+      <a href="../../ausruestung.html"><span class="fa">&#xf6ec;</span>Ausrüstung</a>
+      <a href="../../ortslexikon.html"><span class="fa">&#xf3c5;</span>Ortslexikon</a>
+    </nav>
+  </div>
+</header>
+<main class="ls">
+  <nav class="ls-nav" aria-label="Aufträge">
+    <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#1.G">▲1 Zahlendreiecke</a></div>
+    <h1>Lösungen</h1>
+    <p class="ls-hinweis">Schauen Sie erst nach, wenn Sie den Auftrag selbst bearbeitet haben. Eine Lösung ist ein Vorschlag: Andere Wege sind oft genauso richtig.</p>
+    <ol>
+      <li><a href="#auftrag-1" data-id="auftrag-1"><span class="nr">1</span>Potenzen von a + b</a></li>
+      <li><a href="#auftrag-2" data-id="auftrag-2"><span class="nr">2</span>Mit dem Dreieck ausmultiplizieren</a></li>
+      <li><a href="#auftrag-3" data-id="auftrag-3"><span class="nr">3</span>Terme der ersten Bausteine</a></li>
+      <li><a href="#auftrag-4" data-id="auftrag-4"><span class="nr">4</span>Die Vermutung beweisen</a></li>
+      <li><a href="#auftrag-5" data-id="auftrag-5"><span class="nr">5</span>Die Fünfeckzahlen</a></li>
+      <li><a href="#auftrag-6" data-id="auftrag-6"><span class="nr">6</span>Die Kugelpyramide</a></li>
+      <li><a href="#auftrag-7" data-id="auftrag-7"><span class="nr">7</span>Gebiete im Kreis</a></li>
+      <li><a href="#auftrag-8" data-id="auftrag-8"><span class="nr">8</span>Die Kreisfolge bewiesen</a></li>
+    </ol>
+  </nav>
+  <div class="ls-inhalt">
+    <article class="loesung" id="auftrag-1" data-titel="Auftrag 1">
+      <p class="ort">▲1 Zahlendreiecke · Etappe 1 · Das Dreieck, Zeile für Zeile</p>
+      <h2>Auftrag 1 <span>· Potenzen von a + b</span></h2>
+      <p><b class="teil">a)</b>  Man multipliziert jeden Summanden von $(a + b)^2$ mit $a$ und mit $b$ und fasst gleiche Potenzen zusammen:</p>
+<div class="formel">\[ \begin{aligned}
+(a + b)^3 &amp;= (a^2 + 2ab + b^2)(a + b) = a^3 + 2a^2 b + a b^2 + a^2 b + 2a b^2 + b^3\\
+&amp;= a^3 + 3a^2 b + 3a b^2 + b^3
+\end{aligned} \]</div>
+<p><b class="teil">b)</b>  Ebenso mit $(a + b)^3$:</p>
+<div class="formel">\[ \begin{aligned}
+(a + b)^4 &amp;= a^4 + 3a^3 b + 3a^2 b^2 + a b^3 + a^3 b + 3a^2 b^2 + 3a b^3 + b^4\\
+&amp;= a^4 + 4a^3 b + 6a^2 b^2 + 4a b^3 + b^4
+\end{aligned} \]</div>
+<p><b class="teil">c)</b>  Die Zahlen davor, zeilenweise:</p>
+      <figure class="bild"><img src="bild-01.svg" alt="" style="width:130px"></figure>
+      <p class="ergebnis"><span class="fa">&#xf061;</span>Am Rand steht 1, jede andere Zahl ist die Summe der beiden Zahlen schräg darüber, etwa $3 + 3 = 6$.</p>
+    </article>
+    <article class="loesung" id="auftrag-2" data-titel="Auftrag 2">
+      <p class="ort">▲1 Zahlendreiecke · Etappe 1 · Das Dreieck, Zeile für Zeile</p>
+      <h2>Auftrag 2 <span>· Mit dem Dreieck ausmultiplizieren</span></h2>
+      <p><b class="teil">a)</b>  Zeile 4 ist $1, 4, 6, 4, 1$, mit $a = x$ und $b = 2$:</p>
+<div class="formel">\[ (x + 2)^4 = x^4 + 4 \cdot x^3 \cdot 2 + 6 \cdot x^2 \cdot 2^2 + 4 \cdot x \cdot 2^3 + 2^4 = x^4 + 8x^3 + 24x^2 + 32x + 16 \]</div>
+<p><b class="teil">b)</b>  Zeile 3 ist $1, 3, 3, 1$, mit $a = x$ und $b = -1$; die Vorzeichen wechseln:</p>
+<div class="formel">\[ (x - 1)^3 = x^3 - 3x^2 + 3x - 1 \]</div>
+<p><b class="teil">c)</b>  Mit $a = 2x$ und $b = 1$:</p>
+<div class="formel">\[ (2x + 1)^3 = (2x)^3 + 3 \cdot (2x)^2 + 3 \cdot 2x + 1 = 8x^3 + 12x^2 + 6x + 1 \]</div>
+<p><b class="teil">d)</b>  Mit $a = 10$ und $b = 1$ ist jeder Summand eine Zahl aus Zeile 4 mal einer Zehnerpotenz:</p>
+<div class="formel">\[ 11^4 = 10^4 + 4 \cdot 10^3 + 6 \cdot 10^2 + 4 \cdot 10 + 1 = 14\,641 \]</div>
+<p class="ergebnis"><span class="fa">&#xf061;</span>$11^4 = 14\,641$: Die Ziffern sind Zeile 4.</p>
+    </article>
+    <article class="loesung" id="auftrag-3" data-titel="Auftrag 3">
+      <p class="ort">▲1 Zahlendreiecke · Etappe 2 · Das Dreieck, schräg gelesen</p>
+      <h2>Auftrag 3 <span>· Terme der ersten Bausteine</span></h2>
+      <p>Man liest die Diagonale als Folge ab, ab $n = 0$ gezählt, und sucht einen Term, der an jeder Stelle $n$ ihre Zahl liefert.</p>
+      <figure class="bild"><img src="bild-02.svg" alt="" style="width:291px"></figure>
+      <p><b class="teil">a)</b>  In Diagonale 1 steht an der Stelle $n$ die Zahl $n$.</p>
+<p class="ergebnis"><span class="fa">&#xf061;</span>$\dbinom{n}{1} = n$</p>
+<p><b class="teil">b)</b>  In Diagonale 2 stehen die Dreieckszahlen $1, 3, 6, 10$, aber um eine Stelle verschoben: An der Stelle $n$ steht $D_{n - 1}$. Mit dem kleinen Gauss $D_m = \frac{m(m + 1)}{2}$ und $m = n - 1$:</p>
+<div class="formel">\[ \binom{n}{2} = D_{n - 1} = \frac{(n - 1)\,n}{2} \]</div>
+<p>Das passt auch für $n = 0$ und $n = 1$: Dort ist ein Faktor 0, wie die beiden Nullen am Anfang der Diagonale.</p>
+<p class="ergebnis"><span class="fa">&#xf061;</span>$\dbinom{n}{2} = \dfrac{(n - 1)\,n}{2}$</p>
+<p><b class="teil">c)</b>  Man schreibt beide Terme gleich gebaut, als Produkt geteilt durch eine Zahl:</p>
+<div class="formel">\[ \binom{n}{1} = \frac{n}{1} \qquad\qquad \binom{n}{2} = \frac{(n - 1) \cdot n}{1 \cdot 2} \]</div>
+<p>Von einem Term zum nächsten kommt im Zähler der nächstkleinere Faktor dazu, im Nenner die nächste Zahl. Setzt man das fort, erhält man die Vermutung</p>
+<div class="formel">\[ \binom{n}{3} = \frac{(n - 2)(n - 1) \cdot n}{1 \cdot 2 \cdot 3} = \frac{(n - 2)(n - 1)\,n}{6}. \]</div>
+<p><b class="schritt">Probe an drei Stellen.</b>  Man vergleicht mit Diagonale 3 in der Tabelle:</p>
+<div class="formel">\[ n = 3\text{: } \ \frac{1 \cdot 2 \cdot 3}{6} = 1 \qquad n = 4\text{: } \ \frac{2 \cdot 3 \cdot 4}{6} = 4 \qquad n = 5\text{: } \ \frac{3 \cdot 4 \cdot 5}{6} = 10 \]</div>
+<p>Für $n = 0, 1, 2$ ist ein Faktor 0, wie die drei Nullen am Anfang der Diagonale.</p>
+    </article>
+    <article class="loesung" id="auftrag-4" data-titel="Auftrag 4">
+      <p class="ort">▲1 Zahlendreiecke · Etappe 3 · Vom Rand zum Term</p>
+      <h2>Auftrag 4 <span>· Die Vermutung beweisen</span></h2>
+      <p><b class="teil">a)</b>  Man zeigt, dass $f(n) = \frac{(n - 2)(n - 1)n}{6}$ dasselbe Schema hat wie Diagonale 3. Dann ist $f(n) = \binom{n}{3}$ nach dem Satz.</p>
+<p><b class="schritt">Die Differenz zweier Nachbarn.</b>  Für $f(n + 1)$ wird jedes $n$ durch $n + 1$ ersetzt. Beide Brüche enthalten die Faktoren $(n - 1)$ und $n$; man klammert $\frac{(n - 1)n}{6}$ aus:</p>
+<div class="formel">\[ \begin{aligned}
+f(n + 1) - f(n) &amp;= \frac{(n - 1)\,n\,(n + 1)}{6} - \frac{(n - 2)(n - 1)\,n}{6}\\
+&amp;= \frac{(n - 1)\,n}{6} \cdot \bigl((n + 1) - (n - 2)\bigr) = \frac{(n - 1)\,n}{6} \cdot 3 = \frac{(n - 1)\,n}{2}
+\end{aligned} \]</div>
+<p>Die 1. Differenz von $f$ ist also $\binom{n}{2}$ aus Auftrag 3.</p>
+<p><b class="schritt">Der Rand.</b>  Das Schema von $\binom{n}{2}$ hat am linken Rand $0, 0, 1$, und seine 2. Differenz ist konstant 1. Im Schema von $f$ steht es eine Zeile tiefer. Darüber steht $f(0) = \frac{(-2)(-1) \cdot 0}{6} = 0$. Also hat $f$ den Rand $0, 0, 0, 1$ und eine konstante 3. Differenz.</p>
+<p><b class="schritt">Der Satz.</b>  Mit dem Rand $0, 0, 0, 1$ liefert der Satz:</p>
+<div class="formel">\[ f(n) = 0 \cdot \binom{n}{0} + 0 \cdot \binom{n}{1} + 0 \cdot \binom{n}{2} + 1 \cdot \binom{n}{3} = \binom{n}{3} \]</div>
+<p class="ergebnis"><span class="fa">&#xf061;</span>Die Vermutung stimmt: $\dbinom{n}{3} = \dfrac{(n - 2)(n - 1)\,n}{6}$ für jedes $n$.</p>
+<p><b class="teil">b)</b>  Nach dem Satz gehört zum Rand $2, 3, 2$ der Term $2\binom{n}{0} + 3\binom{n}{1} + 2\binom{n}{2}$. Man setzt die Terme der Bausteine ein und fasst zusammen:</p>
+<div class="formel">\[ \begin{aligned}
+2\binom{n}{0} + 3\binom{n}{1} + 2\binom{n}{2} &amp;= 2 \cdot 1 + 3n + 2 \cdot \frac{(n - 1)\,n}{2}\\
+&amp;= 2 + 3n + n^2 - n = n^2 + 2n + 2
+\end{aligned} \]</div>
+<p class="ergebnis"><span class="fa">&#xf061;</span>$a_n = n^2 + 2n + 2$. Probe: $n = 4$ gibt $16 + 8 + 2 = 26$, wie im Schema.</p>
+    </article>
+    <article class="loesung" id="auftrag-5" data-titel="Auftrag 5">
+      <p class="ort">▲1 Zahlendreiecke · Etappe 3 · Vom Rand zum Term</p>
+      <h2>Auftrag 5 <span>· Die Fünfeckzahlen</span></h2>
+      <p><b class="teil">a)</b>  Man geht nach der Methode vor.</p>
+<p><b class="schritt">Schema und Rand.</b>  Die Differenzen von $0, 1, 5, 12, 22$ sind $1, 4, 7, 10$, deren Differenzen $3, 3, 3$:</p>
+      <figure class="bild"><img src="bild-03.svg" alt="" style="width:216px"></figure>
+      <p>Der linke Rand ist $0, 1, 3$.</p>
+<p><b class="schritt">Term.</b>  Mit dem Satz und den Termen der Bausteine:</p>
+<div class="formel">\[ F_n = 0 \cdot \binom{n}{0} + 1 \cdot \binom{n}{1} + 3\binom{n}{2} = n + \frac{3\,(n - 1)\,n}{2} = \frac{n\,(2 + 3n - 3)}{2} = \frac{n\,(3n - 1)}{2} \]</div>
+<p class="ergebnis"><span class="fa">&#xf061;</span>$F_n = \dfrac{n(3n - 1)}{2}$.</p>
+<p><b class="teil">b)</b>  Aus 1.2: $F_5 = 1 + 4 + 7 + 10 + 13 = 35$. Mit dem Term: $\frac{5 \cdot 14}{2} = 35$.</p>
+<p class="ergebnis"><span class="fa">&#xf061;</span>Der Term stimmt bei $n = 5$. Mit $n = 10$:  $F_{10} = \dfrac{10 \cdot 29}{2} = 145$ Steine.</p>
+    </article>
+    <article class="loesung" id="auftrag-6" data-titel="Auftrag 6">
+      <p class="ort">▲1 Zahlendreiecke · Etappe 4 · Pyramiden und Kreise</p>
+      <h2>Auftrag 6 <span>· Die Kugelpyramide</span></h2>
+      <p><b class="teil">a)</b>  Jede neue Lage ist ein Quadrat, also addiert man Quadratzahlen:</p>
+<div class="formel">\[ \begin{aligned}
+S_0 &amp;= 0, &amp; S_1 &amp;= 1, &amp; S_2 &amp;= 1 + 4 = 5,\\
+S_3 &amp;= 5 + 9 = 14, &amp; S_4 &amp;= 14 + 16 = 30, &amp; S_5 &amp;= 30 + 25 = 55
+\end{aligned} \]</div>
+      <figure class="bild"><img src="bild-04.svg" alt="" style="width:249px"></figure>
+      <p class="ergebnis"><span class="fa">&#xf061;</span>Linker Rand $0, 1, 3, 2$; die 3. Differenz ist konstant 2.</p>
+<p><b class="teil">b)</b>  Man rechnet die Differenzen allgemein aus, statt nur an sechs Werten.</p>
+<p><b class="schritt">1. Differenz.</b>  Von $n$ zu $n + 1$ Lagen kommt die neue Lage mit $(n + 1)^2$ Kugeln dazu:</p>
+<div class="formel">\[ S_{n + 1} - S_n = (n + 1)^2 \]</div>
+<p><b class="schritt">2. und 3. Differenz.</b>  Die 1. Differenzen sind also die Quadratzahlen. Deren Differenz und deren Differenz sind:</p>
+<div class="formel">\[ \begin{aligned}
+(n + 2)^2 - (n + 1)^2 &amp;= n^2 + 4n + 4 - n^2 - 2n - 1 = 2n + 3\\
+\bigl(2(n + 1) + 3\bigr) - (2n + 3) &amp;= 2n + 5 - 2n - 3 = 2
+\end{aligned} \]</div>
+<p class="ergebnis"><span class="fa">&#xf061;</span>Die 3. Differenz von $S$ ist für jedes $n$ gleich 2, nicht nur für die gerechneten Werte.</p>
+<p><b class="teil">c)</b>  Mit dem Rand $0, 1, 3, 2$ liefert der Satz:</p>
+<div class="formel">\[ S_n = 0 \cdot \binom{n}{0} + 1 \cdot \binom{n}{1} + 3\binom{n}{2} + 2\binom{n}{3} = n + \frac{3\,(n - 1)\,n}{2} + \frac{(n - 2)(n - 1)\,n}{3} \]</div>
+<p>Man klammert $\frac{n}{6}$ aus, so stehen alle Summanden über demselben Nenner:</p>
+<div class="formel">\[ S_n = \frac{n}{6}\,\bigl(6 + 9\,(n - 1) + 2\,(n - 2)(n - 1)\bigr) \]</div>
+<p>In der Klammer multipliziert man aus und fasst zusammen:</p>
+<div class="formel">\[ 6 + 9n - 9 + 2n^2 - 6n + 4 = 2n^2 + 3n + 1 = (n + 1)(2n + 1) \]</div>
+<p class="ergebnis"><span class="fa">&#xf061;</span>$S_n = \dfrac{n(n + 1)(2n + 1)}{6}$; mit 10 Lagen:  $S_{10} = \dfrac{10 \cdot 11 \cdot 21}{6} = 385$ Kugeln.</p>
+    </article>
+    <article class="loesung" id="auftrag-7" data-titel="Auftrag 7">
+      <p class="ort">▲1 Zahlendreiecke · Etappe 4 · Pyramiden und Kreise</p>
+      <h2>Auftrag 7 <span>· Gebiete im Kreis</span></h2>
+      <p><b class="teil">a)</b>  Man zählt die Gebiete in den eigenen Zeichnungen.</p>
+      <figure class="bild"><img src="bild-05.svg" alt="" style="width:199px"></figure>
+      <p>Das sind die Zeilensummen $2^0$ bis $2^4$ aus Etappe 1.</p>
+<p class="ergebnis"><span class="fa">&#xf061;</span>Vorhersage: $2^5 = 32$ Gebiete bei 6 Punkten.</p>
+<p><b class="teil">b)</b>  Im Bild sind es 31 Gebiete, nicht 32. Die Vorhersage ist falsch; warum, zeigt der Text nach dem Auftrag.</p>
+<p><b class="teil">c)</b>  Man bildet Zeile für Zeile die Differenzen, bis eine Zeile konstant ist.</p>
+      <figure class="bild"><img src="bild-06.svg" alt="" style="width:326px"></figure>
+      <p class="ergebnis"><span class="fa">&#xf061;</span>Die 4. Differenz ist konstant 1, der linke Rand ist $1, 1, 1, 1, 1$.</p>
+    </article>
+    <article class="loesung" id="auftrag-8" data-titel="Auftrag 8">
+      <p class="ort">▲1 Zahlendreiecke · Etappe 4 · Pyramiden und Kreise</p>
+      <h2>Auftrag 8 <span>· Die Kreisfolge bewiesen</span></h2>
+      <p><b class="teil">a)</b>  Man verfolgt, was eine neue Sehne mit den Gebieten macht, durch die sie läuft.</p>
+<p><b class="schritt">Eine Sehne.</b>  Die $s$ Kreuzungen teilen die neue Sehne in $s + 1$ Stücke. Jedes Stück zerschneidet ein Gebiet in zwei. Also kommen $s + 1$ Gebiete dazu: 1 für die Sehne und 1 für jeden neuen Schnittpunkt.</p>
+<p><b class="schritt">Alle Sehnen.</b>  Am Anfang ist 1 Gebiet da. Jede Sehne bringt 1 dazu, jeder Schnittpunkt ebenfalls 1. Jeder Schnittpunkt zählt genau einmal, nämlich wenn die zweite seiner beiden Sehnen gezeichnet wird:</p>
+<div class="formel">\[ \text{Gebiete} = 1 + \text{Anzahl Sehnen} + \text{Anzahl Schnittpunkte} \]</div>
+<p><b class="teil">b)</b>  Man zählt aus und schaut im Dreieck nach.</p>
+<p><b class="schritt">Paare.</b>  Bei 4 Punkten 6 Paare (4 Seiten und 2 Diagonalen), bei 5 Punkten 10, bei 6 Punkten 15.</p>
+<p><b class="schritt">Vierergruppen.</b>  Bei 4 Punkten eine. Bei 5 Punkten lässt man einen Punkt weg: 5. Bei 6 Punkten lässt man zwei weg, also so viele wie Paare: 15.</p>
+<p class="ergebnis"><span class="fa">&#xf061;</span>Die Paare $6, 10, 15$ stehen in Zeile 4, 5, 6 an der Stelle 2, die Vierergruppen $1, 5, 15$ an der Stelle 4: Sehnen $= \binom{n}{2}$, Schnittpunkte $= \binom{n}{4}$.</p>
+<p>Dass das für jedes $n$ so bleibt, liegt wieder an der Bauregel: Kommt ein Punkt dazu, enthält eine Gruppe ihn oder nicht. Genauer zählt man Auswahlen in MA01.07.</p>
+<p><b class="teil">c)</b>  Man zerlegt beide Pascal-Zahlen mit der Bauregel $\binom{m + 1}{k} = \binom{m}{k - 1} + \binom{m}{k}$:</p>
+<div class="formel">\[ 1 + \binom{m + 1}{2} + \binom{m + 1}{4} = \binom{m}{0} + \Bigl(\binom{m}{1} + \binom{m}{2}\Bigr) + \Bigl(\binom{m}{3} + \binom{m}{4}\Bigr) \]</div>
+<p class="ergebnis"><span class="fa">&#xf061;</span>Das ist $a_m$. Der Term stimmt also für jede Zahl von Punkten, nicht nur für die acht gezählten.</p>
+    </article>
+  </div>
+</main>
+<script>
+var ALT = {"1.G-l:b1": "auftrag-1", "G1-l:b1": "auftrag-1", "l:b1": "auftrag-1", "1.G-l:b2": "auftrag-2", "G1-l:b2": "auftrag-2", "l:b2": "auftrag-2", "1.G-l:a4": "auftrag-3", "G1-l:a4": "auftrag-3", "l:a4": "auftrag-3", "1.G-l:a6": "auftrag-4", "G1-l:a6": "auftrag-4", "l:a6": "auftrag-4", "1.G-l:a7": "auftrag-5", "G1-l:a7": "auftrag-5", "l:a7": "auftrag-5", "1.G-l:a8": "auftrag-6", "G1-l:a8": "auftrag-6", "l:a8": "auftrag-6", "1.G-l:a1": "auftrag-7", "G1-l:a1": "auftrag-7", "l:a1": "auftrag-7", "1.G-l:a9": "auftrag-8", "G1-l:a9": "auftrag-8", "l:a9": "auftrag-8"};
+function zeige() {
+  var h = decodeURIComponent(location.hash.slice(1));
+  if (ALT[h]) { history.replaceState(null, "", "#" + ALT[h]); h = ALT[h]; }
+  var el = document.getElementById(h);
+  if (!el || !el.classList.contains("loesung")) el = document.querySelector(".loesung");
+  document.querySelectorAll(".loesung").forEach(function (x) { x.hidden = x !== el; });
+  document.querySelectorAll(".ls-nav a[data-id]").forEach(function (a) {
+    a.classList.toggle("aktiv", a.dataset.id === el.id);
+    if (a.dataset.id === el.id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+  });
+  document.querySelector(".ls-inhalt").scrollTop = 0;
+  document.title = el.dataset.titel + " · Lösungen 1.G · Zahl und Variable";
+}
+window.addEventListener("hashchange", zeige);
+zeige();
+</script>
+</body>
+</html>

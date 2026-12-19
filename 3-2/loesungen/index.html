@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lösungen 3.2 Euklidpfad · Zahl und Variable</title>
+<link rel="stylesheet" href="../../gemeinsam/zv.css">
+<link rel="stylesheet" href="../../gemeinsam/loesungen.css">
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],
+  displayMath:[['\\[','\\]'],['$$','$$']],processEscapes:true,
+  macros:{ggT:'\\operatorname{ggT}',kgV:'\\operatorname{kgV}',md:['\\ (\\text{mod}\\ #1)',1],bnr:['\\textbf{\\color[RGB]{148,116,58}{#1}}',1],cc:'\\mathbb{C}',rr:'\\mathbb{R}',nn:'\\mathbb{N}',
+          zz:'\\mathbb{Z}',qq:'\\mathbb{Q}',cis:'\\operatorname{cis}',
+          Log:'\\operatorname{Log}',dd:'\\mathrm{d}',
+          glqq:'\\text{„}',grqq:'\\text{“}',
+          equalhat:'\\mathrel{\\stackrel{\\wedge}{=}}',
+          vv:['\\overrightarrow{#1}',1]}},
+  options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
+<script defer src="../../gemeinsam/fremd/tex-svg.js"></script>
+</head>
+<body class="loesungsseite">
+<header class="kopf schmal">
+  <div class="innen">
+    <span class="wimmel" aria-hidden="true"></span>
+    <div class="titel-k">
+      <div class="modul">MA01.05 · Frühjahrssemester 2027</div>
+      <h1><a href="../../index.html">Zahl und Variable</a></h1>
+    </div>
+    <nav aria-label="Nachschlagen">
+      <a href="../../index.html"><span class="fa">&#xf279;</span>Gelände</a>
+      <a href="../../sowandern.html"><span class="fa">&#xf14e;</span>So wandern Sie</a>
+      <a href="../../ausruestung.html"><span class="fa">&#xf6ec;</span>Ausrüstung</a>
+      <a href="../../ortslexikon.html"><span class="fa">&#xf3c5;</span>Ortslexikon</a>
+    </nav>
+  </div>
+</header>
+<main class="ls">
+  <nav class="ls-nav" aria-label="Aufträge">
+    <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#3.2">3.2 Euklidpfad</a></div>
+    <h1>Lösungen</h1>
+    <p class="ls-hinweis">Schauen Sie erst nach, wenn Sie den Auftrag selbst bearbeitet haben. Eine Lösung ist ein Vorschlag: Andere Wege sind oft genauso richtig.</p>
+    <ol>
+      <li><a href="#auftrag-1" data-id="auftrag-1"><span class="nr">1</span>Rechteck und Zahnräder</a></li>
+      <li><a href="#auftrag-2" data-id="auftrag-2"><span class="nr">2</span>Ohne Zerlegen</a></li>
+      <li><a href="#auftrag-3" data-id="auftrag-3"><span class="nr">3</span>Rückwärts</a></li>
+      <li><a href="#auftrag-4" data-id="auftrag-4"><span class="nr">4</span>Schere und A4-Blatt</a></li>
+    </ol>
+  </nav>
+  <div class="ls-inhalt">
+    <article class="loesung" id="auftrag-1" data-titel="Auftrag 1">
+      <p class="ort">3.2 Euklidpfad · Etappe 1 · ggT, kgV und Primzahlen</p>
+      <h2>Auftrag 1 <span>· Rechteck und Zahnräder</span></h2>
+      <p><b class="teil">a)</b>  Eine Quadratseite passt, wenn sie in 24 <em>und</em> in 18 ganz oft aufgeht. Das tun 1, 2, 3 und 6; die 4 zum Beispiel geht in 24 auf, aber nicht in 18.</p>
+      <figure class="bild"><img src="bild-01.svg" alt="" style="width:196px"></figure>
+      <p class="ergebnis"><span class="fa">&#xf061;</span>Es passen Quadrate mit der Seite 1, 2, 3 oder 6 cm. Das grösste hat die Seite 6 cm; man braucht $4 \cdot 3 = 12$ davon.</p>
+<p><b class="teil">b)</b>  Der markierte Zahn von Rad A steht nach 24, 48, 72, … Zähnen wieder am Anfang, die markierte Lücke von Rad B nach 18, 36, 54, 72, … Zähnen. Gesucht ist die erste Zahl, die in beiden Listen steht.</p>
+<p class="ergebnis"><span class="fa">&#xf061;</span>Nach 72 Zähnen. Rad A hat dann 3 Umdrehungen gemacht, Rad B 4.</p>
+<p><b class="teil">c)</b>  Man geht die Vielfachen von 25 durch, bis eines auch ein Vielfaches von 24 ist: 25, 50, 75, … Das erste ist $24 \cdot 25 = 600$.</p>
+<p class="ergebnis"><span class="fa">&#xf061;</span>Nach 600 Zähnen. Auffällig: Das ist das ganze Produkt $24 \cdot 25$. Bei 24 und 18 kam man mit 72 viel früher an als beim Produkt $24 \cdot 18 = 432$.</p>
+<p>Was dahintersteckt, steht im Text nach dem Auftrag.</p>
+    </article>
+    <article class="loesung" id="auftrag-2" data-titel="Auftrag 2">
+      <p class="ort">3.2 Euklidpfad · Etappe 2 · Ein Weg ohne Zerlegen</p>
+      <h2>Auftrag 2 <span>· Ohne Zerlegen</span></h2>
+      <p><b class="teil">a)</b>  Man teilt mit Rest, dann jeweils den bisherigen Teiler durch den Rest, bis der Rest 0 ist. Den Quotienten findet man mit einem Überschlag, etwa in der zweiten Zeile: $30 \cdot 134 = 4020$ ist schon zu gross, also passt 134 nur 29-mal.</p>
+<div class="formel">\[ \begin{aligned}
+\bbox[#F9EDE1,1pt,border:1px solid #E09E5A]{4087} &amp;= 1 \cdot \bbox[#ECE3EE,1pt,border:1px solid #9867A5]{3953} + \bbox[#D1E3EF,1pt,border:1px solid #0065A9]{134}\\
+\bbox[#ECE3EE,1pt,border:1px solid #9867A5]{3953} &amp;= 29 \cdot \bbox[#D1E3EF,1pt,border:1px solid #0065A9]{134} + \bbox[#D1E7E0,1pt,border:1px solid #007D57]{67}\\
+\bbox[#D1E3EF,1pt,border:1px solid #0065A9]{134} &amp;= 2 \cdot \bbox[#D1E7E0,1pt,border:1px solid #007D57]{67} + 0
+\end{aligned} \]</div>
+<p class="ergebnis"><span class="fa">&#xf061;</span>Der letzte Rest, der nicht 0 ist, ist 67:  $\ggT(4087, 3953) = 67$.</p>
+<p><b class="teil">b)</b>  Ohne Zerlegen hilft die Erkenntnis aus Etappe 2, $\ggT(a, b) \cdot \kgV(a, b) = a \cdot b$. Man teilt also das Produkt durch den ggT. Am einfachsten teilt man zuerst einen der Faktoren durch 67, nämlich $4087 : 67 = 61$:</p>
+<div class="formel">\[ \kgV(4087, 3953) = \frac{4087 \cdot 3953}{67} = 61 \cdot 3953 = 241\,133 \]</div>
+<p>Probe: $241\,133 = 61 \cdot 3953 = 59 \cdot 4087$ ist ein Vielfaches beider Zahlen.</p>
+<p class="ergebnis"><span class="fa">&#xf061;</span>$\kgV(4087, 3953) = 241\,133$.</p>
+    </article>
+    <article class="loesung" id="auftrag-3" data-titel="Auftrag 3">
+      <p class="ort">3.2 Euklidpfad · Etappe 3 · Warum der Algorithmus aufgeht</p>
+      <h2>Auftrag 3 <span>· Rückwärts</span></h2>
+      <p><b class="teil">a)</b>  Ziel ist, den ggT 67 nur mit 4087 und 3953 zu schreiben. Man löst dazu die Zeilen aus Etappe 2 nach ihrem Rest auf:</p>
+<div class="formel">\[ \bbox[#D1E7E0,1pt,border:1px solid #007D57]{67} = \bbox[#ECE3EE,1pt,border:1px solid #9867A5]{3953} - 29 \cdot \bbox[#D1E3EF,1pt,border:1px solid #0065A9]{134} \qquad\qquad \bbox[#D1E3EF,1pt,border:1px solid #0065A9]{134} = \bbox[#F9EDE1,1pt,border:1px solid #E09E5A]{4087} - \bbox[#ECE3EE,1pt,border:1px solid #9867A5]{3953} \]</div>
+<p><b class="schritt">Einsetzen von unten nach oben.</b>  Man beginnt mit der Zeile, in der 67 entsteht, und ersetzt die 134 (unterstrichen) durch die Zeile darüber. Dann fasst man die Vielfachen von 3953 zusammen:</p>
+<div class="formel">\[ \begin{aligned}
+\bbox[#D1E7E0,1pt,border:1px solid #007D57]{67} &amp;= \bbox[#ECE3EE,1pt,border:1px solid #9867A5]{3953} - 29 \cdot \underline{\bbox[#D1E3EF,1pt,border:1px solid #0065A9]{134}}\\
+&amp;= \bbox[#ECE3EE,1pt,border:1px solid #9867A5]{3953} - 29 \cdot (\bbox[#F9EDE1,1pt,border:1px solid #E09E5A]{4087} - \bbox[#ECE3EE,1pt,border:1px solid #9867A5]{3953}) = 30 \cdot \bbox[#ECE3EE,1pt,border:1px solid #9867A5]{3953} - 29 \cdot \bbox[#F9EDE1,1pt,border:1px solid #E09E5A]{4087}
+\end{aligned} \]</div>
+<p class="ergebnis"><span class="fa">&#xf061;</span>$67 = (-29) \cdot 4087 + 30 \cdot 3953$, also $s = -29$ und $t = 30$.</p>
+<p><b class="schritt">Probe.</b>  $30 \cdot 3953 = 118\,590$ und $29 \cdot 4087 = 118\,523$; die Differenz ist $67$.</p>
+<p><b class="teil">b)</b>  Man fragt, welche Mengen man überhaupt abmessen kann. Leert man ein Gefäss $s$-mal ins Becken und schöpft mit dem anderen $t$-mal heraus (oder umgekehrt), liegt im Becken eine Menge der Form $s \cdot 24 + t \cdot 18$ mit ganzen $s$ und $t$. Weil 6 beide Gefässgrössen teilt, kann man 6 ausklammern:</p>
+<div class="formel">\[ s \cdot 24 + t \cdot 18 = 6 \cdot (4s + 3t) \]</div>
+<p>Jede abgemessene Menge ist also ein Vielfaches von 6 dl, und 1 ist kein Vielfaches von 6.</p>
+<p class="ergebnis"><span class="fa">&#xf061;</span>Nein. Mit 24 dl und 18 dl misst man nur Vielfache von 6 dl ab, 1 dl nicht.</p>
+    </article>
+    <article class="loesung" id="auftrag-4" data-titel="Auftrag 4">
+      <p class="ort">3.2 Euklidpfad · Etappe 4 · Wenn es nie aufhört</p>
+      <h2>Auftrag 4 <span>· Schere und A4-Blatt</span></h2>
+      <p><b class="teil">a)</b>  Faltet man die kurze Seite auf die lange, entsteht ein Quadrat mit der Seite 210 mm; die Faltkante ist seine Diagonale. Nach Pythagoras ist sie</p>
+<div class="formel">\[ \sqrt{210^2 + 210^2}\ \text{mm} = \sqrt{88\,200}\ \text{mm} \approx 297\ \text{mm}. \]</div>
+<p class="ergebnis"><span class="fa">&#xf061;</span>Die Diagonale des Quadrats über der kurzen Seite ist etwa 297 mm lang, so lang wie die lange Seite.</p>
+<p><b class="teil">b)</b>  Ein Rest hat die Form eines A-Blatts, wenn lange und kurze Seite im Verhältnis $297 : 210 \approx 1{,}41$ stehen. Das Bild zeigt die ersten sechs Schnitte; dick umrandet sind die Reste nach dem 2., 4. und 6. Schnitt.</p>
+      <figure class="bild"><img src="bild-02.svg" alt="" style="width:542px"></figure>
+      <p class="ergebnis"><span class="fa">&#xf061;</span>Nach dem 2., 4. und 6. Schnitt, also nach je zwei Schnitten, liegt wieder ein kleines A-Blatt vor. Danach stimmt das Verhältnis nicht mehr, und nach dem 10. Schnitt bleibt ein Quadrat: Es hört auf, weil die Masse gerundet sind.</p>
+<p><b class="teil">c)</b>  Vermutung: Beim idealen A-Blatt kommt nach je zwei Schnitten wieder ein kleineres A-Blatt, ohne Ende; das Abschneiden hört nie auf. Warum das so ist, zeigt der Text nach dem Auftrag.</p>
+    </article>
+  </div>
+</main>
+<script>
+var ALT = {"3.2-l:a1": "auftrag-1", "l:a1": "auftrag-1", "3.2-l:a4": "auftrag-2", "l:a4": "auftrag-2", "3.2-l:a6": "auftrag-3", "l:a6": "auftrag-3", "3.2-l:a7": "auftrag-4", "l:a7": "auftrag-4"};
+function zeige() {
+  var h = decodeURIComponent(location.hash.slice(1));
+  if (ALT[h]) { history.replaceState(null, "", "#" + ALT[h]); h = ALT[h]; }
+  var el = document.getElementById(h);
+  if (!el || !el.classList.contains("loesung")) el = document.querySelector(".loesung");
+  document.querySelectorAll(".loesung").forEach(function (x) { x.hidden = x !== el; });
+  document.querySelectorAll(".ls-nav a[data-id]").forEach(function (a) {
+    a.classList.toggle("aktiv", a.dataset.id === el.id);
+    if (a.dataset.id === el.id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+  });
+  document.querySelector(".ls-inhalt").scrollTop = 0;
+  document.title = el.dataset.titel + " · Lösungen 3.2 · Zahl und Variable";
+}
+window.addEventListener("hashchange", zeige);
+zeige();
+</script>
+</body>
+</html>

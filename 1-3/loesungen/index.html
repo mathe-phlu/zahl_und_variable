@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lösungen 1.3 Formelpfad · Zahl und Variable</title>
+<link rel="stylesheet" href="../../gemeinsam/zv.css">
+<link rel="stylesheet" href="../../gemeinsam/loesungen.css">
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],
+  displayMath:[['\\[','\\]'],['$$','$$']],processEscapes:true,
+  macros:{ggT:'\\operatorname{ggT}',kgV:'\\operatorname{kgV}',md:['\\ (\\text{mod}\\ #1)',1],bnr:['\\textbf{\\color[RGB]{148,116,58}{#1}}',1],cc:'\\mathbb{C}',rr:'\\mathbb{R}',nn:'\\mathbb{N}',
+          zz:'\\mathbb{Z}',qq:'\\mathbb{Q}',cis:'\\operatorname{cis}',
+          Log:'\\operatorname{Log}',dd:'\\mathrm{d}',
+          glqq:'\\text{„}',grqq:'\\text{“}',
+          equalhat:'\\mathrel{\\stackrel{\\wedge}{=}}',
+          vv:['\\overrightarrow{#1}',1]}},
+  options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
+<script defer src="../../gemeinsam/fremd/tex-svg.js"></script>
+</head>
+<body class="loesungsseite">
+<header class="kopf schmal">
+  <div class="innen">
+    <span class="wimmel" aria-hidden="true"></span>
+    <div class="titel-k">
+      <div class="modul">MA01.05 · Frühjahrssemester 2027</div>
+      <h1><a href="../../index.html">Zahl und Variable</a></h1>
+    </div>
+    <nav aria-label="Nachschlagen">
+      <a href="../../index.html"><span class="fa">&#xf279;</span>Gelände</a>
+      <a href="../../sowandern.html"><span class="fa">&#xf14e;</span>So wandern Sie</a>
+      <a href="../../ausruestung.html"><span class="fa">&#xf6ec;</span>Ausrüstung</a>
+      <a href="../../ortslexikon.html"><span class="fa">&#xf3c5;</span>Ortslexikon</a>
+    </nav>
+  </div>
+</header>
+<main class="ls">
+  <nav class="ls-nav" aria-label="Aufträge">
+    <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#1.3">1.3 Formelpfad</a></div>
+    <h1>Lösungen</h1>
+    <p class="ls-hinweis">Schauen Sie erst nach, wenn Sie den Auftrag selbst bearbeitet haben. Eine Lösung ist ein Vorschlag: Andere Wege sind oft genauso richtig.</p>
+    <ol>
+      <li><a href="#auftrag-1" data-id="auftrag-1"><span class="nr">1</span>Termbäume, gleich oder nicht?</a></li>
+      <li><a href="#auftrag-2" data-id="auftrag-2"><span class="nr">2</span>Zeichnungen von Lernenden</a></li>
+      <li><a href="#auftrag-3" data-id="auftrag-3"><span class="nr">3</span>Zweite und dritte binomische Formel am Bild</a></li>
+      <li><a href="#auftrag-4" data-id="auftrag-4"><span class="nr">4</span>Ein Päckchen zum Zusammenfassen</a></li>
+    </ol>
+  </nav>
+  <div class="ls-inhalt">
+    <article class="loesung" id="auftrag-1" data-titel="Auftrag 1">
+      <p class="ort">1.3 Formelpfad · Etappe 1 · Was ist ein Term?</p>
+      <h2>Auftrag 1 <span>· Termbäume, gleich oder nicht?</span></h2>
+      <p><b class="teil">a)</b>  Ein Termbaum zeigt, wie der Term gebaut ist: unten die Bausteine, darüber jeder Bauschritt. Man baut darum von innen nach aussen; was oben steht, kommt zuletzt.</p>
+      <figure class="bild"><img src="bild-01.svg" alt="" style="width:455px"></figure>
+      <p class="ergebnis"><span class="fa">&#xf061;</span>Bei $3(x + 2)^2$ kommt zuletzt ein <em>Produkt</em>, bei $3x + 2^2$ eine <em>Summe</em>.</p>
+<p><b class="teil">b)</b>  Gesucht ist jeweils der Bauschritt, der den ganzen Term zusammenhält, also die Rechnung, die man beim Ausrechnen zuletzt ausführt.</p>
+      <figure class="bild"><img src="bild-02.svg" alt="" style="width:467px"></figure>
+      <p><b class="teil">c)</b>  Zwei Terme sind gleichwertig, wenn sie für jede Zahl denselben Wert haben. Man setzt darum einige Zahlen ein und vergleicht.</p>
+<p><b class="schritt"><b class="bnr">1</b> $(x + 1)^2$ und $x^2 + 1$</b> 
+Für $x = 0$ sind beide Werte $1$, für $x = 1$ ist links $4$, rechts $2$.</p>
+<p class="ergebnis"><span class="fa">&#xf061;</span>Nicht gleichwertig: $x = 1$ ist ein Gegenbeispiel.</p>
+<p><b class="schritt"><b class="bnr">2</b> $(x^2 - 1) \mathbin{:} (x - 1)$ und $x + 1$</b> 
+Für $x = 0$ sind beide Werte $1$, für $x = 2$ beide $3$. Für $x = 1$ hat der linke Term keinen Wert, weil man durch $0$ teilen müsste. Für alle anderen Zahlen stimmen die Werte überein; das zeigt die Umformung aus Etappe 3:</p>
+<div class="formel">\[ (x^2 - 1) \mathbin{:} (x - 1) = (x - 1)(x + 1) \mathbin{:} (x - 1) = x + 1 \qquad (x \neq 1) \]</div>
+<p class="ergebnis"><span class="fa">&#xf061;</span>Gleichwertig nur in einer Grundmenge ohne die $1$.</p>
+<p><b class="schritt"><b class="bnr">3</b> $(2x + 6) \mathbin{:} 2 - x$ und $3$</b> 
+Für $x = 0$ ist links $6 \mathbin{:} 2 - 0 = 3$, für $x = 5$ ist links $16 \mathbin{:} 2 - 5 = 3$; rechts steht immer $3$. Einsetzen spricht für «ja». Sicher ist es erst mit der Umformung (Etappe 3):</p>
+<div class="formel">\[ (2x + 6) \mathbin{:} 2 - x = x + 3 - x = 3 \]</div>
+<p class="ergebnis"><span class="fa">&#xf061;</span>Gleichwertig.</p>
+<p><b class="schritt">Wann ist man sicher?</b> 
+Beim «nein», sobald ein Gegenbeispiel da ist. Beim «ja» nie durch Einsetzen allein, denn man kann nicht alle Zahlen einsetzen; <b class="bnr">2</b> zeigt, dass viele passende Werte eine Ausnahme verdecken können. Sicher ist das «ja» erst durch Umformen mit den Rechengesetzen.</p>
+    </article>
+    <article class="loesung" id="auftrag-2" data-titel="Auftrag 2">
+      <p class="ort">1.3 Formelpfad · Etappe 2 · Ein Term, viele Bedeutungen</p>
+      <h2>Auftrag 2 <span>· Zeichnungen von Lernenden</span></h2>
+      <p><b class="teil">a)</b>  Nach Duval fragt man bei jeder Zeichnung zweierlei: Gelingt der <em>Wechsel</em> vom Term ins Bild, so dass beide Seiten der Gleichung zu sehen sind? Und wird im Bild <em>umgewandelt</em>, also umgelegt?</p>
+<p><b class="schritt">Erste Gleichung, oben: Der Wechsel scheitert.</b> 
+Jede Zahl ist einzeln als Menge von Dingen gezeichnet (Bäume, Kreise, Figuren, Dreiecke), auch die rechte Seite $2 \cdot 10$; Rechenzeichen und Gleichheitszeichen bleiben stehen. Die Anzahlen stimmen, aber das Bild hat keine Gliederung. Das Kind ersetzt Zahl für Zahl durch Dinge und bleibt so im Bau der Formel. Dass die Gleichung stimmt, sieht man nur durch Nachzählen.</p>
+<p><b class="schritt">Erste Gleichung, unten: Der Wechsel gelingt.</b> 
+$2, 4, 6, 8$ sind als Doppelreihen übereinandergestapelt. Es entstehen zwei Spalten mit je $1 + 2 + 3 + 4 = 10$ Kreisen: Beide Seiten der Gleichung stehen im selben Bild.</p>
+<p><b class="schritt">Zweite Gleichung: Der Wechsel gelingt erst zur Hälfte.</b> 
+Das Dreieck zeigt $1 + 2 + 3 + 4$, aber nicht $2 \cdot 5$; das Kind fragt selbst «Kann man das sehen?». Unten wird im Bild umgewandelt: dieselben zehn Punkte, nach Summanden gefärbt, umgelegt zu zwei Reihen mit je 5, daneben das Rechteck $2 \cdot 5$. Erst Wechsel und Umwandlung zusammen zeigen, warum die Gleichung stimmt.</p>
+<p><b class="teil">b)</b>  Bei der ersten Gleichung oben sagt man nicht «falsch», denn die Anzahlen stimmen. Besser den Wechsel anregen: «Kannst du deine Dinge so hinlegen, dass man $2 \cdot 10$ sieht, ohne zu zählen?» Oder die gestapelten Doppelreihen danebenlegen und fragen: «Wo siehst du hier die 2, wo die 10?»
+Ein Bild erklärt eine Gleichung erst, wenn man <em>beide</em> Seiten darin sieht: links die Summe, rechts das Produkt. Solche Bilder kann man zum Vergleich danebenlegen:</p>
+<p><b class="schritt">$2 + 4 + 6 + 8 = 2 \cdot 10$</b> 
+Jede gerade Zahl wird als Doppelreihe gelegt, die Doppelreihen untereinander. Die oberen Reihen haben zusammen $1 + 2 + 3 + 4 = 10$ Punkte, die unteren ebenso.</p>
+      <figure class="bild"><img src="bild-03.svg" alt="" style="width:260px"></figure>
+      <p><b class="schritt">$1 + 2 + 3 + 4 = 2 \cdot 5$</b> 
+Die Summanden werden als Treppe gelegt. Dann legt man die Reihen mit 1 und 4 Punkten aneinander und die Reihen mit 2 und 3 Punkten: Es entstehen zwei Reihen mit je 5 Punkten.</p>
+      <figure class="bild"><img src="bild-04.svg" alt="" style="width:376px"></figure>
+    </article>
+    <article class="loesung" id="auftrag-3" data-titel="Auftrag 3">
+      <p class="ort">1.3 Formelpfad · Etappe 3 · Umformen begründen</p>
+      <h2>Auftrag 3 <span>· Zweite und dritte binomische Formel am Bild</span></h2>
+      <p><b class="teil">a)</b>  Ziel ist, $(a - b)^2$ als Teil des grossen Quadrats $a^2$ zu sehen und herauszufinden, was man dafür wegnehmen muss.</p>
+      <figure class="bild"><img src="bild-05.svg" alt="" style="width:158px"></figure>
+      <p>Vom Quadrat $a^2$ nimmt man oben und rechts je einen Streifen $a \times b$ weg (hell). Das Eckquadrat $b^2$ (dunkel) liegt in beiden Streifen, ist also zweimal weggenommen; einmal muss es wieder dazu:</p>
+<div class="formel">\[ (a - b)^2 = a^2 - ab - ab + b^2 = a^2 - 2ab + b^2 \]</div>
+<p><b class="teil">b)</b>  Ziel ist, die Fläche $a^2 - b^2$ so umzulegen, dass ein Rechteck mit den Seiten $a + b$ und $a - b$ entsteht.</p>
+      <figure class="bild"><img src="bild-06.svg" alt="" style="width:357px"></figure>
+      <p>Aus dem Quadrat $a^2$ ist in der Ecke das Quadrat $b^2$ herausgeschnitten; übrig ist $a^2 - b^2$. Diese Fläche besteht aus einem grossen Streifen $(a - b) \times a$ (grün) und einem kleinen Streifen $b \times (a - b)$. Dreht man den kleinen Streifen und legt ihn oben auf den grossen, entsteht ein Rechteck mit den Seiten $a - b$ und $a + b$:</p>
+<div class="formel">\[ a^2 - b^2 = (a + b)(a - b) \]</div>
+    </article>
+    <article class="loesung" id="auftrag-4" data-titel="Auftrag 4">
+      <p class="ort">1.3 Formelpfad · Etappe 4 · Wie lernt man die Formelsprache?</p>
+      <h2>Auftrag 4 <span>· Ein Päckchen zum Zusammenfassen</span></h2>
+      <p><b class="teil">a)</b>  In jeder Aufgabe stehen zwei Vielfache desselben Terms; man zählt sie zusammen.</p>
+<div class="formel">\[ \begin{aligned}
+2x + 3x &amp;= 5x\\
+2xy + 3xy &amp;= 5xy\\
+2(x + 1) + 3(x + 1) &amp;= 5(x + 1) = 5x + 5\\
+2(3x + y) + 5(3x + y) &amp;= 7(3x + y) = 21x + 7y
+\end{aligned} \]</div>
+<p><b class="teil">b)</b>  Überall wird dasselbe «Ding» gezählt: 2 Stück und 3 Stück sind 5 Stück, ob das Ding $x$, $xy$, $(x + 1)$ oder $(3x + y)$ heisst. Dahinter steht das Distributivgesetz, rückwärts gelesen, für jeden Term $T$:</p>
+<div class="formel">\[ 2T + 3T = (2 + 3)\,T = 5T \]</div>
+<p><b class="teil">c)</b>  Man prüft die drei Merkmale einzeln.</p>
+<p><b class="schritt">Entdeckungsoffen: ja.</b>  Das Muster $2T + 3T = 5T$ fällt beim Rechnen auf.</p>
+<p><b class="schritt">Selbstdifferenzierend: nur zum Teil.</b>  Die Aufgaben werden schwieriger, aber alle rechnen dieselben vier.</p>
+<p><b class="schritt">Reflexiv: ja.</b>  b) fragt, warum es geht und welches Gesetz dahintersteht.</p>
+<p><b class="schritt">Phasen.</b>  a) gehört zu Phase 2, erkunden und aneignen (Sicherheit gewinnen, automatisieren); b) und c) führen in Phase 3, reflektieren.</p>
+    </article>
+  </div>
+</main>
+<script>
+var ALT = {"1.3-l:a1": "auftrag-1", "l:a1": "auftrag-1", "1.3-l:a2": "auftrag-2", "l:a2": "auftrag-2", "1.3-l:a3": "auftrag-3", "l:a3": "auftrag-3", "1.3-l:a4": "auftrag-4", "l:a4": "auftrag-4"};
+function zeige() {
+  var h = decodeURIComponent(location.hash.slice(1));
+  if (ALT[h]) { history.replaceState(null, "", "#" + ALT[h]); h = ALT[h]; }
+  var el = document.getElementById(h);
+  if (!el || !el.classList.contains("loesung")) el = document.querySelector(".loesung");
+  document.querySelectorAll(".loesung").forEach(function (x) { x.hidden = x !== el; });
+  document.querySelectorAll(".ls-nav a[data-id]").forEach(function (a) {
+    a.classList.toggle("aktiv", a.dataset.id === el.id);
+    if (a.dataset.id === el.id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+  });
+  document.querySelector(".ls-inhalt").scrollTop = 0;
+  document.title = el.dataset.titel + " · Lösungen 1.3 · Zahl und Variable";
+}
+window.addEventListener("hashchange", zeige);
+zeige();
+</script>
+</body>
+</html>
