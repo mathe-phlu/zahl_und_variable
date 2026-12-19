@@ -70,13 +70,7 @@ main > .links { min-width: 0; padding-top: 1.1rem; }
 .knoepfe button .sq { width: 2.3rem; height: 2.3rem; font-size: 1rem; }
 .knoepfe button b { display: block; font: 700 1.35rem/1 var(--hand); color: var(--weg-tief); }
 .knoepfe button small { color: var(--grau); font-size: .8rem; }
-.wege-k { display: flex; align-items: flex-end; gap: 1rem; margin: 2.2rem 0 .8rem; }
-.wege-t { margin: 0; flex: 1; font: 700 1.7rem var(--hand); color: var(--weg); }
-.film { display: flex; align-items: center; gap: .55rem; background: #fff; border: 1px solid var(--weg-rand); padding: .3rem .7rem; text-decoration: none; color: inherit; font-size: .85rem; line-height: 1.2; }
-.film .fa { color: var(--weg); font-size: 1rem; }
-.film small { display: block; color: var(--grau); font-size: .75rem; }
-.film.folgt { border-style: dashed; color: var(--grau); }
-a.film:hover { border-color: var(--weg); background: var(--weg-hell); }
+.wege-t { margin: 2.2rem 0 .8rem; font: 700 1.7rem var(--hand); color: var(--weg); }
 .wege { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 @media (max-width: 52rem) { .wege, .knoepfe { grid-template-columns: 1fr; } }
 .weg { border: 1px solid var(--weg-rand); border-radius: .7rem; background: #fff; overflow: hidden; display: flex; flex-direction: column; }
@@ -166,12 +160,12 @@ function umbrechen(t, n) {
 }
 function route(k) {
   const [, , et] = W[k], kp = KOPF[k];
-  const X = [120, 150, 120, 150, 135], Y = [110, 218, 326, 434, 545], R = 30;
+  const X = [82, 110, 82, 110, 96], Y = [110, 218, 326, 434, 545], R = 30;
   let s = `<svg viewBox="0 0 360 600" role="img" aria-label="Route der Wanderung">`;
-  s += `<path d="M135,22 ${X.map((x, i) => `L${x},${Y[i]}`).join(" ")}" fill="none" stroke="${css("weg")}" stroke-width="4" stroke-dasharray="12 7" stroke-linejoin="round"/>`;
-  s += `<text class="start" x="150" y="30">Start</text>`;
+  s += `<path d="M96,22 ${X.map((x, i) => `L${x},${Y[i]}`).join(" ")}" fill="none" stroke="${css("weg")}" stroke-width="4" stroke-dasharray="12 7" stroke-linejoin="round"/>`;
+  s += `<text class="start" x="111" y="30">Start</text>`;
   if (kp.abstAn) {
-    const i = kp.abstAn - 1, ax = 40, ay = Y[i] + 62;
+    const i = kp.abstAn - 1, ax = 27, ay = Y[i] + 62;
     s += `<line x1="${X[i]}" y1="${Y[i]}" x2="${ax}" y2="${ay}" stroke="${css("weg")}" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round"/>`;
     s += `<g class="stn" tabindex="0" role="button" data-abst="1" aria-label="Abstecher"><circle cx="${ax}" cy="${ay}" r="22" fill="#fff" stroke="${css("weg")}" stroke-width="3.5"/><circle cx="${ax}" cy="${ay}" r="20" fill="${css("weg")}22"/><text class="icon" x="${ax}" y="${ay}" font-size="18" fill="${css("weg")}">&#xf005;</text></g>`;
   }
@@ -180,7 +174,7 @@ function route(k) {
     s += `<circle cx="${X[i]}" cy="${Y[i]}" r="${R}" fill="#fff" stroke="${css(f)}" stroke-width="3.5"/>`;
     s += `<circle cx="${X[i]}" cy="${Y[i]}" r="${R - 2}" fill="${css(f)}22"/>`;
     s += `<text class="icon" x="${X[i]}" y="${Y[i]}" font-size="25" fill="${css(f)}">${ICON[f]}</text>`;
-    const z = umbrechen(t, 14), y0 = Y[i] - (z.length - 1) * 11 + 6;
+    const z = umbrechen(t, 15), y0 = Y[i] - (z.length - 1) * 11 + 6;
     s += `<text class="nrl" x="${X[i] + 44}" y="${y0}" fill="${css(f)}">${i + 1}</text>`;
     z.forEach((w, j) => { s += `<text class="lab" x="${X[i] + 62}" y="${y0 + j * 22}">${esc(w)}</text>`; });
     s += `</g>`;
@@ -264,8 +258,7 @@ function zeige() {
       <button data-auf="ziel"><span class="sq fa">&#xf11e;</span><span><b>Am Ziel</b><small>was Sie danach können (${kp.ziele.length})</small></span></button>
       <button data-auf="ausr"><span class="sq fa">&#xf6ec;</span><span><b>Ausrüstung</b><small>${kp.ausr.length} Stück${kp.ausr.length === 1 ? "" : "e"} zum Einpacken</small></span></button>
     </div>
-    <div class="wege-k"><h3 class="wege-t">Drei Wege durch diese Wanderung</h3>
-      ${FREI.film ? `<a class="film" href="${FREI.film}" target="_blank" rel="noopener">` : `<div class="film folgt">`}<span class="fa">&#xf008;</span><span><b>Film: So wandern Sie</b><small>die drei Wege in wenigen Minuten${FREI.film ? "" : " · folgt"}</small></span>${FREI.film ? "</a>" : "</div>"}</div>
+    <h3 class="wege-t">Drei Wege durch diese Wanderung</h3>
     <div class="wege">
       <div class="weg ${FREI.pdf[k] ? "" : "folgt"}"><div class="oben"><span class="sq fa">&#xf02d;</span><h4>Auf eigene Faust</h4><div class="mit">mit dem Wanderführer</div></div>
         <button class="wie" data-weg="0">Wie geht das?</button><a class="los" ${FREI.pdf[k] ? `href="${FREI.pdf[k]}" target="_blank" rel="noopener"` : ""}>PDF öffnen</a></div>

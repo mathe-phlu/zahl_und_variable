@@ -1,165 +1,111 @@
-<!doctype html>
-<html lang="de">
+<!DOCTYPE html>
+<html lang="de-CH">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Navigation · Zahl und Variable</title>
-<link rel="stylesheet" href="gemeinsam/schriften.css">
-<link rel="stylesheet" href="gemeinsam/navigation.css">
+<link rel="stylesheet" href="../gemeinsam/zv.css">
 <style>
-  body.m-zahl_und_variable { --streifen: url(bilder/streifen-zahl_und_variable.png);  }
-  @font-face { font-family: "RikeHand"; src: url(../gemeinsam/schriften/RikeHand-Bold.ttf); }
-  .kopf h1, .material b, .kachel span, .aktuelles > h2, .zettel b { font-family: "RikeHand", "Patrick Hand", cursive; font-weight: 700; }
-  .kopf { height: 5.5rem; }
-  .kopf::after { width: 34rem; height: 8rem; right: -4rem; background: radial-gradient(ellipse at center, #fff 42%, rgba(255,255,255,.85) 56%, rgba(255,255,255,0) 71%); }
-  .block--eins .kachel span { font-size: 1.05rem; }
-  .kopf h1 { font-size: 2.8rem; margin-right: 2.5rem; }
-  .blatt { padding: 1.3rem 2rem 1.5rem; }
-  .material { min-height: 6rem; }
-  .material img { width: 8.5rem; margin: -1rem 0 -1rem -1.5rem; }
-  .bloecke { grid-template-columns: 3fr 1fr; margin-top: 1.3rem; gap: 1rem var(--lücke); }
-  .bloecke .kacheln { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .bloecke .block--eins .kacheln { grid-template-columns: 1fr; }
-  .kachel { min-height: 0; }
-  .kachel span { font-size: 1.25rem; }
-  .aktuelles { min-height: 0; }
-  @font-face { font-family: "FA"; src: url(../gemeinsam/schriften/FontAwesome5Free-Solid-900.otf); font-weight: 900; }
-  body { --weg: #94743A; --weg-tief: #6E5527; --weg-hell: #F5EFE4; --weg-rand: #E3D6BF; background: #FBF9F5; }
-  .fa { font-family: "FA"; font-weight: 900; font-style: normal; line-height: 1; }
-  .material { background: #fff; border: 1.5px solid var(--weg); border-radius: 2px; box-shadow: none; border-left-width: 6px; }
-  .material b { color: var(--weg-tief); font-size: 2.6rem; }
-  .material:hover, .kachel:hover, .zettel:hover { transform: none; box-shadow: none; }
-  .material:hover { background: var(--weg-hell); }
-  .block { background: var(--weg-hell); border: 1px solid var(--weg-rand); border-radius: 2px; display: flex; flex-direction: column; }
-  .block > h2, .aktuelles > h2 { margin: 0; background: var(--weg); color: #fff; font: 700 1.4rem/1 "RikeHand", cursive;
-    letter-spacing: 0; text-transform: none; padding: .45rem .8rem .4rem; display: flex; align-items: center; gap: .5rem; }
-  .block > h2 .fa, .aktuelles > h2 .fa { font-size: 1rem; }
-  .block .kacheln { padding: .7rem; flex: 1; }
-  .kachel { border: 1px solid var(--weg-rand); border-radius: 2px; box-shadow: none; aspect-ratio: auto; height: 8.6rem; min-height: 0; }
-  .kachel img { max-height: 5.2rem; max-width: 80%; }
-  .kachel:hover { border-color: var(--weg); }
-  .aktuelles { padding: 0; background: var(--weg-hell); border: 1px solid var(--weg-rand); border-radius: 2px; align-self: start; }
-  .aktuelles > h2 { margin: 0 0 .7rem; }
-  .zettel { margin: 0 .7rem; border-radius: 2px; box-shadow: none; border-left: 4px solid var(--weg); }
-  .zettel:last-child { margin-bottom: .7rem; }
-  .zettel b { color: var(--weg-tief); }
-  .zettel:hover { background: var(--weg-hell); }
-  a:focus-visible .kachel, a:focus-visible .material { outline-color: var(--weg); }
-  .kopf { height: auto; min-height: 6.2rem; background: #fff; border-bottom: 3px solid var(--weg); justify-content: flex-start;
-    padding: 0 max(2rem, calc((100% - 80rem) / 2 + 2rem)); }
-  .kopf::after { content: none; }
-  .kopf .wimmel { flex: none; align-self: stretch; width: 22rem; margin-right: -9rem;
-    background: url(gemeinsam/bilder/streifen-zahl_und_variable.png) left center / auto 100% no-repeat;
-    -webkit-mask-image: linear-gradient(90deg, #000 30%, rgba(0,0,0,.35) 62%, transparent 92%);
-            mask-image: linear-gradient(90deg, #000 30%, rgba(0,0,0,.35) 62%, transparent 92%); }
-  .kopf h1 { margin: 0; font-size: 3.4rem; color: var(--weg-tief); text-shadow: 0 0 .8rem #fff, 0 0 .4rem #fff, 0 0 .2rem #fff; }
-  .proto { position: fixed; right: .6rem; bottom: .6rem; background: #94743A; color: #fff;
-           font: 500 .75rem "Fira Sans", sans-serif; padding: .3rem .6rem; border-radius: .3rem; opacity: .85; }
+html, body { height: 100%; }
+body { display: flex; flex-direction: column; }
+main { flex: 1; min-height: 0; width: 100%; max-width: 78rem; margin: 0 auto; padding: 1.2rem 1.5rem 1.6rem; box-sizing: border-box;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto; align-content: start; gap: 1.2rem; }
+.breit { grid-column: span 2; }
+.inhalt.zwei { grid-template-columns: 1fr 1fr; }
+.inhalt.zwei { align-items: start; }
+.spalte { display: grid; gap: .5rem; }
+a.ein.neu { border-left-color: #B5462F; }
+a.ein.neu .sy { background: #fff; color: #B5462F; border: 1.5px solid #B5462F; }
+a.ein .sy { flex: none; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; background: var(--weg); color: #fff; font-size: 1.2rem; }
+a.ein { min-height: 3.9rem; box-sizing: border-box; }
+.kasten { background: var(--weg-hell); border: 1px solid var(--weg-rand); display: flex; flex-direction: column; min-height: 0; }
+.kasten h3 { margin: 0; background: var(--weg); color: #fff; font: 700 1.4rem/1 var(--hand); padding: .45rem .8rem .4rem; display: flex; align-items: center; gap: .5rem; }
+.kasten h3 .fa { font-size: 1rem; }
+.kasten .inhalt { padding: .7rem; display: grid; gap: .5rem; align-content: start; flex: 1; }
+.gel { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: .7rem; padding: .7rem; flex: 1; min-height: 0; }
+a.gelaende { display: flex; flex-direction: column; justify-content: center; gap: .9rem; text-decoration: none; color: inherit;
+  background: #fff; border: 1px solid var(--weg-rand); border-left: 6px solid var(--weg); padding: 1.2rem 1.6rem; }
+a.gelaende:hover { border-color: var(--weg); }
+.gelaende .oben { display: flex; align-items: center; gap: 1.1rem; }
+.gelaende .berg { flex: none; width: 4.4rem; height: 4.4rem; display: grid; place-items: center; background: var(--weg); color: #fff; font-size: 2rem; }
+.gelaende b { display: block; font: 700 2.6rem/1 var(--hand); color: var(--weg-tief); }
+.gelaende small { display: block; color: var(--grau); font-size: .92rem; margin-top: .35rem; }
+.gelaende .los { align-self: flex-end; color: var(--weg); font-weight: 500; font-size: .95rem; }
+.dazu { display: grid; gap: .5rem; align-content: center; }
+.dazu a.ein { min-height: 3.1rem; }
+.dazu a.ein .n { white-space: nowrap; }
+.dazu a.ein .sy { flex: none; width: 2.2rem; height: 2.2rem; display: grid; place-items: center; background: var(--weg-hell); color: var(--weg); font-size: 1rem; }
+a.ein { display: flex; align-items: center; gap: .7rem; min-height: 3.6rem; padding: .35rem .7rem .35rem .5rem; background: #fff; border: 1px solid var(--weg-rand); border-left: 6px solid var(--weg); text-decoration: none; color: inherit; }
+a.ein:hover { border-color: var(--weg); }
+a.ein img { flex: none; width: 2.6rem; height: 2.6rem; object-fit: contain; }
+a.ein .n { display: block; font: 700 1.25rem/1.05 var(--hand); color: var(--tinte); }
+a.ein .f { display: block; font-size: .78rem; color: var(--grau); line-height: 1.3; margin-top: .1rem; }
+a.ein .pf { margin-left: auto; color: var(--weg); }
+a.ein.wo .k { flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 3px solid var(--weg); display: grid; place-items: center; font: 700 1.05rem var(--hand); background: #fff; }
+.hinweis { margin: 0; font-size: .8rem; color: var(--grau); }
+@media (max-width: 60rem) { html, body { height: auto; } main, .gel { grid-template-columns: 1fr; } .breit { grid-column: auto; } }
 </style>
 </head>
-<body class="m-zahl_und_variable">
+<body>
 
-<header class="kopf">
-  <span class="wimmel" aria-hidden="true"></span>
-  <h1>Zahl und Variable</h1>
+<header class="kopf schmal">
+  <div class="innen">
+    <span class="wimmel" aria-hidden="true"></span>
+    <div class="titel-k">
+      <div class="modul">MA01.05 · Frühjahrssemester 2027</div>
+      <h1>Zahl und Variable</h1>
+    </div>
+  </div>
 </header>
 
-<div class="blatt">
-  <div class="tafel">
+<main>
+  <section class="kasten">
+    <h3><span class="fa">&#xf6fc;</span>Ins Gelände</h3>
+    <div class="inhalt">
+      <a class="ein karte" href="../index.html"><span class="sy fa">&#xf6fc;</span><span><span class="n">Zur Karte</span><span class="f">Alle Wanderungen und Prüfungen</span></span><span class="pf fa">&#xf054;</span></a>
+    </div>
+  </section>
 
-    <div>
-      <a href="../index.html" target="_blank" rel="noopener">
-        <div class="material">
-          <img src="gemeinsam/symbole/material.png" alt="">
-          <div>
-            <b>Material</b>
-          </div>
-        </div>
-      </a>
-
-      <div class="bloecke">
-
-        <section class="block">
-          <h2><span class="fa">&#xf1cd;</span>Hilfe</h2>
-          <div class="kacheln">
-            <a href="#uebungen">
-              <div class="kachel">
-                <img src="gemeinsam/symbole/uebungen.png" alt="">
-                <span>Übungen</span>
-              </div>
-            </a>
-            <a href="#frageforum">
-              <div class="kachel">
-                <img src="gemeinsam/symbole/frageforum.png" alt="">
-                <span>Frageforum</span>
-              </div>
-            </a>
-            <a href="#fragestunde">
-              <div class="kachel">
-                <img src="gemeinsam/symbole/termine.png" alt="">
-                <span>Fragestunde</span>
-              </div>
-            </a>
-          </div>
-        </section>
-
-        <section class="block block--eins">
-          <h2><span class="fa">&#xf4fc;</span>Verpflichtungen</h2>
-          <div class="kacheln">
-                        <a href="#verpflichtungen">
-              <div class="kachel">
-                <img src="gemeinsam/symbole/leistungsnachweis.png" alt="">
-                <span>Leistungsnachweis &amp; Studienleistung</span>
-              </div>
-            </a>
-          </div>
-        </section>
-
-        <section class="block">
-          <h2><span class="fa">&#xf073;</span>Organisation</h2>
-          <div class="kacheln">
-            <a href="#infos">
-              <div class="kachel">
-                <img src="gemeinsam/symbole/infos.png" alt="">
-                <span>Infos</span>
-              </div>
-            </a>
-            <a href="#fahrplan">
-              <div class="kachel">
-                <img src="gemeinsam/symbole/fahrplan.png" alt="">
-                <span>Fahrplan</span>
-              </div>
-            </a>
-            <a href="#ankuendigungen">
-              <div class="kachel">
-                <img src="gemeinsam/symbole/ankuendigungen.png" alt="">
-                <span>Ankündigungen</span>
-              </div>
-            </a>
-          </div>
-        </section>
-
+  <section class="kasten breit">
+    <h3><span class="fa">&#xf073;</span>Diese Woche und Aktuelles</h3>
+    <div class="inhalt zwei">
+      <div class="spalte">
+        <a class="ein wo" href="../wanderung.html#1.1"><span class="k">1.1</span><span><span class="n">Buchstabenweg</span><span class="f">Wozu Buchstaben, und warum ist das so schwer?</span></span><span class="pf fa">&#xf054;</span></a>
+        <a class="ein wo" href="../wanderung.html#1.2"><span class="k">1.2</span><span><span class="n">Hölzchenweg</span><span class="f">Wie viele Hölzchen hat die 100. Figur?</span></span><span class="pf fa">&#xf054;</span></a>
+        <p class="hinweis">Woche 1 · Das Semester beginnt am Mo 1. März.</p>
+      </div>
+      <div class="spalte aktuell">
+                        <p class="hinweis">Zurzeit keine besonderen Hinweise.</p>
       </div>
     </div>
+  </section>
 
-    <aside class="aktuelles">
-      <h2><span class="fa">&#xf08d;</span>Aktuelles</h2>
-      <a class="zettel" href="../index.html" target="_blank" rel="noopener">
-        <b>Diese Woche · Woche 1</b>
-        <span>1.1 Buchstabenweg · 1.2 Hölzchenweg</span>
-      </a>
-      <a class="zettel" href="#uebungen">
-        <b>Übungen</b>
-        <span>Start Fr 5. März · Montagsgruppen ab 8. März</span>
-      </a>
-      <a class="zettel" href="#infos">
-        <b>So wandern Sie</b>
-        <span>Drei Wege durch eine Wanderung</span>
-      </a>
-    </aside>
+  <section class="kasten">
+    <h3><span class="fa">&#xf1cd;</span>Hilfe holen</h3>
+    <div class="inhalt">
+        <a class="ein" href="#uebungen"><img src="gemeinsam/symbole/uebungen.png" alt=""><span><span class="n">Übungen</span><span class="f">Start Fr 5. März · Montagsgruppen ab 8. März</span></span><span class="pf fa">&#xf054;</span></a>
+        <a class="ein" href="#frageforum"><img src="gemeinsam/symbole/frageforum.png" alt=""><span><span class="n">Frageforum</span><span class="f">Fragen stellen, Antworten lesen</span></span><span class="pf fa">&#xf054;</span></a>
+        <a class="ein" href="#fragestunde"><img src="gemeinsam/symbole/termine.png" alt=""><span><span class="n">Fragestunde</span><span class="f">Termine und Ort</span></span><span class="pf fa">&#xf054;</span></a>
+    </div>
+  </section>
 
-  </div>
-</div>
+  <section class="kasten">
+    <h3><span class="fa">&#xf4fc;</span>Was gilt</h3>
+    <div class="inhalt">
+        <a class="ein" href="#verpflichtungen"><img src="gemeinsam/symbole/leistungsnachweis.png" alt=""><span><span class="n">Verpflichtungen</span><span class="f">Leistungsnachweis und Studienleistung</span></span><span class="pf fa">&#xf054;</span></a>
+        <a class="ein" href="#fahrplan"><img src="gemeinsam/symbole/fahrplan.png" alt=""><span><span class="n">Fahrplan</span><span class="f">Was wann dran ist</span></span><span class="pf fa">&#xf054;</span></a>
+    </div>
+  </section>
+
+  <section class="kasten">
+    <h3><span class="fa">&#xf0a1;</span>Informiert bleiben</h3>
+    <div class="inhalt">
+        <a class="ein" href="#infos"><img src="gemeinsam/symbole/infos.png" alt=""><span><span class="n">Infos</span><span class="f">Wie das Modul aufgebaut ist</span></span><span class="pf fa">&#xf054;</span></a>
+        <a class="ein" href="#ankuendigungen"><img src="gemeinsam/symbole/ankuendigungen.png" alt=""><span><span class="n">Ankündigungen</span><span class="f">Neues zum Modul</span></span><span class="pf fa">&#xf054;</span></a>
+    </div>
+  </section>
+</main>
+
 
 </body>
 </html>
