@@ -33,7 +33,7 @@ body { display: flex; flex-direction: column; }
 .kopf.band .modul { font-size: .72rem; color: var(--grau); margin-top: .1rem; }
 .kopf.band nav { margin-left: 0; flex: none; }
 main { flex: 1; min-height: 0; width: 100%; max-width: 78rem; margin: 0 auto; padding: .8rem 1.5rem;  display: grid; grid-template-columns: auto minmax(22rem, 1fr); grid-template-rows: minmax(0, 1fr); gap: 1.2rem; }
-main > .gelaende { height: 100%; aspect-ratio: 1450 / 1260; max-width: calc(100vw - 27rem); padding: .4rem; display: flex; }
+main > .gelaende { height: 100%; aspect-ratio: 1450 / 1260; max-width: calc(min(100vw, 78rem) - 26.2rem); padding: .4rem; display: flex; } 
 #karte { flex: 1; min-height: 0; width: 100%; height: 100%; }
 .fuss { display: none; }
 .legende-rand { display: flex; flex-wrap: wrap; gap: .2rem .9rem; font-size: .78rem; color: var(--grau); padding: 0 .3rem; }
@@ -241,7 +241,7 @@ const INSELN = [[1, 700, 370, 240, 2], [2, 330, 470, 225, 1], [3, 560, 790, 240,
 const fl = el("g", {});
 for (const [g, x, y, r, s] of INSELN) el("path", { d: insel(x, y, r, s), fill: css(GEBIETE[g].f), style: "mix-blend-mode:multiply" }, fl);
 for (const [g, x, y, r, s] of INSELN) el("path", { d: insel(x, y, r, s), fill: "none", stroke: css(GEBIETE[g].f + "t"), "stroke-opacity": .45, "stroke-width": 2 }, fl);
-const NAMEN = [[1, 625, 232, ["1  Variable"]], [2, 300, 385, ["2  Zahl"]], [3, 415, 975, ["3  Teilbarkeit"]], [4, 1100, 85, ["4  Lösbarkeit"]], [5, 1405, 530, ["5  Abgeschlossen-", "heit"], "end", 40], [6, 1120, 1040, ["6  Unendlichkeit"]]];
+const NAMEN = [[1, 625, 232, ["1  Variable"]], [2, 300, 385, ["2  Zahl"]], [3, 415, 975, ["3  Teilbarkeit"]], [4, 1100, 85, ["4  Lösbarkeit"]], [5, 1405, 530, ["5  Abge-", "schlossenheit"], "end", 40], [6, 1120, 1040, ["6  Unendlichkeit"]]];
 for (const [g, x, y, zeilen, anker, gr] of NAMEN) {
   const t = el("text", { x, y, class: "gebiet", fill: css(GEBIETE[g].f + "t"), });
   if (anker) t.style.textAnchor = anker;
