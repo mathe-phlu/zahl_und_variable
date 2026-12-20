@@ -1,0 +1,225 @@
+
+:root { --akzent: var(--weg); --linie: var(--weg-rand); --matt: var(--grau); --karte: #fff; --creme: var(--weg-hell);
+  --falsch: #A6083D; --richtig: #007D57; }
+:root{--randstreifen:0px}
+body:has(.notizleiste){padding-right:52px;--randstreifen:52px}
+@media print{
+  .notizleiste{display:none}
+  body:has(.notizleiste){padding-right:0;--randstreifen:0px}
+}
+.notizschirm{position:fixed;top:0;bottom:0;right:0;z-index:200;
+  width:var(--notiz-breite,52px);
+  min-width:52px;max-width:94vw;
+  display:flex;flex-direction:column;background:var(--karte);
+  border-left:1px solid var(--linie);
+  box-shadow:-4px 0 24px rgba(0,0,0,.12)}
+.notizziehen{position:absolute;left:0;top:0;bottom:0;width:12px;
+  cursor:ew-resize;touch-action:none;z-index:2;
+  background:linear-gradient(90deg,
+    color-mix(in srgb, var(--akzent) 14%, transparent), transparent)}
+.notizziehen::after{content:'';position:absolute;left:4px;top:50%;
+  transform:translateY(-50%);width:4px;height:34vh;min-height:120px;
+  border-radius:3px;background:var(--linie)}
+.notizziehen:hover{background:linear-gradient(90deg,
+    color-mix(in srgb, var(--akzent) 26%, transparent), transparent)}
+.notizziehen:hover::after{background:var(--akzent)}
+.notizfenster{position:relative;flex:1;min-height:0}
+.notizrolle{position:absolute;inset:0 0 0 12px;overflow-y:auto;
+  overflow-x:hidden;cursor:crosshair}
+.notizrolle[data-modus="schreiben"]{touch-action:none}
+.notizrolle[data-modus="tippen"]{touch-action:pan-y;cursor:text}
+.notizrolle[data-modus="radieren"]{touch-action:none;cursor:cell}
+.notizrolle[data-stift="ja"]{touch-action:pan-y}
+.notizrolle{-webkit-user-select:none;user-select:none;
+  -webkit-touch-callout:none}
+.notiztext{-webkit-user-select:text;user-select:text;
+  -webkit-touch-callout:default}
+.notizblatt{position:relative;min-height:100%;
+  background:#fffdf7;
+  background-image:linear-gradient(#e8e0cc 1px,transparent 1px),
+                   linear-gradient(90deg,#e8e0cc 1px,transparent 1px);
+  background-size:26px 26px}
+.notizblatt::after{content:"";position:absolute;inset:0;
+     pointer-events:none;
+     background-image:repeating-linear-gradient(to bottom,
+        transparent 0,
+        transparent calc(var(--notiz-seite, 100%) - 2px),
+        rgba(166,8,61,.30) calc(var(--notiz-seite, 100%) - 2px),
+        rgba(166,8,61,.30) var(--notiz-seite, 100%))}
+.notiztexte{position:absolute;inset:0}
+.notizstriche{position:absolute;left:12px;top:0;
+  width:calc(100% - 12px);height:100%;pointer-events:none}
+.notiztext{position:absolute;min-width:14px;
+  font-size:15.5px;line-height:20px;color:var(--tinte);
+  outline:none;white-space:pre-wrap;overflow-wrap:break-word;cursor:text}
+.notiztext:focus{background:color-mix(in srgb,var(--akzent) 9%,transparent);
+  border-radius:3px}
+.notizbalken{flex:none;display:flex;gap:6px;align-items:center;
+  padding:9px;border-top:1px solid var(--linie);
+  background:var(--karte);overflow:hidden}
+.notizbalken button{font:inherit;font-size:14px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  width:34px;height:32px;padding:0;border-radius:9px;
+  border:1px solid var(--linie);background:#fff;color:var(--matt)}
+.notizbalken button:hover{border-color:var(--akzent);color:var(--akzent)}
+.notizbalken button[aria-pressed="true"]{
+  background:var(--akzent);border-color:var(--akzent);color:#fff}
+.notizbalken button:disabled{opacity:.5;cursor:default}
+.notizbalken .notizhilfe{margin-left:auto}
+.notizbalken .notizkapitel,
+.notizbalken .notizalle{width:auto;gap:5px;padding:0 9px}
+.notizbalken .umfang{font-size:12px;letter-spacing:.01em}
+.notizbalken .notizalle{border-color:var(--akzent);color:var(--akzent)}
+.notizbalken button{flex:none}
+.notizbalken .notizhilfe{width:auto;gap:6px;padding:0 9px}
+.notizlies{font-size:12px;letter-spacing:.01em;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;min-width:0}
+.notizleiste.knapp .notizlies,
+.notizleiste.knapp .umfang{display:none}
+.notizleiste.knapp .notizhilfe,
+.notizleiste.knapp .notizkapitel,
+.notizleiste.knapp .notizalle{width:34px;padding:0}
+.notizstand{position:absolute;left:22px;bottom:50px;right:14px;
+  font-size:12.5px;color:var(--matt);pointer-events:none;
+  background:color-mix(in srgb,var(--karte) 88%,transparent);
+  border-radius:6px;padding:2px 6px}
+.notizstand:empty{display:none}
+.notizstand[data-art="gut"]{color:var(--richtig);font-weight:600}
+.notizstand[data-art="schlecht"]{color:var(--falsch);font-weight:600}
+.notizleiste.schmal .notizrolle{pointer-events:none;touch-action:auto}
+.notizleiste.schmal .notizerklaerung{display:none}
+.notizleiste.schmal .notizschirm{box-shadow:-2px 0 10px rgba(0,0,0,.07)}
+.notizerklaerung{flex:none;max-height:52vh;overflow-y:auto;
+  padding:14px 16px;border-top:1px solid var(--linie);
+  background:var(--creme);font-size:13.5px;line-height:1.55}
+.notizerklaerung p{margin:0 0 9px}
+.notizerklaerung p:last-child{margin:0}
+.notizerklaerung b{color:var(--tinte)}
+@media (max-width:760px){
+  .notizschirm{width:100vw;max-width:100vw}
+  .notizbalken{gap:4px;padding:7px 8px}
+}
+.notizleiste[data-lage="block"]{display:block;margin:26px 0 8px}
+.notizleiste[data-lage="block"] .notizschirm{
+  position:static;width:auto;min-width:0;max-width:none;
+  height:min(78vh,760px);
+  border:1px solid var(--linie);border-radius:12px;
+  box-shadow:none;overflow:hidden;
+  flex-direction:column-reverse}
+.notizleiste[data-lage="block"] .notizbalken{
+  border-top:none;border-bottom:1px solid var(--linie)}
+.notizleiste[data-lage="block"] .notizerklaerung{
+  border-top:none;border-bottom:1px solid var(--linie)}
+.notizleiste[data-lage="block"] .notizabgabe{inset:58px 16px auto 16px}
+.notizleiste[data-lage="block"] .notizstand{top:50px;bottom:auto}
+.notizleiste[data-lage="block"] .notizziehen{display:none}
+.notizleiste[data-lage="block"] .notizrolle{inset:0}
+.notizleiste[data-lage="block"] .notizstriche{left:0;width:100%}
+.notizleiste[data-lage="block"] .notizstand{left:16px;bottom:50px;right:16px}
+.notizkartenlage{position:absolute;inset:0}
+.pillenreihe{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 26px}
+.pille{flex:1 1 15rem;min-width:13rem;display:block;
+  padding:14px 18px;border:1px solid var(--linie);border-radius:12px;
+  background:var(--karte);color:var(--tinte);text-decoration:none;
+  box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.pille:hover{border-color:var(--akzent);
+  box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.pille b{display:block;font-size:16px}
+.pille span{display:block;color:var(--matt);font-size:13.5px;margin-top:3px}
+.vorspann{max-width:46rem}
+.notizkartenlage{--kk-b:124px;--kk-h:62px;--kk-schrift:12.5px}
+.notizspaltenkoepfe{position:absolute;inset:0;pointer-events:none;z-index:0}
+.notizspaltenkopf{position:absolute;text-align:center;
+  font-family:var(--hand);font-size:15px;color:var(--matt);
+  letter-spacing:.02em}
+.notizkarte{position:absolute;width:var(--kk-b);height:var(--kk-h);
+  box-sizing:border-box;padding:4px 6px;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;
+  font-family:var(--hand);font-weight:400;
+  font-size:var(--kk-schrift);line-height:1.06;
+  color:var(--tinte);border-radius:9px;border:1px solid var(--linie);
+  background:var(--kk-fach);
+  cursor:grab;touch-action:none;user-select:none;
+  box-shadow:0 1px 3px rgba(0,0,0,.10)}
+.notizkarte[data-farbe="fach"]{background:var(--kk-fach);border-color:var(--fach)}
+.notizkarte[data-farbe="zugang"]{background:var(--kk-zugang);border-color:var(--zugang)}
+.notizkarte[data-farbe="beweis"]{background:var(--kk-beweis);border-color:var(--beweis)}
+.notizkarte[data-farbe="aktion"]{background:var(--kk-aktion);border-color:var(--aktion)}
+.notizkarte[data-farbe="didaktik"]{background:var(--kk-didaktik);border-color:var(--didaktik)}
+@media (hover: hover) {
+  .notizkarte:hover{transform:rotate(0deg) scale(1.45) !important;z-index:60;
+    box-shadow:0 8px 22px rgba(0,0,0,.20)}
+}
+.notizkarte.gefasst,
+.notizkarte.gefasst:hover{cursor:grabbing;
+  box-shadow:0 6px 18px rgba(0,0,0,.20);transform:scale(1.06)}
+.sortierkopf{margin:30px 0 10px;position:relative}
+.sortierkopf > p,
+.sortierkopf > .aufpapier{max-width:33%}
+.sortierkopf .farbdeutung{position:absolute;right:0;top:0;
+  margin:0;text-align:right;width:65%;z-index:3}
+.sortierkopf .farbdeutung[open]{
+  background:var(--karte);border:1px solid var(--linie);
+  border-radius:10px;padding:12px 14px;
+  box-shadow:0 8px 26px rgba(0,0,0,.14)}
+.sortierkopf .farbdeutung table{text-align:left;margin:10px 0 0}
+@media (max-width:900px){
+  .sortierkopf > p,
+  .sortierkopf > .aufpapier{max-width:none;padding-right:0}
+  .sortierkopf .farbdeutung{position:static;text-align:left;
+    width:auto;margin-top:10px}
+}
+.sortierkopf h3{margin:0 0 4px}
+.sortierkopf p{margin:0;font-size:14.5px;color:var(--matt)}
+.notizabgabe{position:absolute;inset:auto 12px 54px 12px;
+  z-index:5;padding:16px 18px;border-radius:10px;
+  background:var(--karte);border:1px solid var(--linie);
+  box-shadow:0 8px 26px rgba(0,0,0,.16);font-size:14px}
+.notizleiste[data-lage="block"] .notizabgabe{inset:auto 16px 58px 16px;
+  max-width:52ch;margin-left:auto}
+.notizabgabe .was{margin:0 0 12px}
+.notizabgabe label{display:block;margin:0 0 10px}
+.notizname input{display:block;width:100%;margin-top:5px;font:inherit;
+  padding:6px 9px;border:1px solid var(--linie);border-radius:7px;
+  background:#fff}
+.notizname input:focus{outline:none;border-color:var(--akzent)}
+.notizfrage{margin:14px 0 8px;font-weight:600}
+.notizwege{display:grid;gap:8px;margin-bottom:4px}
+.notizweg{display:flex!important;gap:9px;align-items:flex-start;
+  margin:0!important;padding:9px 11px;border:1px solid var(--linie);
+  border-radius:8px;background:#fff;cursor:pointer;line-height:1.4}
+.notizweg:hover{border-color:var(--akzent)}
+.notizweg:has(input:checked){border-color:var(--akzent);
+  background:color-mix(in srgb, var(--akzent) 7%, #fff)}
+.notizweg input{margin-top:3px;flex:0 0 auto}
+.notizneu{margin:10px 0 6px}
+.notizweiter{margin:12px 0 0}
+.notizabgabe .leise{color:var(--matt);font-weight:400}
+.notizmangel{margin:0 0 10px;color:var(--falsch);font-weight:600}
+.notizabgabeknoepfe{display:flex;gap:8px;margin-top:4px}
+.notizabgabe .knopf{font:inherit;font-size:13.5px;cursor:pointer;
+  padding:7px 14px;border-radius:8px;border:1px solid var(--linie);
+  background:#fff;color:var(--tinte);text-decoration:none;
+  display:inline-block}
+.notizabgabe .knopf.haupt{background:var(--akzent);color:#fff;
+  border-color:var(--akzent)}
+.notizabgabe .knopf:disabled{opacity:.5;cursor:default}
+.notizdanach{margin-top:14px;padding-top:12px;
+  border-top:1px solid var(--linie)}
+.notizdanach p{margin:0 0 10px}
+.notizerklaerungkopf{margin:0 0 .6em;font-size:15px;font-weight:600;
+     color:var(--tinte)}
+.notizbalken .notizfarbe .tupfen{width:16px;height:16px;border-radius:50%;
+  background:var(--tupfen,#2d2924);box-shadow:0 0 0 2px #fff,0 0 0 3px var(--linie)}
+.notizpalette{position:absolute;left:150px;bottom:54px;z-index:6;display:flex;gap:8px;
+  padding:9px 11px;border-radius:10px;background:var(--karte);border:1px solid var(--linie);
+  box-shadow:0 6px 20px rgba(0,0,0,.14)}
+.notizpalette[hidden]{display:none}
+.notizpalette button{width:26px;height:26px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--f);box-shadow:0 0 0 2px #fff,0 0 0 3px transparent}
+.notizpalette button[aria-pressed="true"]{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--f)}
+.notizabgabe .zvwahl{border:0;margin:0 0 10px;padding:0}
+.notizabgabe .zvwahl legend{font-weight:600;margin-bottom:5px;padding:0}
+.notizabgabe .zvwahl label{display:flex;gap:8px;align-items:baseline;margin:0 0 4px;line-height:1.3}
+.notizabgabe .zvwahl label .leise{font-size:12.5px}
