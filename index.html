@@ -51,6 +51,7 @@ main > .gelaende { height: 100%; aspect-ratio: 1610 / 1430;  max-width: calc(min
 @keyframes puls { from { transform: scale(1); opacity: .9 } to { transform: scale(1.7); opacity: 0 } }
 #karte .gipfel { cursor: pointer; }
 #karte .g-icon { font-family: "FA"; font-weight: 900; font-size: 30px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+#karte .g-nr { font: 700 20px/1 var(--hand); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
 #karte .gipfel:hover circle.ring { fill: var(--weg-hell); stroke-width: 7; }
 #karte .gebiet { font: 700 36px var(--hand); text-anchor: middle; }
 #karte .rahmenlabel { font: 700 34px var(--hand); fill: var(--weg); }
@@ -301,7 +302,7 @@ for (const [x, y, b] of [[...T(1420, 380), "A"], [...T(1420, 890), "B"]]) {
   g.addEventListener("click", () => zeigePruefung(b));
 }
 const gipfelEl = {};
-const GIPFEL = { "1.G": [320, 270], "2.G": [545, 300], "3.G": [1210, 330], "4.G": [560, 860], "5.G": [900, 960], "6.G": [1060, 700] };
+const GIPFEL = { "1.G": [320, 270], "2.G": [535, 480], "3.G": [1210, 330], "4.G": [560, 860], "5.G": [880, 880], "6.G": [1060, 700] };
 for (const [k, [x0, y0]] of Object.entries(GIPFEL)) {
   const [x, y] = T(x0, y0);
   const g = el("g", { class: "gipfel", tabindex: 0, role: "button", "aria-label": "Gipfeltour " + W[k][0] });
@@ -309,6 +310,8 @@ for (const [k, [x0, y0]] of Object.entries(GIPFEL)) {
   el("circle", { cx: x, cy: y, r: 34, class: "ring", fill: "#fff", stroke: css(GEBIETE[k[0]].f + "t"), "stroke-width": 5 }, g);
   gipfelEl[k] = g;
   const ic = el("text", { x, y: y + 1, class: "g-icon" }, g); ic.textContent = "\uf6fc"; ic.style.fill = css(GEBIETE[k[0]].f + "t");
+  el("circle", { cx: x + 26, cy: y + 24, r: 15, fill: css(GEBIETE[k[0]].f + "t"), stroke: "#fff", "stroke-width": 3 }, g);
+  const nr = el("text", { x: x + 26, y: y + 25, class: "g-nr", fill: "#fff" }, g); nr.textContent = k[0];
   el("title", {}, g).textContent = "▲ " + W[k][0];
   if (!frei(k)) { g.classList.add("folgt"); g.querySelector("title").textContent += " · folgt"; }
   g.addEventListener("click", () => zeigeWanderung(k));
