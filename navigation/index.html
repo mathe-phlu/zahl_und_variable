@@ -62,6 +62,8 @@ a.ein.wo .k { border-color: var(--a); color: var(--a); }
 .kasten, a.ein, a.ein .sy { border-radius: 0; }
 .kasten h3 { background: var(--a); border-radius: 0; }
 @media (max-width: 60rem) { html, body { height: auto; } main, .gel { grid-template-columns: 1fr; } .breit { grid-column: auto; } }
+a.ein.aus { opacity: .55; cursor: default; }
+a.ein.aus:hover { transform: none; box-shadow: none; }
 </style>
 </head>
 <body>
@@ -102,7 +104,7 @@ a.ein.wo .k { border-color: var(--a); color: var(--a); }
     <h3><span class="fa">&#xf1cd;</span>Hilfe holen</h3>
     <div class="inhalt">
         <a class="ein" href="uebungen.html"><img src="gemeinsam/symbole/uebungen.png" alt=""><span><span class="n">Übungen</span><span class="f">Start Fr 5. März · Montagsgruppen ab 8. März</span></span><span class="pf fa">&#xf054;</span></a>
-        <a class="ein" href="#frageforum"><img src="gemeinsam/symbole/frageforum.png" alt=""><span><span class="n">Frageforum</span><span class="f">Fragen stellen, Antworten lesen</span></span><span class="pf fa">&#xf054;</span></a>
+        <a class="ein aus" aria-disabled="true"><img src="gemeinsam/symbole/frageforum.png" alt=""><span><span class="n">Frageforum</span><span class="f">im Moodle-Kurs · Link folgt</span></span><span class="pf fa">&#xf054;</span></a>
         <a class="ein" href="fragestunde.html"><img src="gemeinsam/symbole/termine.png" alt=""><span><span class="n">Fragestunde</span><span class="f">Termine und Ort</span></span><span class="pf fa">&#xf054;</span></a>
     </div>
   </section>
@@ -119,7 +121,7 @@ a.ein.wo .k { border-color: var(--a); color: var(--a); }
     <h3><span class="fa">&#xf0a1;</span>Informiert bleiben</h3>
     <div class="inhalt">
         <a class="ein" href="infos.html"><img src="gemeinsam/symbole/infos.png" alt=""><span><span class="n">Infos</span><span class="f">Wie das Modul aufgebaut ist</span></span><span class="pf fa">&#xf054;</span></a>
-        <a class="ein" href="#ankuendigungen"><img src="gemeinsam/symbole/ankuendigungen.png" alt=""><span><span class="n">Ankündigungen</span><span class="f">Neues zum Modul</span></span><span class="pf fa">&#xf054;</span></a>
+        <a class="ein aus" aria-disabled="true"><img src="gemeinsam/symbole/ankuendigungen.png" alt=""><span><span class="n">Ankündigungen</span><span class="f">im Moodle-Kurs · Link folgt</span></span><span class="pf fa">&#xf054;</span></a>
     </div>
   </section>
 </main>

@@ -67,6 +67,12 @@ main > .links { min-width: 0; padding-top: 1.1rem; }
 .knoepfe { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.6rem 0 0; }
 .knoepfe button { display: flex; align-items: center; gap: .7rem; border: 1px solid var(--weg-rand); background: var(--weg-hell); border-radius: .6rem; padding: .7rem .9rem; cursor: pointer; text-align: left; font: inherit; color: var(--tinte); }
 .knoepfe button:hover { border-color: var(--weg); background: #fff; }
+.knoepfe a.kn { display: flex; align-items: center; gap: .6rem; border: 1px solid var(--weg-rand); background: var(--weg-hell); border-radius: .5rem; padding: .35rem .7rem; text-decoration: none; color: var(--tinte); }
+.knoepfe a.kn:hover { border-color: var(--weg); background: #fff; }
+.knoepfe a.kn .sq { width: 1.9rem; height: 1.9rem; font-size: .85rem; }
+.knoepfe a.kn b { display: block; font: 700 1.2rem/1 var(--hand); color: var(--weg-tief); }
+.knoepfe a.kn small { color: var(--grau); font-size: .8rem; }
+.knoepfe a.kn.aus { opacity: .55; cursor: default; pointer-events: none; }
 .knoepfe button .sq { width: 2.3rem; height: 2.3rem; font-size: 1rem; }
 .knoepfe button b { display: block; font: 700 1.35rem/1 var(--hand); color: var(--weg-tief); }
 .knoepfe button small { color: var(--grau); font-size: .8rem; }
@@ -126,7 +132,7 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-
 main > .links { display: contents; }
 .pfad { grid-area: pfad; padding-top: .9rem; }
 .kopfzeile { grid-area: kopf; margin: .7rem 0 .5rem; }
-.knoepfe { grid-area: kn; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: .1rem 0 .5rem; }
+.knoepfe { grid-area: kn; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: .1rem 0 .5rem; }
 .knoepfe button { padding: .35rem .7rem; border-radius: .5rem; gap: .6rem; }
 .knoepfe button .sq { width: 1.9rem; height: 1.9rem; font-size: .85rem; }
 .knoepfe button b { font-size: 1.2rem; }
@@ -284,6 +290,7 @@ function zeige() {
       <button data-auf="weg"><span class="sq fa">&#xf4d7;</span><span><b>Der Weg</b></span></button>
       <button data-auf="ziel"><span class="sq fa">&#xf11e;</span><span><b>Am Ziel</b></span></button>
       <button data-auf="ausr"><span class="sq fa">&#xf6ec;</span><span><b>Ausrüstung</b></span></button>
+      ${FREI.gebiete.includes(+k[0]) ? '<a class="kn" href="' + k.toLowerCase().replace(".", "-") + '/loesungen/"><span class="sq fa">&#xf058;</span><span><b>Lösungen</b></span></a>' : '<a class="kn aus" aria-disabled="true"><span class="sq fa">&#xf058;</span><span><b>Lösungen</b><small>folgt</small></span></a>'}
     </div>
     <h3 class="wege-t">Drei Wege durch diese Wanderung</h3>
     <div class="wege">
