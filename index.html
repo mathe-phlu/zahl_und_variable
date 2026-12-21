@@ -65,11 +65,12 @@ main > .gelaende { height: auto; align-self: start; width: calc(min(100vw, 78rem
 .gwahl { height: 4.7rem; display: flex; flex-direction: column; gap: .2rem; }
 .gwahl .wahl-t { font: 700 1.05rem/1 var(--hand); color: var(--weg-tief); margin: .1rem 0 0 .1rem; }
 .gwahl .reihe { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; }
-.gwahl .wkarte { height: auto; position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: .1rem; padding: .25rem 1.1rem .25rem .5rem; border-left-width: 5px; }
-.gwahl .wkarte .gk { font: 700 .95rem/1 var(--hand); color: var(--tinte); }
-.gwahl .wkarte .gn { font: 700 .82rem/1.05 var(--hand); color: var(--tinte); hyphens: manual; -webkit-hyphens: manual; overflow-wrap: break-word; }
-.gwahl .wkarte .los { position: absolute; right: .4rem; top: 50%; transform: translateY(-50%); font-size: .75rem; }
-.gwahl .wkarte .los:not(.fa) { font-size: .62rem; top: .35rem; transform: none; }
+.gwahl .wkarte { height: auto; position: relative; display: flex; align-items: center; justify-content: center; gap: .5rem; padding: .2rem .4rem; border-left-width: 5px; }
+.gkreis { position: relative; flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 3px solid var(--gt); background: #fff; display: grid; place-items: center; }
+.gkreis .fa { color: var(--gt); font-size: 1.05rem; }
+.gkreis b { position: absolute; right: -.3rem; bottom: -.2rem; width: 1.15rem; height: 1.15rem; border-radius: 50%; background: var(--gt); border: 2px solid #fff; color: #fff; font: 700 .72rem/1 var(--hand); display: grid; place-items: center; }
+.gwahl .wkarte .los { font-size: .8rem; }
+.gwahl .wkarte .los:not(.fa) { font-size: .62rem; }
 #karte .gipfel { cursor: pointer; }
 #karte .g-icon { font-family: "FA"; font-weight: 900; font-size: 30px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
 #karte .g-nr { font: 700 20px/1 var(--hand); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
@@ -411,7 +412,8 @@ function zeigeWoche() {
       const gw = document.createElement("div"); gw.className = "gwahl";
       gw.innerHTML = `<div class="wahl-t">Gipfeltour zur Wahl</div><div class="reihe"></div>`;
       for (const g of h) { const k2 = g + ".G", t = tourKarte(k2); t.title = W[k2][0] + ": " + W[k2][1];
-        t.innerHTML = `<span class="gk">${k2}</span><span class="gn">${W[k2][0].replace("Zahlendreiecke", "Zahlen&shy;dreiecke")}</span>${frei(k2) ? `<span class="los fa">&#xf054;</span>` : `<span class="los">folgt</span>`}`;
+        t.setAttribute("aria-label", "Gipfeltour " + k2 + " " + W[k2][0]);
+        t.innerHTML = `<span class="gkreis"><span class="fa">&#xf6fc;</span><b>${g}</b></span>${frei(k2) ? `<span class="los fa">&#xf054;</span>` : `<span class="los">folgt</span>`}`;
         gw.lastChild.appendChild(t); }
       box.appendChild(gw);
       continue;
