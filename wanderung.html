@@ -144,13 +144,27 @@ main > .links { display: contents; }
 .route .legende .fuenf span { flex-direction: row; font-size: .7rem; }
 .route .legende .zwei { border: 0; margin: 0; padding: 0 0 0 .8rem; border-left: 1px dashed var(--weg-rand); font-size: .7rem; gap: .7rem; }
 .wege-t { grid-area: wt; margin: 1rem 0 .6rem; }
-.wege { grid-area: wege; }
+.wege { grid-area: wege; margin-top: 1.1rem; }   
 .weg .oben { flex-direction: row; justify-content: center; padding: .6rem .8rem .3rem; gap: .7rem; text-align: left; }
 .weg .oben .sq { width: 2.6rem; height: 2.6rem; font-size: 1.2rem; }
 .weg .wie { padding-bottom: .45rem; }
 .kopfzeile { display: contents; }
 .titel { grid-area: kopf; margin: .5rem 0 .6rem; }
 .short { grid-area: short; align-self: center; }
+.route { position: relative; overflow: hidden; background: #fff var(--bild) center var(--by) / 100% auto no-repeat; padding: 0 0 .3rem; grid-template-rows: auto auto; }
+.route > .ort, .route > .legende { background: rgba(255,255,255,.82); align-self: stretch; display: flex; align-items: center; padding: .35rem .9rem; }
+.route > .ort { color: var(--weg-tief); }
+.route > .ort .gnr { display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--weg-tief); color: #fff; font-size: .95rem; margin-right: .45rem; }
+.route svg { margin-top: 0; }
+.wege-t { margin: .5rem 0 .45rem; }
+.route .nrgross { font-weight: 700; fill: var(--tinte); }
+.route svg.frei .kgr .lab { stroke: none; }
+.route .kopfz { fill: var(--weg-tief); font-weight: 700; letter-spacing: .02em; }
+.route .nrk { font: 700 21px var(--hand); fill: var(--tinte); text-anchor: middle; dominant-baseline: central; }
+.route svg.frei .lab { paint-order: stroke; stroke: rgba(255,255,255,.85); stroke-width: 5px; stroke-linejoin: round; }
+.route .blase { fill: rgba(255,255,255,.88); stroke: rgba(122,74,30,.35); stroke-width: 1.5; }
+.route .abst, .route .start { paint-order: stroke; stroke: rgba(255,255,255,.92); stroke-width: 6px; stroke-linejoin: round; }
+.route svg path { filter: drop-shadow(0 0 2px #fff); }
 </style>
 </head>
 <body>
@@ -189,35 +203,174 @@ function umbrechen(t, n) {
   for (const x of w) { if ((a + " " + x).trim().length > n && a) { z.push(a); a = x; } else a = (a + " " + x).trim(); }
   if (a) z.push(a); return z;
 }
-function route(k) {
-  const [, , et] = W[k], kp = KOPF[k];
-  const X = [175, 375, 575, 775, 985], Y = [50, 96, 50, 96, 73], R = 30;
-  let s = `<svg viewBox="0 0 1120 196" role="img" aria-label="Route der Wanderung">`;
-  s += `<path d="M40,73 ${X.map((x, i) => `L${x},${Y[i]}`).join(" ")}" fill="none" stroke="${css("weg")}" stroke-width="4" stroke-dasharray="12 7"/>`;
-  s += `<text class="start" x="30" y="56">Start</text>`;
-  if (kp.abstAn) {
-    const i = kp.abstAn - 1, ax = X[i] + (Y[i] > 70 ? 70 : 100), ay = Math.max(20, Y[i] - 62); 
-    s += `<line x1="${X[i]}" y1="${Y[i]}" x2="${ax}" y2="${ay}" stroke="${css("weg")}" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round"/>`;
-    s += `<g class="stn" tabindex="0" role="button" data-abst="1" aria-label="Abstecher"><circle cx="${ax}" cy="${ay}" r="17" fill="#fff" stroke="${css("weg")}" stroke-width="3"/><circle cx="${ax}" cy="${ay}" r="15" fill="${css("weg")}22"/><text class="icon" x="${ax}" y="${ay}" font-size="14" fill="${css("weg")}">&#xf005;</text></g>`;
-  }
-  et.forEach(([f, t], i) => {
-    s += `<g class="stn" tabindex="0" role="button" data-et="${i}" aria-label="Etappe ${i + 1}: ${esc(t)}">`;
-    s += `<circle cx="${X[i]}" cy="${Y[i]}" r="${R}" fill="#fff" stroke="${css(f)}" stroke-width="3.5"/>`;
-    s += `<circle cx="${X[i]}" cy="${Y[i]}" r="${R - 2}" fill="${css(f)}22"/>`;
-    s += `<text class="icon" x="${X[i]}" y="${Y[i]}" font-size="25" fill="${css(f)}">${ICON[f]}</text>`;
-    const z = umbrechen(`${i + 1} ${t}`, 20);
-    z.forEach((w, j) => {
-      const inhalt = j === 0 ? '<tspan fill="' + css(f) + '" class="nrl">' + (i + 1) + '</tspan> ' + esc(w.slice(2)) : esc(w);
-      s += `<text class="lab" text-anchor="middle" x="${X[i]}" y="${Y[i] + 56 + j * 22}">${inhalt}</text>`;
+const UMBRUCH = { "Ohne Bild zum Term": ["Ohne Bild", "zum Term"], "Wie sicher ist der Term?": ["Wie sicher", "ist der Term?"],
+  "Was ist ein Term?": ["Was ist", "ein Term?"], "Umformen begründen": ["Umformen", "begründen"],
+  "Wie viele Stücke?": ["Wie viele", "Stücke?"], "Das Dreieck, schräg gelesen": ["Das Dreieck,", "schräg gelesen"], "Vom Rand zum Term": ["Vom Rand", "zum Term"],
+  "Pyramiden und Kreise": ["Pyramiden", "und Kreise"], "Was leisten die vier Regeln?": ["Was leisten", "die vier Regeln?"],
+  "Hoch null, hoch minus": ["Hoch null,", "hoch minus"],
+  "Die Regeln aus der Schule": ["Die Regeln", "aus der Schule"] };
+const ABST_EIGEN = { "3.1": [[339, 62], [352, 52], [368, 43], [386, 36], [406, 31], [428, 28], [450, 28]] };
+const NUMMER = (location.search.match(/nummer=(\w+)/) || [, "keine"])[1];   
+function ausgleichen(t) {
+  if (UMBRUCH[t]) return UMBRUCH[t];
+  const w = t.split(" "); if (t.length <= 15 || w.length < 2) return [t];
+  const n = t.length > 40 && w.length > 2 ? 3 : 2; let best = null, bm = Infinity;
+  const teile = (rest, k) => { if (k === 1) return [[rest.join(" ")]]; const r = [];
+    for (let i = 1; i <= rest.length - k + 1; i++) for (const z of teile(rest.slice(i), k - 1)) r.push([rest.slice(0, i).join(" "), ...z]); return r; };
+  for (const z of teile(w, n)) { const m = Math.max(...z.map(x => x.length)); if (m < bm) { bm = m; best = z; } }
+  return best;
+}
+const WEG = {
+  1: {"zone":"70%","stn":[[344,54],[522,90],[694,150],[865,96],[1044,70]],"start":[274,45],"weg":[[344,54],[388,60],[433,64],[476,75],[519,89],[561,105],[602,123],[644,141],[688,150],[733,147],[776,136],[818,119],[858,99],[900,83],[944,72],[988,69],[1033,70],[1044,70]],"abst":{"1":[[344,54],[353,65],[358,77],[361,91],[365,104],[373,116],[384,125],[397,131],[409,137],[422,143],[433,151],[441,155]],"2":[[522,90],[527,77],[537,68],[550,61],[563,57],[577,54],[591,52],[604,50],[618,46],[630,39],[636,33]],"3":[[694,150],[691,137],[690,123],[692,109],[697,96],[707,86],[719,81],[733,78],[745,71],[749,65]],"4":[[865,96],[879,97],[892,102],[903,111],[914,120],[925,128],[938,133],[952,136],[966,136],[978,136]]}},
+  2: {"zone":"52%","stn":[[248,44],[432,138],[642,161],[844,113],[1043,54]],"start":[187,30],"weg":[[248,44],[287,66],[325,90],[364,114],[405,131],[449,141],[494,148],[538,154],[583,159],[628,161],[673,159],[717,153],[761,142],[804,128],[846,112],[887,95],[928,76],[970,61],[1014,51],[1043,54]],"abst":{"2":[[432,138],[443,129],[456,123],[469,119],[483,117],[497,118],[511,117],[525,114],[538,109],[550,102],[562,94],[574,89],[576,89]],"4":[[844,113],[835,102],[824,94],[811,88],[798,83],[784,80],[771,78],[757,76],[743,73],[730,68],[718,61],[707,53],[696,48]],"3":[[642,161],[656,162],[670,162],[684,162],[698,164],[711,165],[725,167],[739,169],[753,173],[766,177],[780,179],[794,179],[808,178],[822,177],[834,175]],"1":[[248,44],[262,41],[276,39],[289,37],[303,36],[317,35],[331,34],[345,33],[359,33],[373,32],[387,30],[401,27],[414,24],[425,19]]}},
+  3: {"zone":"67%","stn":[[113,44],[339,62],[558,110],[778,154],[1004,157]],"start":[44,36],"weg":[[113,44],[158,48],[203,49],[247,53],[292,57],[337,61],[382,67],[426,74],[470,84],[513,97],[556,110],[600,122],[643,134],[687,143],[732,149],[776,154],[821,158],[866,161],[911,162],[956,162],[1001,157],[1004,157]],"abst":{"1":[[113,44],[126,48],[139,56],[149,65],[158,76],[167,86],[179,93],[193,96],[206,99],[219,104],[232,110],[243,119],[254,128],[258,130]],"2":[[339,62],[353,64],[365,71],[375,81],[379,94],[381,108],[387,121],[398,129],[412,133],[425,137],[438,143],[441,145]],"3":[[558,110],[564,100],[576,93],[589,86],[602,81],[615,78],[629,77],[643,77],[657,77],[671,75],[684,70],[696,62],[707,54],[718,51]],"4":[[778,154],[786,144],[799,137],[812,132],[825,129],[839,127],[853,126],[867,124],[880,118],[892,111],[902,101],[907,94]]}},
+  4: {"zone":"41%","stn":[[121,47],[350,56],[572,100],[793,153],[1021,156]],"start":[52,42],"weg":[[121,47],[166,50],[211,49],[256,51],[301,52],[346,55],[391,61],[435,69],[479,78],[523,88],[567,99],[610,111],[653,125],[696,135],[740,145],[785,153],[830,156],[875,158],[920,159],[965,158],[1009,157],[1021,156]],"abst":{"1":[[121,47],[135,49],[146,58],[154,69],[162,80],[173,89],[186,94],[200,97],[214,99],[228,102],[242,104],[255,107],[269,111],[281,118],[291,125]],"2":[[350,56],[362,48],[375,43],[389,41],[403,41],[417,39],[430,38],[444,36],[458,34],[472,32],[485,28],[499,25],[513,26],[516,27]],"3":[[572,100],[571,114],[576,127],[587,136],[599,142],[612,147],[625,154],[637,160],[651,164],[664,166],[678,167],[692,171],[703,179],[715,186],[717,187]],"4":[[793,153],[793,140],[789,126],[783,114],[775,102],[765,93],[753,86],[739,81],[726,76],[714,70],[701,64],[690,56],[682,45],[682,45]]}},
+  5: {"zone":"53%","stn":[[63,58],[260,100],[463,104],[662,142],[865,141]],"start":[14,30],"weg":[[63,58],[105,76],[148,88],[192,96],[237,100],[282,100],[327,99],[372,99],[417,101],[462,104],[507,109],[551,116],[595,125],[639,136],[683,145],[728,148],[773,148],[818,146],[862,142],[865,141]],"abst":{"1":[[63,58],[73,68],[78,81],[82,94],[90,106],[99,117],[107,128],[117,137],[130,143],[144,146],[158,148],[171,153],[182,161],[185,164]],"2":[[260,100],[267,88],[275,76],[285,67],[297,60],[311,57],[324,55],[338,51],[351,46],[364,42],[378,41],[392,38]],"3":[[463,104],[476,107],[489,112],[500,121],[508,132],[517,142],[529,150],[542,155],[556,159],[569,163],[582,169],[594,176],[606,182]],"4":[[662,142],[666,128],[665,114],[661,101],[652,90],[640,82],[627,77],[614,73],[601,68],[588,62],[575,56],[562,52],[556,50]]}},
+  6: {"zone":"24%","stn":[[101,39],[311,75],[506,156],[719,152],[916,77]],"start":[31,36],"weg":[[101,39],[146,42],[190,47],[235,56],[278,66],[322,78],[364,93],[405,112],[445,132],[487,150],[530,161],[575,166],[620,166],[665,163],[709,155],[752,141],[793,123],[834,104],[875,86],[916,77]],"abst":{"1":[[101,39],[114,44],[126,51],[139,58],[150,66],[160,76],[170,86],[178,97],[186,109],[197,117],[210,122],[223,127],[232,137],[236,142]],"2":[[311,75],[321,66],[334,61],[347,56],[361,52],[374,50],[388,50],[402,51],[416,50],[430,49],[444,49],[458,48],[472,45],[485,40],[498,35],[503,34]],"3":[[506,156],[515,145],[526,136],[537,127],[548,119],[561,113],[574,109],[588,107],[602,103],[615,98],[626,91],[636,81],[642,68],[643,66]],"4":[[719,152],[725,139],[728,126],[730,112],[730,98],[726,85],[718,73],[708,64],[696,57],[683,50],[671,45],[659,37],[650,26],[649,22]]}},
+  g: {"zone":"84%","stn":[[142,135],[325,146],[506,115],[686,75],[872,61]],"start":[73,125],"weg":[[142,135],[187,141],[231,145],[276,146],[321,146],[366,143],[411,136],[455,128],[499,117],[542,105],[586,94],[630,85],[674,77],[719,72],[764,69],[808,65],[853,61],[872,61]]} };
+const ABST_LAGE = { "3.1": .5, "4.1": .72 };
+const VORN = {};   
+const LAGE = {};
+function mitLage(w, wk) {
+  const neu = LAGE.weg && LAGE.weg[wk]; if (!neu) return w;
+  const d = w.stn.map((p, i) => [neu[i][0] - p[0], neu[i][1] - p[1]]);
+  const nah = p => w.weg.reduce((m, q, j) => Math.hypot(q[0] - p[0], q[1] - p[1]) < Math.hypot(w.weg[m][0] - p[0], w.weg[m][1] - p[1]) ? j : m, 0);
+  const J = w.stn.map(nah);
+  const weg = w.weg.map((q, j) => { let a = 0; while (a < 3 && j > J[a + 1]) a++; const t = Math.min(1, Math.max(0, (j - J[a]) / ((J[a + 1] - J[a]) || 1)));
+    return [Math.round(q[0] + d[a][0] + (d[a + 1][0] - d[a][0]) * t), Math.round(q[1] + d[a][1] + (d[a + 1][1] - d[a][1]) * t)]; });
+  return { ...w, stn: neu.map(p => [...p]), weg };
+}
+const BLASE = /namen=blase/.test(location.search);
+function bildname(k) { return `gemeinsam/bilder/gebiete${/bilder=neu/.test(location.search) ? "-neu" : ""}/${k.endsWith("G") && /gipfelbild/.test(location.search) ? "gipfel" : "gebiet-" + k[0]}.jpg`; }
+function bildLegen() {
+  document.querySelectorAll(".route").forEach(a => {
+    const sv = a.querySelector("svg"); if (!sv) return;
+    const ra = a.getBoundingClientRect(), rs = sv.getBoundingClientRect(), m = 1120 / rs.width;
+    const bh = ra.width / 3, by = parseFloat(getComputedStyle(a).getPropertyValue("--by")) / 100, oy = (ra.height - bh) * by;
+    sv.querySelectorAll("image.vorn").forEach(im => {
+      im.setAttribute("x", (ra.left - rs.left) * m); im.setAttribute("y", (ra.top + oy - rs.top) * m);
+      im.setAttribute("width", ra.width * m); im.setAttribute("height", bh * m);
     });
-    s += `</g>`;
   });
-  s += `<g class="stn" tabindex="0" role="button" data-br="1" aria-label="Brückenschlag">`;
-  s += `<circle cx="${X[4]}" cy="${Y[4]}" r="${R}" fill="#fff" stroke="${css("weg")}" stroke-width="3.5"/>`;
-  s += `<circle cx="${X[4]}" cy="${Y[4]}" r="${R - 2}" fill="${css("weg")}22"/>`;
-  s += `<text class="icon" x="${X[4]}" y="${Y[4]}" font-size="25" fill="${css("weg")}">&#xf557;</text>`;
-  s += `<text class="lab" text-anchor="middle" x="${X[4]}" y="${Y[4] + 56}">Brückenschlag</text></g></svg>`;
-  return s;
+}
+function blasenAnpassen() {
+  document.querySelectorAll(".route svg g.kgr").forEach(gr => {
+    const r = gr.querySelector("rect.kfit"), t = [...gr.querySelectorAll("text.lab")].map(e => e.getBBox()); if (!t.length) return;
+    r.setAttribute("width", Math.round(Math.max(...t.map(b => b.x + b.width)) + 6 - +r.getAttribute("x")));
+  });
+  document.querySelectorAll(".route svg rect.blase").forEach(r => {
+    const t = [...r.parentNode.querySelectorAll("text.lab")].map(e => e.getBBox()); if (!t.length) return;
+    const x0 = Math.min(...t.map(b => b.x)), x1 = Math.max(...t.map(b => b.x + b.width)), y0 = Math.min(...t.map(b => b.y)), y1 = Math.max(...t.map(b => b.y + b.height));
+    r.setAttribute("x", Math.round(x0 - 8)); r.setAttribute("width", Math.round(x1 - x0 + 16));
+    r.setAttribute("y", Math.round(y0 - 3)); r.setAttribute("height", Math.round(y1 - y0 + 6));
+    const vb = r.ownerSVGElement.viewBox.baseVal, dx = Math.max(0, 2 - (x0 - 8)) - Math.max(0, x1 + 8 - (vb.width - 2)), dy = Math.max(0, 2 - (y0 - 3)) - Math.max(0, y1 + 3 - (vb.height - 2));
+    if (dx || dy) [r, ...r.parentNode.querySelectorAll("text.lab")].forEach(e => e.setAttribute("transform", `translate(${dx},${dy})`));   
+  });
+}
+new MutationObserver(() => requestAnimationFrame(() => { blasenAnpassen(); bildLegen(); })).observe(document.documentElement, { childList: true, subtree: true });
+document.fonts && document.fonts.ready.then(blasenAnpassen);
+addEventListener("resize", bildLegen);
+function zone(k) { const w = WEG[k.endsWith("G") && /gipfelbild/.test(location.search) ? "g" : k[0]]; return [0, 0, w.zone]; }
+function route(k) {
+  const [, , et] = W[k], kp = KOPF[k], H = 208, FS = BLASE ? 13 : 14, LH = BLASE ? 15 : 16, R = 20, BL = bildname(k);
+  const wk = k.endsWith("G") && /gipfelbild/.test(location.search) ? "g" : k[0], w = mitLage(WEG[wk], wk);
+  const X = w.stn.map(p => p[0]), Y = w.stn.map(p => p[1]);
+  let s = `<svg viewBox="0 0 1120 ${H}" class="${BLASE ? "blasen" : "frei"}" role="img" aria-label="Route der Wanderung"><defs><filter id="vorn" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -.75 -2.5 -.25 0 3.15"/></filter></defs>`;
+  const glatt = P => P.slice(0, -1).map((p, i) => { const a = P[i - 1] || p, b = P[i + 1], c = P[i + 2] || b;
+    return `C${p[0] + (b[0] - a[0]) / 6},${p[1] + (b[1] - a[1]) / 6} ${b[0] - (c[0] - p[0]) / 6},${b[1] - (c[1] - p[1]) / 6} ${b[0]},${b[1]}`; }).join(" ");
+  s += `<path d="M${w.weg[0][0]},${w.weg[0][1]} ${glatt(w.weg)}" fill="none" stroke="${css("weg")}" stroke-width="4" stroke-dasharray="12 7"/>`;
+  const belegt = [0, 1, 2, 3, 4].map(i => [X[i] - R - 3, Y[i] - R - 3, 2 * R + 6, 2 * R + 6, i]);
+  const schnitt = (a, b) => Math.max(0, Math.min(a[0] + a[2], b[0] + b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[1] + a[3], b[1] + b[3]) - Math.max(a[1], b[1]));
+  const platz = (kand, eigen) => {
+    let best = null, bw = Infinity;
+    for (const k of kand) {
+      const q = [Math.min(Math.max(k[0], 3), 1117 - k[2]), Math.min(Math.max(k[1], 3), H - 3 - k[3]), k[2], k[3]];
+      const raus = Math.abs(q[0] - k[0]) * 3 + Math.abs(q[1] - k[1]) * 40;   
+      const w = belegt.reduce((m, o) => m + (o[4] === eigen ? 0 : schnitt(q, o)), 0) * 10 + raus;
+      if (w < bw) { bw = w; best = [...q, k[4]]; }
+      if (w === 0) break;
+    }
+    belegt.push([best[0] - 9, best[1] - 5, best[2] + 18, best[3] + 10, -1]); return best;
+  };
+  const name = (i, zeilen, nr, farbe) => {
+    if (nr && !BLASE && NUMMER === "keine") return name(i, zeilen, "", "");
+    if (nr && !BLASE && (NUMMER === "karte" || NUMMER === "etappe")) {   
+      const f = et[i][0], n = zeilen.length, P = 6, kopf = NUMMER === "etappe" ? 13 : 0;
+      const tw = Math.max(...zeilen.map(z => z.length)) * FS * .48 + 4, NW = NUMMER === "karte" ? 22 : 0;
+      const w = NW + tw + 2 * P, h = n * LH + kopf + 6, g = 7;
+      const q = platz([[X[i] - w / 2, Y[i] + R + g, w, h, "m"], [X[i] - w / 2, Y[i] - R - g - h, w, h, "m"],
+        [X[i] + R + g + 4, Y[i] - h / 2, w, h, "s"], [X[i] - R - g - 4 - w, Y[i] - h / 2, w, h, "e"]], i);
+      const x0 = Math.round(q[0]), y0 = Math.round(q[1]);
+      let t = `<g class="kgr"><rect class="kfit" x="${x0}" y="${y0}" width="${Math.round(w)}" height="${Math.round(h)}" rx="2" fill="#fff" fill-opacity=".9" stroke="${css(f)}" stroke-width="1.3"/>`;
+      if (NW) t += `<rect x="${x0}" y="${y0}" width="${NW}" height="${Math.round(h)}" rx="2" fill="${css(f)}" fill-opacity=".3"/><text class="nrgross" x="${x0 + NW / 2}" y="${y0 + h / 2 + 1}" text-anchor="middle" dominant-baseline="central" style="font-size:19px">${nr}</text>`;
+      if (kopf) t += `<text class="lab kopfz" x="${x0 + P}" y="${y0 + 13}" style="font-size:11px">Etappe ${nr}</text>`;
+      t += zeilen.map((z, j) => `<text class="lab" text-anchor="start" x="${x0 + NW + P}" y="${Math.round(y0 + 3 + kopf + (j + 1) * LH - 4)}" style="font-size:${FS}px">${esc(z)}</text>`).join("");
+      return t + `</g>`;
+    }
+    if (nr && !BLASE && NUMMER === "kasten") {   
+      const n = zeilen.length, h = Math.max(n * LH, 2 * LH), NW = Math.round(h * .8), tw = Math.max(...zeilen.map(z => z.length)) * FS * .48 + 4, w = NW + 5 + tw, g = 5;
+      const q = platz([[X[i] - w / 2, Y[i] + R + g, w, h, "m"], [X[i] - w / 2, Y[i] - R - g - h, w, h, "m"],
+        [X[i] + R + g + 4, Y[i] - h / 2, w, h, "s"], [X[i] - R - g - 4 - w, Y[i] - h / 2, w, h, "e"]], i);
+      const y0 = q[1] + (h - n * LH) / 2, f = et[i][0];
+      return `<rect x="${Math.round(q[0])}" y="${Math.round(q[1])}" width="${NW}" height="${Math.round(h)}" rx="5" fill="${css(f)}" fill-opacity=".28" stroke="${css(f)}" stroke-width="1.5"/>` +
+        `<text class="nrgross" x="${Math.round(q[0] + NW / 2)}" y="${Math.round(q[1] + h / 2 + 1)}" text-anchor="middle" dominant-baseline="central" style="font-size:${Math.round(h * .72)}px">${nr}</text>` +
+        zeilen.map((z, j) => `<text class="lab" text-anchor="start" x="${Math.round(q[0] + NW + 5)}" y="${Math.round(y0 + (j + 1) * LH - 4)}" style="font-size:${FS}px">${esc(z)}</text>`).join("");
+    }
+    if (nr && !BLASE) {   
+      const n = zeilen.length, NW = n > 1 ? 21 : 15, tw = Math.max(...zeilen.map(z => z.length)) * FS * .48 + 4, w = NW + tw, h = n > 1 ? n * LH : LH, g = 5;
+      const q = platz([[X[i] - w / 2, Y[i] + R + g, w, h, "m"], [X[i] - w / 2, Y[i] - R - g - h, w, h, "m"],
+        [X[i] + R + g + 4, Y[i] - h / 2, w, h, "s"], [X[i] - R - g - 4 - w, Y[i] - h / 2, w, h, "e"]], i);
+      const y0 = q[1] + (h - n * LH) / 2;
+      return `<text class="lab nrgross" x="${Math.round(q[0] + NW / 2)}" y="${Math.round(q[1] + h / 2)}" text-anchor="middle" dominant-baseline="central" style="font-size:${Math.round(n > 1 ? LH * 2.1 : LH * 1.25)}px">${nr}</text>` +
+        zeilen.map((z, j) => `<text class="lab" text-anchor="start" x="${Math.round(q[0] + NW + 3)}" y="${Math.round(y0 + (j + 1) * LH - 4)}" style="font-size:${FS}px">${esc(z)}</text>`).join("");
+    }
+    const n = zeilen.length, w = Math.max(...zeilen.map(z => z.length)) * FS * .48 + 4, h = n * LH;
+    const g = BLASE ? 10 : 5;   
+    const q = platz([[X[i] - w / 2, Y[i] + R + g, w, h, "m"], [X[i] - w / 2, Y[i] - R - g - h, w, h, "m"],
+      [X[i] + R + g + 4, Y[i] - h / 2, w, h, "s"], [X[i] - R - g - 4 - w, Y[i] - h / 2, w, h, "e"]], i);
+    const ax = q[4] === "m" ? q[0] + q[2] / 2 : q[4] === "s" ? q[0] : q[0] + q[2], an = { m: "middle", s: "start", e: "end" }[q[4]];
+    const blase = !BLASE ? "" : `<rect class="blase" x="${Math.round(q[0] - 7)}" y="${Math.round(q[1] - 3)}" width="${Math.round(q[2] + 14)}" height="${Math.round(q[3] + 6)}" rx="10"/>`;
+    return blase + zeilen.map((z, j) => `<text class="lab" text-anchor="${an}" x="${Math.round(ax)}" y="${Math.round(q[1] + (j + 1) * LH - 4)}" style="font-size:${FS}px">${j === 0 && nr ? `<tspan fill="${farbe}" class="nrl" style="font-size:${FS + 2}px">${nr}</tspan> ${esc(z.slice(nr.length + 1))}` : esc(z)}</text>`).join("");
+  };
+  if (kp.abstAn) {   
+    const i = kp.abstAn - 1, f = ABST_LAGE[k] ?? .5;
+    const P = w.weg, nah = (x, y) => P.reduce((m, p, j) => Math.hypot(p[0] - x, p[1] - y) < Math.hypot(P[m][0] - x, P[m][1] - y) ? j : m, 0);
+    const j0 = nah(X[i], Y[i]), j1 = nah(X[i + 1], Y[i + 1]), T = P.slice(j0, j1 + 1), L = [0];
+    for (let j = 1; j < T.length; j++) L.push(L[j - 1] + Math.hypot(T[j][0] - T[j - 1][0], T[j][1] - T[j - 1][1]));
+    const bei = t => { const z = t * L[L.length - 1]; let j = 1; while (j < L.length - 1 && L[j] < z) j++;
+      const u = (z - L[j - 1]) / ((L[j] - L[j - 1]) || 1), p = [T[j - 1][0] + (T[j][0] - T[j - 1][0]) * u, T[j - 1][1] + (T[j][1] - T[j - 1][1]) * u];
+      const d = [T[j][0] - T[j - 1][0], T[j][1] - T[j - 1][1]], n = Math.hypot(...d) || 1; return [p, [d[0] / n, d[1] / n]]; };
+    const [B, tb] = bei(f), [F, tf] = bei(Math.max(.12, f - .3));
+    let nx = tb[1], ny = -tb[0]; if (ny > 0) { nx = -nx; ny = -ny; }            
+    let ax = B[0] + nx * 52 + tb[0] * 14, ay = B[1] + ny * 52 + tb[1] * 14;
+    if (ay < 18) { ay = B[1] - ny * 46; ax = B[0] - nx * 46; }                  
+    ax = Math.round(ax); ay = Math.round(ay);
+    if (LAGE.abst && LAGE.abst[k]) [ax, ay] = LAGE.abst[k];   
+    const d = Math.hypot(ax - F[0], ay - F[1]), gez = ABST_EIGEN[k] || (w.abst && w.abst[kp.abstAn]);   
+    if (gez) [ax, ay] = gez[gez.length - 1];
+    s += `<path d="${gez ? `M${gez[0][0]},${gez[0][1]} ${glatt(gez)}` : `M${F[0].toFixed(1)},${F[1].toFixed(1)} C${(F[0] + tf[0] * d * .55).toFixed(1)},${(F[1] + tf[1] * d * .55).toFixed(1)} ${(ax - nx * d * .35).toFixed(1)},${(ay - ny * d * .35).toFixed(1)} ${ax},${ay}`}" fill="none" stroke="${css("weg")}" stroke-width="3" stroke-dasharray="9 6" stroke-linecap="round"/>`;
+    s += `<g class="stn" tabindex="0" role="button" data-abst="1" aria-label="Abstecher"><circle cx="${ax}" cy="${ay}" r="14" fill="#fff" stroke="${css("weg")}" stroke-width="3"/><circle cx="${ax}" cy="${ay}" r="12" fill="${css("weg")}22"/><text class="icon" x="${ax}" y="${ay}" font-size="11" fill="${css("weg")}">&#xf005;</text></g>`;
+    belegt.push([ax - 18, ay - 18, 36, 36, -3]);
+  }
+  let et_s = "";
+  et.forEach(([f, t], i) => {
+    et_s += `<g class="stn" tabindex="0" role="button" data-et="${i}" aria-label="Etappe ${i + 1}: ${esc(t)}">`;
+    et_s += `<circle cx="${X[i]}" cy="${Y[i]}" r="${R}" fill="#fff" stroke="${css(f)}" stroke-width="3.5"/>`;
+    et_s += `<circle cx="${X[i]}" cy="${Y[i]}" r="${R - 2}" fill="${css(f)}22"/>`;
+    et_s += `<text class="icon" x="${X[i]}" y="${Y[i]}" font-size="${Math.round(R * .83)}" fill="${css(f)}">${ICON[f]}</text>`;
+    et_s += name(i, BLASE ? umbrechen(`${i + 1} ${t}`, 22).slice(0, 3) : ausgleichen(t), String(i + 1), "var(--tinte)") + `</g>`;
+  });
+  et_s += `<g class="stn" tabindex="0" role="button" data-br="1" aria-label="Brückenschlag">`;
+  et_s += `<circle cx="${X[4]}" cy="${Y[4]}" r="${R}" fill="#fff" stroke="${css("weg")}" stroke-width="3.5"/>`;
+  et_s += `<circle cx="${X[4]}" cy="${Y[4]}" r="${R - 2}" fill="${css("weg")}22"/>`;
+  et_s += `<text class="icon" x="${X[4]}" y="${Y[4]}" font-size="${Math.round(R * .83)}" fill="${css("weg")}">&#xf557;</text>`;
+  et_s += name(4, ["Brückenschlag"], "", "") + `</g>`;
+  let vorn = "";
+  for (const i of (VORN[w === WEG.g ? "g" : k[0]] || [])) {
+    vorn += `<clipPath id="vk${i}"><circle cx="${X[i]}" cy="${Y[i]}" r="${R + 12}"/></clipPath>`;
+    vorn += `<image class="vorn" href="${BL}" preserveAspectRatio="none" filter="url(#vorn)" clip-path="url(#vk${i})" opacity=".8" pointer-events="none"/>`;   
+  }
+  return s + et_s + vorn + `</svg>`;
 }
 function etappenSatz(kp, n) {
   const saetze = kp.faden.match(/[^.?!]+[.?!]+»?/g) || [];
@@ -292,7 +445,6 @@ function zeige() {
       <button data-auf="ausr"><span class="sq fa">&#xf6ec;</span><span><b>Ausrüstung</b></span></button>
       ${FREI.gebiete.includes(+k[0]) ? '<a class="kn" href="' + k.toLowerCase().replace(".", "-") + '/loesungen/"><span class="sq fa">&#xf058;</span><span><b>Lösungen</b></span></a>' : '<a class="kn aus" aria-disabled="true"><span class="sq fa">&#xf058;</span><span><b>Lösungen</b><small>folgt</small></span></a>'}
     </div>
-    <h3 class="wege-t">Drei Wege durch diese Wanderung</h3>
     <div class="wege">
       <div class="weg ${FREI.pdf[k] ? "" : "folgt"}"><div class="oben"><span class="sq fa">&#xf02d;</span><h4>Auf eigene Faust</h4><div class="mit">mit dem Wanderführer</div></div>
         <button class="wie" data-weg="0">Wie geht das?</button><a class="los" ${FREI.pdf[k] ? `href="${FREI.pdf[k]}" target="_blank" rel="noopener"` : ""}>PDF öffnen</a></div>
@@ -301,7 +453,7 @@ function zeige() {
       <div class="weg ${FREI.playlist[k] ? "" : "folgt"}"><div class="oben"><span class="sq fa">&#xf008;</span><h4>Erst der Reisefilm</h4><div class="mit">mit der Playlist</div></div>
         <button class="wie" data-weg="2">Wie geht das?</button><a class="los" ${FREI.playlist[k] ? `href="${FREI.playlist[k]}" target="_blank" rel="noopener"` : ""}>Playlist öffnen</a></div>
     </div></div>
-    <aside class="route"><div class="ort">Orte: ${esc(kp.orte)}</div>${route(k)}
+    <aside class="route" style="--by:${zone(k)[2]};--bild:url('${bildname(k)}')"><div class="ort"><span class="gnr">${k[0]}</span>${esc(g.name)}</div>${route(k)}
       <div class="legende"><div class="fuenf">${Object.entries(KNAME).map(([f, n]) => `<span><span class="fa" style="color:${css(f)}">${ICON[f]}</span>${n}</span>`).join("")}</div>
         <div class="zwei"><span><span class="fa" style="color:var(--weg)">&#xf557;</span>Brückenschlag</span><span><span class="fa" style="color:var(--weg)">&#xf005;</span>Abstecher</span></div></div></aside>`;
   const WEGE = [
