@@ -458,20 +458,20 @@ function zeige() {
       ${FREI.gebiete.includes(+k[0]) ? '<a class="kn" href="' + k.toLowerCase().replace(".", "-") + '/loesungen/"><span class="sq fa">&#xf058;</span><span><b>Lösungen</b></span></a>' : '<a class="kn aus" aria-disabled="true"><span class="sq fa">&#xf058;</span><span><b>Lösungen</b><small>folgt</small></span></a>'}
     </div>
     <div class="wege">
-      <div class="weg ${FREI.pdf[k] ? "" : "folgt"}"><div class="oben"><span class="sq fa">&#xf02d;</span><h4>Auf eigene Faust</h4><div class="mit">mit dem Wanderführer</div></div>
+      <div class="weg ${FREI.pdf[k] ? "" : "folgt"}"><div class="oben"><span class="sq fa">&#xf02d;</span><h4>Auf eigene Faust</h4><div class="mit">mit der Wandermappe</div></div>
         <button class="wie" data-weg="0">Wie geht das?</button><a class="los" ${FREI.pdf[k] ? `href="${FREI.pdf[k]}" target="_blank" rel="noopener"` : ""}>PDF öffnen</a></div>
-      <div class="weg ${FREI.werkstatt[k] ? "" : "folgt"}"><div class="oben"><span class="sq fa">&#xf500;</span><h4>Geführte Wanderung</h4><div class="mit">in der Werkstatt</div></div>
+      <div class="weg ${FREI.werkstatt[k] ? "" : "folgt"}"><div class="oben"><span class="sq fa">&#xf500;</span><h4>Begleitete Wanderung</h4><div class="mit">in der Werkstatt</div></div>
         <button class="wie" data-weg="1">Wie geht das?</button><a class="los" ${FREI.werkstatt[k] ? `href="${FREI.werkstatt[k]}" target="_blank" rel="noopener"` : ""}>Werkstatt öffnen</a></div>
-      <div class="weg ${FREI.playlist[k] ? "" : "folgt"}"><div class="oben"><span class="sq fa">&#xf008;</span><h4>Erst der Reisefilm</h4><div class="mit">mit der Playlist</div></div>
+      <div class="weg ${FREI.playlist[k] ? "" : "folgt"}"><div class="oben"><span class="sq fa">&#xf008;</span><h4>Erst der Film</h4><div class="mit">mit der Playlist</div></div>
         <button class="wie" data-weg="2">Wie geht das?</button><a class="los" ${FREI.playlist[k] ? `href="${FREI.playlist[k]}" target="_blank" rel="noopener"` : ""}>Playlist öffnen</a></div>
     </div></div>
     <aside class="route" style="--by:${zone(k)[2]};--bild:url('${bildname(k)}')"><div class="ort"><span class="gnr">${k[0]}</span>${esc(g.name)}</div>${route(k)}
       <div class="legende"><div class="fuenf">${Object.entries(KNAME).map(([f, n]) => `<span><span class="fa" style="color:${css(f)}">${ICON[f]}</span>${n}</span>`).join("")}</div>
         <div class="zwei"><span><span class="fa" style="color:var(--weg)">&#xf557;</span>Brückenschlag</span><span><span class="fa" style="color:var(--weg)">&#xf005;</span>Abstecher</span></div></div></aside>`;
   const WEGE = [
-    ["Auf eigene Faust", "mit dem Wanderführer", "&#xf02d;", ["Die Wanderung als PDF zum Lesen, Drucken oder Kommentieren.", "Sie lesen, lösen jeden Auftrag dort, wo er steht, und schalten das Video der Etappe nur zu, wenn Sie Hilfe brauchen.", "Zu jedem Auftrag gibt es die Lösung."]],
-    ["Geführte Wanderung", "in der Werkstatt", "&#xf500;", ["Die Videos und die Aufträge stehen nebeneinander.", "Das Video hält bei jedem Auftrag an; Begriffe lassen sich einblenden.", "Danach: Lösung · gemeinsam lösen · weiter."]],
-    ["Erst der Reisefilm", "mit der Playlist", "&#xf008;", ["Die vier Videos der Wanderung als Playlist.", "Erst alle Videos, verteilt über ein paar Tage, dann die Aufträge in einem Termin oder zwei kürzeren.", "Die Lösungen wie im Wanderführer."]]];
+    ["Auf eigene Faust", "mit der Wandermappe", "&#xf02d;", ["Die Wanderung als PDF zum Lesen, Drucken oder Kommentieren.", "Sie lesen, lösen jeden Auftrag dort, wo er steht, und schalten das Video der Etappe nur zu, wenn Sie Hilfe brauchen.", "Zu jedem Auftrag gibt es die Lösung."]],
+    ["Begleitete Wanderung", "in der Werkstatt", "&#xf500;", ["Die Videos und die Aufträge stehen nebeneinander.", "Das Video hält bei jedem Auftrag an; Begriffe lassen sich einblenden.", "Danach: Lösung · gemeinsam lösen · weiter."]],
+    ["Erst der Film", "mit der Playlist", "&#xf008;", ["Die vier Videos der Wanderung als Playlist.", "Erst alle Videos, verteilt über ein paar Tage, dann die Aufträge in einem Termin oder zwei kürzeren.", "Die Lösungen wie in der Wandermappe."]]];
   document.querySelectorAll("[data-auf]").forEach(b => b.onclick = () => {
     const a = b.dataset.auf;
     if (a === "weg") fenster("Der Weg", `<ul class="etl">${et.map(([f, tt], i) => `<li style="--c:${css(f)}"><span class="ring fa">${ICON[f]}</span><div><b><i>${i + 1}</i>${esc(tt)}</b><p>${etappenSatz(kp, i + 1)}</p></div></li>`).join("")}</ul>`, "&#xf4d7;", "die vier Etappen");
@@ -484,10 +484,10 @@ function zeige() {
   });
   document.querySelectorAll(".route .stn").forEach(g => {
     const auf = () => {
-      if (g.dataset.abst) return fenster(esc(kp.abst[0] || "Abstecher"), `<p style="margin:0">Zweigt nach Etappe ${kp.abstAn} ab. Freiwillig und nicht prüfungsrelevant; er führt weiter, als der Weg geht.</p><p class="klein">Im Wanderführer kündigt ihn ein Kasten am Ende der Etappe an.</p>`, "&#xf005;", "Abstecher · freiwillig");
+      if (g.dataset.abst) return fenster(esc(kp.abst[0] || "Abstecher"), `<p style="margin:0">Zweigt nach Etappe ${kp.abstAn} ab. Freiwillig und nicht prüfungsrelevant; er führt weiter, als der Weg geht.</p><p class="klein">In der Wandermappe kündigt ihn ein Kasten am Ende der Etappe an.</p>`, "&#xf005;", "Abstecher · freiwillig");
       if (g.dataset.br) {
         const b = BRUECKE[k] || {}, z = kp.ziele.find(x => x[0] === "weg");
-        return fenster(b.titel || "Brückenschlag", `${b.satz ? `<p style="margin:0">${b.satz}</p>` : ""}${z ? `<p class="klein"><b>Am Ende</b> können Sie ${esc(z[1])}</p>` : ""}<p class="klein">Die Lernumgebung dazu finden Sie im Wanderführer auf der letzten Seite der Wanderung. Online folgt sie.</p>`, "&#xf557;", "Brückenschlag · zur Schule");
+        return fenster(b.titel || "Brückenschlag", `${b.satz ? `<p style="margin:0">${b.satz}</p>` : ""}${z ? `<p class="klein"><b>Am Ende</b> können Sie ${esc(z[1])}</p>` : ""}<p class="klein">Die Lernumgebung dazu finden Sie in der Wandermappe auf der letzten Seite der Wanderung. Online folgt sie.</p>`, "&#xf557;", "Brückenschlag · zur Schule");
       }
       const i = +g.dataset.et, [f, tt] = et[i];
       fenster(esc(tt), `<p style="margin:0">${etappenSatz(kp, i + 1)}</p>${kp.ziele[i] ? `<p class="klein"><b>Am Ende der Etappe</b> können Sie ${esc(kp.ziele[i][1])}</p>` : ""}`, ICON[f], `Etappe ${i + 1} · ${KNAME[f]}`);
