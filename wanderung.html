@@ -148,6 +148,10 @@ main > .links { display: contents; }
 .weg .oben { flex-direction: row; justify-content: flex-start; padding: .6rem .8rem .3rem; gap: .7rem; text-align: left; }
 .weg .oben .mit { margin-left: auto; flex-shrink: 0; }   
 .weg .oben .sq { width: 2.6rem; height: 2.6rem; font-size: 1.2rem; }
+.mitA .weg .tt { display: flex; flex-direction: column; align-items: flex-start; gap: .3rem; min-width: 0; }   
+.mitA .weg .oben .mit { margin-left: 0; }
+.mitB .weg .unten { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .1rem .8rem .5rem; }   
+.mitB .weg .unten .wie { padding: 0; }
 .weg .wie { padding-bottom: .45rem; }
 .kopfzeile { display: contents; }
 .titel { grid-area: kopf; margin: .5rem 0 .6rem; }
@@ -459,12 +463,9 @@ function zeige() {
       ${FREI.gebiete.includes(+k[0]) ? '<a class="kn" href="' + k.toLowerCase().replace(".", "-") + '/loesungen/"><span class="sq fa">&#xf058;</span><span><b>Lösungen</b></span></a>' : '<a class="kn aus" aria-disabled="true"><span class="sq fa">&#xf058;</span><span><b>Lösungen</b><small>folgt</small></span></a>'}
     </div>
     <div class="wege">
-      <div class="weg ${FREI.pdf[k] ? "" : "folgt"}"><div class="oben"><span class="sq fa">&#xf02d;</span><h4>Auf eigene Faust</h4><div class="mit">mit der<br>Wandermappe</div></div>
-        <button class="wie" data-weg="0">Wie geht das?</button><a class="los" ${FREI.pdf[k] ? `href="${FREI.pdf[k]}" target="_blank" rel="noopener"` : ""}>PDF öffnen</a></div>
-      <div class="weg ${FREI.werkstatt[k] ? "" : "folgt"}"><div class="oben"><span class="sq fa">&#xf500;</span><h4>Begleitete Wanderung</h4><div class="mit">in der<br>Werkstatt</div></div>
-        <button class="wie" data-weg="1">Wie geht das?</button><a class="los" ${FREI.werkstatt[k] ? `href="${FREI.werkstatt[k]}" target="_blank" rel="noopener"` : ""}>Werkstatt öffnen</a></div>
-      <div class="weg ${FREI.playlist[k] ? "" : "folgt"}"><div class="oben"><span class="sq fa">&#xf008;</span><h4>Erst der Film</h4><div class="mit">mit der<br>Playlist</div></div>
-        <button class="wie" data-weg="2">Wie geht das?</button><a class="los" ${FREI.playlist[k] ? `href="${FREI.playlist[k]}" target="_blank" rel="noopener"` : ""}>Playlist öffnen</a></div>
+      <div class="weg ${FREI.pdf[k] ? "" : "folgt"}">${wegKopf("&#xf02d;", "Auf eigene Faust", "mit der", "Wandermappe", 0)}<a class="los" ${FREI.pdf[k] ? `href="${FREI.pdf[k]}" target="_blank" rel="noopener"` : ""}>PDF öffnen</a></div>
+      <div class="weg ${FREI.werkstatt[k] ? "" : "folgt"}">${wegKopf("&#xf500;", "Begleitete Wanderung", "in der", "Werkstatt", 1)}<a class="los" ${FREI.werkstatt[k] ? `href="${FREI.werkstatt[k]}" target="_blank" rel="noopener"` : ""}>Werkstatt öffnen</a></div>
+      <div class="weg ${FREI.playlist[k] ? "" : "folgt"}">${wegKopf("&#xf008;", "Erst der Film", "mit der", "Playlist", 2)}<a class="los" ${FREI.playlist[k] ? `href="${FREI.playlist[k]}" target="_blank" rel="noopener"` : ""}>Playlist öffnen</a></div>
     </div></div>
     <aside class="route" style="--by:${zone(k)[2]};--bild:url('${bildname(k)}')"><div class="ort"><span class="gnr">${k[0]}</span>${esc(g.name)}</div>${route(k)}
       <div class="legende"><div class="fuenf">${Object.entries(KNAME).map(([f, n]) => `<span><span class="fa" style="color:${css(f)}">${ICON[f]}</span>${n}</span>`).join("")}</div>
@@ -499,6 +500,14 @@ function zeige() {
     g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); auf(); } });
   });
   window.scrollTo(0, 0);
+}
+const MITV = (location.search.match(/mit=(\w)/) || [, "B"])[1];   
+document.documentElement.classList.add("mit" + MITV);
+function wegKopf(icon, titel, m1, m2, nr) {
+  const o = `<div class="oben"><span class="sq fa">${icon}</span>`, w = `<button class="wie" data-weg="${nr}">Wie geht das?</button>`;
+  if (MITV === "A") return `${o}<div class="tt"><h4>${titel}</h4><div class="mit">${m1} ${m2}</div></div></div>${w}`;
+  if (MITV === "B") return `${o}<h4>${titel}</h4></div><div class="unten"><div class="mit">${m1} ${m2}</div>${w}</div>`;
+  return `${o}<h4>${titel}</h4><div class="mit">${m1}<br>${m2}</div></div>${w}`;
 }
 { const b = (location.search.match(/blass=(\d)/) || [, "7"])[1]; if (b !== "0") document.documentElement.classList.add("blass", "blass" + b); }   
 window.addEventListener("hashchange", zeige);
