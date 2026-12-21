@@ -62,11 +62,14 @@ main > .gelaende { height: auto; align-self: start; width: calc(min(100vw, 78rem
 .hl6 #karte .jetzt circle.puls { opacity: .9; animation: puls 1.8s ease-out infinite; stroke: var(--weg-tief); }
 .hl7 #karte .jetzt { transform: scale(1.25); filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 3px #fff); }
 .hl7 #karte .jetzt circle.puls { opacity: .9; animation: puls 1.8s ease-out infinite; stroke: var(--weg-tief); }
-.wahl-t { font: 700 1.05rem/1 var(--hand); color: var(--weg-tief); margin: .25rem 0 -.1rem .1rem; }
-.wkarte.klein { height: 3.5rem; gap: .55rem; }
-.wkarte.klein .k { width: 2.3rem; height: 2.3rem; font-size: .95rem; }
-.wkarte.klein .n { font-size: 1.12rem; }
-.wkarte.klein .f { -webkit-line-clamp: 1; font-size: .74rem; }
+.gwahl { height: 4.7rem; display: flex; flex-direction: column; gap: .2rem; }
+.gwahl .wahl-t { font: 700 1.05rem/1 var(--hand); color: var(--weg-tief); margin: .1rem 0 0 .1rem; }
+.gwahl .reihe { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; }
+.gwahl .wkarte { height: auto; position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: .1rem; padding: .25rem 1.1rem .25rem .5rem; border-left-width: 5px; }
+.gwahl .wkarte .gk { font: 700 .95rem/1 var(--hand); color: var(--tinte); }
+.gwahl .wkarte .gn { font: 700 .82rem/1.05 var(--hand); color: var(--tinte); hyphens: manual; -webkit-hyphens: manual; overflow-wrap: break-word; }
+.gwahl .wkarte .los { position: absolute; right: .4rem; top: 50%; transform: translateY(-50%); font-size: .75rem; }
+.gwahl .wkarte .los:not(.fa) { font-size: .62rem; top: .35rem; transform: none; }
 #karte .gipfel { cursor: pointer; }
 #karte .g-icon { font-family: "FA"; font-weight: 900; font-size: 30px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
 #karte .g-nr { font: 700 20px/1 var(--hand); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
@@ -104,7 +107,7 @@ main > .gelaende { height: auto; align-self: start; width: calc(min(100vw, 78rem
 .rand .woche .woche-kopf button:hover:not(:disabled) { background: rgba(255,255,255,.2); }
 .rand .woche .woche-kopf .wann span { color: #fff; opacity: .85; }
 :root { --gVt: #6F5A2C; --gDt: #5E5546; --gTt: #664D33; --gLt: #4F4B43; --gEt: #634B33; --gUt: #4F463B; }
-.wkarten { display: flex; flex-direction: column; gap: .45rem; }
+.wkarten { display: flex; flex-direction: column; gap: .45rem; height: calc(2 * 4.7rem + .45rem); }   
 .wkarte { height: 4.7rem; display: flex; gap: .7rem; align-items: center; text-align: left; width: 100%; border: 1px solid var(--weg-rand); border-left: 6px solid var(--gt, var(--weg)); background: #fff; border-radius: .45rem; padding: .5rem .6rem; cursor: pointer; font: inherit; color: inherit; box-shadow: 0 1px 3px rgba(60,40,10,.12); }
 .wkarte:hover { border-color: var(--weg); transform: translateY(-1px); box-shadow: 0 3px 8px rgba(60,40,10,.2); }
 .wkarte .k { flex: none; width: 2.7rem; height: 2.7rem; border-radius: 50%; border: 3px solid var(--weg); display: grid; place-items: center; font: 700 1.1rem var(--hand); background: var(--gf, #fff); color: var(--tinte); }
@@ -214,7 +217,7 @@ dialog#pruefung { border: 0; border-radius: .9rem; padding: 0; width: min(36rem,
         <button id="w-zurueck" aria-label="Woche vorher">‹</button><button id="w-vor" aria-label="Woche danach">›</button></h3>
       <div class="inhalt">
         <div class="wkarten" id="w-karten"></div>
-        <p class="hinweis" id="w-hinweis" style="min-height:1.25em"></p>
+        <p class="hinweis" id="w-hinweis" style="min-height:1.25em; line-height:1.25em"></p>
       </div>
     </section>
     <section style="--a:var(--weg)" class="kasten wf">
@@ -405,8 +408,12 @@ function zeigeWoche() {
     if (k.startsWith("gipfel:")) {
       const h = k.endsWith("A") ? ["1", "2", "3"] : ["4", "5", "6"];
       h.forEach(g => gipfelEl[g + ".G"].classList.add("jetzt")); 
-      const z = document.createElement("div"); z.className = "wahl-t"; z.textContent = "Gipfeltour zur Wahl"; box.appendChild(z);
-      for (const g of h) box.appendChild(tourKarte(g + ".G", "klein"));
+      const gw = document.createElement("div"); gw.className = "gwahl";
+      gw.innerHTML = `<div class="wahl-t">Gipfeltour zur Wahl</div><div class="reihe"></div>`;
+      for (const g of h) { const k2 = g + ".G", t = tourKarte(k2); t.title = W[k2][0] + ": " + W[k2][1];
+        t.innerHTML = `<span class="gk">${k2}</span><span class="gn">${W[k2][0].replace("Zahlendreiecke", "Zahlen&shy;dreiecke")}</span>${frei(k2) ? `<span class="los fa">&#xf054;</span>` : `<span class="los">folgt</span>`}`;
+        gw.lastChild.appendChild(t); }
+      box.appendChild(gw);
       continue;
     } else if (k.startsWith("wdh:")) {
       b.classList.add("ohne");
