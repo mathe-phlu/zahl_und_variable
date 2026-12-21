@@ -253,8 +253,11 @@ function insel(cx, cy, r, s) {
   return p + "Z";
 }
 const INSELN = [[1, 320, 465, 240, 2], [2, 700, 485, 240, 1], [3, 1080, 465, 240, 3], [4, 320, 805, 240, 4], [5, 700, 790, 240, 5], [6, 1080, 805, 240, 6]];
+{ const d = el("defs", {}), cp = el("clipPath", { id: "landrahmen" }, d);
+  el("rect", { x: -60, y: -55, width: 1580, height: 1400, rx: 24 }, cp);
+  el("image", { href: "gemeinsam/bilder/feldatlas.jpg", x: -60, y: -55, width: 1580, height: 1400, preserveAspectRatio: "xMidYMid slice", "clip-path": "url(#landrahmen)" }); }
 const fl = el("g", {});
-for (const [g, x, y, r, s] of INSELN) el("path", { d: insel(x, y, r, s), fill: css(GEBIETE[g].f), style: "mix-blend-mode:multiply" }, fl);
+for (const [g, x, y, r, s] of INSELN) el("path", { d: insel(x, y, r, s), fill: css(GEBIETE[g].f), "fill-opacity": .42, stroke: css(GEBIETE[g].f + "t"), "stroke-width": 3, "stroke-opacity": .45, "stroke-dasharray": "2 7", "stroke-linecap": "round", style: "mix-blend-mode:multiply" }, fl);
 const NAMEN = [[1, 230, 15, 300, 215], [2, 700, 15, 700, 235], [3, 1170, 15, 1100, 215],
                [4, 230, 1280, 300, 1055], [5, 700, 1280, 700, 1040], [6, 1170, 1280, 1100, 1055]];
 const pfeil = el("marker", { id: "pfeilspitze", viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 5, markerHeight: 5, orient: "auto-start-reverse" }, el("defs", {}));
