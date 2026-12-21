@@ -3,23 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Applets 2.G Dominograt · Zahl und Variable</title>
+<title>Der Haken wächst · ▲2 Dominograt · Zahl und Variable</title>
 <link rel="stylesheet" href="../../gemeinsam/zv.css">
-<link rel="stylesheet" href="../../gemeinsam/loesungen.css">
+<link rel="stylesheet" href="../../gemeinsam/applet/applet.css">
 <style>
-.ap { display: grid; gap: .9rem; }
-.ap-k { display: grid; grid-template-columns: 3rem 1fr auto; gap: .9rem; align-items: center; background: #fff; border: 1px solid var(--weg-rand); border-radius: .6rem; padding: .8rem 1rem; scroll-margin-top: 1rem; }
-.ap-k:target { border-color: var(--weg); box-shadow: 0 0 0 3px var(--weg-hell); }
-.ap-k .ring { width: 3rem; height: 3rem; border-radius: 50%; border: 3px solid var(--c); color: var(--c); display: grid; place-items: center; font: 900 1.15rem "FA"; }
-.ap-k .et { font-size: .82rem; color: var(--grau); }
-.ap-k .et i { font-style: normal; color: var(--c); font-weight: 600; }
-.ap-k h2 { margin: .1rem 0 0; font: 700 1.5rem/1.1 var(--hand); color: var(--tinte); }
-.ap-k .los { background: #cbbd9f; color: #fff; border-radius: .4rem; padding: .45rem .9rem; font-weight: 500; white-space: nowrap; text-decoration: none; }
-.ap-k a.los { background: var(--weg); }
-.ap-k a.los:hover { background: var(--weg-tief); }
+.gitter { stroke: #24211C; stroke-opacity: .22; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.rand { fill: none; stroke: #24211C; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.alt { fill: none; stroke: #24211C; stroke-opacity: .55; stroke-width: 1.5; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; }
+.leer { fill: none; stroke: var(--weg); stroke-width: 2; stroke-dasharray: 6 5; vector-effect: non-scaling-stroke; }
+.masslinie { stroke: var(--grau); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.mass { font-family: "RikeHand Mathe", var(--hand); fill: var(--tinte); text-anchor: middle; dominant-baseline: central; }
+.flabel { font-family: "RikeHand Mathe", var(--hand); fill: var(--tinte); text-anchor: middle; dominant-baseline: central; }
+.schritte { display: flex; gap: .35rem; align-items: center; }
+.schritte .zaehler { margin-left: auto; font-size: .85rem; color: var(--grau); }
+.erkl { font-size: .9rem; line-height: 1.45; margin: .45rem 0 0; }
+.rechnung { font: 1.3rem/1.5 "RikeHand Mathe", var(--hand); }
+.rechnung .zk { font: inherit; line-height: 1.1; }
+.schalter { display: flex; align-items: center; gap: .55rem; font-size: .92rem; cursor: pointer; }
+.schalter + .schalter { margin-top: .3rem; }
+.schalter input { width: 1.25rem; height: 1.25rem; accent-color: var(--zugang); }
 </style>
 </head>
-<body class="loesungsseite">
+<body class="applet" data-applet="2-g/etappe-2" data-art="auftrag" style="--c:var(--zugang)">
 <header class="kopf schmal">
   <div class="innen">
     <span class="wimmel" aria-hidden="true"></span>
@@ -35,25 +40,161 @@
     </nav>
   </div>
 </header>
-<main class="ls">
-  <nav class="ls-nav" aria-label="Applets">
-    <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#2.G">▲2 Dominograt</a></div>
-    <a class="ls-zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span id="zurueck-text">Zurück zum PDF</span></a>
-    <h1>Applet</h1>
-    <p class="ls-hinweis">Zum Ausprobieren neben dem Wanderführer. Solange «folgt» steht, ist das Applet noch in Arbeit; die Adresse bleibt.</p>
-  </nav>
-  <div class="ls-inhalt"><div class="ap">
-    <section class="ap-k" style="--c:#007D57"><span class="ring">&#xf06e;</span><div><div class="et"><i>Etappe 2</i> · Was kommt dazu?</div><h2>Kubik-Haken</h2></div><span class="los">folgt</span></section>
-  </div></div>
+<div class="ap-pfad">
+  <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#2.G">▲2 Dominograt</a> › <i>Etappe 2</i> · Was kommt dazu?</div>
+  <h1>Der Haken wächst</h1>
+  <a class="zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span>Zurück zum PDF</span></a>
+</div>
+<main class="ap-buehne">
+  <div class="ap-bild" id="bild"><svg id="svg" aria-label="Quadrat mit Haken"></svg></div>
+  <div class="ap-seite">
+    <div class="ap-kasten">
+      <div class="ap-regler" id="rn"><label for="n">n</label><input id="n" type="range" min="0" max="6" step="1"><output></output></div>
+      <p class="ap-hinweis" id="was" style="margin-top:.3rem"></p>
+    </div>
+    <div class="ap-kasten">
+      <label class="schalter"><input type="checkbox" id="fruehere">frühere Haken zeigen</label>
+      <label class="schalter"><input type="checkbox" id="zaehlen">Kästchen zählen</label>
+      <div class="rechnung" id="rechnung" hidden></div>
+    </div>
+    <div class="ap-kasten">
+      <h2>Haken umlegen</h2>
+      <div class="schritte">
+        <button type="button" class="ap-knopf" id="zurueckS"><span class="fa">&#xf053;</span>zurück</button>
+        <button type="button" class="ap-knopf voll" id="weiter">weiter<span class="fa" style="margin-left:.35rem">&#xf054;</span></button>
+        <span class="zaehler" id="zaehler"></span>
+      </div>
+      <p class="erkl" id="erkl"></p>
+    </div>
+  </div>
 </main>
+<script src="../../gemeinsam/applet/applet.js"></script>
 <script>
 (function () {
-  var z = document.getElementById("zurueck");
-  var vonPdf = /\.pdf(\?|#|$)/i.test(document.referrer);
-  if (!vonPdf && history.length < 2) return;
-  if (!vonPdf) document.getElementById("zurueck-text").textContent = "Zurück";
-  z.hidden = false;
-  z.addEventListener("click", function (e) { e.preventDefault(); history.back(); });
+  const F = AP.FARBE, svg = document.getElementById("svg");
+  const zk = (x, f) => `<span class="zk" style="--k:${f}">${x}</span>`;
+  const D = (n) => n * (n + 1) / 2;
+  const tief = ["₀", "₁", "₂", "₃", "₄", "₅", "₆", "₇"];
+  let n = 3, schritt = 0, alt = null, u = 1, fruehere = false, zaehlen = false;
+  const GAP = .6, SCHRITTE = 4;
+  function lage() {
+    const k = n + 1, a = D(k), b = D(n), yR = -(3.4 + k / 2), K = [];
+    const fA = AP.hell(F.weg, 34), fB = AP.hell(F.weg, 52);
+    const A = { id: "A", w: a, h: k, f: fA, r: 0, o: 1, l: `${k} · ${a}` }, B = { id: "B", w: k, h: b, f: fB, r: 0, o: b ? 1 : 0, l: `${k} · ${b}` };
+    if (schritt === 0) { A.x = a / 2; A.y = b + k / 2; B.x = b + k / 2; B.y = b / 2; A.l = B.l = ""; }
+    if (schritt === 1) { A.x = a / 2; A.y = b + k / 2 + GAP; B.x = b + k / 2 + GAP; B.y = b / 2; }
+    if (schritt >= 2) { A.x = a / 2; A.y = yR; B.x = a + b / 2; B.y = yR; B.r = 90; }
+    if (schritt === 3) { A.o = B.o = 0; }
+    K.push(A, B);
+    for (let i = 0; i < k; i++)
+      K.push({ id: "Q" + i, x: i * k + k / 2 + (schritt === 3 ? (i - (k - 1) / 2) * .35 : 0), y: yR, w: k, h: k, r: 0,
+        f: i % 2 ? AP.hell(F.weg, 52) : AP.hell(F.weg, 34), o: schritt === 3 ? 1 : 0, l: schritt === 3 ? `${k}²` : "" });
+    return K;
+  }
+  function rahmen() {
+    const k = n + 1, a = D(k), b = D(n);
+    const x0 = -2.6, x1 = Math.max(a, k * k + (k - 1) * .35 / 2) + 2.6, y1 = a + 2.4, y0 = -(3.4 + k) - 1.2;
+    return { x0, x1, y0, y1 };
+  }
+  function zeichne() {
+    const k = n + 1, a = D(k), b = D(n);
+    const rr = document.getElementById("bild").getBoundingClientRect(), R = rahmen();
+    let W = R.x1 - R.x0, H = R.y1 - R.y0;
+    if (W / H < rr.width / rr.height) W = H * rr.width / rr.height; else H = W * rr.height / rr.width;
+    const cx = (R.x0 + R.x1) / 2, cy = (R.y0 + R.y1) / 2;
+    svg.setAttribute("viewBox", `${cx - W / 2} ${-cy - H / 2} ${W} ${H}`);
+    svg.innerHTML = "";
+    const fs = Math.max(.5, 17 * W / rr.width);           
+    if (b) {
+      AP.el("rect", { x: 0, y: -b, width: b, height: b, fill: AP.hell(F.zugang, 28) }, svg);
+      if (fruehere) for (let j = 1; j < n; j++) AP.el("path", { d: `M0 ${-D(j)} H${D(j)} V0`, class: "alt" }, svg);
+      gitter(0, 0, b, b);
+      AP.el("rect", { x: 0, y: -b, width: b, height: b, class: "rand", style: `stroke:${F.zugang}` }, svg);
+      const t = AP.el("text", { x: b / 2, y: -b / 2, class: "flabel", "font-size": Math.min(fs * 1.4, b * .3) }, svg); t.textContent = `D${tief[n]}²`;
+    }
+    if (schritt > 0) AP.el("path", { d: `M0 ${-b} V${-a} H${a} V0 H${b} V${-b} Z`, class: "leer" }, svg);
+    const glatt = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+    for (const s of lage()) {
+      const v = (alt && alt.find((q) => q.id === s.id)) || s;
+      const mx = v.x + (s.x - v.x) * glatt, my = v.y + (s.y - v.y) * glatt, rot = v.r + (s.r - v.r) * glatt, op = v.o + (s.o - v.o) * glatt;
+      if (op < .01) continue;
+      const g = AP.el("g", { transform: `translate(${mx} ${-my}) rotate(${-rot})`, opacity: op }, svg);
+      AP.el("rect", { x: -s.w / 2, y: -s.h / 2, width: s.w, height: s.h, fill: s.f }, g);
+      gitter(-s.w / 2, -s.h / 2, s.w, s.h, g, true);
+      AP.el("rect", { x: -s.w / 2, y: -s.h / 2, width: s.w, height: s.h, class: "rand", style: `stroke:${F.weg}` }, g);
+      if (s.l && u === 1) { const t = AP.el("text", { x: 0, y: 0, class: "flabel", transform: `rotate(${rot})`, "font-size": Math.min(fs, Math.min(s.w, s.h) * .42) }, g); t.textContent = s.l; }
+    }
+    if (u === 1) {
+      const lb = Math.max(.9, fs * .9);
+      if (b) mass("h", 0, b, -lb, `D${tief[n]} = ${b}`);
+      mass("h", b, a, -lb, `${k}`);
+      mass("v", 0, a, -lb, `D${tief[k]} = ${a}`);
+      mass("v", b + (schritt === 1 ? 0 : 0), a + (schritt === 1 ? GAP : 0), a + lb + (schritt === 1 ? GAP : 0), `${k}`);
+    }
+    function mass(art, s, e, lage, text) {
+      const g = AP.el("g", {}, svg), q = fs * .25;
+      if (art === "h") {
+        AP.el("line", { x1: s, y1: -lage, x2: e, y2: -lage, class: "masslinie" }, g);
+        for (const x of [s, e]) AP.el("line", { x1: x, y1: -lage - q, x2: x, y2: -lage + q, class: "masslinie" }, g);
+        const t = AP.el("text", { x: (s + e) / 2, y: -lage + fs * .75, class: "mass", "font-size": fs }, g); t.textContent = text;
+      } else {
+        AP.el("line", { x1: lage, y1: -s, x2: lage, y2: -e, class: "masslinie" }, g);
+        for (const y of [s, e]) AP.el("line", { x1: lage - q, y1: -y, x2: lage + q, y2: -y, class: "masslinie" }, g);
+        const t = AP.el("text", { x: lage + (lage < 0 ? -fs * .4 : fs * .4), y: -(s + e) / 2, class: "mass", "font-size": fs, "text-anchor": lage < 0 ? "end" : "start" }, g); t.textContent = text;
+      }
+    }
+  }
+  function gitter(x, y, w, h, g, lokal) {
+    let d = "";
+    const y0 = lokal ? y : -h;
+    for (let i = 1; i < w; i++) d += `M${x + i} ${y0}v${h}`;
+    for (let j = 1; j < h; j++) d += `M${x} ${y0 + j}h${w}`;
+    if (d) AP.el("path", { d, class: "gitter" }, g || svg);
+  }
+  function texte() {
+    const k = n + 1, a = D(k), b = D(n);
+    document.getElementById("was").innerHTML = n === 0
+      ? `Von nichts zum Quadrat mit der Seite D₁ = 1: der Anfang.`
+      : `Das Quadrat mit der Seite D${tief[n]} wächst zum Quadrat mit der Seite D${tief[k]}.`;
+    const E = document.getElementById("erkl");
+    E.innerHTML = [
+      `Der Haken ist der Teil des grossen Quadrats, der nicht im kleinen liegt. Mit ${"«weiter»"} lässt er sich umlegen.`,
+      `Der Haken zerfällt in zwei Streifen, beide ${k} breit: einer so lang wie die grosse Seite, einer so lang wie die kleine.`,
+      `Die Streifen liegen hintereinander: ein Rechteck, ${k} breit und ${a} + ${b} lang. Zwei benachbarte Dreieckszahlen ergeben eine Quadratzahl.`,
+      `Das Rechteck zerfällt in ${k} Quadrate mit der Seite ${k}.`,
+    ][schritt];
+    document.getElementById("zaehler").textContent = `Schritt ${schritt + 1} von ${SCHRITTE}`;
+    document.getElementById("zurueckS").disabled = schritt === 0;
+    document.getElementById("weiter").disabled = schritt === SCHRITTE - 1;
+    const Rz = document.getElementById("rechnung"); Rz.hidden = !zaehlen;
+    if (zaehlen) {
+      const h = zk, w = F.weg, gz = F.zugang;
+      const z = [
+        `${h(a + "²", w)} − ${h(b + "²", gz)} = ${a * a} − ${b * b} = ${h(a * a - b * b, w)}`,
+        `${h(k + " · " + a, w)} + ${h(k + " · " + b, w)} = ${k * a} + ${k * b} = ${h(k * (a + b), w)}`,
+        `${h(k + " · (" + a + " + " + b + ")", w)} = ${k} · ${a + b} = ${h(k * (a + b), w)}`,
+        `${h(k + " · " + k + "²", w)} = ${h(k + "³", w)} = ${k * k * k}`,
+      ][schritt];
+      const summe = Array.from({ length: k }, (_, i) => `${i + 1}³`).join(" + ");
+      Rz.innerHTML = `Haken: ${z}<br><span style="font-size:.85em">${summe} = ${h(a + "²", F.grau)} = ${a * a}</span>`;
+    }
+  }
+  function setze(neu, animiert) {
+    const vorher = lage();
+    schritt = neu; texte();
+    if (!animiert || AP.still) { alt = null; u = 1; zeichne(); return; }
+    alt = vorher; const t0 = performance.now();
+    const lauf = (t) => { u = Math.min(1, (t - t0) / 1100); zeichne(); if (u < 1) requestAnimationFrame(lauf); };
+    u = 0; requestAnimationFrame(lauf);
+    setTimeout(() => { if (u < 1) { u = 1; zeichne(); } }, 1400);   
+  }
+  AP.regler(document.getElementById("rn"), { wert: n, neu: (v) => { n = v; setze(0, false); } });
+  document.getElementById("weiter").onclick = () => setze(Math.min(SCHRITTE - 1, schritt + 1), true);
+  document.getElementById("zurueckS").onclick = () => setze(Math.max(0, schritt - 1), true);
+  document.getElementById("fruehere").onchange = (e) => { fruehere = e.target.checked; zeichne(); };
+  document.getElementById("zaehlen").onchange = (e) => { zaehlen = e.target.checked; texte(); };
+  new ResizeObserver(zeichne).observe(document.getElementById("bild"));
+  document.fonts.ready.then(() => setze(0, false));
 })();
 </script>
 </body>

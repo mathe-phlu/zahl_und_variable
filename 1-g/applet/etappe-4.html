@@ -3,23 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Applets 1.G Zahlendreiecke · Zahl und Variable</title>
+<title>Gebiete im Kreis · ▲1 Zahlendreiecke · Zahl und Variable</title>
 <link rel="stylesheet" href="../../gemeinsam/zv.css">
-<link rel="stylesheet" href="../../gemeinsam/loesungen.css">
+<link rel="stylesheet" href="../../gemeinsam/applet/applet.css">
 <style>
-.ap { display: grid; gap: .9rem; }
-.ap-k { display: grid; grid-template-columns: 3rem 1fr auto; gap: .9rem; align-items: center; background: #fff; border: 1px solid var(--weg-rand); border-radius: .6rem; padding: .8rem 1rem; scroll-margin-top: 1rem; }
-.ap-k:target { border-color: var(--weg); box-shadow: 0 0 0 3px var(--weg-hell); }
-.ap-k .ring { width: 3rem; height: 3rem; border-radius: 50%; border: 3px solid var(--c); color: var(--c); display: grid; place-items: center; font: 900 1.15rem "FA"; }
-.ap-k .et { font-size: .82rem; color: var(--grau); }
-.ap-k .et i { font-style: normal; color: var(--c); font-weight: 600; }
-.ap-k h2 { margin: .1rem 0 0; font: 700 1.5rem/1.1 var(--hand); color: var(--tinte); }
-.ap-k .los { background: #cbbd9f; color: #fff; border-radius: .4rem; padding: .45rem .9rem; font-weight: 500; white-space: nowrap; text-decoration: none; }
-.ap-k a.los { background: var(--weg); }
-.ap-k a.los:hover { background: var(--weg-tief); }
+#flaechen { position: absolute; inset: 0; width: 100%; height: 100%; }
+.kreisrand { fill: none; stroke: var(--tinte); stroke-width: 2.5; }
+.sehne { stroke: var(--tinte); stroke-width: 2; stroke-linecap: round; }
+.punkt { fill: var(--aktion); stroke: #fff; stroke-width: 3; cursor: grab; }
+.punkt.an { stroke: var(--tinte); }
+.dreifach { fill: none; stroke: var(--didaktik); stroke-width: 3; }
+.gnr { font: 18px "RikeHand Mathe", var(--hand); fill: var(--tinte); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.knoepfe { display: flex; flex-wrap: wrap; gap: .35rem; }
+.anzahl { font: 1.5rem/1.4 "RikeHand Mathe", var(--hand); }
+.anzahl .zk { font: inherit; line-height: 1.1; }
+.deutung { font-size: .88rem; line-height: 1.4; margin: .45rem 0 0; }
+.schalter { display: flex; align-items: center; gap: .55rem; font-size: .95rem; cursor: pointer; }
+.schalter input { width: 1.3rem; height: 1.3rem; accent-color: var(--aktion); }
 </style>
 </head>
-<body class="loesungsseite">
+<body class="applet" data-applet="1-g/etappe-4" data-art="auftrag" style="--c:var(--aktion)">
 <header class="kopf schmal">
   <div class="innen">
     <span class="wimmel" aria-hidden="true"></span>
@@ -35,25 +38,172 @@
     </nav>
   </div>
 </header>
-<main class="ls">
-  <nav class="ls-nav" aria-label="Applets">
-    <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#1.G">▲1 Zahlendreiecke</a></div>
-    <a class="ls-zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span id="zurueck-text">Zurück zum PDF</span></a>
-    <h1>Applet</h1>
-    <p class="ls-hinweis">Zum Ausprobieren neben dem Wanderführer. Solange «folgt» steht, ist das Applet noch in Arbeit; die Adresse bleibt.</p>
-  </nav>
-  <div class="ls-inhalt"><div class="ap">
-    <section class="ap-k" style="--c:#9867A5"><span class="ring">&#xf44b;</span><div><div class="et"><i>Etappe 4</i> · Pyramiden und Kreise</div><h2>Gebiete im Kreis</h2></div><span class="los">folgt</span></section>
-  </div></div>
+<div class="ap-pfad">
+  <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#1.G">▲1 Zahlendreiecke</a> › <i>Etappe 4</i> · Pyramiden und Kreise</div>
+  <h1>Gebiete im Kreis</h1>
+  <a class="zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span>Zurück zum PDF</span></a>
+</div>
+<main class="ap-buehne">
+  <div class="ap-bild" id="bild"><canvas id="flaechen"></canvas><svg id="svg" aria-label="Kreis mit Sehnen"></svg></div>
+  <div class="ap-seite">
+    <div class="ap-kasten">
+      <h2>Punkte</h2>
+      <div class="knoepfe">
+        <button type="button" class="ap-knopf" id="dazu"><span class="fa">&#xf067;</span>Punkt dazu</button>
+        <button type="button" class="ap-knopf" id="weg"><span class="fa">&#xf068;</span>Punkt weg</button>
+        <button type="button" class="ap-knopf" id="regel"><span class="fa">&#xf192;</span>regelmässig</button>
+        <button type="button" class="ap-knopf" id="zufall"><span class="fa">&#xf074;</span>unregelmässig</button>
+      </div>
+      <p class="ap-hinweis" style="margin-top:.5rem">Punkte am Kreis entlang ziehen. Ein Tipp auf den Rand setzt dort einen Punkt.</p>
+    </div>
+    <div class="ap-kasten">
+      <div class="anzahl" id="anzahl"></div>
+    </div>
+    <div class="ap-kasten">
+      <label class="schalter"><input type="checkbox" id="zaehlen">Gebiete einfärben und zählen</label>
+      <div class="anzahl" id="gebiete" hidden></div>
+      <p class="deutung" id="deutung" hidden></p>
+    </div>
+  </div>
 </main>
+<script src="../../gemeinsam/applet/applet.js"></script>
 <script>
 (function () {
-  var z = document.getElementById("zurueck");
-  var vonPdf = /\.pdf(\?|#|$)/i.test(document.referrer);
-  if (!vonPdf && history.length < 2) return;
-  if (!vonPdf) document.getElementById("zurueck-text").textContent = "Zurück";
-  z.hidden = false;
-  z.addEventListener("click", function (e) { e.preventDefault(); history.back(); });
+  const F = AP.FARBE, svg = document.getElementById("svg"), cv = document.getElementById("flaechen"), bild = document.getElementById("bild");
+  const zk = (inhalt, farbe) => `<span class="zk" style="--k:${farbe}">${inhalt}</span>`;
+  let winkel = [40, 130, 215, 320], wahl = -1, zaehlen = false;
+  let M = [0, 0], R = 100;                       
+  const pkt = (w) => [M[0] + R * Math.cos(w * Math.PI / 180), M[1] - R * Math.sin(w * Math.PI / 180)];
+  const C = (n, k) => { if (k < 0 || k > n) return 0; let r = 1; for (let i = 0; i < k; i++) r = r * (n - i) / (i + 1); return Math.round(r); };
+  const allgemein = (n) => 1 + C(n, 2) + C(n, 4);
+  function schnitte() {
+    const P = winkel.map((w) => [Math.cos(w * Math.PI / 180), Math.sin(w * Math.PI / 180)]);
+    const S = [];
+    for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) S.push([P[i], P[j], i + "-" + j]);
+    const X = [];
+    for (let a = 0; a < S.length; a++) for (let b = a + 1; b < S.length; b++) {
+      const [p, q] = S[a], [r, s] = S[b];
+      const d = (q[0] - p[0]) * (s[1] - r[1]) - (q[1] - p[1]) * (s[0] - r[0]);
+      if (Math.abs(d) < 1e-12) continue;
+      const t = ((r[0] - p[0]) * (s[1] - r[1]) - (r[1] - p[1]) * (s[0] - r[0])) / d;
+      const u = ((r[0] - p[0]) * (q[1] - p[1]) - (r[1] - p[1]) * (q[0] - p[0])) / d;
+      if (t <= 1e-9 || t >= 1 - 1e-9 || u <= 1e-9 || u >= 1 - 1e-9) continue;   
+      const x = [p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])];
+      let h = X.find((y) => Math.hypot(y.x[0] - x[0], y.x[1] - x[1]) < 1e-6);
+      if (!h) X.push(h = { x, s: new Set() });
+      h.s.add(a); h.s.add(b);
+    }
+    return { sehnen: S.length, punkte: X };
+  }
+  function zeichne() {
+    const r = bild.getBoundingClientRect();
+    M = [r.width / 2, r.height / 2]; R = Math.min(r.width, r.height) / 2 - 34;
+    svg.setAttribute("viewBox", `0 0 ${r.width} ${r.height}`);
+    svg.innerHTML = "";
+    const P = winkel.map(pkt), n = P.length;
+    const ss = schnitte();
+    flaechen(P);
+    AP.el("circle", { cx: M[0], cy: M[1], r: R, class: "kreisrand" }, svg);
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++)
+      AP.el("line", { x1: P[i][0], y1: P[i][1], x2: P[j][0], y2: P[j][1], class: "sehne" }, svg);
+    for (const h of ss.punkte) if (h.s.size > 2)       
+      AP.el("circle", { cx: M[0] + R * h.x[0], cy: M[1] - R * h.x[1], r: 9, class: "dreifach" }, svg);
+    P.forEach((p, i) => {
+      const c = AP.el("circle", { cx: p[0], cy: p[1], r: 13, class: "punkt" + (i === wahl ? " an" : ""), "data-i": i }, svg);
+    });
+    const gebiete = 1 + ss.sehnen + ss.punkte.reduce((s, h) => s + h.s.size - 1, 0);
+    const mehr = ss.punkte.filter((h) => h.s.size > 2).length;
+    document.getElementById("anzahl").innerHTML = `${zk(n, F.aktion)} ${n === 1 ? "Punkt" : "Punkte"}, ${zk(ss.sehnen, F.grau)} Sehnen`;
+    const g = document.getElementById("gebiete"), d = document.getElementById("deutung");
+    g.hidden = d.hidden = !zaehlen;
+    if (zaehlen) {
+      g.innerHTML = `${zk(gebiete, F.aktion)} Gebiete`;
+      d.innerHTML = mehr
+        ? `An ${zk(mehr === 1 ? "einer Stelle" : mehr + " Stellen", F.didaktik)} gehen drei oder mehr Sehnen durch einen Punkt. Das ist keine allgemeine Lage: Es sind ${gebiete} statt ${allgemein(n)} Gebiete.`
+        : `Allgemeine Lage: Nie gehen drei Sehnen durch denselben Punkt im Innern.`;
+    }
+  }
+  const TOENE = ["zugang", "fach", "beweis", "aktion", "didaktik", "weg"];
+  function flaechen(P) {
+    const r = bild.getBoundingClientRect(), dpr = 1;
+    cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+    const c = cv.getContext("2d");
+    c.clearRect(0, 0, cv.width, cv.height);
+    if (!zaehlen) return;
+    const W = cv.width, H = cv.height;
+    c.fillStyle = "#fff"; c.beginPath(); c.arc(M[0], M[1], R - 1, 0, 2 * Math.PI); c.fill();
+    c.strokeStyle = "#000"; c.lineWidth = 3;
+    for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { c.beginPath(); c.moveTo(P[i][0], P[i][1]); c.lineTo(P[j][0], P[j][1]); c.stroke(); }
+    const bildDaten = c.getImageData(0, 0, W, H), px = bildDaten.data;
+    const marke = new Int32Array(W * H);
+    const frei = (k) => px[4 * k] > 200 && px[4 * k + 3] > 200;
+    let nr = 0; const teile = [];
+    const stapel = new Int32Array(W * H);
+    for (let k = 0; k < W * H; k++) {
+      if (marke[k] || !frei(k)) continue;
+      nr++; let sp = 0, sx = 0, sy = 0, m = 0; stapel[sp++] = k; marke[k] = nr;
+      while (sp) {
+        const q = stapel[--sp], x = q % W, y = (q - x) / W; sx += x; sy += y; m++;
+        if (x > 0 && !marke[q - 1] && frei(q - 1)) { marke[q - 1] = nr; stapel[sp++] = q - 1; }
+        if (x < W - 1 && !marke[q + 1] && frei(q + 1)) { marke[q + 1] = nr; stapel[sp++] = q + 1; }
+        if (y > 0 && !marke[q - W] && frei(q - W)) { marke[q - W] = nr; stapel[sp++] = q - W; }
+        if (y < H - 1 && !marke[q + W] && frei(q + W)) { marke[q + W] = nr; stapel[sp++] = q + W; }
+      }
+      teile.push({ x: sx / m, y: sy / m, m });
+    }
+    const farbe = teile.map((_, i) => { const hex = F[TOENE[i % TOENE.length]]; const h = AP.hell(hex, 22); return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; });
+    for (let k = 0; k < W * H; k++) {
+      const t = marke[k];
+      if (t) { const f = farbe[t - 1]; px[4 * k] = f[0]; px[4 * k + 1] = f[1]; px[4 * k + 2] = f[2]; px[4 * k + 3] = 255; }
+      else px[4 * k + 3] = 0;
+    }
+    c.putImageData(bildDaten, 0, 0);
+    let z = 0;
+    teile.forEach((t) => {
+      if (t.m < 420) return;                      
+      const e = AP.el("text", { x: t.x, y: t.y, class: "gnr" }, svg);
+      e.textContent = ++z;
+      e.setAttribute("font-size", Math.max(12, Math.min(22, Math.sqrt(t.m) / 3)));
+    });
+  }
+  let zug = null;
+  const lagePunkt = (e) => { const r = svg.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  const winkelVon = (p) => ((Math.atan2(M[1] - p[1], p[0] - M[0]) * 180 / Math.PI) + 360) % 360;
+  svg.addEventListener("pointerdown", (e) => {
+    const p = lagePunkt(e);
+    const P = winkel.map(pkt);
+    let i = P.findIndex((q) => Math.hypot(q[0] - p[0], q[1] - p[1]) < 24);
+    if (i < 0) {
+      if (Math.abs(Math.hypot(p[0] - M[0], p[1] - M[1]) - R) > 26 || winkel.length >= 10) return;
+      winkel.push(winkelVon(p)); i = winkel.length - 1;
+    }
+    wahl = i; zug = { i, id: e.pointerId }; svg.setPointerCapture(e.pointerId); zeichne();
+  });
+  svg.addEventListener("pointermove", (e) => { if (!zug) return; winkel[zug.i] = winkelVon(lagePunkt(e)); zeichne(); });
+  const los = () => { zug = null; };
+  svg.addEventListener("pointerup", los); svg.addEventListener("pointercancel", los);
+  document.getElementById("dazu").onclick = () => {
+    if (winkel.length >= 10) return;
+    if (!winkel.length) { winkel.push(90); wahl = 0; zeichne(); return; }
+    const s = [...winkel].sort((x, y) => x - y);
+    let best = 0, bw = 0;
+    s.forEach((w, i) => { const l = ((i + 1 < s.length ? s[i + 1] : s[0] + 360) - w); if (l > bw) { bw = l; best = w; } });
+    winkel.push((best + bw * (.45 + .1 * Math.random())) % 360); wahl = winkel.length - 1; zeichne();
+  };
+  document.getElementById("weg").onclick = () => {
+    if (!winkel.length) return;
+    winkel.splice(wahl >= 0 && wahl < winkel.length ? wahl : winkel.length - 1, 1); wahl = -1; zeichne();
+  };
+  document.getElementById("regel").onclick = () => { const n = winkel.length; winkel = winkel.map((_, i) => 90 + i * 360 / n); zeichne(); };
+  document.getElementById("zufall").onclick = () => {
+    const n = winkel.length; let w;
+    do { w = Array.from({ length: n }, (_, i) => (i * 360 / n + 8 + Math.random() * (360 / n - 16)) % 360); winkel = w; }
+    while (schnitte().punkte.some((h) => h.s.size > 2));
+    zeichne();
+  };
+  document.getElementById("zaehlen").onchange = (e) => { zaehlen = e.target.checked; zeichne(); };
+  new ResizeObserver(zeichne).observe(bild);
+  document.fonts.ready.then(zeichne);
 })();
 </script>
 </body>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waage · 4.1 Schachtelpfad · Zahl und Variable</title>
+<link rel="stylesheet" href="../../gemeinsam/zv.css">
+<link rel="stylesheet" href="../../gemeinsam/applet/applet.css">
+<style>
+.term { font-family: "RikeHand Mathe", var(--hand); fill: var(--tinte); text-anchor: middle; dominant-baseline: central; }
+.nicht { font-family: var(--text); fill: var(--tinte); text-anchor: middle; dominant-baseline: central; }
+.gl { display: flex; align-items: center; gap: .25rem; flex-wrap: wrap; font: 1.35rem/1.2 "RikeHand Mathe", var(--hand); }
+.gl input { width: 2.4rem; font: inherit; text-align: center; padding: 0 .1rem; border: 1px solid var(--weg-rand); border-radius: .35rem; background: #fff; }
+.vor { display: flex; gap: .3rem; flex-wrap: wrap; margin-top: .4rem; }
+.vor button { font: 1rem/1.2 "RikeHand Mathe", var(--hand); padding: .15rem .5rem; }
+.ops { display: grid; grid-template-columns: 1fr 1fr; gap: .3rem; margin-top: .4rem; }
+.ops .ap-knopf { justify-content: center; padding-left: .3rem; padding-right: .3rem; }
+.verlauf { font: 1.12rem/1.35 "RikeHand Mathe", var(--hand); }
+.verlauf .sn { font: .8rem/1.3 var(--text); color: var(--grau); margin: 0 0 .15rem .8rem; }
+.verlauf .sn.kippt { color: var(--tinte); }
+.verlauf .sn.kippt span { border: 2px solid var(--didaktik); padding: 0 .25rem; }
+.schalter { display: flex; align-items: center; gap: .55rem; font-size: .92rem; cursor: pointer; }
+.schalter input { width: 1.25rem; height: 1.25rem; accent-color: var(--zugang); }
+body.rahmen .gl { font-size: 1.1rem; }
+body.rahmen .verlauf { font-size: .95rem; }
+body.rahmen .ops .ap-knopf { font-size: .82rem; padding-top: .2rem; padding-bottom: .2rem; }
+body.rahmen .ap-reiter button { font-size: .78rem; padding-left: .2rem; padding-right: .2rem; }
+body.rahmen .vor button { font-size: .85rem; padding: .05rem .35rem; }
+body.rahmen .ops { gap: .2rem; }
+</style>
+</head>
+<body class="applet" data-applet="4-1/etappe-2" data-art="skript" style="--c:var(--zugang)">
+<header class="kopf schmal">
+  <div class="innen">
+    <span class="wimmel" aria-hidden="true"></span>
+    <div class="titel-k">
+      <div class="modul">MA01.05 · Frühjahrssemester 2027</div>
+      <h1><a href="../../index.html">Zahl und Variable</a></h1>
+    </div>
+    <nav aria-label="Nachschlagen">
+      <a href="../../index.html"><span class="fa">&#xf279;</span>Gelände</a>
+      <a href="../../sowandern.html"><span class="fa">&#xf14e;</span>So wandern Sie</a>
+      <a href="../../ausruestung.html"><span class="fa">&#xf6ec;</span>Ausrüstung</a>
+      <a href="../../ortslexikon.html"><span class="fa">&#xf3c5;</span>Ortslexikon</a>
+    </nav>
+  </div>
+</header>
+<div class="ap-pfad">
+  <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#4.1">4.1 Schachtelpfad</a> › <i>Etappe 2</i> · Was darf ich tun?</div>
+  <h1>Waage</h1>
+  <a class="zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span>Zurück zum PDF</span></a>
+</div>
+<main class="ap-buehne">
+  <div class="ap-bild" id="bild"><svg id="svg" aria-label="Balkenwaage mit Boxen und Hölzchen"></svg></div>
+  <div class="ap-seite">
+    <div class="ap-kasten">
+      <div class="gl"><input id="a" inputmode="numeric" aria-label="Boxen links">x +<input id="b" inputmode="numeric" aria-label="Hölzchen links">=<input id="c" inputmode="numeric" aria-label="Boxen rechts">x +<input id="d" inputmode="numeric" aria-label="Hölzchen rechts"></div>
+      <div class="vor" id="vor">
+        <button type="button" class="ap-knopf" data-g="3,2,1,8">3x + 2 = x + 8</button>
+        <button type="button" class="ap-knopf" data-g="5,3,2,12">5x + 3 = 2x + 12</button>
+        <button type="button" class="ap-knopf" data-g="3,-2,1,4">3x − 2 = x + 4</button>
+      </div>
+    </div>
+    <div class="ap-kasten">
+      <div class="ap-reiter" id="seite">
+        <button type="button" data-s="b" aria-pressed="true">beide Seiten</button>
+        <button type="button" data-s="l" aria-pressed="false">nur links</button>
+        <button type="button" data-s="r" aria-pressed="false">nur rechts</button>
+      </div>
+      <div class="ap-regler" id="rn" style="margin-top:.35rem"><label for="n">Anzahl</label><input id="n" type="range" min="1" max="9" step="1"><output></output></div>
+      <div class="ops">
+        <button type="button" class="ap-knopf" data-op="bw">Boxen weg</button>
+        <button type="button" class="ap-knopf" data-op="bd">Boxen dazu</button>
+        <button type="button" class="ap-knopf" data-op="hw">Hölzchen weg</button>
+        <button type="button" class="ap-knopf" data-op="hd">Hölzchen dazu</button>
+        <button type="button" class="ap-knopf" data-op="teile">in gleiche Teile</button>
+        <button type="button" class="ap-knopf" data-op="mal">vervielfachen</button>
+      </div>
+      <div style="display:flex;gap:.35rem;margin-top:.4rem;align-items:center">
+        <button type="button" class="ap-knopf" id="zur"><span class="fa">&#xf0e2;</span>zurück</button>
+        <label class="schalter" style="margin-left:auto"><input type="checkbox" id="offen">Boxen öffnen</label>
+      </div>
+    </div>
+    <div class="ap-kasten"><div class="verlauf" id="verlauf"></div></div>
+  </div>
+</main>
+<script src="../../gemeinsam/applet/applet.js"></script>
+<script>
+(function () {
+  const F = AP.FARBE, svg = document.getElementById("svg"), BOX = "#1E8CC8";   
+  let G = [3, 2, 1, 8], x = 2, schritte = [], seite = "b", n = 1, winkel = 0, ziel = 0;
+  const pfad = () => [G.slice()];
+  function loesung(g) { const [a, b, c, d] = g; if (a === c) return null; const v = (d - b) / (a - c); return Number.isInteger(v) && v >= 0 ? v : null; }
+  const term = (a, b) => { const t = []; if (a) t.push(a === 1 ? "x" : a === -1 ? "−x" : `${String(a).replace("-", "−")}x`);
+    if (b || !t.length) t.push(t.length ? (b < 0 ? `− ${-b}` : `+ ${b}`) : String(b).replace("-", "−")); return t.join(" "); };
+  const gleichung = (g) => `${term(g[0], g[1])} = ${term(g[2], g[3])}`;
+  function verlaufZeigen() {
+    const V = document.getElementById("verlauf"), max = AP.rahmen ? 2 : 4;
+    const z = schritte.slice(-max); let h = "";
+    if (schritte.length > max) h += `<div class="sn">…</div>`;
+    const start = schritte.length > max ? z[0].vor : null;
+    if (!schritte.length) h = `<div>${gleichung(G)}</div><div class="sn">Noch kein Schritt.</div>`;
+    else {
+      h += `<div>${gleichung(z[0].vor)}</div>`;
+      z.forEach((s) => { h += `<div class="sn${s.kippt ? " kippt" : ""}">${s.kippt ? `<span>${s.name}</span>` : s.name}</div><div>${gleichung(s.nach)}</div>`; });
+    }
+    V.innerHTML = h;
+  }
+  function schritt(op) {
+    const vor = G.slice(), g = G.slice(), seiten = seite === "b" ? [0, 2] : seite === "l" ? [0] : [2];
+    const wo = seite === "b" ? "auf beiden Seiten" : seite === "l" ? "nur links" : "nur rechts";
+    const B = (k) => k === 1 ? "eine Box" : `${k} Boxen`, H = (k) => k === 1 ? "ein Hölzchen" : `${k} Hölzchen`;
+    let name;
+    if (op === "bw") { seiten.forEach((i) => g[i] -= n); name = `${wo} ${B(n)} weg`; }
+    if (op === "bd") { seiten.forEach((i) => g[i] += n); name = `${wo} ${B(n)} dazu`; }
+    if (op === "hw") { seiten.forEach((i) => g[i + 1] -= n); name = `${wo} ${H(n)} weg`; }
+    if (op === "hd") { seiten.forEach((i) => g[i + 1] += n); name = `${wo} ${H(n)} dazu`; }
+    if (op === "mal") { if (n === 1) return; seiten.forEach((i) => { g[i] *= n; g[i + 1] *= n; }); name = `${wo} ${n}-fach`; }
+    if (op === "teile") { if (n === 1) return; seiten.forEach((i) => { g[i] /= n; g[i + 1] /= n; }); name = seite === "b" ? `beide Seiten in ${n} gleiche Teile` : `${wo} in ${n} gleiche Teile, einen behalten`; }
+    G = g;
+    const kippt = x !== null && gewicht(0) !== gewicht(2);
+    schritte.push({ vor, nach: G.slice(), name, kippt });
+    neuZeichnen();
+  }
+  const gewicht = (i) => G[i] * x + G[i + 1];
+  function knoepfe() {
+    const seiten = seite === "b" ? [0, 2] : seite === "l" ? [0] : [2];
+    const teilbar = n > 1 && seiten.every((i) => G[i] % n === 0 && G[i + 1] % n === 0);
+    const T = document.querySelector('[data-op="teile"]');
+    T.disabled = !teilbar; T.title = teilbar ? "" : `Nicht alles lässt sich in ${n} gleiche Teile legen`;
+    T.innerHTML = n === 1 ? "in gleiche Teile" : `in ${n} gleiche Teile`;
+    document.querySelector('[data-op="mal"]').innerHTML = n === 1 ? "vervielfachen" : `${n}-fach`;
+    document.querySelector('[data-op="mal"]').disabled = n === 1;
+    document.getElementById("zur").disabled = !schritte.length;
+  }
+  let M = null;
+  function masse() {
+    const r = document.getElementById("bild").getBoundingClientRect();
+    const W = 900, H = Math.max(420, W * r.height / r.width), k = W / r.width;
+    return { W, H, k, px: 450, py: H * .2, arm: 285 };
+  }
+  function schale(cx, cy, i, g) {
+    const k = M.k, a = G[i], b = G[i + 1], w = 300, hang = Math.min(230, M.H * .22);
+    const gr = AP.el("g", {}, g);
+    AP.el("line", { x1: cx, y1: cy, x2: cx - w / 2 + 10, y2: cy + hang, stroke: F.grau, "stroke-width": 2 }, gr);
+    AP.el("line", { x1: cx, y1: cy, x2: cx + w / 2 - 10, y2: cy + hang, stroke: F.grau, "stroke-width": 2 }, gr);
+    const by = cy + hang;
+    AP.el("path", { d: `M ${cx - w / 2} ${by} L ${cx + w / 2} ${by} L ${cx + w / 2 - 14} ${by + 14} L ${cx - w / 2 + 14} ${by + 14} Z`, fill: AP.hell(F.grau, 30), stroke: F.tinte, "stroke-width": 2 }, gr);
+    const bw = 44, bh = 60, sp = 8, hs = 14;
+    let xx = cx - w / 2 + 14, yy = by - 2, zeile = 0;
+    const platz = (breite) => { if (xx + breite > cx + w / 2 - 12) { zeile++; xx = cx - w / 2 + 14; } const p = [xx, yy - zeile * (bh + 6)]; xx += breite; return p; };
+    const offen = document.getElementById("offen").checked && x !== null;
+    for (let j = 0; j < Math.max(0, a); j++) {
+      const [px, py] = platz(bw + sp);
+      AP.el("rect", { x: px, y: py - bh, width: bw, height: bh, rx: 3, fill: offen ? AP.hell(BOX, 25) : BOX, stroke: BOX, "stroke-width": 2 }, gr);
+      if (offen) { for (let q = 0; q < x; q++) AP.el("line", { x1: px + 6 + (q % 6) * 6.4, y1: py - 5 - Math.floor(q / 6) * 27, x2: px + 6 + (q % 6) * 6.4, y2: py - 27 - Math.floor(q / 6) * 27, stroke: F.tinte, "stroke-width": 2.6, "stroke-linecap": "round" }, gr); }
+      else { const t = AP.el("text", { x: px + bw / 2, y: py - bh / 2, class: "term", "font-size": 34, fill: "#fff", style: "fill:#fff" }, gr); t.textContent = "x"; }
+    }
+    if (a > 0 && b > 0) platz(10);
+    for (let j = 0; j < Math.max(0, b); j++) { const [px, py] = platz(hs); AP.el("line", { x1: px + 3, y1: py - 2, x2: px + 3, y2: py - bh + 2, stroke: F.tinte, "stroke-width": 5, "stroke-linecap": "round" }, gr); }
+    const fehlt = [];
+    if (a < 0) fehlt.push(`${-a === 1 ? "−1 Box" : `−${-a} Boxen`}`);
+    if (b < 0) fehlt.push(`−${-b} Hölzchen`);
+    if (!Number.isInteger(a) || !Number.isInteger(b)) fehlt.push("Bruchteile");
+    if (fehlt.length) {
+      const t = `${fehlt.join(", ")}: lässt sich nicht auflegen`, fs = 13 * k;
+      const bb = AP.el("rect", { x: cx - w / 2, y: by + 22, width: w, height: fs * 2.2, fill: AP.hell(F.didaktik, 8), stroke: F.didaktik, "stroke-width": 2.5 }, gr);
+      const tt = AP.el("text", { x: cx, y: by + 22 + fs * 1.1, class: "nicht", "font-size": fs }, gr); tt.textContent = t;
+      if (tt.getComputedTextLength() > w - 10) { tt.setAttribute("textLength", w - 14); tt.setAttribute("lengthAdjust", "spacingAndGlyphs"); }
+    }
+    return gr;
+  }
+  function zeichne() {
+    M = masse(); svg.setAttribute("viewBox", `0 0 ${M.W} ${M.H}`); svg.innerHTML = "";
+    const { px, py, arm, k, H } = M;
+    AP.el("rect", { x: px - 90, y: H - 70, width: 180, height: 16, rx: 4, fill: AP.hell(F.grau, 55) }, svg);
+    AP.el("line", { x1: px, y1: H - 70, x2: px, y2: py, stroke: F.grau, "stroke-width": 9 }, svg);
+    const rad = winkel * Math.PI / 180, dx = Math.cos(rad) * arm, dy = Math.sin(rad) * arm;
+    AP.el("line", { x1: px - dx, y1: py - dy, x2: px + dx, y2: py + dy, stroke: F.tinte, "stroke-width": 9, "stroke-linecap": "round" }, svg);
+    AP.el("circle", { cx: px, cy: py, r: 10, fill: F.tinte }, svg);
+    AP.el("line", { x1: px, y1: py, x2: px + Math.sin(rad) * 60, y2: py - Math.cos(rad) * 60, stroke: x === null ? F.grau : F.tinte, "stroke-width": 4 }, svg);
+    schale(px - dx, py - dy, 0, svg); schale(px + dx, py + dy, 2, svg);
+    const fs = 22 * k;
+    [[px - arm, 0], [px + arm, 2]].forEach(([cx, i]) => { const t = AP.el("text", { x: cx, y: H - 30 - fs * .2, class: "term", "font-size": fs }, svg); t.textContent = term(G[i], G[i + 1]); });
+    const eq = AP.el("text", { x: px, y: H - 30 - fs * .2, class: "term", "font-size": fs }, svg); eq.textContent = "=";
+    if (x === null) { const t = AP.el("text", { x: px, y: 30 * k, class: "nicht", "font-size": 13 * k, fill: F.grau }, svg); t.textContent = "Keine natürliche Zahl passt in die Box: Die Waage zeigt kein Gewicht."; }
+  }
+  function neuZeichnen() {
+    const liegt = (i) => Math.max(0, G[i]) * x + Math.max(0, G[i + 1]);
+    ziel = x === null ? 0 : Math.max(-14, Math.min(14, (liegt(2) - liegt(0)) * 2.5));
+    if (AP.still || document.hidden) { winkel = ziel; zeichne(); }
+    else {
+      const w0 = winkel, t0 = performance.now(), dauer = 700;
+      const lauf = (t) => { const u = Math.min(1, (t - t0) / dauer), v = 1 - Math.pow(1 - u, 3); winkel = w0 + (ziel - w0) * v; zeichne(); if (u < 1) requestAnimationFrame(lauf); };
+      requestAnimationFrame(lauf); setTimeout(() => { if (winkel !== ziel) { winkel = ziel; zeichne(); } }, dauer + 250);
+    }
+    verlaufZeigen(); knoepfe(); felder();
+  }
+  const ein = ["a", "b", "c", "d"].map((i) => document.getElementById(i));
+  function felder() { if (!schritte.length) ein.forEach((e, i) => { e.value = String(G[i]).replace("-", "−"); }); }
+  function setze(g) { G = g.slice(); x = loesung(G); schritte = []; winkel = 0; neuZeichnen(); ein.forEach((e, i) => { e.value = String(G[i]).replace("-", "−"); }); }
+  ein.forEach((e) => e.addEventListener("change", () => {
+    const v = ein.map((f) => parseInt(f.value.replace("−", "-"), 10)).map((v, i) => Number.isFinite(v) ? Math.max(i % 2 ? -20 : 0, Math.min(i % 2 ? 20 : 9, v)) : 0);
+    setze(v);
+  }));
+  document.getElementById("vor").onclick = (e) => { const b = e.target.closest("[data-g]"); if (b) setze(b.dataset.g.split(",").map(Number)); };
+  document.querySelector(".ops").onclick = (e) => { const b = e.target.closest("[data-op]"); if (b && !b.disabled) schritt(b.dataset.op); };
+  document.getElementById("seite").onclick = (e) => { const b = e.target.closest("[data-s]"); if (!b) return; seite = b.dataset.s;
+    document.querySelectorAll("#seite button").forEach((q) => q.setAttribute("aria-pressed", q === b)); knoepfe(); };
+  document.getElementById("zur").onclick = () => { const s = schritte.pop(); if (s) { G = s.vor; neuZeichnen(); } };
+  document.getElementById("offen").onchange = zeichne;
+  AP.regler(document.getElementById("rn"), { wert: 1, neu: (v) => { n = v; knoepfe(); } });
+  new ResizeObserver(() => zeichne()).observe(document.getElementById("bild"));
+  document.fonts.ready.then(() => setze(G));
+})();
+</script>
+</body>
+</html>

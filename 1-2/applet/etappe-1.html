@@ -3,23 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Applets 1.2 Hölzchenweg · Zahl und Variable</title>
+<title>Hölzchen färben · 1.2 Hölzchenweg · Zahl und Variable</title>
 <link rel="stylesheet" href="../../gemeinsam/zv.css">
-<link rel="stylesheet" href="../../gemeinsam/loesungen.css">
+<link rel="stylesheet" href="../../gemeinsam/applet/applet.css">
 <style>
-.ap { display: grid; gap: .9rem; }
-.ap-k { display: grid; grid-template-columns: 3rem 1fr auto; gap: .9rem; align-items: center; background: #fff; border: 1px solid var(--weg-rand); border-radius: .6rem; padding: .8rem 1rem; scroll-margin-top: 1rem; }
-.ap-k:target { border-color: var(--weg); box-shadow: 0 0 0 3px var(--weg-hell); }
-.ap-k .ring { width: 3rem; height: 3rem; border-radius: 50%; border: 3px solid var(--c); color: var(--c); display: grid; place-items: center; font: 900 1.15rem "FA"; }
-.ap-k .et { font-size: .82rem; color: var(--grau); }
-.ap-k .et i { font-style: normal; color: var(--c); font-weight: 600; }
-.ap-k h2 { margin: .1rem 0 0; font: 700 1.5rem/1.1 var(--hand); color: var(--tinte); }
-.ap-k .los { background: #cbbd9f; color: #fff; border-radius: .4rem; padding: .45rem .9rem; font-weight: 500; white-space: nowrap; text-decoration: none; }
-.ap-k a.los { background: var(--weg); }
-.ap-k a.los:hover { background: var(--weg-tief); }
+.hz { stroke-linecap: round; transition: stroke .15s, opacity .2s; }
+.kopfhz { transition: opacity .2s; }
+.blass { opacity: .18; }
+.fig-n { font: 700 .42px "RikeHand Mathe", var(--hand); fill: var(--tinte); text-anchor: middle; }
+.fig-z { font: .3px var(--text); fill: var(--grau); text-anchor: middle; }
+.farben { display: flex; gap: .4rem; flex-wrap: wrap; }
+.farben button { width: 2.7rem; height: 2.7rem; border-radius: .5rem; border: 3px solid #fff; box-shadow: 0 0 0 1px var(--weg-rand); cursor: pointer; display: grid; place-items: center; color: #fff; font: 900 1rem "FA"; }
+.farben button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--tinte); }
+.farben button.gummi { background: #fff; color: var(--grau); }
+.zaehler { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(3.6rem, 1fr)); gap: .3rem .6rem; }
+.zaehler li { display: flex; align-items: center; gap: .4rem; font: 1.45rem/1 "RikeHand Mathe", var(--hand); }
+.zaehler li i { width: .95rem; height: .95rem; border-radius: 50%; display: inline-block; flex: none; }
+.zaehler li.leer { font: .85rem var(--text); color: var(--grau); grid-column: span 2; }
+.zaehler li.leer .zk { font: 1.45rem/1.15 "RikeHand Mathe", var(--hand); }
+.summe { margin: .55rem 0 0; font-size: .9rem; color: var(--grau); }
+.summe b { font: 700 1.25rem "RikeHand Mathe", var(--hand); color: var(--tinte); }
+.terme { display: grid; grid-template-columns: 1fr; gap: .3rem; }
+.terme button { text-align: left; padding: .28rem .55rem; border: 1px solid var(--weg-rand); border-radius: .5rem; background: var(--papier); cursor: pointer; font: 1.3rem/1.2 "RikeHand Mathe", var(--hand); color: var(--tinte); white-space: nowrap; display: flex; gap: .4rem; align-items: center; }
+.terme button .nr { flex: none; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: var(--c); color: #fff; display: grid; place-items: center; font: 500 .8rem var(--text); }
+.terme button[aria-pressed="true"] { border-color: var(--c); box-shadow: 0 0 0 2px var(--c); }
+.gross { font: 2rem/1.25 "RikeHand Mathe", var(--hand); margin: .1rem 0 .2rem; }
+.gross span[data-t] { cursor: pointer; }
+.werte { font: 1.8rem/1.2 "RikeHand Mathe", var(--hand); }
+.deutung { font-size: .88rem; line-height: 1.4; margin: .5rem 0 0; }
+.deutung .zk { font-weight: 500; border-width: 1.5px; }
+.schieben { margin-top: .6rem; }
 </style>
 </head>
-<body class="loesungsseite">
+<body class="applet" data-applet="1-2/etappe-1" data-art="auftrag" style="--c:var(--zugang)">
 <header class="kopf schmal">
   <div class="innen">
     <span class="wimmel" aria-hidden="true"></span>
@@ -35,25 +51,248 @@
     </nav>
   </div>
 </header>
-<main class="ls">
-  <nav class="ls-nav" aria-label="Applets">
-    <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#1.2">1.2 Hölzchenweg</a></div>
-    <a class="ls-zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span id="zurueck-text">Zurück zum PDF</span></a>
-    <h1>Applet</h1>
-    <p class="ls-hinweis">Zum Ausprobieren neben dem Wanderführer. Solange «folgt» steht, ist das Applet noch in Arbeit; die Adresse bleibt.</p>
-  </nav>
-  <div class="ls-inhalt"><div class="ap">
-    <section class="ap-k" style="--c:#007D57"><span class="ring">&#xf06e;</span><div><div class="et"><i>Etappe 1</i> · Das Bild strukturieren</div><h2>Hölzchen färben</h2></div><span class="los">folgt</span></section>
-  </div></div>
+<div class="ap-pfad">
+  <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#1.2">1.2 Hölzchenweg</a> › <i>Etappe 1</i> · Das Bild strukturieren</div>
+  <h1>Hölzchen färben</h1>
+  <a class="zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span>Zurück zum PDF</span></a>
+</div>
+<main class="ap-buehne">
+  <div class="ap-bild" id="bild"><svg id="svg" aria-label="Hölzchenfigur"></svg></div>
+  <div class="ap-seite">
+    <div class="ap-reiter" role="group" aria-label="Modus">
+      <button type="button" data-modus="selbst" aria-pressed="true">Selbst färben</button>
+      <button type="button" data-modus="terme" aria-pressed="false">Vier Zählweisen</button>
+    </div>
+    <div class="ap-kasten">
+      <div class="ap-regler" id="regler"><label for="n">n</label><input id="n" type="range" min="1" max="10" step="1"><output for="n"></output></div>
+    </div>
+
+    <div class="ap-kasten" id="selbst">
+      <h2>Farbe wählen, Hölzchen antippen</h2>
+      <div class="farben" id="farben"></div>
+      <ul class="zaehler" id="zaehler"></ul>
+      <p class="summe">zusammen <b id="alle"></b> Hölzchen</p>
+      <p class="ap-hinweis" style="margin-top:.5rem">Man kann auch über mehrere Hölzchen streichen. Ändert sich <span class="m">n</span>, bleibt die Farbe an den Hölzchen, die es noch gibt.</p>
+      <div style="margin-top:.55rem"><button type="button" class="ap-knopf" id="leeren"><span class="fa">&#xf2ed;</span>Alles entfärben</button></div>
+    </div>
+
+    <div class="ap-kasten" id="terme" hidden>
+      <h2>Wie hat der Erfinder gezählt?</h2>
+      <div class="terme" id="termwahl"></div>
+    </div>
+    <div class="ap-kasten" id="termblatt" hidden>
+      <div class="gross" id="gross"></div>
+      <div class="werte" id="werte"></div>
+      <p class="deutung" id="deutung"></p>
+      <div class="schieben" id="schiebenK" hidden><button type="button" class="ap-knopf voll" id="schieben"><span class="fa">&#xf337;</span><span>zusammenschieben</span></button></div>
+    </div>
+  </div>
 </main>
+<script src="../../gemeinsam/applet/applet.js"></script>
 <script>
 (function () {
-  var z = document.getElementById("zurueck");
-  var vonPdf = /\.pdf(\?|#|$)/i.test(document.referrer);
-  if (!vonPdf && history.length < 2) return;
-  if (!vonPdf) document.getElementById("zurueck-text").textContent = "Zurück";
-  z.hidden = false;
-  z.addEventListener("click", function (e) { e.preventDefault(); history.back(); });
+  const F = AP.FARBE;
+  const ROH = AP.hell(F.weg, 55);          
+  const KOPF = "#B30000";                  
+  const svg = document.getElementById("svg");
+  let n = 4, modus = "selbst", term = 0, fokus = null, schub = 0, animiert = null;
+  const eigen = {};                        
+  let pinsel = "zugang";
+  const H = 0.866;
+  function figur(n) {
+    const s = [];
+    for (let i = 1; i <= n; i++) s.push({ id: "b" + i, a: [i - 1, 0], e: [i, 0] });
+    for (let i = 1; i <= n; i++) s.push({ id: "d" + i, a: [i - 1, 1], e: [i, 1] });
+    s.push({ id: "wl", a: [0, 0], e: [0, 1] }, { id: "wr", a: [n, 0], e: [n, 1] });
+    s.push({ id: "sl", a: [0, 1], e: [.5, 1 + H] }, { id: "sr", a: [n, 1], e: [n - .5, 1 + H] });
+    for (let i = 2; i <= n; i++) s.push({ id: "r" + i, a: [i - 1.5, 1 + H], e: [i - .5, 1 + H] });
+    return s;
+  }
+  const LUECKE = .5;
+  function einzelhaeuser(n, t) {
+    const s = [], g = LUECKE * (1 - t);
+    for (let k = 0; k < n; k++) {
+      const x = k * (1 + g), links = k > 0, rechts = k < n - 1;
+      s.push({ id: "h" + k + "b", a: [x, 0], e: [x + 1, 0], f: "grau" }, { id: "h" + k + "d", a: [x, 1], e: [x + 1, 1], f: "grau" });
+      s.push({ id: "h" + k + "wl", a: [x, 0], e: [x, 1], f: links ? "aktion" : "grau", naht: links });
+      s.push({ id: "h" + k + "sl", a: [x, 1], e: [x + .5, 1 + H], f: links ? "aktion" : "grau", naht: links });
+      s.push({ id: "h" + k + "wr", a: [x + 1, 0], e: [x + 1, 1], f: rechts ? "aktion" : "grau", naht: rechts });
+      s.push({ id: "h" + k + "sr", a: [x + 1, 1], e: [x + .5, 1 + H], f: rechts ? "aktion" : "grau", naht: rechts });
+      if (rechts) s.push({ id: "h" + k + "r", a: [x + .5, 1 + H], e: [x + 1.5 + g, 1 + H], f: "grau", neu: true });
+    }
+    return s;
+  }
+  const TERME = [
+    { teile: [["n", "zugang", "Boden"], [" + "], ["n", "fach", "Deckel"], [" + "], ["(n − 1)", "beweis", "Dach oben"], [" + "], ["4", "aktion", "zwei Wände und zwei Schrägen"]],
+      werte: (n) => [[n, "zugang"], " + ", [n, "fach"], " + ", [n - 1, "beweis"], " + ", [4, "aktion"]],
+      farbe(id) { const c = id[0]; return c === "b" ? 0 : c === "d" ? 2 : c === "r" ? 4 : 6; },
+      deutung: "Waagrecht der <span class=zk style=\"--k:var(--zugang)\">Boden</span> und der <span class=zk style=\"--k:var(--fach)\">Deckel</span>, je <span class=m>n</span>, das <span class=zk style=\"--k:var(--beweis)\">Dach oben</span> mit <span class=m>n − 1</span>, dazu die <span class=zk style=\"--k:var(--aktion)\">zwei Wände und zwei Schrägen</span>." },
+    { teile: [["(2n + 1)", "beweis", "Dach als Trapez"], [" + "], ["(n + 2)", "zugang", "«U» aus Boden und Wänden"]],
+      werte: (n) => [[2 * n + 1, "beweis"], " + ", [n + 2, "zugang"]],
+      farbe(id) { return /^(d|r|s)/.test(id) ? 0 : 2; },
+      deutung: "Das <span class=zk style=\"--k:var(--beweis)\">Dach als Trapez</span> mit dem Deckel als Grundseite: <span class=m>n + (n − 1) + 2</span>. Dazu das <span class=zk style=\"--k:var(--zugang)\">«U»</span> aus Boden und zwei Wänden." },
+    { teile: [["6n", "grau", "n Häuser zu je 6"], [" − "], ["3 · (n − 1)", "aktion", "3 zu viel an jeder Naht"]],
+      werte: (n) => [[6 * n, "grau"], " − ", [3 * (n - 1), "aktion"]],
+      einzeln: true,
+      deutung: "<span class=m>n</span> einzelne Häuser mit je 6 Hölzchen. An jeder der <span class=m>n − 1</span> Nahtstellen stehen <span class=zk style=\"--k:var(--aktion)\">zwei Wände und zwei Schrägen</span>, wo die Figur nur ein Dachhölzchen hat: 3 zu viel pro Naht." },
+    { teile: [["3n", "zugang", "n Teile zu je 3"], [" + "], ["3", "aktion", "zwei Wände und die rechte Schräge"]],
+      werte: (n) => [[3 * n, "zugang"], " + ", [3, "aktion"]],
+      farbe(id) { return /^(wl|wr|sr)$/.test(id) ? 2 : 0; },
+      teilfarbe(id) {            
+        if (/^(wl|wr|sr)$/.test(id)) return "aktion";
+        const k = id === "sl" ? 1 : +id.slice(1);
+        return k % 2 ? "zugang" : "fach";
+      },
+      deutung: "<span class=m>n</span> gleiche Teile zu je 3 Hölzchen: Boden, Deckel und ein Dachhölzchen, beim ersten Teil die linke Schräge, abwechselnd <span class=zk style=\"--k:var(--zugang)\">grün</span> und <span class=zk style=\"--k:var(--fach)\">blau</span>. Übrig bleiben <span class=zk style=\"--k:var(--aktion)\">3 Hölzchen</span>." },
+  ];
+  function hoelzchen() {
+    if (modus === "terme" && TERME[term].einzeln) return einzelhaeuser(n, schub);
+    return figur(n);
+  }
+  function farbeVon(s) {
+    if (modus === "selbst") return eigen[s.id] || null;
+    const T = TERME[term];
+    if (T.einzeln) return s.f;
+    if (T.teilfarbe) return T.teilfarbe(s.id);
+    return T.teile[T.farbe(s.id)][1];
+  }
+  function teilVon(s) {               
+    if (modus !== "terme") return null;
+    const T = TERME[term];
+    if (T.einzeln) return s.f === "aktion" ? 2 : 0;
+    return T.farbe(s.id);
+  }
+  let geo = null;
+  function zeichne() {
+    const S = hoelzchen();
+    const breit = modus === "terme" && TERME[term].einzeln ? n + (n - 1) * LUECKE : n;
+    const w = Math.max(breit + 1.4, 7), x0 = breit / 2 - w / 2;
+    const r = document.getElementById("bild").getBoundingClientRect();
+    const h = Math.max(3.4, w * r.height / Math.max(r.width, 1));
+    svg.setAttribute("viewBox", `${x0} ${-(1 + H) - (h - 3.4) / 2 - .55} ${w} ${h}`);
+    svg.innerHTML = "";
+    const g = AP.el("g", {}, svg);
+    geo = [];
+    for (const s of S) {
+      const f = farbeVon(s), farbe = f ? F[f] : ROH;
+      let op = 1;
+      if (s.naht) op = schub < .7 ? 1 : 1 - (schub - .7) / .3;
+      if (s.neu) op = schub < .7 ? 0 : (schub - .7) / .3;
+      const ax = s.a[0], ay = -s.a[1], ex = s.e[0], ey = -s.e[1];
+      const L = Math.hypot(ex - ax, ey - ay), k = .075 / L;
+      const x1 = ax + (ex - ax) * k, y1 = ay + (ey - ay) * k, x2 = ex - (ex - ax) * k, y2 = ey - (ey - ay) * k;
+      const teil = teilVon(s), blass = fokus !== null && teil !== fokus;
+      const grp = AP.el("g", { opacity: op, class: blass ? "blass" : "" }, g);
+      AP.el("line", { x1, y1, x2, y2, stroke: farbe, "stroke-width": .085, class: "hz" }, grp);
+      AP.el("circle", { cx: ax + (ex - ax) * .86, cy: ay + (ey - ay) * .86, r: .05, fill: KOPF, class: "kopfhz" }, grp);
+      geo.push({ s, x1: ax, y1: ay, x2: ex, y2: ey });
+    }
+    const t = AP.el("text", { x: breit / 2, y: .62, class: "fig-n" }, svg);
+    t.textContent = n + ". Figur";
+    zaehlen(S);
+  }
+  const PALETTE = ["zugang", "fach", "beweis", "aktion"];
+  const farbenEl = document.getElementById("farben");
+  farbenEl.innerHTML = PALETTE.map((f) => `<button type="button" data-f="${f}" style="background:${F[f]}" aria-label="Farbe" aria-pressed="${f === pinsel}"></button>`).join("")
+    + `<button type="button" data-f="" class="gummi" aria-label="Radieren" aria-pressed="false">&#xf12d;</button>`;
+  farbenEl.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    pinsel = b.dataset.f || null;
+    farbenEl.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  });
+  function zaehlen(S) {
+    if (modus !== "selbst") return;
+    const z = {}; let leer = 0;
+    for (const s of S) { const f = eigen[s.id]; if (f) z[f] = (z[f] || 0) + 1; else leer++; }
+    document.getElementById("zaehler").innerHTML = PALETTE.filter((f) => z[f]).map((f) => `<li><span class="zk" style="--k:${F[f]}">${z[f]}</span></li>`).join("")
+      + (leer ? `<li class="leer"><span class="zk" style="--k:${ROH}">${leer}</span> ungefärbt</li>` : "");
+    document.getElementById("alle").textContent = S.length;
+  }
+  function punkt(e) {
+    const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+    return p.matrixTransform(svg.getScreenCTM().inverse());
+  }
+  function treffer(p) {
+    let best = null, bd = .22;
+    for (const q of geo) {
+      const dx = q.x2 - q.x1, dy = q.y2 - q.y1, L2 = dx * dx + dy * dy;
+      const u = Math.max(0, Math.min(1, ((p.x - q.x1) * dx + (p.y - q.y1) * dy) / L2));
+      const d = Math.hypot(p.x - q.x1 - u * dx, p.y - q.y1 - u * dy);
+      if (d < bd) { bd = d; best = q.s; }
+    }
+    return best;
+  }
+  let strich = null;                   
+  svg.addEventListener("pointerdown", (e) => {
+    if (modus !== "selbst") return;
+    const s = treffer(punkt(e)); if (!s) return;
+    svg.setPointerCapture(e.pointerId);
+    const setzen = eigen[s.id] && eigen[s.id] === pinsel ? null : pinsel;
+    strich = { setzen, erledigt: new Set(), p: punkt(e) };
+    malen(s);
+  });
+  svg.addEventListener("pointermove", (e) => {
+    if (!strich) return;
+    const q = punkt(e), p = strich.p, d = Math.hypot(q.x - p.x, q.y - p.y), k = Math.max(1, Math.ceil(d / .1));
+    for (let i = 1; i <= k; i++) {
+      const s = treffer({ x: p.x + (q.x - p.x) * i / k, y: p.y + (q.y - p.y) * i / k });
+      if (s) malen(s);
+    }
+    strich.p = q;
+  });
+  const ende = () => { strich = null; };
+  svg.addEventListener("pointerup", ende); svg.addEventListener("pointercancel", ende);
+  function malen(s) {
+    if (strich.erledigt.has(s.id)) return;
+    strich.erledigt.add(s.id);
+    if (strich.setzen) eigen[s.id] = strich.setzen; else delete eigen[s.id];
+    zeichne();
+  }
+  document.getElementById("leeren").onclick = () => { for (const k in eigen) delete eigen[k]; zeichne(); };
+  const wahl = document.getElementById("termwahl");
+  wahl.innerHTML = TERME.map((T, i) => `<button type="button" data-i="${i}" aria-pressed="${i === term}"><span class="nr">${i + 1}</span>${T.teile.map((x) => x[0]).join("")}</button>`).join("");
+  wahl.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    term = +b.dataset.i; fokus = null; schub = 0; termZeigen(); zeichne();
+  });
+  function termZeigen() {
+    wahl.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", +x.dataset.i === term));
+    const T = TERME[term];
+    document.getElementById("gross").innerHTML = T.teile.map((x, i) => x[1]
+      ? `<span data-t="${i}" class="zk${fokus === i ? " an" : ""}" style="--k:${F[x[1]]}" title="${x[2]}">${x[0]}</span>` : x[0]).join("");
+    const W = T.werte(n);
+    const summe = 3 * n + 3;
+    document.getElementById("werte").innerHTML = W.map((x) => typeof x === "string" ? x : `<span class="zk" style="--k:${F[x[1]]}">${x[0]}</span>`).join("") + ` = ${summe}`;
+    document.getElementById("deutung").innerHTML = T.deutung;
+    document.getElementById("schiebenK").hidden = !T.einzeln;
+    document.querySelector("#schieben span:last-child").textContent = schub > .5 ? "auseinander" : "zusammenschieben";
+  }
+  document.getElementById("gross").addEventListener("click", (e) => {
+    const sp = e.target.closest("span[data-t]"); if (!sp) return;
+    const i = +sp.dataset.t;
+    fokus = fokus === i ? null : i; termZeigen(); zeichne();
+  });
+  document.getElementById("schieben").onclick = () => {
+    const von = schub, nach = schub > .5 ? 0 : 1, t0 = performance.now(), dauer = 1400;
+    cancelAnimationFrame(animiert);
+    const schritt = (t) => {
+      const u = Math.min(1, (t - t0) / dauer), w = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      schub = von + (nach - von) * w; zeichne();
+      if (u < 1) animiert = requestAnimationFrame(schritt); else termZeigen();
+    };
+    animiert = requestAnimationFrame(schritt);
+  };
+  document.querySelectorAll(".ap-reiter button").forEach((b) => b.onclick = () => {
+    modus = b.dataset.modus; fokus = null; schub = 0;
+    document.querySelectorAll(".ap-reiter button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    document.getElementById("selbst").hidden = modus !== "selbst";
+    document.getElementById("terme").hidden = document.getElementById("termblatt").hidden = modus !== "terme";
+    if (modus === "terme") termZeigen();
+    zeichne();
+  });
+  AP.regler(document.getElementById("regler"), { wert: n, neu: (v) => { n = v; if (modus === "terme") termZeigen(); zeichne(); } });
+  new ResizeObserver(zeichne).observe(document.getElementById("bild"));
+  document.fonts.ready.then(zeichne);
 })();
 </script>
 </body>

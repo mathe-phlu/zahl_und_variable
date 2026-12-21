@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoom auf 1 · 6.1 Kommapfad · Zahl und Variable</title>
+<link rel="stylesheet" href="../../gemeinsam/zv.css">
+<link rel="stylesheet" href="../../gemeinsam/applet/applet.css">
+<style>
+.fl { font-family: "RikeHand Mathe", var(--hand); fill: var(--tinte); text-anchor: middle; dominant-baseline: central; }
+.wort { font-family: var(--text); fill: var(--grau); text-anchor: middle; dominant-baseline: central; }
+.wert { font: 1.25rem/1.5 "RikeHand Mathe", var(--hand); word-break: break-all; }
+.wert .zk { font: inherit; line-height: 1.1; }
+.ov { text-decoration: overline; }
+.befund { font-size: .95rem; line-height: 1.45; margin: .4rem 0 0; }
+body.rahmen .wert { font-size: 1rem; }
+body.rahmen .befund { font-size: .84rem; }
+</style>
+</head>
+<body class="applet" data-applet="6-1/etappe-4" data-art="skript" style="--c:var(--didaktik)">
+<header class="kopf schmal">
+  <div class="innen">
+    <span class="wimmel" aria-hidden="true"></span>
+    <div class="titel-k">
+      <div class="modul">MA01.05 · Frühjahrssemester 2027</div>
+      <h1><a href="../../index.html">Zahl und Variable</a></h1>
+    </div>
+    <nav aria-label="Nachschlagen">
+      <a href="../../index.html"><span class="fa">&#xf279;</span>Gelände</a>
+      <a href="../../sowandern.html"><span class="fa">&#xf14e;</span>So wandern Sie</a>
+      <a href="../../ausruestung.html"><span class="fa">&#xf6ec;</span>Ausrüstung</a>
+      <a href="../../ortslexikon.html"><span class="fa">&#xf3c5;</span>Ortslexikon</a>
+    </nav>
+  </div>
+</header>
+<div class="ap-pfad">
+  <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#6.1">6.1 Kommapfad</a> › <i>Etappe 4</i> · Fehlt da nicht etwas? 0,<span class="ov">9</span> = 1</div>
+  <h1>Zoom auf 1</h1>
+  <a class="zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span>Zurück zum PDF</span></a>
+</div>
+<main class="ap-buehne">
+  <div class="ap-bild" id="bild"><svg id="svg" aria-label="Zahlenstrahl kurz vor 1 mit dem angenommenen Abstand d und den abgebrochenen Stücken"></svg></div>
+  <div class="ap-seite">
+    <div class="ap-kasten">
+      <div class="ap-regler" id="rd"><label for="d">d</label><input id="d" type="range" min="1" max="12" step="0.05"><output></output></div>
+      <p class="ap-hinweis" style="margin:.1rem 0 .3rem">Annahme: 0,<span class="ov">9</span> liegt um d vor der 1. Je weiter rechts, desto kleiner d.</p>
+      <div class="ap-regler" id="rn"><label for="n">n</label><input id="n" type="range" min="1" max="15" step="1"><output></output></div>
+      <p class="ap-hinweis" style="margin:.1rem 0 0">Das Stück mit n Neunen</p>
+    </div>
+    <div class="ap-kasten">
+      <div class="wert" id="wert"></div>
+      <p class="befund" id="befund"></p>
+    </div>
+  </div>
+</main>
+<script src="../../gemeinsam/applet/applet.js"></script>
+<script>
+(function () {
+  const F = AP.FARBE, svg = document.getElementById("svg");
+  let ex = 3.5, n = 1;                       
+  const zk = (x, f) => `<span class="zk" style="--k:${f}">${x}</span>`;
+  const d = () => Math.pow(10, -ex);
+  function dez(x) { const e = Math.floor(Math.log10(x)), m = Math.round(x / Math.pow(10, e - 2));
+    if (e >= 0) return String(x).replace(".", ","); return "0," + "0".repeat(-e - 1) + String(m).replace(/0+$/, ""); }
+  const neunen = (k) => k <= 7 ? "0," + "9".repeat(k) : "0,99…9";
+  const abstand = (k) => "0," + "0".repeat(k - 1) + "1";
+  function zeichne() {
+    const R = document.getElementById("bild").getBoundingClientRect(), W = 1000, H = W * R.height / R.width, k = W / R.width;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = "";
+    const D = d(), u = Math.pow(10, -n), B = 1.3 * Math.max(D, u);    
+    const xr = W - 90 * k, xl = 50 * k, X = (v) => xr - (xr - xl) * v / B, ya = H * .55, fs = 17 * k;
+    AP.el("line", { x1: xl - 30 * k, y1: ya, x2: xr + 50 * k, y2: ya, stroke: F.tinte, "stroke-width": 2.5 * k }, svg);
+    AP.el("path", { d: `M ${xr + 60 * k} ${ya} l ${-14 * k} ${-7 * k} l 0 ${14 * k} Z`, fill: F.tinte }, svg);
+    const st = Math.pow(10, Math.floor(Math.log10(B / 3)));
+    for (let j = 0; j * st <= B * 1.001; j++) AP.el("line", { x1: X(j * st), y1: ya - 6 * k, x2: X(j * st), y2: ya + 6 * k, stroke: F.grau, "stroke-width": 1.5 * k }, svg);
+    AP.el("text", { x: (xl + xr) / 2, y: H - 22 * k, class: "wort", "font-size": fs * .85 }, svg).textContent =
+      `Ausschnitt kurz vor 1, ein Strich = ${dez(st)}`;
+    AP.el("line", { x1: X(0), y1: ya - 18 * k, x2: X(0), y2: ya + 18 * k, stroke: F.tinte, "stroke-width": 3 * k }, svg);
+    AP.el("text", { x: X(0), y: ya + 42 * k, class: "fl", "font-size": fs * 1.6 }, svg).textContent = "1";
+    const xd = X(D);
+    AP.el("line", { x1: xd, y1: ya - 18 * k, x2: xd, y2: ya + 18 * k, stroke: F.tinte, "stroke-width": 3 * k, "stroke-dasharray": `${5 * k} ${4 * k}` }, svg);
+    const t9 = AP.el("text", { x: xd, y: ya + 42 * k, class: "fl", "font-size": fs * 1.6 }, svg);
+    t9.textContent = "0,"; AP.el("tspan", { "text-decoration": "overline" }, t9).textContent = "9"; AP.el("tspan", {}, t9).textContent = " ?";
+    const yb = ya + 80 * k;
+    AP.el("path", { d: `M ${xd} ${yb - 8 * k} v ${8 * k} H ${X(0)} v ${-8 * k}`, fill: "none", stroke: F.grau, "stroke-width": 2 * k }, svg);
+    AP.el("text", { x: (xd + X(0)) / 2, y: yb + 20 * k, class: "fl", "font-size": fs * 1.5 }, svg).textContent = "d";
+    for (let i = 1; i <= n; i++) {
+      const ui = Math.pow(10, -i); if (ui > B) continue;
+      const x = X(ui), akt = i === n, naeher = ui < D;
+      const farbe = akt ? (naeher ? F.didaktik : F.fach) : AP.hell(F.fach, 45);
+      AP.el("line", { x1: x, y1: ya, x2: x, y2: ya - (akt ? 70 : 34) * k, stroke: farbe, "stroke-width": (akt ? 4 : 2.5) * k }, svg);
+      AP.el("circle", { cx: x, cy: ya, r: (akt ? 7 : 4.5) * k, fill: farbe }, svg);
+      if (akt) {
+        const lw = 128 * k, lx = Math.max(xl + lw / 2 - 30 * k, Math.min(xr - lw / 2 + 40 * k, x));
+        AP.el("rect", { x: lx - lw / 2, y: ya - 112 * k, width: lw, height: 40 * k, rx: 5 * k, fill: AP.hell(farbe, 18), stroke: farbe, "stroke-width": 2 * k }, svg);
+        AP.el("text", { x: lx, y: ya - 92 * k, class: "fl", "font-size": fs * 1.35 }, svg).textContent = neunen(i);
+      }
+    }
+  }
+  function seite() {
+    const D = d(), naeher = Math.pow(10, -n) < D;
+    document.getElementById("wert").innerHTML =
+      `<div>d = ${dez(D)}</div><div>${zk(neunen(n), naeher ? F.didaktik : F.fach)}${n > 7 ? ` (${n} Neunen)` : ""} hat zu 1 den Abstand ${abstand(n)}</div>`;
+    document.getElementById("befund").textContent = naeher
+      ? `Das Stück mit ${n} Neunen liegt näher bei 1 als 0,9… selbst, ist also grösser. Ein Stück kann nicht grösser sein als die ganze Zahl: Widerspruch. Egal wie klein d gewählt ist, so ein n gibt es immer.`
+      : `Das Stück liegt noch links von 0,9…, also kleiner. Mehr Neunen nehmen.`;
+  }
+  function alles() { zeichne(); seite(); }
+  AP.regler(document.getElementById("rd"), { wert: ex, neu: (v) => { ex = v; alles(); } });
+  AP.regler(document.getElementById("rn"), { wert: n, neu: (v) => { n = v; alles(); } });
+  document.querySelector("#rd output").style.visibility = "hidden";   
+  new ResizeObserver(() => zeichne()).observe(document.getElementById("bild"));
+  document.fonts.ready.then(alles);
+})();
+</script>
+</body>
+</html>

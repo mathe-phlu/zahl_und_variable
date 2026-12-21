@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stellenwerttafel mit Plättchen · 3.1 Quersummensteig · Zahl und Variable</title>
+<link rel="stylesheet" href="../../gemeinsam/zv.css">
+<link rel="stylesheet" href="../../gemeinsam/applet/applet.css">
+<style>
+.spalte { fill: #fff; stroke: var(--grau); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.spalte.ziel { fill: color-mix(in srgb, var(--zugang) 10%, white); stroke: var(--zugang); stroke-width: 2.5; }
+.skopf { font-family: var(--text); font-weight: 600; fill: var(--grau); text-anchor: middle; dominant-baseline: central; }
+.swert { font-family: "RikeHand Mathe", var(--hand); fill: var(--tinte); text-anchor: middle; dominant-baseline: central; }
+.chip { cursor: grab; }
+.chip.zieht { cursor: grabbing; }
+.eingabe { display: grid; grid-template-columns: auto 1fr; gap: .6rem; align-items: center; }
+.eingabe label { font: 1.25rem/1 "RikeHand Mathe", var(--hand); }
+.eingabe input { font: 1.4rem/1.2 "RikeHand Mathe", var(--hand); width: 100%; padding: .1rem .45rem; border: 1px solid var(--weg-rand); border-radius: .4rem; background: #fff; color: var(--tinte); }
+.jetzt { font: 2.1rem/1.2 "RikeHand Mathe", var(--hand); text-align: center; }
+.jetzt small { display: block; font: .8rem var(--text); color: var(--grau); }
+.liste { font: 1.12rem/1.45 "RikeHand Mathe", var(--hand); margin-top: .3rem; }
+.liste .alt { opacity: .5; }
+.liste .von { font: .82rem var(--text); color: var(--grau); }
+.leer { font: .86rem var(--text); color: var(--grau); }
+.schalter { display: flex; align-items: center; gap: .55rem; font-size: .92rem; cursor: pointer; }
+.schalter input { width: 1.25rem; height: 1.25rem; accent-color: var(--zugang); }
+.neun { font: 1.12rem/1.45 "RikeHand Mathe", var(--hand); margin-top: .3rem; }
+.neun .zk { font: inherit; line-height: 1.05; }
+body.rahmen .jetzt { font-size: 1.6rem; }
+body.rahmen .liste, body.rahmen .schalter { display: flex; align-items: center; gap: .55rem; font-size: .92rem; cursor: pointer; }
+.schalter input { width: 1.25rem; height: 1.25rem; accent-color: var(--zugang); }
+.neun { font-size: .98rem; }
+</style>
+</head>
+<body class="applet" data-applet="3-1/etappe-2-abstecher" data-art="abstecher" style="--c:var(--zugang)">
+<header class="kopf schmal">
+  <div class="innen">
+    <span class="wimmel" aria-hidden="true"></span>
+    <div class="titel-k">
+      <div class="modul">MA01.05 · Frühjahrssemester 2027</div>
+      <h1><a href="../../index.html">Zahl und Variable</a></h1>
+    </div>
+    <nav aria-label="Nachschlagen">
+      <a href="../../index.html"><span class="fa">&#xf279;</span>Gelände</a>
+      <a href="../../sowandern.html"><span class="fa">&#xf14e;</span>So wandern Sie</a>
+      <a href="../../ausruestung.html"><span class="fa">&#xf6ec;</span>Ausrüstung</a>
+      <a href="../../ortslexikon.html"><span class="fa">&#xf3c5;</span>Ortslexikon</a>
+    </nav>
+  </div>
+</header>
+<div class="ap-pfad">
+  <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#3.1">3.1 Quersummensteig</a> › <i>Abstecher an Etappe 2</i> · Plättchen verschieben</div>
+  <h1>Stellenwerttafel mit Plättchen</h1>
+  <a class="zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span>Zurück zum PDF</span></a>
+</div>
+<main class="ap-buehne">
+  <div class="ap-bild" id="bild"><svg id="svg" aria-label="Stellenwerttafel mit Plättchen"></svg></div>
+  <div class="ap-seite">
+    <div class="ap-kasten">
+      <div class="eingabe"><label for="start">Start</label><input id="start" type="text" inputmode="numeric" value="23132" autocomplete="off"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.45rem">
+        <button type="button" class="ap-knopf" id="vonvorn"><span class="fa">&#xf0e2;</span>von vorn</button>
+        <button type="button" class="ap-knopf" id="alle">alle in die Einerspalte</button>
+      </div>
+      <p class="ap-hinweis" style="margin:.45rem 0 0">Plättchen in eine andere Spalte ziehen. Antippen schiebt es in die Einerspalte.</p>
+    </div>
+    <div class="ap-kasten">
+      <div class="jetzt"><small>Jetzt liegt</small><span id="jetzt"></span></div>
+      <div class="liste" id="liste"></div>
+    </div>
+    <div class="ap-kasten">
+      <label class="schalter" style="margin-top:0"><input type="checkbox" id="zeigneun">Neunerrest zeigen</label>
+      <div class="neun" id="neun"></div>
+    </div>
+  </div>
+</main>
+<script src="../../gemeinsam/applet/applet.js"></script>
+<script>
+(function () {
+  const F = AP.FARBE, svg = document.getElementById("svg");
+  const zk = (x, f) => `<span class="zk" style="--k:${f}">${x}</span>`;
+  const N = 5, KOPF = ["ZT", "T", "H", "Z", "E"], WERT = [10000, 1000, 100, 10, 1];
+  const FARBE = [F.weg, F.aktion, F.fach, F.beweis, F.zugang];      
+  const NAME = ["Zehntausender", "Tausender", "Hunderter", "Zehner", "Einer"];
+  const tz = (x) => Math.abs(x) < 10000 ? String(x) : String(x).replace(/\B(?=(\d{3})+(?!\d))/g, "\u2009");   
+  let start = 23132, chips = [], verlauf = [], M = null, schalt = document.getElementById("zeigneun");
+  function neu() {
+    const d = String(start).padStart(N, "0").split("").map(Number);
+    chips = []; d.forEach((k, s) => { for (let i = 0; i < k; i++) chips.push({ her: s, s }); });
+    verlauf = []; zeichne(); seite();
+  }
+  const wert = () => chips.reduce((a, c) => a + WERT[c.s], 0);
+  const anzahl = (s) => chips.filter((c) => c.s === s).length;
+  function masse() {
+    const r = document.getElementById("bild").getBoundingClientRect();
+    const W = 1000, H = W * r.height / r.width, k = W / r.width;     
+    const x0 = 20, colW = (W - 40) / N, y0 = 64 * k, y1 = H - 50 * k;
+    const voll = Math.max(9, ...KOPF.map((_, s) => anzahl(s)));
+    const reihen = Math.ceil(voll / 3);
+    const rad = Math.min(colW * .13, (y1 - y0 - 20) / (reihen * 2.35), 30);
+    return { W, H, x0, colW, y0, y1, rad, k };
+  }
+  function lage(s, i) {   
+    const d = M.rad * 2.35, cx = M.x0 + s * M.colW + M.colW / 2;
+    return [cx + ((i % 3) - 1) * d, M.y1 - 12 - M.rad - Math.floor(i / 3) * d];
+  }
+  function zeichne() {
+    M = masse(); svg.setAttribute("viewBox", `0 0 ${M.W} ${M.H}`); svg.innerHTML = "";
+    M.spalten = KOPF.map((k, s) => {
+      const x = M.x0 + s * M.colW;
+      const e = AP.el("rect", { x: x + 4, y: M.y0, width: M.colW - 8, height: M.y1 - M.y0, rx: 8, class: "spalte" }, svg);
+      const t1 = AP.el("text", { x: x + M.colW / 2, y: 14 * M.k, class: "skopf", "font-size": 17 * M.k }, svg); t1.textContent = k;
+      const t2 = AP.el("text", { x: x + M.colW / 2, y: 41 * M.k, class: "swert", "font-size": 25 * M.k }, svg); t2.textContent = tz(WERT[s]);
+      const t3 = AP.el("text", { x: x + M.colW / 2, y: M.y1 + 27 * M.k, class: "swert", "font-size": 28 * M.k }, svg); t3.textContent = anzahl(s);
+      return e;
+    });
+    const zaehl = new Array(N).fill(0);
+    chips.forEach((c) => {
+      const [cx, cy] = lage(c.s, zaehl[c.s]++);
+      c.el = AP.el("circle", { cx, cy, r: M.rad, fill: FARBE[c.her], stroke: "#fff", "stroke-width": 2, class: "chip" }, svg);
+      c.el.addEventListener("pointerdown", (e) => greife(e, c));
+    });
+  }
+  function punkt(e) { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); }
+  const spalteBei = (x) => Math.max(0, Math.min(N - 1, Math.floor((x - M.x0) / M.colW)));
+  function greife(e, c) {
+    e.preventDefault(); const p0 = punkt(e), cx0 = +c.el.getAttribute("cx"), cy0 = +c.el.getAttribute("cy"); let bewegt = false;
+    c.el.classList.add("zieht"); svg.appendChild(c.el); c.el.setPointerCapture(e.pointerId);
+    const zug = (ev) => { const p = punkt(ev); if (Math.hypot(p.x - p0.x, p.y - p0.y) > 8) bewegt = true;
+      c.el.setAttribute("cx", cx0 + p.x - p0.x); c.el.setAttribute("cy", cy0 + p.y - p0.y);
+      M.spalten.forEach((r, s) => r.classList.toggle("ziel", bewegt && s === spalteBei(p.x))); };
+    const los = (ev) => { c.el.removeEventListener("pointermove", zug); c.el.removeEventListener("pointerup", los); c.el.removeEventListener("pointercancel", los);
+      const ziel = bewegt ? spalteBei(punkt(ev).x) : N - 1; schiebe(c, ziel); };
+    c.el.addEventListener("pointermove", zug); c.el.addEventListener("pointerup", los); c.el.addEventListener("pointercancel", los);
+  }
+  function schiebe(c, ziel) {
+    if (ziel !== c.s) { const vor = wert(); const von = c.s; c.s = ziel; verlauf.push({ von, ziel, vor, nach: wert() }); }
+    zeichne(); seite();
+  }
+  function seite() {
+    const w = wert();
+    document.getElementById("jetzt").textContent = tz(w);
+    const L = document.getElementById("liste");
+    if (!verlauf.length) L.innerHTML = `<span class="leer">Noch kein Plättchen verschoben.</span>`;
+    else L.innerHTML = verlauf.slice(-(AP.rahmen ? 3 : 4)).map((v, i, a) => {
+      const d = v.nach - v.vor;
+      return `<div class="${i < a.length - 1 ? "alt" : ""}"><span class="von">${v.von < 0 ? "alle" : NAME[v.von]} → ${NAME[v.ziel]}:</span> ${tz(v.vor)} ${d < 0 ? "−" : "+"} ${tz(Math.abs(d))} = ${tz(v.nach)}</div>`;
+    }).join("");
+    const Nn = document.getElementById("neun");
+    Nn.innerHTML = schalt.checked ? `${tz(start)} = 9 · ${tz(Math.floor(start / 9))} + ${zk(start % 9, F.didaktik)}<br>${tz(w)} = 9 · ${tz(Math.floor(w / 9))} + ${zk(w % 9, F.didaktik)}` : "";
+  }
+  document.getElementById("vonvorn").onclick = neu;
+  document.getElementById("alle").onclick = () => { const vor = wert(); if (chips.every((c) => c.s === N - 1)) return; chips.forEach((c) => { c.s = N - 1; }); verlauf.push({ von: -1, ziel: N - 1, vor, nach: wert() }); zeichne(); seite(); };
+  schalt.onchange = seite;
+  const eing = document.getElementById("start");
+  eing.addEventListener("change", () => { let v = parseInt(eing.value.replace(/\D/g, ""), 10); if (!(v >= 1)) v = 1; if (v > 99999) v = 99999; start = v; eing.value = v; neu(); });
+  eing.addEventListener("keydown", (e) => { if (e.key === "Enter") eing.blur(); });
+  new ResizeObserver(() => { if (M) zeichne(); }).observe(document.getElementById("bild"));
+  document.fonts.ready.then(neu);
+})();
+</script>
+</body>
+</html>

@@ -3,23 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Applets 3.1 Quersummensteig · Zahl und Variable</title>
+<title>Säckchen und Reststapel · 3.1 Quersummensteig · Zahl und Variable</title>
 <link rel="stylesheet" href="../../gemeinsam/zv.css">
-<link rel="stylesheet" href="../../gemeinsam/loesungen.css">
+<link rel="stylesheet" href="../../gemeinsam/applet/applet.css">
 <style>
-.ap { display: grid; gap: .9rem; }
-.ap-k { display: grid; grid-template-columns: 3rem 1fr auto; gap: .9rem; align-items: center; background: #fff; border: 1px solid var(--weg-rand); border-radius: .6rem; padding: .8rem 1rem; scroll-margin-top: 1rem; }
-.ap-k:target { border-color: var(--weg); box-shadow: 0 0 0 3px var(--weg-hell); }
-.ap-k .ring { width: 3rem; height: 3rem; border-radius: 50%; border: 3px solid var(--c); color: var(--c); display: grid; place-items: center; font: 900 1.15rem "FA"; }
-.ap-k .et { font-size: .82rem; color: var(--grau); }
-.ap-k .et i { font-style: normal; color: var(--c); font-weight: 600; }
-.ap-k h2 { margin: .1rem 0 0; font: 700 1.5rem/1.1 var(--hand); color: var(--tinte); }
-.ap-k .los { background: #cbbd9f; color: #fff; border-radius: .4rem; padding: .45rem .9rem; font-weight: 500; white-space: nowrap; text-decoration: none; }
-.ap-k a.los { background: var(--weg); }
-.ap-k a.los:hover { background: var(--weg-tief); }
+.sack { stroke-width: 2; vector-effect: non-scaling-stroke; }
+.sack.leer { stroke-dasharray: 5 4; fill: none; opacity: .55; }
+.kasten { fill: #fff; stroke: var(--grau); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.reststapel { fill: color-mix(in srgb, var(--didaktik) 8%, white); stroke: var(--didaktik); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.bl { font-family: "RikeHand Mathe", var(--hand); fill: var(--tinte); text-anchor: middle; dominant-baseline: central; }
+.wl { font-family: var(--text); fill: var(--grau); text-anchor: middle; dominant-baseline: central; }
+.eingabe { display: grid; grid-template-columns: auto 1fr; gap: .6rem; align-items: center; }
+.eingabe label { font: 1.4rem/1 "RikeHand Mathe", var(--hand); }
+.eingabe input { font: 1.4rem/1.2 "RikeHand Mathe", var(--hand); width: 100%; padding: .1rem .45rem; border: 1px solid var(--weg-rand); border-radius: .4rem; background: #fff; color: var(--tinte); }
+.schritte { display: flex; gap: .3rem; align-items: center; flex-wrap: wrap; }
+.schritte .zaehler { margin-left: auto; font-size: .85rem; color: var(--grau); }
+.erkl { font-size: .9rem; line-height: 1.45; margin: .4rem 0 0; }
+.rechnung { font: 1.15rem/1.5 "RikeHand Mathe", var(--hand); }
+.rechnung .zk { font: inherit; line-height: 1.05; }
+body.rahmen .rechnung { font-size: .98rem; }
+body.rahmen .erkl { font-size: .84rem; }
 </style>
 </head>
-<body class="loesungsseite">
+<body class="applet" data-applet="3-1/etappe-2" data-art="skript" style="--c:var(--zugang)">
 <header class="kopf schmal">
   <div class="innen">
     <span class="wimmel" aria-hidden="true"></span>
@@ -35,25 +41,185 @@
     </nav>
   </div>
 </header>
-<main class="ls">
-  <nav class="ls-nav" aria-label="Applets">
-    <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#3.1">3.1 Quersummensteig</a></div>
-    <a class="ls-zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span id="zurueck-text">Zurück zum PDF</span></a>
-    <h1>Applet</h1>
-    <p class="ls-hinweis">Zum Ausprobieren neben dem Wanderführer. Solange «folgt» steht, ist das Applet noch in Arbeit; die Adresse bleibt.</p>
-  </nav>
-  <div class="ls-inhalt"><div class="ap">
-    <section class="ap-k" style="--c:#007D57"><span class="ring">&#xf06e;</span><div><div class="et"><i>Etappe 2</i> · Zeigen, dass die Regeln stimmen</div><h2>Säckchen und Reststapel</h2></div><span class="los">folgt</span></section>
-  </div></div>
+<div class="ap-pfad">
+  <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#3.1">3.1 Quersummensteig</a> › <i>Etappe 2</i> · Zeigen, dass die Regeln stimmen</div>
+  <h1>Säckchen und Reststapel</h1>
+  <a class="zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span>Zurück zum PDF</span></a>
+</div>
+<main class="ap-buehne">
+  <div class="ap-bild" id="bild"><svg id="svg" aria-label="Punkte in Säckchen, Kästen und Reststapel"></svg></div>
+  <div class="ap-seite">
+    <div class="ap-kasten">
+      <div class="eingabe"><label for="z">Zahl</label><input id="z" type="text" inputmode="numeric" value="342" autocomplete="off"></div>
+      <div class="ap-regler" id="rt" style="margin-top:.3rem"><label for="t">Kästen</label><input id="t" type="range" min="2" max="12" step="1"><output></output></div>
+    </div>
+    <div class="ap-kasten">
+      <div class="schritte">
+        <button type="button" class="ap-knopf" id="zurueckS"><span class="fa">&#xf053;</span>zurück</button>
+        <button type="button" class="ap-knopf voll" id="weiter">weiter<span class="fa" style="margin-left:.35rem">&#xf054;</span></button>
+        <button type="button" class="ap-knopf" id="alle">alle</button>
+        <span class="zaehler" id="zaehler"></span>
+      </div>
+      <p class="erkl" id="erkl"></p>
+    </div>
+    <div class="ap-kasten"><div class="rechnung" id="rechnung"></div></div>
+  </div>
 </main>
+<script src="../../gemeinsam/applet/applet.js"></script>
 <script>
 (function () {
-  var z = document.getElementById("zurueck");
-  var vonPdf = /\.pdf(\?|#|$)/i.test(document.referrer);
-  if (!vonPdf && history.length < 2) return;
-  if (!vonPdf) document.getElementById("zurueck-text").textContent = "Zurück";
-  z.hidden = false;
-  z.addEventListener("click", function (e) { e.preventDefault(); history.back(); });
+  const F = AP.FARBE, svg = document.getElementById("svg");
+  const zk = (x, f) => `<span class="zk" style="--k:${f}">${x}</span>`;
+  const FS = [F.zugang, F.beweis, F.fach], RST = F.didaktik;     
+  const NAME = ["einzelne", "Zehner", "Hunderter"];
+  let z = 342, t = 9, schritt = 0, P = [], L = null, kreise = [], u = 1, t0 = 0;
+  function plane(kpr, maxB) {
+    const ziff = [z % 10, Math.floor(z / 10) % 10, Math.floor(z / 100)];   
+    const S = [];                                   
+    for (let k = 2; k >= 1; k--) for (let i = 0; i < ziff[k]; i++) S.push({ k, v: Math.pow(10, k) });
+    const gap = 1.6, zeileAb = 2.6; let x = 0, y = 0, zh = 0, obenB = 0;
+    const lege = (o) => { if (x > 0 && x + o.cols > maxB) { x = 0; y += zh + zeileAb; zh = 0; }
+      o.x = x; o.y = y; x += o.cols + gap; zh = Math.max(zh, o.rows); obenB = Math.max(obenB, x - gap); };
+    S.forEach((s) => { s.cols = s.k === 2 ? 10 : 5; s.rows = s.k === 2 ? 10 : 2; lege(s); });
+    const ein = { cols: 5, rows: Math.max(1, Math.ceil(ziff[0] / 5)) };
+    if (ziff[0]) lege(ein);
+    const obenH = y + Math.max(zh, 1);
+    const rest = (v) => v % t;
+    const R = S.reduce((s, q) => s + rest(q.v), 0) + ziff[0];
+    const proKasten = Math.floor(z / t);
+    const kc = Math.max(4, Math.ceil(Math.sqrt(proKasten * .8))), kr = Math.max(3, Math.ceil(proKasten / kc));
+    const rc = Math.max(5, Math.ceil(Math.sqrt(R * 1.6))), rr = Math.max(3, Math.ceil(R / rc));
+    const unten0 = obenH + 5, zeilenH = Math.max(kr, rr) + 3.2;
+    const kastenX = (i) => (i % kpr) * (kc + 1.2), kastenY = (i) => unten0 + Math.floor(i / kpr) * zeilenH;
+    const restX = kpr * (kc + 1.2) + 1.5;
+    const untenB = restX + rc + .6, reihen = Math.ceil(t / kpr);
+    const B = Math.max(obenB, untenB), H = unten0 + (reihen - 1) * zeilenH + Math.max(kr, rr) + 1.5;
+    const pkt = []; const imKasten = new Array(t).fill(0); let imRest = 0;
+    const kastenLage = (i, j) => [kastenX(i) + .5 + (j % kc), kastenY(i) + .5 + Math.floor(j / kc)];
+    const restLage = (j) => [restX + .5 + (j % rc), unten0 + .5 + Math.floor(j / rc)];
+    const schritte = [];
+    S.forEach((s) => {
+      const nimm = s.v - rest(s.v), sch = schritte.length + 1;
+      schritte.push({ art: "sack", s, nimm, bleibt: rest(s.v) });
+      for (let j = 0; j < s.v; j++) {
+        const start = [s.x + .5 + (j % s.cols), s.y + .5 + Math.floor(j / s.cols)];
+        let ziel, spaet;
+        if (j < nimm) { const i = j % t; ziel = kastenLage(i, imKasten[i]++); spaet = false; }
+        else { ziel = restLage(imRest++); spaet = true; }
+        pkt.push({ f: FS[s.k], wege: [[sch, start, ziel, spaet, j / s.v]] });
+      }
+    });
+    if (ziff[0]) {
+      const sch = schritte.length + 1; schritte.push({ art: "ein" });
+      for (let j = 0; j < ziff[0]; j++) pkt.push({ f: FS[0], wege: [[sch, [ein.x + .5 + (j % 5), ein.y + .5 + Math.floor(j / 5)], restLage(imRest++), false, j / 9]] });
+    }
+    const q = Math.floor(R / t), sch = schritte.length + 1;
+    schritte.push({ art: "rest", R, q, r: R % t });
+    if (q) {
+      const auf = pkt.filter((p) => p.wege[p.wege.length - 1][2][0] >= restX);
+      auf.slice(0, q * t).forEach((p, j) => { const i = j % t; const von = p.wege[p.wege.length - 1][2]; p.wege.push([sch, von, kastenLage(i, imKasten[i]++), false, j / (q * t)]); });
+    }
+    return { S, ein, ziff, schritte, pkt, B, H, obenH, unten0, kc, kr, rc, rr, kastenX, kastenY, restX, R, t, kpr };
+  }
+  function lageBei(p, s, uu) {
+    let lage = p.wege[0][1];
+    for (const [sch, von, nach, spaet, ord] of p.wege) {
+      if (s > sch) lage = nach;
+      else if (s === sch) {
+        const a = spaet ? .55 : ord * .25, e = spaet ? 1 : .55 + ord * .25;
+        let v = Math.max(0, Math.min(1, (uu - a) / (e - a))); v = v < .5 ? 2 * v * v : 1 - 2 * (1 - v) * (1 - v);
+        lage = [von[0] + (nach[0] - von[0]) * v, von[1] + (nach[1] - von[1]) * v];
+      }
+    }
+    return lage;
+  }
+  function aufbauen() {
+    const r = document.getElementById("bild").getBoundingClientRect();
+    let best = null;
+    for (const kpr of [t, Math.ceil(t / 2)]) for (const maxB of [1e9, 60, 40]) {
+      const Lp = plane(kpr, maxB), sc = Math.min(r.width / (Lp.B + 4.4), r.height / (Lp.H + 6));
+      if (!best || sc > best.sc + 1e-9) best = { Lp, sc };
+    }
+    L = best.Lp;
+    const m = 3.2; let W = L.B + 2 * m, H = L.H + 2 * m + 1.5;
+    if (W / H < r.width / r.height) W = H * r.width / r.height; else H = W * r.height / r.width;
+    svg.setAttribute("viewBox", `${L.B / 2 - W / 2} ${(L.H - 1.5) / 2 - H / 2 - .4} ${W} ${H}`);
+    svg.innerHTML = "";
+    const px = W / r.width, fs = 16 * px;
+    L.sackEl = L.S.map((s) => {
+      const e = AP.el("rect", { x: s.x - .15, y: s.y - .15, width: s.cols + .3, height: s.rows + .3, rx: .6, class: "sack", fill: AP.hell(FS[s.k], 12), stroke: FS[s.k] }, svg);
+      const tl = AP.el("text", { x: s.x + s.cols / 2, y: s.y - fs * .8, class: "bl", "font-size": fs }, svg); tl.textContent = s.v;
+      return e;
+    });
+    if (L.ziff[0]) {
+      L.einEl = AP.el("rect", { x: L.ein.x - .15, y: L.ein.y - .15, width: L.ein.cols + .3, height: L.ein.rows + .3, rx: .6, class: "sack leer", stroke: FS[0] }, svg);
+      const tl = AP.el("text", { x: L.ein.x + L.ein.cols / 2, y: L.ein.y - fs * .8, class: "wl", "font-size": fs * .8 }, svg); tl.textContent = "einzelne";
+    }
+    const hk = Math.max(L.kr, L.rr) + .4;
+    for (let i = 0; i < L.t; i++) AP.el("rect", { x: L.kastenX(i) + .3, y: L.kastenY(i) + .3, width: L.kc + .4, height: hk, class: "kasten" }, svg);
+    const tk = AP.el("text", { x: L.kpr * (L.kc + 1.2) / 2, y: L.kastenY(L.t - 1) + hk + .3 + fs * .9, class: "wl", "font-size": fs * .85 }, svg); tk.textContent = `${L.t} Kästen`;
+    AP.el("rect", { x: L.restX + .3, y: L.unten0 + .3, width: L.rc + .4, height: hk, rx: .5, class: "reststapel" }, svg);
+    const tr = AP.el("text", { x: L.restX + .5 + L.rc / 2, y: L.unten0 + hk + .3 + fs * .9, class: "wl", "font-size": fs * .85, fill: F.didaktik }, svg); tr.textContent = "Reststapel";
+    const rad = Math.min(.36, .36);
+    kreise = L.pkt.map((p) => AP.el("circle", { r: rad, fill: p.f }, svg));
+    stelle();
+  }
+  function stelle() {
+    L.pkt.forEach((p, i) => { const [x, y] = lageBei(p, schritt, u); kreise[i].setAttribute("cx", x); kreise[i].setAttribute("cy", y); });
+    L.S.forEach((s, i) => L.sackEl[i].classList.toggle("leer", schritt > i + 1 || (schritt === i + 1 && u > .55)));
+  }
+  function texte() {
+    const n = L.schritte.length, st = L.schritte[schritt - 1];
+    const E = document.getElementById("erkl");
+    const w = (k) => k === 1 ? "ein Punkt" : k + " Punkte";
+    if (schritt === 0) E.innerHTML = `${z} Punkte, gebündelt: ${L.ziff[2]} Säckchen zu 100, ${L.ziff[1]} Säckchen zu 10 und ${L.ziff[0]} einzelne. Lassen sie sich gleichmässig auf ${t} Kästen verteilen?`;
+    else if (st.art === "sack") E.innerHTML = st.nimm
+      ? `Aus dem Säckchen mit ${st.s.v} Punkten gehen ${st.nimm} gleichmässig in die ${t} Kästen, ${st.nimm / t} in jeden. ${st.bleibt ? `Übrig ${st.bleibt === 1 ? "bleibt" : "bleiben"} ${w(st.bleibt)}: auf den Reststapel.` : "Nichts bleibt übrig."}`
+      : `Aus dem Säckchen mit ${st.s.v} Punkten geht nichts gleichmässig in die ${t} Kästen: ${st.s.v} ist kleiner als ${t}. Alle ${st.s.v} kommen auf den Reststapel.`;
+    else if (st.art === "ein") E.innerHTML = `Die ${L.ziff[0]} einzelnen Punkte kommen auch auf den Reststapel. Dort liegen jetzt ${L.R} Punkte.` + (t === 9 || t === 3 ? ` Das ist die Quersumme ${L.ziff[2]} + ${L.ziff[1]} + ${L.ziff[0]}.` : "");
+    else E.innerHTML = (st.q ? `Vom Reststapel gehen noch ${st.q * t} Punkte in die Kästen, ${st.q} in jeden. ` : "") +
+      (st.r ? `${w(st.r)} ${st.r === 1 ? "bleibt" : "bleiben"} liegen: Rest ${st.r}.` : `Der Reststapel geht auf: Rest 0, ${z} ist durch ${t} teilbar.`) + ` Ob alles aufgeht, entscheidet allein der Reststapel.`;
+    document.getElementById("zaehler").textContent = `Schritt ${schritt} von ${n}`;
+    document.getElementById("zurueckS").disabled = schritt === 0;
+    document.getElementById("weiter").disabled = document.getElementById("alle").disabled = schritt === n;
+    rechnung();
+  }
+  function rechnung() {
+    const [e, zz, h] = L.ziff, R = document.getElementById("rechnung"), n = L.schritte.length;
+    const H = (x) => zk(x, FS[2]), Z = (x) => zk(x, FS[1]), Ei = (x) => zk(x, FS[0]);
+    const r100 = 100 % t, r10 = 10 % t, m100 = 100 - r100, m10 = 10 - r10;
+    const teil = (k, ziff, v, m, r) => !ziff ? null : m && r ? `${k(ziff)} · (${m} + ${r})` : `${k(ziff)} · ${v}`;
+    const z1 = [h && `${H(h)} · 100`, zz && `${Z(zz)} · 10`, e && Ei(e)].filter(Boolean).join(" + ");
+    const z2 = [teil(H, h, 100, m100, r100), teil(Z, zz, 10, m10, r10), e && Ei(e)].filter(Boolean).join(" + ");
+    const mal = (k, x, f) => f === 1 ? k(x) : `${k(x)} · ${f}`;
+    const innen = [h && m100 && mal(H, h, m100 / t), zz && m10 && mal(Z, zz, m10 / t)].filter(Boolean).join(" + ");
+    const restT = [h && r100 && (r100 === 1 ? H(h) : `${H(h)} · ${r100}`), zz && r10 && (r10 === 1 ? Z(zz) : `${Z(zz)} · ${r10}`), e && Ei(e)].filter(Boolean).join(" + ");
+    let s = `<div>${z} = ${z1 || 0}</div>`;
+    if (schritt >= 1) s += `<div>${z} = ${z2}</div>`;
+    if (schritt >= n - 1 && innen) s += `<div>${z} = ${t} · (${innen}) + (${restT || 0})</div>`;
+    else if (schritt >= n - 1) s += `<div>${z} = ${restT}</div>`;
+    if (schritt === n) { const Q = Math.floor(z / t), r = z % t; s += `<div>Reststapel ${zk(L.R, RST)} = ${t} · ${Math.floor(L.R / t)} + ${r}</div><div>${z} = ${t} · ${Q} + ${zk(r, RST)}</div>`; }
+    R.innerHTML = s;
+  }
+  function setze(s, animiert) {
+    schritt = s; texte();
+    if (!animiert || AP.still) { u = 1; stelle(); return; }
+    t0 = performance.now(); u = 0;
+    const dauer = 1600;
+    const lauf = (tt) => { u = Math.min(1, (tt - t0) / dauer); stelle(); if (u < 1) requestAnimationFrame(lauf); };
+    requestAnimationFrame(lauf);
+    setTimeout(() => { if (u < 1) { u = 1; stelle(); } }, dauer + 300);
+  }
+  function neu() { schritt = 0; u = 1; aufbauen(); texte(); }
+  const eing = document.getElementById("z");
+  eing.addEventListener("change", () => { let v = parseInt(eing.value.replace(/\D/g, ""), 10); if (!(v >= 1)) v = 1; if (v > 999) v = 999; z = v; eing.value = v; neu(); });
+  eing.addEventListener("keydown", (e) => { if (e.key === "Enter") eing.blur(); });
+  AP.regler(document.getElementById("rt"), { wert: t, neu: (v) => { t = v; neu(); } });
+  document.getElementById("weiter").onclick = () => setze(schritt + 1, true);
+  document.getElementById("zurueckS").onclick = () => setze(schritt - 1, false);
+  document.getElementById("alle").onclick = () => setze(L.schritte.length, false);
+  new ResizeObserver(() => { if (L) { aufbauen(); } }).observe(document.getElementById("bild"));
+  document.fonts.ready.then(neu);
 })();
 </script>
 </body>

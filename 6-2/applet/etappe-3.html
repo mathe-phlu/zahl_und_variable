@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>√2 annähern · 6.2 Wurzelpfad · Zahl und Variable</title>
+<link rel="stylesheet" href="../../gemeinsam/zv.css">
+<link rel="stylesheet" href="../../gemeinsam/applet/applet.css">
+<style>
+.fl { font-family: "RikeHand Mathe", var(--hand); fill: var(--tinte); text-anchor: middle; dominant-baseline: central; }
+.wort { font-family: var(--text); fill: var(--grau); text-anchor: middle; dominant-baseline: central; }
+.zeile { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .5rem; align-items: center; }
+.tab { font: 1.02rem/1.3 "RikeHand Mathe", var(--hand); margin-top: .45rem; display: grid; grid-template-columns: auto 1fr auto; gap: .1rem .7rem; }
+.tab .k { font: .76rem var(--text); color: var(--grau); }
+.tab .r { text-align: right; }
+.tab u { text-decoration-thickness: 2px; text-underline-offset: 2px; }
+.erkl { font-size: .9rem; line-height: 1.4; margin: .35rem 0 0; }
+.schalter { display: flex; align-items: center; gap: .55rem; font-size: .92rem; cursor: pointer; margin-top: .45rem; }
+.schalter input { width: 1.25rem; height: 1.25rem; accent-color: var(--aktion); }
+body.rahmen .tab { font-size: .86rem; }
+body.rahmen .erkl { font-size: .8rem; }
+body.rahmen .ap-reiter button { font-size: .78rem; padding-left: .2rem; padding-right: .2rem; }
+</style>
+</head>
+<body class="applet" data-applet="6-2/etappe-3" data-art="auftrag" style="--c:var(--aktion)">
+<header class="kopf schmal">
+  <div class="innen">
+    <span class="wimmel" aria-hidden="true"></span>
+    <div class="titel-k">
+      <div class="modul">MA01.05 · Frühjahrssemester 2027</div>
+      <h1><a href="../../index.html">Zahl und Variable</a></h1>
+    </div>
+    <nav aria-label="Nachschlagen">
+      <a href="../../index.html"><span class="fa">&#xf279;</span>Gelände</a>
+      <a href="../../sowandern.html"><span class="fa">&#xf14e;</span>So wandern Sie</a>
+      <a href="../../ausruestung.html"><span class="fa">&#xf6ec;</span>Ausrüstung</a>
+      <a href="../../ortslexikon.html"><span class="fa">&#xf3c5;</span>Ortslexikon</a>
+    </nav>
+  </div>
+</header>
+<div class="ap-pfad">
+  <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#6.2">6.2 Wurzelpfad</a> › <i>Etappe 3</i> · √2 annähern</div>
+  <h1>√2 annähern</h1>
+  <a class="zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span>Zurück zum PDF</span></a>
+</div>
+<main class="ap-buehne">
+  <div class="ap-bild" id="bild"><svg id="svg" aria-label="Näherungen für Wurzel 2"></svg></div>
+  <div class="ap-seite">
+    <div class="ap-kasten">
+      <div class="ap-reiter" id="reiter">
+        <button type="button" data-v="halb" aria-pressed="true">Halbieren</button>
+        <button type="button" data-v="zehn" aria-pressed="false">Zehnteln</button>
+        <button type="button" data-v="heron" aria-pressed="false">Rechteck (Heron)</button>
+      </div>
+      <div class="zeile">
+        <button type="button" class="ap-knopf voll" id="weiter">nächster Schritt<span class="fa" style="margin-left:.35rem">&#xf054;</span></button>
+        <button type="button" class="ap-knopf" id="neu"><span class="fa">&#xf0e2;</span>von vorn</button>
+      </div>
+      <p class="erkl" id="erkl"></p>
+      <label class="schalter" id="sw" hidden><input type="checkbox" id="seiten">Seitenlängen zeigen</label>
+    </div>
+    <div class="ap-kasten">
+      <div class="tab" id="tab"></div>
+    </div>
+  </div>
+</main>
+<script src="../../gemeinsam/applet/applet.js"></script>
+<script>
+(function () {
+  const F = AP.FARBE, svg = document.getElementById("svg");
+  const W2 = "1414213562373095048801688724209698078569671875376948073";   
+  let art = "halb", N = { halb: 0, zehn: 0, heron: 0 };
+  const MAX = { halb: 24, zehn: 14, heron: 5 };
+  function dez(p, q, s) { const g = p / q; let r = p % q, t = ""; for (let i = 0; i < s; i++) { r *= 10n; t += (r / q).toString(); r %= q; } return g + (s ? "," + t : ""); }
+  const ziff = (str) => str.replace(",", "");
+  function stellen(str) { const z = ziff(str); let i = 0; while (i < z.length && z[i] === W2[i]) i++; return Math.max(0, i - 1); }
+  const tz = (b) => { const s = b.toString(); return s.length > 4 ? s.replace(/\B(?=(\d{3})+(?!\d))/g, "\u2009") : s; };
+  const komma = (str) => str.replace(".", ",");
+  function halb(n) { let lo = 2n, hi = 4n, q = 2n; const L = [{ lo, hi, q }];   
+    for (let i = 0; i < n; i++) { lo *= 2n; hi *= 2n; q *= 2n; const m = (lo + hi) / 2n; if (m * m < 2n * q * q) lo = m; else hi = m; L.push({ lo, hi, q, m }); } return L; }
+  function zehn(n) { let lo = 1n, q = 1n; const L = [{ lo, hi: 2n, q }];
+    for (let i = 0; i < n; i++) { lo *= 10n; q *= 10n; let d = 0n; while ((lo + d + 1n) * (lo + d + 1n) < 2n * q * q && d < 9n) d++; lo += d; L.push({ lo, hi: lo + 1n, q, d }); } return L; }
+  function heron(n) { let p = 2n, q = 1n; const L = [{ p, q }]; for (let i = 0; i < n; i++) { const np = p * p + 2n * q * q, nq = 2n * p * q; const g = ggt(np, nq); p = np / g; q = nq / g; L.push({ p, q }); } return L; }
+  function ggt(a, b) { while (b) { [a, b] = [b, a % b]; } return a; }
+  function zeichne() {
+    const R = document.getElementById("bild").getBoundingClientRect(), W = 1000, H = W * R.height / R.width, k = W / R.width, fs = 17 * k;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = "";
+    const n = N[art];
+    if (art === "heron") {
+      const L = heron(n), zeigen = document.getElementById("seiten").checked;
+      const s = Math.min((W - 200 * k) / 2.15, (H - 150 * k) / 1.6), x0 = 110 * k, y0 = H - 80 * k;
+      AP.el("rect", { x: x0, y: y0 - Math.SQRT2 * s, width: Math.SQRT2 * s, height: Math.SQRT2 * s, fill: "none", stroke: F.grau, "stroke-width": 1.5 * k, "stroke-dasharray": `${6 * k} ${5 * k}` }, svg);
+      L.forEach((r, i) => { const x = Number(r.p) / Number(r.q), y = 2 / x, akt = i === n;
+        AP.el("rect", { x: x0, y: y0 - y * s, width: x * s, height: y * s, fill: akt ? AP.hell(F.aktion, 18) : "none", stroke: akt ? F.aktion : AP.hell(F.aktion, 45), "stroke-width": (akt ? 3.5 : 1.8) * k }, svg); });
+      const c = L[n], x = Number(c.p) / Number(c.q), y = 2 / x;
+      AP.el("text", { x: x0 + x * s / 2, y: y0 - y * s / 2, class: "fl", "font-size": fs * 1.5 }, svg).textContent = "Fläche 2";
+      if (zeigen) {
+        AP.el("text", { x: x0 + x * s / 2, y: y0 + fs * 1.6, class: "fl", "font-size": fs * 1.3 }, svg).textContent = n <= 3 ? `${tz(c.p)}/${tz(c.q)}` : komma(dez(c.p, c.q, 6)) + "…";
+        AP.el("text", { x: x0 - fs * .8, y: y0 - y * s / 2, class: "fl", "font-size": fs * 1.3, style: "text-anchor:end" }, svg).textContent = n <= 3 ? `${tz(2n * c.q)}/${tz(c.p)}` : komma(dez(2n * c.q, c.p, 6)) + "…";
+      }
+      AP.el("text", { x: x0 + Math.SQRT2 * s + 12 * k, y: y0 - Math.SQRT2 * s - 14 * k, class: "wort", "font-size": fs * .9, style: "text-anchor:start" }, svg).textContent = "gesuchtes Quadrat";
+      return;
+    }
+    const L = art === "halb" ? halb(n) : zehn(n), c = L[n], qf = Number(c.q);
+    const lo = Number(c.lo) / qf, hi = Number(c.hi) / qf, w = hi - lo;
+    const a = lo - w * .6, b = hi + w * .6, xl = 60 * k, xr = W - 60 * k, X = (v) => xl + (xr - xl) * (v - a) / (b - a), ya = H * .62;
+    AP.el("line", { x1: xl - 20 * k, y1: ya, x2: xr + 20 * k, y2: ya, stroke: F.tinte, "stroke-width": 2.5 * k }, svg);
+    L.forEach((r, i) => { if (i > n || i < n - 4) return;
+      const l0 = Number(r.lo) / Number(r.q), h0 = Number(r.hi) / Number(r.q), l = Math.max(a, l0), h = Math.min(b, h0);
+      const yy = ya - (n - i + 1) * 30 * k, akt = i === n, f = akt ? F.aktion : AP.hell(F.aktion, 50), sw = (akt ? 4 : 2.2) * k, pf = 9 * k;
+      let d = `M ${X(l)} ${yy} H ${X(h)}`;
+      d += l0 >= a ? ` M ${X(l)} ${yy} V ${yy + 10 * k}` : ` M ${X(l) + pf} ${yy - pf * .7} L ${X(l)} ${yy} L ${X(l) + pf} ${yy + pf * .7}`;
+      d += h0 <= b ? ` M ${X(h)} ${yy} V ${yy + 10 * k}` : ` M ${X(h) - pf} ${yy - pf * .7} L ${X(h)} ${yy} L ${X(h) - pf} ${yy + pf * .7}`;
+      AP.el("path", { d, fill: "none", stroke: f, "stroke-width": sw, "stroke-linecap": "round" }, svg); });
+    const sl = art === "halb" ? Math.max(1, n) : n;
+    const tl = komma(dez(c.lo, c.q, art === "halb" ? Math.min(sl, 12) : n)), th = komma(dez(c.hi, c.q, art === "halb" ? Math.min(sl, 12) : n));
+    [[lo, tl], [hi, th]].forEach(([v, t]) => { AP.el("line", { x1: X(v), y1: ya - 12 * k, x2: X(v), y2: ya + 12 * k, stroke: F.aktion, "stroke-width": 3 * k }, svg);
+      AP.el("text", { x: X(v), y: ya + 36 * k, class: "fl", "font-size": fs * 1.25 }, svg).textContent = t; });
+    AP.el("text", { x: W / 2, y: H - 24 * k, class: "wort", "font-size": fs * .9 }, svg).textContent =
+      n ? `${Math.round(1 / w).toLocaleString("de-CH").replace(/[’']/g, "\u2009")}-fach vergrössert` : "Start: √2 liegt zwischen 1 und 2";
+  }
+  function seite() {
+    const n = N[art];
+    document.querySelectorAll("#reiter button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === art));
+    document.getElementById("sw").style.display = art === "heron" ? "" : "none";
+    document.getElementById("weiter").disabled = n >= MAX[art];
+    const E = { halb: "Die Mitte quadrieren und die Hälfte behalten, in der √2 liegt.",
+      zehn: "Das Intervall in zehn Teile teilen und die nächste Stelle suchen.",
+      heron: "Eine Seite durch den Mittelwert beider Seiten ersetzen, die andere so anpassen, dass die Fläche 2 bleibt." };
+    document.getElementById("erkl").textContent = E[art];
+    let h = "";
+    if (art === "heron") {
+      const zeigen = document.getElementById("seiten").checked, L = heron(n);
+      h = `<span class="k">Schritt</span><span class="k">${zeigen ? "eine Seite" : "Seitenverhältnis"}</span><span class="k r">richtige Stellen</span>`;
+      L.forEach((r, i) => { const d = dez(r.p, r.q, 40), st = stellen(d);
+        const sp = Number(r.p) / Number(r.q), qu = sp / (2 / sp);
+        h += `<span>${i}</span><span>${zeigen ? komma(d).slice(0, 2 + Math.min(16, st + 3)) + "…" : komma(qu.toFixed(qu < 1.0001 ? 8 : 3)) + " : 1"}</span><span class="r">${st}</span>`; });
+    } else {
+      const L = art === "halb" ? halb(n) : zehn(n);
+      h = `<span class="k">Schritt</span><span class="k">${art === "halb" ? "Mitte quadriert" : "Quadrate"}</span><span class="k r">sichere Stellen</span>`;
+      const zr = document.body.classList.contains("rahmen") || AP.rahmen ? 4 : 6;
+      L.slice(Math.max(1, n - zr), n + 1).forEach((r, j) => { const i = Math.max(1, n - zr) + j; if (!i) return;
+        let t;
+        if (art === "halb") { const m2 = komma(dez(r.m * r.m, r.q * r.q, Math.min(10, 2 * i))); t = `${komma(dez(r.m, r.q, Math.min(i, 10)))}² = ${m2.slice(0, 12)}${m2.length > 12 ? "…" : ""} ${r.m * r.m < 2n * r.q * r.q ? "<" : ">"} 2`; }
+        else { t = `${komma(dez(r.lo, r.q, i))}² < 2 < ${komma(dez(r.hi, r.q, i))}²`; }
+        const a = komma(dez(r.lo, r.q, 16)), b = komma(dez(r.hi, r.q, 16)); let s = 0; while (s < a.length && a[s] === b[s]) s++;
+        h += `<span>${i}</span><span>${t}</span><span class="r">${Math.max(0, s - 2)}</span>`; });
+      if (!n) h += `<span>0</span><span>1² < 2 < 2²</span><span class="r">0</span>`;
+    }
+    document.getElementById("tab").innerHTML = h;
+  }
+  function alles() { zeichne(); seite(); }
+  document.querySelectorAll("#reiter button").forEach((b) => b.onclick = () => { art = b.dataset.v; alles(); });
+  document.getElementById("weiter").onclick = () => { if (N[art] < MAX[art]) N[art]++; alles(); };
+  document.getElementById("neu").onclick = () => { N[art] = 0; alles(); };
+  document.getElementById("seiten").onchange = alles;
+  new ResizeObserver(() => zeichne()).observe(document.getElementById("bild"));
+  document.fonts.ready.then(alles);
+})();
+</script>
+</body>
+</html>

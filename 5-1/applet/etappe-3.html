@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pfeile verschieben · 5.1 Baustellenweg · Zahl und Variable</title>
+<link rel="stylesheet" href="../../gemeinsam/zv.css">
+<link rel="stylesheet" href="../../gemeinsam/applet/applet.css">
+<style>
+.zahl { font-family: "RikeHand Mathe", var(--hand); fill: var(--tinte); text-anchor: middle; dominant-baseline: central; }
+.wort { font-family: var(--text); fill: var(--grau); dominant-baseline: central; }
+.griff { cursor: ew-resize; }
+.koerper { cursor: grab; }
+.rech { font: 1.25rem/1.55 "RikeHand Mathe", var(--hand); }
+.rech .zk { font: inherit; line-height: 1.05; }
+.rech .klein { font: .82rem/1.4 var(--text); color: var(--grau); }
+.schalter { display: flex; align-items: center; gap: .55rem; font-size: .92rem; cursor: pointer; margin-top: .45rem; }
+.schalter input { width: 1.25rem; height: 1.25rem; accent-color: var(--beweis); }
+body.rahmen .rech { font-size: 1.02rem; }
+</style>
+</head>
+<body class="applet" data-applet="5-1/etappe-3" data-art="skript" style="--c:var(--beweis)">
+<header class="kopf schmal">
+  <div class="innen">
+    <span class="wimmel" aria-hidden="true"></span>
+    <div class="titel-k">
+      <div class="modul">MA01.05 · Frühjahrssemester 2027</div>
+      <h1><a href="../../index.html">Zahl und Variable</a></h1>
+    </div>
+    <nav aria-label="Nachschlagen">
+      <a href="../../index.html"><span class="fa">&#xf279;</span>Gelände</a>
+      <a href="../../sowandern.html"><span class="fa">&#xf14e;</span>So wandern Sie</a>
+      <a href="../../ausruestung.html"><span class="fa">&#xf6ec;</span>Ausrüstung</a>
+      <a href="../../ortslexikon.html"><span class="fa">&#xf3c5;</span>Ortslexikon</a>
+    </nav>
+  </div>
+</header>
+<div class="ap-pfad">
+  <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#5.1">5.1 Baustellenweg</a> › <i>Etappe 3</i> · Egal welcher Pfeil?</div>
+  <h1>Pfeile verschieben</h1>
+  <a class="zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span>Zurück zum PDF</span></a>
+</div>
+<main class="ap-buehne">
+  <div class="ap-bild" id="bild"><svg id="svg" aria-label="Zwei Zahlenpfeile und ihre Summe über dem Zahlenstrahl"></svg></div>
+  <div class="ap-seite">
+    <div class="ap-kasten">
+      <div class="rech" id="rech"></div>
+      <p class="ap-hinweis" style="margin:.4rem 0 0">Einen Pfeil in der Mitte fassen und verschieben, an der Spitze oder am Fuss fassen und verlängern.</p>
+    </div>
+    <div class="ap-kasten">
+      <label class="schalter" style="margin-top:0"><input type="checkbox" id="spur" checked>frühere Summenpfeile zeigen</label>
+      <label class="schalter"><input type="checkbox" id="haengen" checked>aneinandergehängt zeigen</label>
+      <button type="button" class="ap-knopf" id="neu" style="margin-top:.45rem"><span class="fa">&#xf0e2;</span>von vorn: (2, 5) + (1, 3)</button>
+    </div>
+  </div>
+</main>
+<script src="../../gemeinsam/applet/applet.js"></script>
+<script>
+(function () {
+  const F = AP.FARBE, svg = document.getElementById("svg");
+  const zk = (x, f) => `<span class="zk" style="--k:${f}">${x}</span>`;
+  const MAX = 24, P = [{ a: 2, b: 5, f: F.fach }, { a: 1, b: 3, f: F.beweis }];
+  let spur = [], M = null;
+  const mz = (n) => String(n).replace("-", "−");
+  const summe = () => ({ a: P[0].a + P[1].a, b: P[0].b + P[1].b });
+  function masse() {
+    const r = document.getElementById("bild").getBoundingClientRect(), W = 1000, H = W * r.height / r.width, k = W / r.width;
+    const x0 = 40, x1 = W - 40, zeile = Math.min(70 * k, (H * .82 - 60 * k) / 3.4), achse = Math.min(H - 50 * k, H / 2 + zeile * 1.9);
+    return { W, H, k, x0, x1, achse, y: [achse - zeile * 3.1, achse - zeile * 2.05, achse - zeile * 1.0] };
+  }
+  const X = (n) => M.x0 + (M.x1 - M.x0) * n / MAX;
+  function pfeil(a, b, y, farbe, attr = {}) {
+    const g = AP.el("g", {}, svg), dir = b >= a ? 1 : -1, sp = 18 * M.k * .7;
+    if (a === b) { AP.el("circle", Object.assign({ cx: X(a), cy: y, r: 9, fill: farbe }, attr), g); return g; }
+    AP.el("line", Object.assign({ x1: X(a), y1: y, x2: X(b) - dir * sp, y2: y, stroke: farbe, "stroke-width": 7, "stroke-linecap": "round" }, attr), g);
+    AP.el("path", Object.assign({ d: `M ${X(b)} ${y} L ${X(b) - dir * sp * 1.6} ${y - sp * .9} L ${X(b) - dir * sp * 1.6} ${y + sp * .9} Z`, fill: farbe }, attr), g);
+    AP.el("circle", { cx: X(a), cy: y, r: 7, fill: "#fff", stroke: farbe, "stroke-width": 3 }, g);
+    return g;
+  }
+  function zeichne() {
+    M = masse(); svg.setAttribute("viewBox", `0 0 ${M.W} ${M.H}`); svg.innerHTML = "";
+    const k = M.k, fs = 14 * k;
+    AP.el("line", { x1: X(0) - 10, y1: M.achse, x2: M.x1 + 20, y2: M.achse, stroke: F.tinte, "stroke-width": 2.5 }, svg);
+    AP.el("path", { d: `M ${M.x1 + 28} ${M.achse} l -14 -7 l 0 14 Z`, fill: F.tinte }, svg);
+    const jede = (M.x1 - M.x0) / MAX / k < 22 ? 2 : 1;
+    for (let n = 0; n <= MAX; n++) {
+      AP.el("line", { x1: X(n), y1: M.achse - 8, x2: X(n), y2: M.achse + 8, stroke: F.tinte, "stroke-width": 2 }, svg);
+      if (n % jede === 0) { const t = AP.el("text", { x: X(n), y: M.achse + fs * 1.5, class: "zahl", "font-size": fs * 1.3 }, svg); t.textContent = n; }
+    }
+    const S = summe();
+    if (document.getElementById("spur").checked) spur.forEach((s) => { if (s.a !== S.a || s.b !== S.b) pfeil(s.a, s.b, M.y[2], AP.hell(F.zugang, 35)); });
+    if (document.getElementById("haengen").checked) {
+      const l2 = P[1].b - P[1].a, e = P[0].b + l2;
+      if (e >= 0 && e <= MAX) { const g = pfeil(P[0].b, e, M.y[0], P[1].f, { opacity: .55 }); g.querySelectorAll("line").forEach((l) => l.setAttribute("stroke-dasharray", "10 8")); }
+    }
+    P.forEach((p, i) => {
+      const y = M.y[i], g = pfeil(p.a, p.b, y, p.f);
+      const lab = AP.el("text", { x: (X(p.a) + X(p.b)) / 2, y: y - 26 * k * .8, class: "zahl", "font-size": fs * 1.35 }, svg); lab.textContent = `(${p.a}, ${p.b})`;
+      const kx = Math.min(X(p.a), X(p.b)), kw = Math.abs(X(p.b) - X(p.a));
+      const koerper = AP.el("rect", { x: kx + 14, y: y - 22, width: Math.max(0, kw - 28), height: 44, fill: "transparent", class: "koerper" }, svg);
+      const ga = AP.el("circle", { cx: X(p.a), cy: y, r: 22, fill: "transparent", class: "griff" }, svg);
+      const gb = AP.el("circle", { cx: X(p.b), cy: y, r: 22, fill: "transparent", class: "griff" }, svg);
+      ziehe(koerper, i, "beide"); ziehe(ga, i, "a"); ziehe(gb, i, "b");
+    });
+    pfeil(S.a, S.b, M.y[2], F.zugang);
+    const ls = AP.el("text", { x: (X(S.a) + X(S.b)) / 2, y: M.y[2] - 26 * k * .8, class: "zahl", "font-size": fs * 1.35 }, svg); ls.textContent = `(${S.a}, ${S.b})`;
+    const wl = AP.el("text", { x: M.x1, y: M.y[2], class: "wort", "font-size": fs * .95, "text-anchor": "end" }, svg); wl.textContent = "Summe (a + c, b + d)";
+    [S.a, S.b].forEach((n) => AP.el("line", { x1: X(n), y1: M.y[2] + 10, x2: X(n), y2: M.achse - 10, stroke: F.grau, "stroke-width": 1.2, "stroke-dasharray": "3 5" }, svg));
+  }
+  function punkt(e) { const a = svg.createSVGPoint(); a.x = e.clientX; a.y = e.clientY; return a.matrixTransform(svg.getScreenCTM().inverse()); }
+  function ziehe(el, i, was) {
+    el.addEventListener("pointerdown", (e) => {
+      e.preventDefault(); svg.setPointerCapture(e.pointerId);   
+      const n0 = (punkt(e).x - M.x0) / (M.x1 - M.x0) * MAX, a0 = P[i].a, b0 = P[i].b;
+      svg.onpointermove = (ev) => {
+        const d = Math.round((punkt(ev).x - M.x0) / (M.x1 - M.x0) * MAX - n0), p = P[i], lim = (v) => Math.max(0, Math.min(12, v));
+        if (was === "beide") { const dd = Math.max(-Math.min(a0, b0), Math.min(12 - Math.max(a0, b0), d)); p.a = a0 + dd; p.b = b0 + dd; }
+        else if (was === "a") p.a = lim(a0 + d); else p.b = lim(b0 + d);
+        alles();
+      };
+      svg.onpointerup = svg.onpointercancel = () => { svg.onpointermove = null; };
+    });
+  }
+  function seite() {
+    const S = summe(), [p, q] = P, w = (x) => mz(x.b - x.a);
+    const Pa = zk(`(${p.a}, ${p.b})`, p.f), Pb = zk(`(${q.a}, ${q.b})`, q.f), Ps = zk(`(${S.a}, ${S.b})`, F.zugang);
+    let h = `<div>${Pa} + ${Pb} = ${Ps}</div><div>${w(p)} + ${q.b - q.a < 0 ? "(" + w(q) + ")" : w(q)} = ${w(S)}</div>`;
+    const vor = spur.length > 1 ? spur[spur.length - 2] : null;
+    if (vor && (vor.a !== S.a || vor.b !== S.b)) {
+      const gleich = vor.b - vor.a === S.b - S.a;
+      h += `<div class="klein">Vorher (${vor.a}, ${vor.b}):</div><div>(${vor.a}, ${vor.b}) ${gleich ? "∼" : "≁"} (${S.a}, ${S.b}), denn ${vor.a} + ${S.b} ${gleich ? "=" : "≠"} ${vor.b} + ${S.a}</div>`;
+    }
+    document.getElementById("rech").innerHTML = h;
+  }
+  function alles() { const S = summe(), l = spur[spur.length - 1]; if (!l || l.a !== S.a || l.b !== S.b) { spur.push(S); if (spur.length > 8) spur.shift(); } zeichne(); seite(); }
+  document.getElementById("spur").onchange = zeichne;
+  document.getElementById("haengen").onchange = zeichne;
+  document.getElementById("neu").onclick = () => { P[0].a = 2; P[0].b = 5; P[1].a = 1; P[1].b = 3; spur = []; alles(); };
+  new ResizeObserver(() => { if (M) zeichne(); }).observe(document.getElementById("bild"));
+  document.fonts.ready.then(alles);
+})();
+</script>
+</body>
+</html>

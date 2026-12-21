@@ -25,7 +25,7 @@ window.ZV_WERKSTATT = {
      "tun": "Entdecken",
      "loesung": "auftrag-1",
      "titel": "Auftrag 1",
-     "applet": "<div class=\"appletplatz imauftrag folgt\" data-titel=\"Vermutungen prüfen\"><span class=\"aicon fa\">&#xf108;</span><div class=\"atext\"><b>Applet · Vermutungen prüfen</b><small>Hier wird das Applet eingeblendet, sobald es fertig ist.</small></div><span class=\"afolgt\">folgt</span></div>"
+     "applet": "<div class=\"appletplatz imauftrag\" data-titel=\"Vermutungen prüfen\"><span class=\"aicon fa\">&#xf108;</span><div class=\"atext\"><b>Applet · Vermutungen prüfen</b><small>Hier probieren Sie es aus.</small></div><a class=\"aknopf\" href=\"../applet/etappe-1.html\" target=\"_blank\" rel=\"noopener\">Applet öffnen<span class=\"fa\">&#xf35d;</span></a></div>"
     },
     {
      "art": "merke",
@@ -98,7 +98,7 @@ window.ZV_WERKSTATT = {
      "tun": "Erarbeiten",
      "loesung": "auftrag-4",
      "titel": "Auftrag 4",
-     "applet": "<div class=\"appletplatz imauftrag folgt\" data-titel=\"Säckchen mit Gewichten\"><span class=\"aicon fa\">&#xf108;</span><div class=\"atext\"><b>Applet · Säckchen mit Gewichten</b><small>Hier wird das Applet eingeblendet, sobald es fertig ist.</small></div><span class=\"afolgt\">folgt</span></div>"
+     "applet": "<div class=\"appletplatz imauftrag\" data-titel=\"Säckchen mit Gewichten\"><span class=\"aicon fa\">&#xf108;</span><div class=\"atext\"><b>Applet · Säckchen mit Gewichten</b><small>Hier probieren Sie es aus.</small></div><a class=\"aknopf\" href=\"../applet/etappe-3.html\" target=\"_blank\" rel=\"noopener\">Applet öffnen<span class=\"fa\">&#xf35d;</span></a></div>"
     },
     {
      "art": "innehalten",
@@ -142,7 +142,7 @@ window.ZV_WERKSTATT = {
      "tun": "Entdecken",
      "loesung": "auftrag-6",
      "titel": "Auftrag 6",
-     "applet": "<div class=\"appletplatz imauftrag folgt\" data-titel=\"Vielfache färben\"><span class=\"aicon fa\">&#xf108;</span><div class=\"atext\"><b>Applet · Vielfache färben</b><small>Hier wird das Applet eingeblendet, sobald es fertig ist.</small></div><span class=\"afolgt\">folgt</span></div>"
+     "applet": "<div class=\"appletplatz imauftrag\" data-titel=\"Vielfache färben\"><span class=\"aicon fa\">&#xf108;</span><div class=\"atext\"><b>Applet · Vielfache färben</b><small>Hier probieren Sie es aus.</small></div><a class=\"aknopf\" href=\"../applet/etappe-4.html\" target=\"_blank\" rel=\"noopener\">Applet öffnen<span class=\"fa\">&#xf35d;</span></a></div>"
     },
     {
      "art": "auftrag",
@@ -219,7 +219,7 @@ window.ZV_WERKSTATT = {
    "teile": [
     {
      "art": "text",
-     "html": "<figure class=\"zvideo\"><div class=\"zvrahmen\"><iframe src=\"https://www.youtube-nocookie.com/embed/-29bCRUGd6U\" title=\"Video zum Abstecher\" allow=\"fullscreen; picture-in-picture\" loading=\"lazy\"></iframe></div><figcaption><span class=\"fa\">&#xf144;</span>Video zum Abstecher</figcaption></figure>\n<div class=\"appletplatz folgt\" data-titel=\"Stellenwerttafel mit Plättchen\"><span class=\"aicon fa\">&#xf108;</span><div class=\"atext\"><b>Applet · Stellenwerttafel mit Plättchen</b><small>Hier wird das Applet eingeblendet, sobald es fertig ist.</small></div><span class=\"afolgt\">folgt</span></div>\n<figure class=\"tbild\"><img src=\"teile/bild-27.svg\" alt=\"\" style=\"width:calc(var(--pt, 1.33px) * 378.0)\"></figure>"
+     "html": "<figure class=\"zvideo\"><div class=\"zvrahmen\"><iframe src=\"https://www.youtube-nocookie.com/embed/-29bCRUGd6U\" title=\"Video zum Abstecher\" allow=\"fullscreen; picture-in-picture\" loading=\"lazy\"></iframe></div><figcaption><span class=\"fa\">&#xf144;</span>Video zum Abstecher</figcaption></figure>\n<div class=\"appletplatz\" data-titel=\"Stellenwerttafel mit Plättchen\"><span class=\"aicon fa\">&#xf108;</span><div class=\"atext\"><b>Applet · Stellenwerttafel mit Plättchen</b><small>Hier probieren Sie es aus.</small></div><a class=\"aknopf\" href=\"../applet/etappe-2-abstecher.html\" target=\"_blank\" rel=\"noopener\">Applet öffnen<span class=\"fa\">&#xf35d;</span></a></div>\n<figure class=\"tbild\"><img src=\"teile/bild-27.svg\" alt=\"\" style=\"width:calc(var(--pt, 1.33px) * 378.0)\"></figure>"
     },
     {
      "art": "auftrag",
@@ -342,7 +342,7 @@ window.ZV_TEILE = {
    "halt": 1,
    "art": "innehalten",
    "html": "<figure class=\"tbild\"><img src=\"teile/bild-05.svg\" alt=\"\" style=\"width:calc(var(--pt, 1.33px) * 407.0)\"></figure>",
-   "antwort": "<div class=\"appletplatz folgt\" data-titel=\"Säckchen und Reststapel\"><span class=\"aicon fa\">&#xf108;</span><div class=\"atext\"><b>Applet · Säckchen und Reststapel</b><small>Hier wird das Applet eingeblendet, sobald es fertig ist.</small></div><span class=\"afolgt\">folgt</span></div>\n<p>Ein Weg: Aus jedem Säckchen nimmt man so viele Punkte, wie gleichmässig in die neun Kästen gehen. Bei 10 sind das 9, bei 100 sind es 99; übrig bleibt jedes Mal genau ein Punkt. Diese Punkte und die Einer legt man auf einen <b>Reststapel</b>. Bei 342 liegen dort <img class=\"fm\" src=\"teile/formel-007.svg\" alt=\"3 + 4 + 2 = 9\" style=\"height:0.790em;vertical-align:-0.071em\"> Punkte, die Quersumme, und sie gehen auf: <img class=\"fm\" src=\"teile/formel-008.svg\" alt=\"342 = 9 \\cdot 38\" style=\"height:0.778em;vertical-align:-0.059em\">. Geht er nicht auf, bleibt der Rest beim Teilen durch 9, kurz der <b>Neunerrest</b>. Was bei 342 klappt, gilt für jede Zahl:</p>\n<figure class=\"tbild\"><img src=\"teile/bild-06.svg\" alt=\"\" style=\"width:calc(var(--pt, 1.33px) * 409.0)\"></figure>\n<p>Die Regel aus der Schule ist der Sonderfall «Rest 0». Die Quersumme verrät aber mehr: nicht nur, <em>ob</em> eine Zahl durch 9 teilbar ist, sondern auch, welcher Rest bleibt. Diese Fassung heisst darum auch <b>Restregel</b>.</p>"
+   "antwort": "<div class=\"appletplatz\" data-titel=\"Säckchen und Reststapel\"><span class=\"aicon fa\">&#xf108;</span><div class=\"atext\"><b>Applet · Säckchen und Reststapel</b><small>Hier probieren Sie es aus.</small></div><a class=\"aknopf\" href=\"../applet/etappe-2.html\" target=\"_blank\" rel=\"noopener\">Applet öffnen<span class=\"fa\">&#xf35d;</span></a></div>\n<p>Ein Weg: Aus jedem Säckchen nimmt man so viele Punkte, wie gleichmässig in die neun Kästen gehen. Bei 10 sind das 9, bei 100 sind es 99; übrig bleibt jedes Mal genau ein Punkt. Diese Punkte und die Einer legt man auf einen <b>Reststapel</b>. Bei 342 liegen dort <img class=\"fm\" src=\"teile/formel-007.svg\" alt=\"3 + 4 + 2 = 9\" style=\"height:0.790em;vertical-align:-0.071em\"> Punkte, die Quersumme, und sie gehen auf: <img class=\"fm\" src=\"teile/formel-008.svg\" alt=\"342 = 9 \\cdot 38\" style=\"height:0.778em;vertical-align:-0.059em\">. Geht er nicht auf, bleibt der Rest beim Teilen durch 9, kurz der <b>Neunerrest</b>. Was bei 342 klappt, gilt für jede Zahl:</p>\n<figure class=\"tbild\"><img src=\"teile/bild-06.svg\" alt=\"\" style=\"width:calc(var(--pt, 1.33px) * 409.0)\"></figure>\n<p>Die Regel aus der Schule ist der Sonderfall «Rest 0». Die Quersumme verrät aber mehr: nicht nur, <em>ob</em> eine Zahl durch 9 teilbar ist, sondern auch, welcher Rest bleibt. Diese Fassung heisst darum auch <b>Restregel</b>.</p>"
   },
   {
    "id": "e2-warum-das-fuer-jede-zahl-stimmt",

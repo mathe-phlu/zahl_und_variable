@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schriftlich dividieren · 6.1 Kommapfad · Zahl und Variable</title>
+<link rel="stylesheet" href="../../gemeinsam/zv.css">
+<link rel="stylesheet" href="../../gemeinsam/applet/applet.css">
+<style>
+.fl { font-family: "RikeHand Mathe", var(--hand); fill: var(--tinte); text-anchor: middle; dominant-baseline: central; }
+.eing { display: flex; align-items: center; gap: .5rem; font: 1.5rem "RikeHand Mathe", var(--hand); }
+.eing input { width: 3.6rem; font: inherit; text-align: center; padding: .1rem .2rem; border: 1.5px solid var(--grau); border-radius: 6px; background: #fff; }
+.zeile { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .5rem; }
+.kette { font: 1.3rem/1.9 "RikeHand Mathe", var(--hand); margin-top: .3rem; }
+.kette .zk { font: inherit; line-height: 1.1; padding: 0 .25em; }
+.kette .pf { color: var(--grau); margin: 0 .15em; }
+.kette .zk.per { outline: 2.5px solid var(--aktion); outline-offset: 1px; }
+.titel { font-size: .85rem; color: var(--grau); margin: 0; }
+.befund { font-size: .92rem; line-height: 1.4; margin: .35rem 0 0; }
+.schalter { display: flex; align-items: center; gap: .55rem; font-size: .92rem; cursor: pointer; margin-top: .5rem; }
+.schalter input { width: 1.25rem; height: 1.25rem; accent-color: var(--fach); }
+body.rahmen .eing { font-size: 1.2rem; }
+body.rahmen .kette { font-size: 1.05rem; line-height: 1.7; }
+body.rahmen .ap-knopf { padding: .3rem .55rem; font-size: .85rem; }
+</style>
+</head>
+<body class="applet" data-applet="6-1/etappe-1" data-art="auftrag" style="--c:var(--fach)">
+<header class="kopf schmal">
+  <div class="innen">
+    <span class="wimmel" aria-hidden="true"></span>
+    <div class="titel-k">
+      <div class="modul">MA01.05 · Frühjahrssemester 2027</div>
+      <h1><a href="../../index.html">Zahl und Variable</a></h1>
+    </div>
+    <nav aria-label="Nachschlagen">
+      <a href="../../index.html"><span class="fa">&#xf279;</span>Gelände</a>
+      <a href="../../sowandern.html"><span class="fa">&#xf14e;</span>So wandern Sie</a>
+      <a href="../../ausruestung.html"><span class="fa">&#xf6ec;</span>Ausrüstung</a>
+      <a href="../../ortslexikon.html"><span class="fa">&#xf3c5;</span>Ortslexikon</a>
+    </nav>
+  </div>
+</header>
+<div class="ap-pfad">
+  <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#6.1">6.1 Kommapfad</a> › <i>Etappe 1</i> · Welche Arten gibt es?</div>
+  <h1>Schriftlich dividieren</h1>
+  <a class="zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span>Zurück zum PDF</span></a>
+</div>
+<main class="ap-buehne">
+  <div class="ap-bild" id="bild"><svg id="svg" aria-label="Schriftliche Division mit markierten Resten"></svg></div>
+  <div class="ap-seite">
+    <div class="ap-kasten">
+      <div class="eing"><input id="z" type="number" min="1" max="98" value="1" aria-label="Zähler"> : <input id="n" type="number" min="2" max="99" value="7" aria-label="Nenner"></div>
+      <div class="zeile">
+        <button type="button" class="ap-knopf voll" id="schritt">nächster Schritt<span class="fa" style="margin-left:.35rem">&#xf054;</span></button>
+        <button type="button" class="ap-knopf" id="zehn">10 Schritte</button>
+        <button type="button" class="ap-knopf" id="neu"><span class="fa">&#xf0e2;</span>von vorn</button>
+      </div>
+    </div>
+    <div class="ap-kasten">
+      <p class="titel">Die Reste der Reihe nach</p>
+      <div class="kette" id="kette"></div>
+      <label class="schalter"><input type="checkbox" id="periode">Periode markieren</label>
+      <p class="befund" id="befund"></p>
+    </div>
+  </div>
+</main>
+<script src="../../gemeinsam/applet/applet.js"></script>
+<script>
+(function () {
+  const F = AP.FARBE, svg = document.getElementById("svg"), MAXS = 30;
+  let z = 1, n = 7, N = 0;
+  const zk = (x, f, kl = "") => `<span class="zk ${kl}" style="--k:${f}">${x}</span>`;
+  function rechne() { const r = [z], q = [null]; for (let i = 1; i <= MAXS; i++) { const v = 10 * r[i - 1]; q.push(Math.floor(v / n)); r.push(v % n); } return { r, q }; }
+  function zyklus(r) { for (let j = 1; j < r.length; j++) { if (r[j] === 0) return { j, i: -1 }; const i = r.indexOf(r[j]); if (i < j) return { j, i }; } return null; }
+  function zeichne() {
+    const R = document.getElementById("bild").getBoundingClientRect(), W = 1000, H = W * R.height / R.width, k = W / R.width;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = "";
+    const { r, q } = rechne(), lz = String(z).length, per = document.getElementById("periode").checked, zy = zyklus(r);
+    const ziff = q.slice(1, N + 1).join(""), ende = zy && zy.i === -1 && N >= zy.j;
+    const rechts = ` : ${n} = 0,${ziff}${ende ? "" : "…"}`;
+    const nc = 1 + lz + Math.max(N, 1) + rechts.length + 1;          
+    const fsH = (H - 50 * k) / (1 + 2 * N) / 1.22;
+    let fs = Math.min(40 * k, (W - 40 * k) / nc / .66, Math.max(24 * k, fsH));
+    const cw = fs * .66, rh = fs * 1.22;
+    const platz = Math.floor((H - 50 * k) / rh);                      
+    let erster = 1;                                                    
+    while (1 + (erster > 1 ? 1 : 0) + 2 * (N - erster + 1) > platz && erster < N) erster++;
+    const x0 = (W - nc * cw) / 2 + cw, y0 = 30 * k + rh / 2;
+    const T = (col, row, t, attr = {}) => AP.el("text", Object.assign({ x: x0 + (col + .5) * cw, y: y0 + row * rh, class: "fl", "font-size": fs }, attr), svg).textContent = t;
+    const zahlRechts = (v, col, row, cb) => { const s = String(v); for (let i = 0; i < s.length; i++) { const c = col - s.length + 1 + i; if (cb) cb(c, row); T(c, row, s[i]); } return col - s.length + 1; };
+    String(z).split("").forEach((d, i) => T(i, 0, d));
+    AP.el("text", { x: x0 + lz * cw - cw * .02, y: y0 + rh * .12, class: "fl", "font-size": fs }, svg).textContent = ",";
+    for (let i = 0; i < Math.max(N, 1); i++) T(lz + i, 0, "0");
+    const rx = x0 + (lz + Math.max(N, 1)) * cw;
+    const tx = AP.el("text", { x: rx + cw * .4, y: y0, class: "fl", "font-size": fs, style: "text-anchor:start", "xml:space": "preserve" }, svg);
+    tx.textContent = `: ${n} = 0,`;
+    const t2 = AP.el("tspan", {}, tx); let vor = ziff, mitte = "", nach = "";
+    if (per && zy && zy.i >= 0 && N >= zy.j) { vor = ziff.slice(0, zy.i); mitte = ziff.slice(zy.i, zy.j); nach = ziff.slice(zy.j); }
+    t2.textContent = vor;
+    if (mitte) { const t3 = AP.el("tspan", { "text-decoration": "overline" }, tx); t3.textContent = mitte; const t4 = AP.el("tspan", {}, tx); t4.textContent = nach; }
+    if (!ende) { const t5 = AP.el("tspan", {}, tx); t5.textContent = "…"; }
+    let zeile = 1;
+    if (erster > 1) { T(lz, zeile, "⋮"); zeile++; }
+    for (let i = erster; i <= N; i++) {
+      const c = lz + i - 1, p = q[i] * n;
+      const st = zahlRechts(p, c, zeile);
+      T(st - 1, zeile, "−");
+      AP.el("line", { x1: x0 + (st - 1) * cw, y1: y0 + (zeile + .5) * rh, x2: x0 + (c + 1) * cw, y2: y0 + (zeile + .5) * rh, stroke: F.tinte, "stroke-width": 2 * k }, svg);
+      zeile++;
+      const rs = String(r[i]), rst = c - rs.length + 1;
+      const imPer = per && zy && N >= zy.j && (zy.i >= 0 ? i >= zy.i && i < zy.j : false);
+      AP.el("rect", { x: x0 + rst * cw + 1, y: y0 + zeile * rh - fs * .62, width: rs.length * cw - 2, height: fs * 1.24, rx: 4 * k,
+        fill: AP.hell(F.zugang, 22), stroke: imPer ? F.aktion : F.zugang, "stroke-width": (imPer ? 3.5 : 2) * k }, svg);
+      zahlRechts(r[i], c, zeile);
+      if (i < N && r[i] !== 0) T(c + 1, zeile, "0");
+      zeile++;
+    }
+  }
+  function seite() {
+    const { r } = rechne(), zy = zyklus(r), per = document.getElementById("periode").checked;
+    let h = "";
+    for (let i = 0; i <= N; i++) {
+      const imPer = per && zy && N >= zy.j && zy.i >= 0 && i >= zy.i && i < zy.j;
+      h += (i ? `<span class="pf">→</span>` : "") + zk(r[i], F.zugang, imPer ? "per" : "");
+    }
+    document.getElementById("kette").innerHTML = h;
+    let b = "";
+    if (per) {
+      if (!zy || N < zy.j) b = "Noch kein Rest ist wiedergekommen. Weiterrechnen.";
+      else if (zy.i === -1) b = `Rest 0 nach ${zy.j} Schritten: Die Division geht auf, der Dezimalbruch bricht ab.`;
+      else if (zy.i === 0) b = `Der Zähler ${z} kommt als Rest zurück: rein periodisch, Periodenlänge ${zy.j}.`;
+      else b = `Der Rest ${r[zy.i]} kommt zurück, nicht der Zähler: gemischt periodisch, ${zy.i} Ziffer${zy.i > 1 ? "n" : ""} vor der Periode, Periodenlänge ${zy.j - zy.i}.`;
+    }
+    document.getElementById("befund").textContent = b;
+    const fertig = N >= MAXS || (zy && zy.i === -1 && N >= zy.j);
+    document.getElementById("schritt").disabled = fertig; document.getElementById("zehn").disabled = fertig;
+  }
+  function alles() { zeichne(); seite(); }
+  function lies() {
+    const ez = document.getElementById("z"), en = document.getElementById("n");
+    n = Math.max(2, Math.min(99, Math.round(+en.value) || 7)); z = Math.max(1, Math.min(n - 1, Math.round(+ez.value) || 1));
+    ez.value = z; en.value = n; ez.max = n - 1; N = 0; alles();
+  }
+  document.getElementById("z").addEventListener("change", lies);
+  document.getElementById("n").addEventListener("change", lies);
+  const weiter = (m) => { const { r } = rechne(), zy = zyklus(r); for (let s = 0; s < m && N < MAXS; s++) { N++; if (zy && zy.i === -1 && N >= zy.j) break; } alles(); };
+  document.getElementById("schritt").onclick = () => weiter(1);
+  document.getElementById("zehn").onclick = () => weiter(10);
+  document.getElementById("neu").onclick = () => { N = 0; alles(); };
+  document.getElementById("periode").onchange = alles;
+  new ResizeObserver(() => zeichne()).observe(document.getElementById("bild"));
+  document.fonts.ready.then(alles);
+})();
+</script>
+</body>
+</html>

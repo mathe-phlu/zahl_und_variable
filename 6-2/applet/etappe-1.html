@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gitter um √2 · 6.2 Wurzelpfad · Zahl und Variable</title>
+<link rel="stylesheet" href="../../gemeinsam/zv.css">
+<link rel="stylesheet" href="../../gemeinsam/applet/applet.css">
+<style>
+.fl { font-family: "RikeHand Mathe", var(--hand); fill: var(--tinte); text-anchor: middle; dominant-baseline: central; }
+.eing { display: flex; align-items: center; gap: .35rem; font: 1.3rem "RikeHand Mathe", var(--hand); flex-wrap: wrap; }
+.eing input { width: 4.2rem; font: inherit; text-align: center; padding: .05rem .2rem; border: 1.5px solid var(--grau); border-radius: 6px; background: #fff; }
+.wert { font: 1.2rem/1.45 "RikeHand Mathe", var(--hand); margin-top: .35rem; }
+.wert .zk { font: inherit; line-height: 1.1; }
+.liste { font: 1.02rem/1.35 "RikeHand Mathe", var(--hand); margin-top: .3rem; display: grid; grid-template-columns: auto auto auto; gap: 0 .9rem; justify-content: start; }
+.liste .k { font: .78rem var(--text); color: var(--grau); }
+.schalter { display: flex; align-items: center; gap: .55rem; font-size: .92rem; cursor: pointer; margin-top: .4rem; }
+.schalter input { width: 1.25rem; height: 1.25rem; accent-color: var(--zugang); }
+svg#svg { cursor: crosshair; touch-action: none; }
+body.rahmen .wert { font-size: 1rem; }
+body.rahmen .liste { font-size: .9rem; }
+body.rahmen .eing { font-size: 1.05rem; }
+</style>
+</head>
+<body class="applet" data-applet="6-2/etappe-1" data-art="auftrag" style="--c:var(--zugang)">
+<header class="kopf schmal">
+  <div class="innen">
+    <span class="wimmel" aria-hidden="true"></span>
+    <div class="titel-k">
+      <div class="modul">MA01.05 · Frühjahrssemester 2027</div>
+      <h1><a href="../../index.html">Zahl und Variable</a></h1>
+    </div>
+    <nav aria-label="Nachschlagen">
+      <a href="../../index.html"><span class="fa">&#xf279;</span>Gelände</a>
+      <a href="../../sowandern.html"><span class="fa">&#xf14e;</span>So wandern Sie</a>
+      <a href="../../ausruestung.html"><span class="fa">&#xf6ec;</span>Ausrüstung</a>
+      <a href="../../ortslexikon.html"><span class="fa">&#xf3c5;</span>Ortslexikon</a>
+    </nav>
+  </div>
+</header>
+<div class="ap-pfad">
+  <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#6.2">6.2 Wurzelpfad</a> › <i>Etappe 1</i> · Wie lang ist die Diagonale?</div>
+  <h1>Gitter um √2</h1>
+  <a class="zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span>Zurück zum PDF</span></a>
+</div>
+<main class="ap-buehne">
+  <div class="ap-bild" id="bild"><svg id="svg" aria-label="Gitterpunkte und die Gerade y = Wurzel 2 mal x"></svg></div>
+  <div class="ap-seite">
+    <div class="ap-kasten">
+      <div class="eing">(<input id="b" type="number" min="1" value="5" aria-label="b"> | <input id="a" type="number" min="0" value="7" aria-label="a">)
+        <button type="button" class="ap-knopf voll" id="pruef">prüfen</button></div>
+      <p class="ap-hinweis" style="margin:.25rem 0 0">Oder im Bild auf einen Gitterpunkt tippen.</p>
+      <div class="wert" id="wert"></div>
+    </div>
+    <div class="ap-kasten">
+      <div class="ap-regler" id="rz"><label for="z">Lupe</label><input id="z" type="range" min="0" max="3.7" step="0.05"><output></output></div>
+      <p class="ap-hinweis" style="margin:.05rem 0 0">Die Lupe vergrössert um den gewählten Punkt.</p>
+      <div class="liste" id="liste"></div>
+      <label class="schalter"><input type="checkbox" id="beste">zu jedem b das beste a markieren</label>
+    </div>
+  </div>
+</main>
+<script src="../../gemeinsam/applet/applet.js"></script>
+<script>
+(function () {
+  const F = AP.FARBE, svg = document.getElementById("svg"), R2 = Math.SQRT2;
+  let P = { b: 5, a: 7 }, lupe = 0, versuche = [], M = null;
+  const zk = (x, f) => `<span class="zk" style="--k:${f}">${x}</span>`;
+  const tz = (x) => { const s = String(Math.abs(x)); return (x < 0 ? "−" : "") + (s.length > 4 ? s.replace(/\B(?=(\d{3})+(?!\d))/g, "\u2009") : s); };
+  const kom = (x, n) => x.toFixed(n).replace(".", ",");
+  function fenster() {
+    const r = document.getElementById("bild").getBoundingClientRect(), W = 1000, H = W * r.height / r.width, k = W / r.width;
+    const V = 30 * Math.pow(10, -lupe), Vy = V * H / W;                
+    const t = Math.min(1, lupe / 1.2), lerp = (p, q) => p + (q - p) * t;
+    let x0 = lerp(-.7, P.b - V / 2), y0 = lerp(-.7, P.a - Vy / 2);
+    if (P.b > x0 + V * .9 || P.a > y0 + Vy * .9) { x0 = Math.max(x0, P.b - V * .85); y0 = Math.max(y0, P.a - Vy * .85); }   
+    return { W, H, k, V, Vy, x0, y0, u: W / V };
+  }
+  function zeichne() {
+    M = fenster(); const { W, H, k, V, Vy, x0, y0, u } = M;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = "";
+    const X = (x) => (x - x0) * u, Y = (y) => H - (y - y0) * u, fs = 18 * k;
+    if (x0 <= 0) AP.el("line", { x1: X(0), y1: 0, x2: X(0), y2: H, stroke: F.tinte, "stroke-width": 1.8 * k }, svg);
+    if (y0 <= 0) AP.el("line", { x1: 0, y1: Y(0), x2: W, y2: Y(0), stroke: F.tinte, "stroke-width": 1.8 * k }, svg);
+    if (u >= 7 * k) {
+      const r = Math.min(4.5 * k, u * .09);
+      for (let i = Math.ceil(x0); i <= x0 + V; i++) for (let j = Math.ceil(y0); j <= y0 + Vy; j++) if (i >= 0 && j >= 0) AP.el("circle", { cx: X(i), cy: Y(j), r, fill: F.grau, opacity: .55 }, svg);
+      const sch = u > 40 * k ? 1 : 5;
+      for (let i = Math.ceil(x0 / sch) * sch; i <= x0 + V; i += sch) if (i > 0 && y0 <= 0) AP.el("text", { x: X(i), y: Math.min(Y(0) + fs * 1.1, H - fs * .7), class: "fl", "font-size": fs }, svg).textContent = i;
+      for (let j = Math.ceil(y0 / sch) * sch; j <= y0 + Vy; j += sch) if (j > 0 && x0 <= 0) AP.el("text", { x: Math.max(X(0) - fs * 1.1, fs * .9), y: Y(j), class: "fl", "font-size": fs }, svg).textContent = j;
+    }
+    if (document.getElementById("beste").checked && u >= 7 * k)
+      for (let i = Math.max(1, Math.ceil(x0)); i <= x0 + V; i++) { const j = Math.round(R2 * i); if (j >= y0 && j <= y0 + Vy) AP.el("circle", { cx: X(i), cy: Y(j), r: Math.min(8 * k, u * .16), fill: "none", stroke: F.aktion, "stroke-width": 2.5 * k }, svg); }
+    const xa = Math.max(0, x0), xb = x0 + V;
+    AP.el("line", { x1: X(xa), y1: Y(R2 * xa), x2: X(xb), y2: Y(R2 * xb), stroke: F.zugang, "stroke-width": 3 * k }, svg);
+    const px = X(P.b), py = Y(P.a), gy = Y(R2 * P.b);
+    AP.el("line", { x1: px, y1: py, x2: px, y2: gy, stroke: F.beweis, "stroke-width": 2 * k, "stroke-dasharray": `${5 * k} ${4 * k}` }, svg);
+    AP.el("circle", { cx: px, cy: py, r: 8 * k, fill: F.beweis, stroke: "#fff", "stroke-width": 2 * k }, svg);
+    const lt = AP.el("text", { x: px + 14 * k, y: py + (gy < py ? 18 : -18) * k, class: "fl", "font-size": fs * 1.3, style: "text-anchor:start" }, svg);
+    lt.textContent = `(${tz(P.b)} | ${tz(P.a)})`;
+    const mst = Math.pow(10, Math.floor(Math.log10(V / 4))), ml = mst * u;
+    AP.el("line", { x1: W - 30 * k - ml, y1: H - 22 * k, x2: W - 30 * k, y2: H - 22 * k, stroke: F.tinte, "stroke-width": 3 * k }, svg);
+    AP.el("text", { x: W - 30 * k - ml / 2, y: H - 40 * k, class: "fl", "font-size": fs }, svg).textContent = kom(mst, Math.max(0, -Math.floor(Math.log10(mst))));
+  }
+  function seite() {
+    const { a, b } = P, d = a * a - 2 * b * b;
+    document.getElementById("wert").innerHTML =
+      `<div>${zk(`${tz(a)}/${tz(b)}`, F.beweis)} ≈ ${kom(a / b, 6)}</div>` +
+      `<div>a · a = ${tz(a * a)}, 2 · b · b = ${tz(2 * b * b)}</div>` +
+      `<div>a · a − 2 · b · b = ${zk(tz(d), d === 0 ? F.zugang : F.didaktik)}</div>` +
+      `<div style="font-size:.85em">senkrecht zur Geraden: ${kom(Math.abs(a - R2 * b), 5)}</div>`;
+    let h = `<span class="k">b</span><span class="k">a</span><span class="k">a·a − 2·b·b</span>`;
+    versuche.slice(-6).forEach((v) => { h += `<span>${tz(v.b)}</span><span>${tz(v.a)}</span><span>${tz(v.a * v.a - 2 * v.b * v.b)}</span>`; });
+    document.getElementById("liste").innerHTML = versuche.length ? h : "";
+  }
+  function waehle(b, a) {
+    P = { b, a }; document.getElementById("b").value = b; document.getElementById("a").value = a;
+    if (!versuche.some((v) => v.a === a && v.b === b)) versuche.push({ a, b });
+    zeichne(); seite();
+  }
+  document.getElementById("pruef").onclick = () => {
+    const b = Math.max(1, Math.min(1e6, Math.round(+document.getElementById("b").value) || 1)), a = Math.max(0, Math.min(2e6, Math.round(+document.getElementById("a").value) || 0));
+    waehle(b, a);
+  };
+  ["a", "b"].forEach((id) => document.getElementById(id).addEventListener("keydown", (e) => { if (e.key === "Enter") document.getElementById("pruef").click(); }));
+  svg.addEventListener("pointerdown", (e) => {
+    if (M.u < 7 * M.k) return;
+    const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const q = p.matrixTransform(svg.getScreenCTM().inverse());
+    const b = Math.round(q.x / M.u + M.x0), a = Math.round((M.H - q.y) / M.u + M.y0);
+    if (b >= 1 && a >= 0) waehle(b, a);
+  });
+  AP.regler(document.getElementById("rz"), { wert: 0, neu: (v) => { lupe = v; zeichne(); } });
+  document.querySelector("#rz output").style.visibility = "hidden";
+  document.getElementById("beste").onchange = zeichne;
+  new ResizeObserver(() => { if (M) zeichne(); }).observe(document.getElementById("bild"));
+  document.fonts.ready.then(() => { zeichne(); seite(); });
+})();
+</script>
+</body>
+</html>

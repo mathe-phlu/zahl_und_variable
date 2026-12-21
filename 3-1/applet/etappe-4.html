@@ -3,23 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Applets 3.1 Quersummensteig · Zahl und Variable</title>
+<title>Vielfache färben · 3.1 Quersummensteig · Zahl und Variable</title>
 <link rel="stylesheet" href="../../gemeinsam/zv.css">
-<link rel="stylesheet" href="../../gemeinsam/loesungen.css">
+<link rel="stylesheet" href="../../gemeinsam/applet/applet.css">
 <style>
-.ap { display: grid; gap: .9rem; }
-.ap-k { display: grid; grid-template-columns: 3rem 1fr auto; gap: .9rem; align-items: center; background: #fff; border: 1px solid var(--weg-rand); border-radius: .6rem; padding: .8rem 1rem; scroll-margin-top: 1rem; }
-.ap-k:target { border-color: var(--weg); box-shadow: 0 0 0 3px var(--weg-hell); }
-.ap-k .ring { width: 3rem; height: 3rem; border-radius: 50%; border: 3px solid var(--c); color: var(--c); display: grid; place-items: center; font: 900 1.15rem "FA"; }
-.ap-k .et { font-size: .82rem; color: var(--grau); }
-.ap-k .et i { font-style: normal; color: var(--c); font-weight: 600; }
-.ap-k h2 { margin: .1rem 0 0; font: 700 1.5rem/1.1 var(--hand); color: var(--tinte); }
-.ap-k .los { background: #cbbd9f; color: #fff; border-radius: .4rem; padding: .45rem .9rem; font-weight: 500; white-space: nowrap; text-decoration: none; }
-.ap-k a.los { background: var(--weg); }
-.ap-k a.los:hover { background: var(--weg-tief); }
+.ap-bild { padding: .7rem; display: flex; }
+.tafel { flex: 1; display: grid; grid-template-columns: repeat(10, 1fr); grid-auto-rows: 1fr; gap: 3px; }
+.feld { position: relative; display: flex; align-items: center; justify-content: center; border: 1px solid var(--weg-rand);
+  font: 1.25rem/1 "RikeHand Mathe", var(--hand); color: var(--tinte); background: #fff; cursor: pointer; overflow: hidden; }
+.feld i { position: absolute; left: 0; right: 0; height: 50%; }
+.feld i.a { top: 0; background: color-mix(in srgb, var(--fach) 26%, white); }
+.feld i.b { bottom: 0; background: color-mix(in srgb, var(--zugang) 26%, white); }
+.feld span { position: relative; }
+.feld.c { border: 3px solid var(--aktion); }
+.feld.an { outline: 3px solid var(--tinte); outline-offset: 1px; z-index: 1; }
+.wahl { display: grid; grid-template-columns: auto 1fr; gap: .4rem .6rem; align-items: center; }
+.wahl label { font: 1.3rem/1 "RikeHand Mathe", var(--hand); }
+.wahl select { font: 1.3rem/1.2 "RikeHand Mathe", var(--hand); padding: .1rem .3rem; border: 1px solid var(--weg-rand); border-radius: .4rem; background: #fff; color: var(--tinte); }
+.vorlagen { display: flex; gap: .3rem; flex-wrap: wrap; }
+.legende { display: grid; gap: .3rem; font-size: .9rem; }
+.legende .muster { display: inline-block; width: 1.4rem; height: 1.1rem; vertical-align: -.2rem; margin-right: .4rem; border: 1px solid var(--weg-rand); }
+.info { font-size: .95rem; line-height: 1.5; min-height: 4.4rem; }
+.info .m { font-size: 1.2rem; }
+.info .zk { font-size: .85rem; font-weight: 500; }
+.blaettern { display: flex; gap: .3rem; align-items: center; }
+.blaettern span { flex: 1; text-align: center; font: 1.15rem "RikeHand Mathe", var(--hand); }
+body.rahmen .feld { font-size: 1rem; }
 </style>
 </head>
-<body class="loesungsseite">
+<body class="applet" data-applet="3-1/etappe-4" data-art="auftrag" style="--c:var(--aktion)">
 <header class="kopf schmal">
   <div class="innen">
     <span class="wimmel" aria-hidden="true"></span>
@@ -35,25 +47,81 @@
     </nav>
   </div>
 </header>
-<main class="ls">
-  <nav class="ls-nav" aria-label="Applets">
-    <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#3.1">3.1 Quersummensteig</a></div>
-    <a class="ls-zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span id="zurueck-text">Zurück zum PDF</span></a>
-    <h1>Applet</h1>
-    <p class="ls-hinweis">Zum Ausprobieren neben dem Wanderführer. Solange «folgt» steht, ist das Applet noch in Arbeit; die Adresse bleibt.</p>
-  </nav>
-  <div class="ls-inhalt"><div class="ap">
-    <section class="ap-k" style="--c:#9867A5"><span class="ring">&#xf44b;</span><div><div class="et"><i>Etappe 4</i> · Mit den Regeln begründen</div><h2>Vielfache färben</h2></div><span class="los">folgt</span></section>
-  </div></div>
+<div class="ap-pfad">
+  <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#3.1">3.1 Quersummensteig</a> › <i>Etappe 4</i> · Mit den Regeln begründen</div>
+  <h1>Vielfache färben</h1>
+  <a class="zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span>Zurück zum PDF</span></a>
+</div>
+<main class="ap-buehne">
+  <div class="ap-bild"><div class="tafel" id="tafel"></div></div>
+  <div class="ap-seite">
+    <div class="ap-kasten">
+      <div class="vorlagen" id="vorlagen">
+        <button type="button" class="ap-knopf" data-v="2,3,6">(1) 2 und 3 → 6</button>
+        <button type="button" class="ap-knopf" data-v="3,5,15">(2) 3 und 5 → 15</button>
+        <button type="button" class="ap-knopf" data-v="4,6,24">(3) 4 und 6 → 24</button>
+      </div>
+      <div class="wahl" style="margin-top:.5rem">
+        <label for="a">durch</label><select id="a"></select>
+        <label for="b">und</label><select id="b"></select>
+        <label for="c">→ durch</label><select id="c"></select>
+      </div>
+    </div>
+    <div class="ap-kasten legende" id="legende"></div>
+    <div class="ap-kasten">
+      <div class="blaettern"><button type="button" class="ap-knopf" id="vor" aria-label="kleinere Zahlen">‹ kleiner</button><span id="bereich"></span><button type="button" class="ap-knopf" id="nach" aria-label="grössere Zahlen">grösser ›</button></div>
+      <div class="info" id="info" style="margin-top:.4rem"></div>
+    </div>
+  </div>
 </main>
+<script src="../../gemeinsam/applet/applet.js"></script>
 <script>
 (function () {
-  var z = document.getElementById("zurueck");
-  var vonPdf = /\.pdf(\?|#|$)/i.test(document.referrer);
-  if (!vonPdf && history.length < 2) return;
-  if (!vonPdf) document.getElementById("zurueck-text").textContent = "Zurück";
-  z.hidden = false;
-  z.addEventListener("click", function (e) { e.preventDefault(); history.back(); });
+  const F = AP.FARBE, zk = (x, f) => `<span class="zk" style="--k:${f}">${x}</span>`;
+  const m = (x) => `<span class="m">${x}</span>`;
+  const PRO = 120;
+  let a = 2, b = 3, c = 6, ab = 0, wahl = null;
+  const sel = (id, von, bis) => { const s = document.getElementById(id); for (let i = von; i <= bis; i++) s.add(new Option(i, i)); return s; };
+  const sa = sel("a", 2, 12), sb = sel("b", 2, 12), sc = sel("c", 2, 60);
+  function zeichne() {
+    sa.value = a; sb.value = b; sc.value = c;
+    const T = document.getElementById("tafel"); let h = "";
+    for (let k = 1; k <= PRO; k++) {
+      const z = ab + k, ia = z % a === 0, ib = z % b === 0, ic = z % c === 0;
+      h += `<div class="feld${ic ? " c" : ""}${z === wahl ? " an" : ""}" data-z="${z}">${ia ? '<i class="a"></i>' : ""}${ib ? '<i class="b"></i>' : ""}<span>${z}</span></div>`;
+    }
+    T.innerHTML = h;
+    document.getElementById("legende").innerHTML =
+      `<div><span class="muster" style="background:linear-gradient(${AP.hell(F.fach, 26)} 50%, #fff 50%)"></span>Vielfache von ${zk(a, F.fach)} (oben)</div>` +
+      `<div><span class="muster" style="background:linear-gradient(#fff 50%, ${AP.hell(F.zugang, 26)} 50%)"></span>Vielfache von ${zk(b, F.zugang)} (unten)</div>` +
+      `<div><span class="muster" style="border:3px solid ${F.aktion}"></span>Vielfache von ${zk(c, F.aktion)} (Rahmen)</div>`;
+    document.getElementById("bereich").textContent = `${ab + 1} bis ${ab + PRO}`;
+    document.getElementById("vor").disabled = ab === 0;
+    document.getElementById("nach").disabled = ab >= 9 * PRO;
+    info();
+  }
+  function info() {
+    const I = document.getElementById("info");
+    if (wahl === null) { I.innerHTML = `<span style="color:var(--grau)">Ein Feld antippen: Das Applet rechnet für diese Zahl nach.</span>`; return; }
+    const zeile = (t, f) => { const q = Math.floor(wahl / t), r = wahl % t;
+      return `${m(`${wahl} : ${t} = ${q}${r ? " Rest " + r : ""}`)} ${zk(r ? "nicht teilbar" : "teilbar", r ? F.didaktik : f)}`; };
+    I.innerHTML = [zeile(a, F.fach), zeile(b, F.zugang), zeile(c, F.aktion)].join("<br>");
+  }
+  const neu = () => { wahl = null; zeichne(); };
+  sa.onchange = () => { a = +sa.value; neu(); };
+  sb.onchange = () => { b = +sb.value; neu(); };
+  sc.onchange = () => { c = +sc.value; neu(); };
+  document.getElementById("vorlagen").onclick = (e) => {
+    const k = e.target.closest("[data-v]"); if (!k) return;
+    [a, b, c] = k.dataset.v.split(",").map(Number); ab = 0;
+    document.querySelectorAll("#vorlagen button").forEach((x) => x.classList.toggle("voll", x === k));
+    neu();
+  };
+  document.getElementById("tafel").onclick = (e) => { const f = e.target.closest("[data-z]"); if (f) { wahl = +f.dataset.z; zeichne(); } };
+  document.getElementById("vor").onclick = () => { ab = Math.max(0, ab - PRO); zeichne(); };
+  document.getElementById("nach").onclick = () => { ab += PRO; zeichne(); };
+  document.querySelector('#vorlagen [data-v="2,3,6"]').classList.add("voll");
+  document.fonts.ready.then(zeichne);
 })();
 </script>
 </body>

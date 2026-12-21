@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der Haken ohne Ecke · 4.3 Quadratrunde · Zahl und Variable</title>
+<link rel="stylesheet" href="../../gemeinsam/zv.css">
+<link rel="stylesheet" href="../../gemeinsam/applet/applet.css">
+<style>
+.fl { font-family: "RikeHand Mathe", var(--hand); fill: var(--tinte); text-anchor: middle; dominant-baseline: central; }
+.gl { font: 1.45rem/1.2 "RikeHand Mathe", var(--hand); text-align: center; }
+.vor { display: flex; gap: .3rem; flex-wrap: wrap; margin-top: .4rem; }
+.vor button { font: 1rem/1.2 "RikeHand Mathe", var(--hand); padding: .15rem .5rem; }
+.vor sup { font-size: .65em; line-height: 0; }
+.schritte { display: flex; gap: .3rem; align-items: center; }
+.schritte .zaehler { margin-left: auto; font-size: .85rem; color: var(--grau); white-space: nowrap; }
+.gl sup, .heute sup, .probe sup { font-size: .65em; line-height: 0; }
+.rezept { font-size: .92rem; line-height: 1.45; margin: .45rem 0 0; font-style: italic; }
+.heute { font: 1.2rem/1.4 "RikeHand Mathe", var(--hand); margin-top: .2rem; }
+.antwort { display: flex; gap: .4rem; align-items: center; margin-top: .4rem; font: 1.3rem "RikeHand Mathe", var(--hand); }
+.antwort input { width: 4rem; font: inherit; text-align: center; border: 1px solid var(--weg-rand); border-radius: .35rem; padding: 0 .2rem; }
+.antwort input.falsch { border: 2px solid var(--didaktik); }
+.probe { font: 1.1rem/1.45 "RikeHand Mathe", var(--hand); margin-top: .3rem; }
+.probe .zk, .heute .zk { font: inherit; line-height: 1.05; }
+.nein { border: 2.5px solid var(--didaktik); background: color-mix(in srgb, var(--didaktik) 7%, white); padding: .4rem .6rem; font-size: .92rem; line-height: 1.4; margin-top: .4rem; }
+body.rahmen .gl { font-size: 1.15rem; }
+body.rahmen .rezept { font-size: .84rem; }
+body.rahmen .heute, body.rahmen .probe { font-size: .98rem; }
+</style>
+</head>
+<body class="applet" data-applet="4-3/etappe-2" data-art="auftrag" style="--c:var(--zugang)">
+<header class="kopf schmal">
+  <div class="innen">
+    <span class="wimmel" aria-hidden="true"></span>
+    <div class="titel-k">
+      <div class="modul">MA01.05 · Frühjahrssemester 2027</div>
+      <h1><a href="../../index.html">Zahl und Variable</a></h1>
+    </div>
+    <nav aria-label="Nachschlagen">
+      <a href="../../index.html"><span class="fa">&#xf279;</span>Gelände</a>
+      <a href="../../sowandern.html"><span class="fa">&#xf14e;</span>So wandern Sie</a>
+      <a href="../../ausruestung.html"><span class="fa">&#xf6ec;</span>Ausrüstung</a>
+      <a href="../../ortslexikon.html"><span class="fa">&#xf3c5;</span>Ortslexikon</a>
+    </nav>
+  </div>
+</header>
+<div class="ap-pfad">
+  <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#4.3">4.3 Quadratrunde</a> › <i>Etappe 2</i> · Vom Haken zur Formel</div>
+  <h1>Der Haken ohne Ecke</h1>
+  <a class="zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span>Zurück zum PDF</span></a>
+</div>
+<main class="ap-buehne">
+  <div class="ap-bild" id="bild"><svg id="svg" aria-label="Quadrat und Rechteck, zum Haken gelegt"></svg></div>
+  <div class="ap-seite">
+    <div class="ap-kasten">
+      <div class="gl" id="gl"></div>
+      <div class="ap-regler" id="rb" style="margin-top:.2rem"><label for="b">b</label><input id="b" type="range" min="-10" max="20" step="1"><output></output></div>
+      <div class="ap-regler" id="rc"><label for="c">c</label><input id="c" type="range" min="-20" max="100" step="1"><output></output></div>
+      <div class="vor" id="vor">
+        <button type="button" class="ap-knopf" data-g="10,39"><span>x<sup>2</sup> + 10x = 39</span></button>
+        <button type="button" class="ap-knopf" data-g="6,16"><span>x<sup>2</sup> + 6x = 16</span></button>
+        <button type="button" class="ap-knopf" data-g="4,-5"><span>x<sup>2</sup> + 4x + 5 = 0</span></button>
+      </div>
+    </div>
+    <div class="ap-kasten" id="ablauf">
+      <div class="schritte">
+        <button type="button" class="ap-knopf" id="zur"><span class="fa">&#xf053;</span>zurück</button>
+        <button type="button" class="ap-knopf voll" id="weiter">weiter<span class="fa" style="margin-left:.35rem">&#xf054;</span></button>
+        <span class="zaehler" id="zaehler"></span>
+      </div>
+      <p class="rezept" id="rezept"></p>
+      <div class="heute" id="heute"></div>
+      <div id="frage"></div>
+    </div>
+  </div>
+</main>
+<script src="../../gemeinsam/applet/applet.js"></script>
+<script>
+(function () {
+  const F = AP.FARBE, svg = document.getElementById("svg");
+  const zk = (x, f) => `<span class="zk" style="--k:${f}">${x}</span>`;
+  const zz = (x) => String(Math.round(x * 1000) / 1000).replace(".", ",").replace("-", "−");
+  let b = 10, c = 39, schritt = 0, u = 1, geloest = false;
+  const REZEPT = ["Ein Quadrat und b Wurzeln ergeben c: das Quadrat mit der Seite x und ein Rechteck b mal x.",
+    "Du halbierst die Anzahl der Wurzeln.", "Lege die Hälften als Haken an das Quadrat.",
+    "Multipliziere die Hälfte mit sich selbst: Das ist die fehlende Ecke. Addiere sie zu c.",
+    "Nimm die Wurzel und subtrahiere die Hälfte. Welche Seite hat das kleine Quadrat?"];
+  const d = () => b / 2;
+  const legbar = () => b > 0 && c > 0;
+  const xw = () => Math.sqrt(c + d() * d()) - d();     
+  function gleichung() {
+    const bt = b === 0 ? "" : b < 0 ? ` − ${-b === 1 ? "" : -b}x` : ` + ${b === 1 ? "" : b}x`;
+    document.getElementById("gl").innerHTML = c >= 0 ? `x<sup>2</sup>${bt} = ${c}` : `x<sup>2</sup>${bt} + ${-c} = 0`;
+  }
+  function zeichne() {
+    const r = document.getElementById("bild").getBoundingClientRect(), W = 1000, H = W * r.height / r.width, k = W / r.width;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = "";
+    if (!legbar()) return;
+    const x = xw(), dd = d();
+    const breite = schritt <= 1 ? x + b + .6 : x + dd, hoch = schritt <= 1 ? x : x + dd;
+    const e = Math.min((W - 160 * k) / breite, (H - 130 * k) / hoch);
+    const ox = (W - breite * e) / 2, oy = (H - hoch * e) / 2 + 10 * k, fs = 20 * k;
+    const R = (x0, y0, w, h, farbe, attr = {}) => AP.el("rect", Object.assign({ x: ox + x0 * e, y: oy + y0 * e, width: w * e, height: h * e, fill: AP.hell(farbe, 30), stroke: farbe, "stroke-width": 2.5 }, attr), svg);
+    const T = (x0, y0, s, f = 1) => { const t = AP.el("text", { x: ox + x0 * e, y: oy + y0 * e, class: "fl", "font-size": fs * f }, svg); t.textContent = s; return t; };
+    R(0, 0, x, x, F.fach); { const t = T(x / 2, x / 2, "x", 1.3); AP.el("tspan", { "baseline-shift": "super", "font-size": fs * .85 }, t).textContent = "2"; }
+    T(x / 2, -.0 - 16 * k / e, "x"); T(-16 * k / e, x / 2, "x");
+    const ease = (v) => v < .5 ? 2 * v * v : 1 - 2 * (1 - v) * (1 - v);
+    if (schritt === 0) { R(x + .6, 0, b, x, F.aktion); T(x + .6 + b / 2, x / 2, `${b}x`, 1.3); T(x + .6 + b / 2, -16 * k / e, b); }
+    else if (schritt === 1) {
+      R(x + .6, 0, dd, x, F.aktion); R(x + .6 + dd, 0, dd, x, F.aktion);
+      T(x + .6 + dd / 2, x / 2, `${zz(dd)}x`, 1.15); T(x + .6 + dd * 1.5, x / 2, `${zz(dd)}x`, 1.15);
+      T(x + .6 + dd / 2, -16 * k / e, zz(dd)); T(x + .6 + dd * 1.5, -16 * k / e, zz(dd));
+    } else {
+      const v = schritt === 2 ? ease(u) : 1;
+      const ax = (x + .6) + (x - (x + .6)) * v;
+      R(ax, 0, dd, x, F.aktion); T(ax + dd / 2, x / 2, `${zz(dd)}x`, 1.15);
+      const x0 = (x + .6 + dd) * (1 - v), y0 = x * v, w = dd + (x - dd) * v, h = x + (dd - x) * v;
+      R(x0, y0, w, h, F.aktion); T(x0 + w / 2, y0 + h / 2, `${zz(dd)}x`, 1.15);
+      if (v === 1) { T(x + dd / 2, -16 * k / e, zz(dd)); T(-16 * k / e, x + dd / 2, zz(dd)); }
+      if (schritt >= 3) {
+        R(x, x, dd, dd, F.didaktik, { fill: AP.hell(F.didaktik, 12), "stroke-dasharray": "8 6" });
+        T(x + dd / 2, x + dd / 2, `${zz(dd * dd)}`, 1.15);
+      }
+      if (schritt >= 4) {
+        AP.el("rect", { x: ox, y: oy, width: (x + dd) * e, height: (x + dd) * e, fill: "none", stroke: F.tinte, "stroke-width": 4 }, svg);
+        T((x + dd) / 2, x + dd + 22 * k / e, `x + ${zz(dd)}`, 1.1);
+      }
+    }
+  }
+  function seite() {
+    gleichung();
+    const n = 4, H = document.getElementById("heute"), Fr = document.getElementById("frage");
+    document.getElementById("zaehler").textContent = `Schritt ${schritt} von ${n}`;
+    document.getElementById("zur").disabled = schritt === 0;
+    document.getElementById("weiter").disabled = schritt === n || !legbar();
+    if (!legbar()) {
+      document.getElementById("rezept").textContent = "";
+      H.innerHTML = "";
+      const grund = b <= 0 && c <= 0 ? `Ein Rechteck mit der Seite ${zz(b)} und eine Fläche ${zz(c)} gibt es nicht.`
+        : b <= 0 ? `Ein Rechteck mit der Seite ${zz(b)} gibt es nicht.` : `Eine Fläche ${zz(c)} gibt es nicht: Quadrat und Rechteck müssten zusammen ${zz(c)} ergeben.`;
+      Fr.innerHTML = `<div class="nein">${grund} Das Bild lässt sich nicht legen.</div>`;
+      return;
+    }
+    document.getElementById("rezept").textContent = REZEPT[schritt];
+    const dd = d(), Z = (x) => zk(x, F.aktion), E = (x) => zk(x, F.didaktik);
+    H.innerHTML = [``, `${b}x = ${Z(zz(dd) + "x")} + ${Z(zz(dd) + "x")}`, `x<sup>2</sup> + ${Z(zz(dd) + "x")} + ${Z(zz(dd) + "x")} = ${c}`,
+      `x<sup>2</sup> + ${b}x + ${E(zz(dd * dd))} = ${c} + ${E(zz(dd * dd))} = ${zz(c + dd * dd)}`, `(x + ${zz(dd)})<sup>2</sup> = ${zz(c + dd * dd)}`][schritt];
+    Fr.innerHTML = "";
+    if (schritt === 4) {
+      Fr.innerHTML = `<div class="antwort">x =<input id="xin" inputmode="decimal" aria-label="Seite x"><button type="button" class="ap-knopf" id="pruef">prüfen</button><button type="button" class="ap-knopf" id="zeig">zeigen</button></div><div class="probe" id="probe"></div>`;
+      const I = document.getElementById("xin");
+      const pruefe = (v) => {
+        const p = document.getElementById("probe"), stimmt = Math.abs(v * v + b * v - c) < 1e-6, ok = stimmt && v > 0;
+        const vv = v < 0 ? `(${zz(v)})` : zz(v);
+        p.innerHTML = `Probe: ${vv}<sup>2</sup> + ${b} · ${vv} = ${zz(v * v + b * v)}` + (stimmt ? ` ✓` : `, nicht ${c}`);
+        if (stimmt && !ok) p.innerHTML += `<br>Gerechnet stimmt es. Eine Seite der Länge ${zz(v)} gibt es aber nicht.`;
+        I.classList.toggle("falsch", !stimmt);
+        if (ok) p.innerHTML += `<br>Seite des grossen Quadrats ${zk(zz(xw() + dd), F.tinte)}, Seite des kleinen ${zk(zz(xw()), F.fach)}`;
+      };
+      document.getElementById("pruef").onclick = () => { const v = parseFloat(I.value.replace(",", ".").replace("−", "-")); if (Number.isFinite(v)) pruefe(v); };
+      I.addEventListener("keydown", (e) => { if (e.key === "Enter") document.getElementById("pruef").click(); });
+      document.getElementById("zeig").onclick = () => { I.value = zz(xw()); pruefe(xw()); };
+    }
+  }
+  function setze(s, anim) {
+    schritt = s; seite();
+    if (s === 2 && anim && !AP.still && !document.hidden) {
+      const t0 = performance.now(), dauer = 1200; u = 0;
+      const lauf = (t) => { u = Math.min(1, (t - t0) / dauer); zeichne(); if (u < 1) requestAnimationFrame(lauf); };
+      requestAnimationFrame(lauf); setTimeout(() => { if (u < 1) { u = 1; zeichne(); } }, dauer + 250);
+    } else { u = 1; zeichne(); }
+  }
+  const rb = AP.regler(document.getElementById("rb"), { wert: b, neu: (v) => { b = v; setze(0); } });
+  const rc = AP.regler(document.getElementById("rc"), { wert: c, neu: (v) => { c = v; setze(0); } });
+  document.getElementById("vor").onclick = (e) => { const q = e.target.closest("[data-g]"); if (!q) return; [b, c] = q.dataset.g.split(",").map(Number); rb.setze(b); rc.setze(c); setze(0); };
+  document.getElementById("weiter").onclick = () => setze(schritt + 1, true);
+  document.getElementById("zur").onclick = () => setze(schritt - 1, false);
+  new ResizeObserver(() => zeichne()).observe(document.getElementById("bild"));
+  document.fonts.ready.then(() => setze(0));
+})();
+</script>
+</body>
+</html>

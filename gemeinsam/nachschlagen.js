@@ -293,7 +293,7 @@ var ORTE = [
 {
 "key": "begruenden",
 "name": "Begründen",
-"touren": "1.2 Hölzchenweg, 1.3 Formelpfad, 3.1 Quersummensteig, 3.2 Euklidpfad, 4.1 Schachtelpfad, 6.1 Periodenrunde, 6.2 Wurzelpfad",
+"touren": "1.2 Hölzchenweg, 1.3 Formelpfad, 3.1 Quersummensteig, 3.2 Euklidpfad, 4.1 Schachtelpfad, 6.1 Kommapfad, 6.2 Wurzelpfad",
 "text": "Ein Beweis zeigt, warum eine Aussage in jedem Fall gilt, etwa für jede Nummer einer Folge. Beispiele bestätigen nur, auch sehr viele; als Vorstufe zur Vermutung sind sie trotzdem wertvoll.",
 "fund": "1.2, Etappe 4",
 "begriffe": [
@@ -1028,7 +1028,7 @@ var ORTE = [
 {
 "key": "rationalezahl",
 "name": "Rationale Zahl",
-"touren": "5.1 Baustellenweg, 5.3 Bruchsteig, 6.1 Periodenrunde",
+"touren": "5.1 Baustellenweg, 5.3 Bruchsteig, 6.1 Kommapfad",
 "text": "Eine rationale Zahl ist eine Klasse äquivalenter Paare ganzer Zahlen, geschrieben als Bruch <span class=\"m\"> ab</span> mit <span class=\"m\">b ≠ 0</span>. Die Menge der rationalen Zahlen heisst <span class=\"m\">ℚ</span>.",
 "fund": "5.1, Etappe 4",
 "begriffe": [

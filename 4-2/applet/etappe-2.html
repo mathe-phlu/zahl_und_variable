@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kerzen als Geraden · 4.2 Doppelweg · Zahl und Variable</title>
+<link rel="stylesheet" href="../../gemeinsam/zv.css">
+<link rel="stylesheet" href="../../gemeinsam/applet/applet.css">
+<style>
+.ach { stroke: var(--tinte); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.git { stroke: #e6e1d6; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.zahl { font-family: "RikeHand Mathe", var(--hand); fill: var(--tinte); dominant-baseline: central; }
+.wort { font-family: var(--text); fill: var(--grau); dominant-baseline: central; }
+.kerze { display: grid; grid-template-columns: auto 1fr; gap: .1rem .5rem; align-items: center; }
+.kerze + .kerze { margin-top: .45rem; padding-top: .45rem; border-top: 1px solid var(--weg-rand); }
+.kerze .zk { font: 1.15rem/1.05 "RikeHand Mathe", var(--hand); }
+.kerze .gl { font: 1.2rem/1.2 "RikeHand Mathe", var(--hand); }
+.kerze .ap-regler { grid-column: 1 / -1; }
+.schalter { display: flex; align-items: center; gap: .55rem; font-size: .92rem; cursor: pointer; }
+.schalter input { width: 1.25rem; height: 1.25rem; accent-color: var(--zugang); }
+.befund { font-size: .92rem; line-height: 1.45; margin: .35rem 0 0; }
+.befund .zk { font: 1.05rem/1.05 "RikeHand Mathe", var(--hand); }
+body.rahmen .kerze .gl { font-size: 1rem; }
+body.rahmen .ap-regler label { font-size: .85rem; }
+</style>
+</head>
+<body class="applet" data-applet="4-2/etappe-2" data-art="auftrag" style="--c:var(--zugang)">
+<header class="kopf schmal">
+  <div class="innen">
+    <span class="wimmel" aria-hidden="true"></span>
+    <div class="titel-k">
+      <div class="modul">MA01.05 · Frühjahrssemester 2027</div>
+      <h1><a href="../../index.html">Zahl und Variable</a></h1>
+    </div>
+    <nav aria-label="Nachschlagen">
+      <a href="../../index.html"><span class="fa">&#xf279;</span>Gelände</a>
+      <a href="../../sowandern.html"><span class="fa">&#xf14e;</span>So wandern Sie</a>
+      <a href="../../ausruestung.html"><span class="fa">&#xf6ec;</span>Ausrüstung</a>
+      <a href="../../ortslexikon.html"><span class="fa">&#xf3c5;</span>Ortslexikon</a>
+    </nav>
+  </div>
+</header>
+<div class="ap-pfad">
+  <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#4.2">4.2 Doppelweg</a> › <i>Etappe 2</i> · Wie viele Lösungen?</div>
+  <h1>Kerzen als Geraden</h1>
+  <a class="zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span>Zurück zum PDF</span></a>
+</div>
+<main class="ap-buehne">
+  <div class="ap-bild" id="bild"><svg id="svg" aria-label="Zwei Kerzen und ihre Höhen als Geraden"></svg></div>
+  <div class="ap-seite">
+    <div class="ap-kasten">
+      <div class="kerze">
+        <span class="zk" style="--k:var(--fach)">A</span><span class="gl" id="glA"></span>
+        <div class="ap-regler" id="rhA"><label for="hA">Höhe in cm</label><input id="hA" type="range" min="1" max="30" step="1"><output></output></div>
+        <div class="ap-regler" id="rrA"><label for="rA">Abbrand pro h</label><input id="rA" type="range" min="0" max="5" step="0.5"><output></output></div>
+      </div>
+      <div class="kerze">
+        <span class="zk" style="--k:var(--beweis)">B</span><span class="gl" id="glB"></span>
+        <div class="ap-regler" id="rhB"><label for="hB">Höhe in cm</label><input id="hB" type="range" min="1" max="30" step="1"><output></output></div>
+        <div class="ap-regler" id="rrB"><label for="rB">Abbrand pro h</label><input id="rB" type="range" min="0" max="5" step="0.5"><output></output></div>
+      </div>
+    </div>
+    <div class="ap-kasten">
+      <div style="display:flex;gap:.35rem;align-items:center">
+        <button type="button" class="ap-knopf voll" id="spiel"><span class="fa">&#xf04b;</span>abbrennen</button>
+        <button type="button" class="ap-knopf" id="anfang"><span class="fa">&#xf0e2;</span></button>
+        <span class="m" id="zeit" style="margin-left:auto;font:1.2rem 'RikeHand Mathe',var(--hand)"></span>
+      </div>
+      <label class="schalter" style="margin-top:.45rem"><input type="checkbox" id="schnitt">Schnittpunkt zeigen</label>
+      <p class="befund" id="befund"></p>
+    </div>
+  </div>
+</main>
+<script src="../../gemeinsam/applet/applet.js"></script>
+<script>
+(function () {
+  const F = AP.FARBE, svg = document.getElementById("svg"), FA = F.fach, FB = F.beweis;
+  const K = { A: { h: 24, r: 3 }, B: { h: 16, r: 1 } };
+  let t = 0, laeuft = false, M = null;
+  const zz = (x) => String(Math.round(x * 100) / 100).replace(".", ",").replace("-", "−");
+  const hoehe = (k, tt) => Math.max(0, K[k].h - K[k].r * tt);
+  const tMax = () => { const e = ["A", "B"].map((k) => K[k].r ? K[k].h / K[k].r : 0); let m = Math.max(...e, 10); return Math.min(30, Math.ceil(m / 2) * 2); };
+  function schnitt() {
+    const a = K.A, b = K.B;
+    if (a.r === b.r) return a.h === b.h ? { art: "gleich" } : { art: "parallel" };
+    const ts = (a.h - b.h) / (a.r - b.r), hs = a.h - a.r * ts;
+    if (ts < 0) return { art: "vorher", ts, hs };
+    if (hs < 0) return { art: "aus", ts, hs };
+    return { art: "eins", ts, hs };
+  }
+  function masse() {
+    const r = document.getElementById("bild").getBoundingClientRect(), W = 1000, H = W * r.height / r.width, k = W / r.width;
+    const kerzenB = Math.min(300, W * .28);
+    const gx0 = kerzenB + 60 * k * .7 + 20, gx1 = W - 30, gy0 = 30 * k, gy1 = H - 46 * k;
+    return { W, H, k, kerzenB, gx0, gx1, gy0, gy1, T: tMax(), hMax: 30 };
+  }
+  const X = (tt) => M.gx0 + (M.gx1 - M.gx0) * tt / M.T, Y = (h) => M.gy1 - (M.gy1 - M.gy0) * h / M.hMax;
+  function kerze(cx, k, farbe) {
+    const h = hoehe(k, t), boden = M.gy1, b = 62, yo = Y(h);
+    AP.el("rect", { x: cx - 50, y: boden, width: 100, height: 10, rx: 3, fill: AP.hell(F.grau, 45) }, svg);
+    if (h > 0) {
+      AP.el("rect", { x: cx - b / 2, y: yo, width: b, height: boden - yo, fill: AP.hell(farbe, 30), stroke: farbe, "stroke-width": 2.5 }, svg);
+      AP.el("line", { x1: cx, y1: yo, x2: cx, y2: yo - 10, stroke: F.tinte, "stroke-width": 2.5 }, svg);
+      if (K[k].r > 0 || true) AP.el("path", { d: `M ${cx} ${yo - 40} C ${cx + 13} ${yo - 22}, ${cx + 10} ${yo - 8}, ${cx} ${yo - 7} C ${cx - 10} ${yo - 8}, ${cx - 13} ${yo - 22}, ${cx} ${yo - 40} Z`, fill: "#F2B33D", stroke: "#D9822B", "stroke-width": 1.5 }, svg);
+    } else {
+      const tx = AP.el("text", { x: cx, y: boden - 14 * M.k, class: "wort", "font-size": 13 * M.k, "text-anchor": "middle" }, svg); tx.textContent = "abgebrannt";
+    }
+    const fs = 18 * M.k, kb = AP.el("rect", { x: cx - fs * .55, y: boden + 14 + 6 * M.k, width: fs * 1.1, height: fs * 1.25, fill: AP.hell(farbe, 18), stroke: farbe, "stroke-width": 2 }, svg);
+    const n = AP.el("text", { x: cx, y: boden + 14 + 6 * M.k + fs * .63, class: "zahl", "font-size": fs, "text-anchor": "middle" }, svg); n.textContent = k;
+  }
+  function zeichne() {
+    M = masse(); svg.setAttribute("viewBox", `0 0 ${M.W} ${M.H}`); svg.innerHTML = "";
+    const k = M.k, fs = 14 * k;
+    for (let h = 5; h <= M.hMax; h += 5) AP.el("line", { x1: 10, y1: Y(h), x2: M.gx1, y2: Y(h), class: "git" }, svg);
+    const schritt = M.T <= 12 ? 1 : M.T <= 24 ? 2 : 5;
+    for (let s = schritt; s <= M.T; s += schritt) AP.el("line", { x1: X(s), y1: M.gy0, x2: X(s), y2: M.gy1, class: "git" }, svg);
+    kerze(M.kerzenB * .3, "A", FA); kerze(M.kerzenB * .75, "B", FB);
+    AP.el("line", { x1: M.gx0, y1: M.gy1, x2: M.gx1 + 10, y2: M.gy1, class: "ach" }, svg);
+    AP.el("line", { x1: M.gx0, y1: M.gy1, x2: M.gx0, y2: M.gy0 - 12, class: "ach" }, svg);
+    for (let h = 5; h <= M.hMax; h += 5) { const z = AP.el("text", { x: M.gx0 - 8, y: Y(h), class: "zahl", "font-size": fs * 1.1, "text-anchor": "end" }, svg); z.textContent = h; }
+    for (let s = 0; s <= M.T; s += schritt) { const z = AP.el("text", { x: X(s), y: M.gy1 + fs * 1.1, class: "zahl", "font-size": fs * 1.1, "text-anchor": "middle" }, svg); z.textContent = s; }
+    const ax = AP.el("text", { x: M.gx1, y: M.gy1 + fs * 2.3, class: "wort", "font-size": fs * .9, "text-anchor": "end" }, svg); ax.textContent = "Zeit t in Stunden";
+    const ay = AP.el("text", { x: M.gx0 + 8, y: M.gy0 - 4, class: "wort", "font-size": fs * .9 }, svg); ay.textContent = "Höhe in cm";
+    ["A", "B"].forEach((n, i) => {
+      const c = K[n], tEnde = c.r ? Math.min(M.T, c.h / c.r) : M.T;
+      AP.el("line", { x1: X(0), y1: Y(c.h), x2: X(tEnde), y2: Y(c.h - c.r * tEnde), stroke: i ? FB : FA, "stroke-width": 4, "stroke-linecap": "round", "stroke-dasharray": i && K.A.h === K.B.h && K.A.r === K.B.r ? "10 10" : null }, svg);
+    });
+    AP.el("line", { x1: X(t), y1: M.gy0, x2: X(t), y2: M.gy1, stroke: F.grau, "stroke-width": 2, "stroke-dasharray": "6 5" }, svg);
+    ["A", "B"].forEach((n, i) => { AP.el("line", { x1: M.kerzenB * (i ? .75 : .3) + 31, y1: Y(hoehe(n, t)), x2: X(t), y2: Y(hoehe(n, t)), stroke: i ? FB : FA, "stroke-width": 1.2, "stroke-dasharray": "3 5", opacity: .8 }, svg);
+      AP.el("circle", { cx: X(t), cy: Y(hoehe(n, t)), r: 8, fill: "#fff", stroke: i ? FB : FA, "stroke-width": 3.5 }, svg); });
+    const S = schnitt();
+    if (document.getElementById("schnitt").checked && S.art === "eins" && S.ts <= M.T) {
+      AP.el("circle", { cx: X(S.ts), cy: Y(S.hs), r: 15, fill: "none", stroke: F.tinte, "stroke-width": 3 }, svg);
+      const lab = `(${zz(S.ts)} | ${zz(S.hs)})`, lx = X(S.ts) + 20, ly = Y(S.hs) - 26 * k;
+      const tx = AP.el("text", { x: lx, y: ly, class: "zahl", "font-size": fs * 1.35 }, svg); tx.textContent = lab;
+    }
+    const flaeche = AP.el("rect", { x: M.gx0, y: M.gy0, width: M.gx1 - M.gx0, height: M.gy1 - M.gy0, fill: "transparent", style: "cursor:ew-resize" }, svg);
+    flaeche.addEventListener("pointerdown", (e) => { laeuft = false; flaeche.setPointerCapture(e.pointerId); setzeT(e); flaeche.onpointermove = setzeT; });
+    flaeche.addEventListener("pointerup", () => { flaeche.onpointermove = null; });
+  }
+  function setzeT(e) {
+    const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const q = p.matrixTransform(svg.getScreenCTM().inverse());
+    t = Math.max(0, Math.min(M.T, (q.x - M.gx0) / (M.gx1 - M.gx0) * M.T)); t = Math.round(t * 4) / 4; alles();
+  }
+  function seite() {
+    ["A", "B"].forEach((n) => { const c = K[n]; document.getElementById("gl" + n).textContent = c.r ? `h = ${zz(c.h)} − ${c.r === 1 ? "" : zz(c.r) + " · "}t` : `h = ${zz(c.h)}`; });
+    document.getElementById("zeit").textContent = `t = ${zz(t)} h`;
+    const S = schnitt(), B = document.getElementById("befund"), gleich = Math.abs(hoehe("A", t) - hoehe("B", t)) < 1e-9 && hoehe("A", t) > 0;
+    let s = `Jetzt: A ist ${zz(hoehe("A", t))} cm hoch, B ${zz(hoehe("B", t))} cm.` + (gleich ? " Gleich hoch." : "");
+    if (document.getElementById("schnitt").checked) {
+      s += "<br>" + ({ eins: `Die Geraden schneiden sich einmal: nach ${zz(S.ts)} h sind beide ${zz(S.hs)} cm hoch.`,
+        parallel: "Die Geraden sind parallel: Sie schneiden sich nie.",
+        gleich: "Die Geraden fallen zusammen: Jeder Punkt liegt auf beiden.",
+        vorher: `Die Geraden würden sich bei t = ${zz(S.ts)} schneiden, also vor dem Anzünden.`,
+        aus: "Die Geraden schneiden sich erst unter null: Vorher ist eine Kerze abgebrannt." })[S.art];
+    }
+    B.innerHTML = s;
+  }
+  function alles() { zeichne(); seite(); }
+  function spiel() {
+    const S = document.getElementById("spiel");
+    if (laeuft) { laeuft = false; return; }
+    if (t >= M.T) t = 0;
+    if (AP.still || document.hidden) { t = M.T; alles(); return; }
+    laeuft = true; S.innerHTML = '<span class="fa">&#xf04c;</span>anhalten';
+    let t0 = performance.now(), tStart = t;
+    const dauer = 6000 * (M.T - t) / M.T;
+    const lauf = (z) => { if (!laeuft) { S.innerHTML = '<span class="fa">&#xf04b;</span>abbrennen'; return; }
+      t = Math.min(M.T, tStart + (z - t0) / 6000 * M.T); alles();
+      if (t < M.T) requestAnimationFrame(lauf); else { laeuft = false; S.innerHTML = '<span class="fa">&#xf04b;</span>abbrennen'; } };
+    requestAnimationFrame(lauf);
+  }
+  document.getElementById("spiel").onclick = spiel;
+  document.getElementById("anfang").onclick = () => { laeuft = false; t = 0; alles(); };
+  document.getElementById("schnitt").onchange = alles;
+  [["hA", "A", "h"], ["rA", "A", "r"], ["hB", "B", "h"], ["rB", "B", "r"]].forEach(([id, n, f]) =>
+    AP.regler(document.getElementById("r" + id), { wert: K[n][f], neu: (v) => { K[n][f] = v; document.querySelector(`#r${id} output`).textContent = zz(v); M = masse(); t = Math.min(t, M.T); alles(); } }));
+  new ResizeObserver(() => alles()).observe(document.getElementById("bild"));
+  document.fonts.ready.then(alles);
+})();
+</script>
+</body>
+</html>

@@ -3,23 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Applets 2.2 Stellenwertweg · Zahl und Variable</title>
+<title>Bündelmaschine · 2.2 Stellenwertweg · Zahl und Variable</title>
 <link rel="stylesheet" href="../../gemeinsam/zv.css">
-<link rel="stylesheet" href="../../gemeinsam/loesungen.css">
+<link rel="stylesheet" href="../../gemeinsam/applet/applet.css">
 <style>
-.ap { display: grid; gap: .9rem; }
-.ap-k { display: grid; grid-template-columns: 3rem 1fr auto; gap: .9rem; align-items: center; background: #fff; border: 1px solid var(--weg-rand); border-radius: .6rem; padding: .8rem 1rem; scroll-margin-top: 1rem; }
-.ap-k:target { border-color: var(--weg); box-shadow: 0 0 0 3px var(--weg-hell); }
-.ap-k .ring { width: 3rem; height: 3rem; border-radius: 50%; border: 3px solid var(--c); color: var(--c); display: grid; place-items: center; font: 900 1.15rem "FA"; }
-.ap-k .et { font-size: .82rem; color: var(--grau); }
-.ap-k .et i { font-style: normal; color: var(--c); font-weight: 600; }
-.ap-k h2 { margin: .1rem 0 0; font: 700 1.5rem/1.1 var(--hand); color: var(--tinte); }
-.ap-k .los { background: #cbbd9f; color: #fff; border-radius: .4rem; padding: .45rem .9rem; font-weight: 500; white-space: nowrap; text-decoration: none; }
-.ap-k a.los { background: var(--weg); }
-.ap-k a.los:hover { background: var(--weg-tief); }
+.zeile { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+.schalter { display: flex; align-items: center; gap: .55rem; font-size: .92rem; cursor: pointer; margin-top: .45rem; }
+.schalter input { width: 1.25rem; height: 1.25rem; accent-color: var(--zugang); }
+.geschrieben { font: 1.9rem/1.3 "RikeHand Mathe", var(--hand); min-height: 2.5rem; }
+.geschrieben .zk { font: inherit; line-height: 1.1; min-width: .9em; text-align: center; }
+.geschrieben sub { font-size: .55em; }
+.offen { font-size: .88rem; line-height: 1.4; margin: 0; }
+.zehner { font: 1.3rem/1.3 "RikeHand Mathe", var(--hand); margin-top: .2rem; }
+.liste { display: grid; gap: .15rem .3rem; font: 1.15rem/1.25 "RikeHand Mathe", var(--hand); }
+.liste span { text-align: right; padding-right: .2rem; }
+.liste span.neu { background: color-mix(in srgb, var(--zugang) 18%, white); outline: 2px solid var(--zugang); }
 </style>
 </head>
-<body class="loesungsseite">
+<body class="applet" data-applet="2-2/etappe-2" data-art="auftrag" style="--c:var(--zugang)">
 <header class="kopf schmal">
   <div class="innen">
     <span class="wimmel" aria-hidden="true"></span>
@@ -35,25 +36,88 @@
     </nav>
   </div>
 </header>
-<main class="ls">
-  <nav class="ls-nav" aria-label="Applets">
-    <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#2.2">2.2 Stellenwertweg</a></div>
-    <a class="ls-zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span id="zurueck-text">Zurück zum PDF</span></a>
-    <h1>Applet</h1>
-    <p class="ls-hinweis">Zum Ausprobieren neben dem Wanderführer. Solange «folgt» steht, ist das Applet noch in Arbeit; die Adresse bleibt.</p>
-  </nav>
-  <div class="ls-inhalt"><div class="ap">
-    <section class="ap-k" style="--c:#007D57"><span class="ring">&#xf06e;</span><div><div class="et"><i>Etappe 2</i> · Warum gerade zehn?</div><h2>Bündelmaschine</h2></div><span class="los">folgt</span></section>
-  </div></div>
+<div class="ap-pfad">
+  <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#2.2">2.2 Stellenwertweg</a> › <i>Etappe 2</i> · Warum gerade zehn?</div>
+  <h1>Bündelmaschine</h1>
+  <a class="zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span>Zurück zum PDF</span></a>
+</div>
+<main class="ap-buehne">
+  <div class="ap-bild"><svg id="svg" aria-label="Stellenwerttafel mit Plättchen"></svg></div>
+  <div class="ap-seite">
+    <div class="ap-kasten">
+      <div class="ap-regler" id="rb"><label for="b">b</label><input id="b" type="range" min="2" max="10" step="1"><output></output></div>
+    </div>
+    <div class="ap-kasten">
+      <div class="zeile">
+        <button type="button" class="ap-knopf voll" id="plus"><span class="fa">&#xf067;</span>1 dazu</button>
+        <button type="button" class="ap-knopf" id="minus"><span class="fa">&#xf068;</span>1 weg</button>
+        <button type="button" class="ap-knopf" id="neu"><span class="fa">&#xf0e2;</span>von vorn</button>
+      </div>
+      <label class="schalter"><input type="checkbox" id="auto">automatisch bündeln</label>
+    </div>
+    <div class="ap-kasten">
+      <h2>Geschrieben</h2>
+      <div class="geschrieben" id="geschrieben"></div>
+      <label class="schalter"><input type="checkbox" id="zeigzehn">im Zehnersystem</label>
+      <div class="zehner" id="zehner" hidden></div>
+    </div>
+    <div class="ap-kasten">
+      <h2 id="listekopf">Gezählt</h2>
+      <div class="liste" id="liste"></div>
+    </div>
+  </div>
 </main>
+<script src="../../gemeinsam/applet/applet.js"></script>
+<script src="../../gemeinsam/applet/stellenwert.js"></script>
 <script>
 (function () {
-  var z = document.getElementById("zurueck");
-  var vonPdf = /\.pdf(\?|#|$)/i.test(document.referrer);
-  if (!vonPdf && history.length < 2) return;
-  if (!vonPdf) document.getElementById("zurueck-text").textContent = "Zurück";
-  z.hidden = false;
-  z.addEventListener("click", function (e) { e.preventDefault(); history.back(); });
+  const F = AP.FARBE, zk = (x, f) => `<span class="zk" style="--k:${f}">${x}</span>`;
+  const svg = document.getElementById("svg");
+  const T = AP.Tafel(svg, { basis: 5, stellen: 4, farbe: F.zugang, max: 40, neu: () => zeige() });
+  let gezaehlt = [];                                  
+  const ziffern = (n, b) => n.toString(b).toUpperCase();
+  function zeige() {
+    T.zeichne();
+    const b = T.basis, w = T.wert(), g = document.getElementById("geschrieben");
+    const plus = document.getElementById("plus"), minus = document.getElementById("minus");
+    if (T.fertig()) {
+      const erste = T.zahl.findIndex((z) => z > 0);
+      const z = erste < 0 ? [0] : T.zahl.slice(erste);
+      g.innerHTML = z.map((d) => zk(d, F.zugang)).join("") + (b === 10 ? "" : `<sub>(${b})</sub>`);
+      if (gezaehlt.length && w === gezaehlt[gezaehlt.length - 1] + 1) gezaehlt.push(w);
+      else if (!gezaehlt.length && w === 1) gezaehlt.push(1);
+    } else {
+      const i = T.zahl.findIndex((z) => z >= b);
+      const name = T.exp(i) === 0 ? "der Einerspalte" : `der Spalte ${T.exp(i) === 1 ? b : b + "^" + T.exp(i)}`.replace(/\^(\d)/, (m, e) => "⁰¹²³⁴⁵⁶"[e]);
+      g.innerHTML = `<p class="offen">In ${name} liegen ${zk(T.zahl[i], F.zugang)} Plättchen: noch bündeln, sonst lässt sich die Zahl nicht mit Ziffern schreiben.</p>`;
+    }
+    document.getElementById("zehner").innerHTML = `= ${zk(w, F.grau)}`;
+    plus.disabled = T.laeuft || T.zahl[T.stellen - 1] >= T.max || T.zahl[0] >= b;
+    minus.disabled = T.laeuft || T.zahl[T.stellen - 1] < 1;
+    minus.title = T.zahl[T.stellen - 1] < 1 && w > 0 ? "Keine Einer da: zuerst entbündeln" : "";
+    liste();
+  }
+  function liste() {
+    const b = T.basis, L = document.getElementById("liste");
+    L.style.gridTemplateColumns = `repeat(${b}, 1fr)`;
+    const zeilen = Math.ceil(gezaehlt.length / b), ab = Math.max(0, zeilen - (AP.rahmen ? 3 : 4)) * b;
+    L.innerHTML = gezaehlt.slice(ab).map((v, k) => `<span class="${ab + k === gezaehlt.length - 1 ? "neu" : ""}">${ziffern(v, b)}</span>`).join("")
+      || `<span style="grid-column:1/-1;text-align:left;font:.85rem var(--text);color:var(--grau)">Mit «1 dazu» ab 1 zählen.</span>`;
+    document.getElementById("listekopf").textContent = `Gezählt, ${b} pro Zeile`;
+  }
+  document.getElementById("plus").onclick = async () => {
+    T.zahl[T.stellen - 1]++; zeige();
+    if (document.getElementById("auto").checked) { await T.allesBuendeln(420); zeige(); }
+  };
+  document.getElementById("minus").onclick = () => { if (T.zahl[T.stellen - 1] > 0) { T.zahl[T.stellen - 1]--; gezaehlt = gezaehlt.filter((v) => v <= T.wert()); zeige(); } };
+  document.getElementById("neu").onclick = () => { T.zahl.fill(0); gezaehlt = []; zeige(); };
+  document.getElementById("auto").onchange = async (e) => { if (e.target.checked) { await T.allesBuendeln(420); zeige(); } };
+  document.getElementById("zeigzehn").onchange = (e) => { document.getElementById("zehner").hidden = !e.target.checked; };
+  AP.regler(document.getElementById("rb"), { wert: 5, neu: (b) => { const w = T.wert(); T.basis = b; gezaehlt = [];
+    T.stellen = b <= 3 ? 5 : 4; T.zahl = new Array(T.stellen).fill(0);
+    T.setzeWert(Math.min(w, Math.pow(b, T.stellen) - 1)); zeige(); } });
+  new ResizeObserver(() => T.zeichne()).observe(svg);
+  document.fonts.ready.then(zeige);
 })();
 </script>
 </body>

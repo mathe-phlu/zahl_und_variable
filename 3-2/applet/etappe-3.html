@@ -3,23 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Applets 3.2 Euklidpfad · Zahl und Variable</title>
+<title>Umfüllen · 3.2 Euklidpfad · Zahl und Variable</title>
 <link rel="stylesheet" href="../../gemeinsam/zv.css">
-<link rel="stylesheet" href="../../gemeinsam/loesungen.css">
+<link rel="stylesheet" href="../../gemeinsam/applet/applet.css">
 <style>
-.ap { display: grid; gap: .9rem; }
-.ap-k { display: grid; grid-template-columns: 3rem 1fr auto; gap: .9rem; align-items: center; background: #fff; border: 1px solid var(--weg-rand); border-radius: .6rem; padding: .8rem 1rem; scroll-margin-top: 1rem; }
-.ap-k:target { border-color: var(--weg); box-shadow: 0 0 0 3px var(--weg-hell); }
-.ap-k .ring { width: 3rem; height: 3rem; border-radius: 50%; border: 3px solid var(--c); color: var(--c); display: grid; place-items: center; font: 900 1.15rem "FA"; }
-.ap-k .et { font-size: .82rem; color: var(--grau); }
-.ap-k .et i { font-style: normal; color: var(--c); font-weight: 600; }
-.ap-k h2 { margin: .1rem 0 0; font: 700 1.5rem/1.1 var(--hand); color: var(--tinte); }
-.ap-k .los { background: #cbbd9f; color: #fff; border-radius: .4rem; padding: .45rem .9rem; font-weight: 500; white-space: nowrap; text-decoration: none; }
-.ap-k a.los { background: var(--weg); }
-.ap-k a.los:hover { background: var(--weg-tief); }
+.ap-bild { display: flex; flex-direction: column; }
+.ap-bild svg { position: relative; flex: 1; min-height: 0; }
+.gefaess { fill: #fff; stroke: var(--tinte); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.gl { font-family: "RikeHand Mathe", var(--hand); fill: var(--tinte); text-anchor: middle; dominant-baseline: central; }
+.rueck { flex: none; padding: .5rem 1rem .8rem; border-top: 1px solid var(--weg-rand); font: 1.2rem/1.5 "RikeHand Mathe", var(--hand); overflow: hidden; }
+.rueck .zk { font: inherit; line-height: 1.05; }
+.rueck .zk.u { box-shadow: inset 0 -3px 0 var(--tinte); }
+.rueck .zeilen { display: grid; grid-template-columns: auto auto 1fr; gap: 0 .6rem; }
+.rueck .zeilen span { white-space: nowrap; }
+.rueck small { font: .8rem var(--text); color: var(--grau); }
+.rueck h3 { margin: .2rem 0 .1rem; font: 500 .8rem var(--text); color: var(--grau); text-transform: uppercase; letter-spacing: .04em; }
+.knoepfe { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem; }
+.knoepfe .ap-knopf { padding: .45rem .4rem; }
+.stand { font: 1.4rem/1.4 "RikeHand Mathe", var(--hand); }
+.stand .zk { font: inherit; line-height: 1.05; }
+.ziel { display: flex; align-items: center; gap: .5rem; font-size: .95rem; }
+.ziel input { width: 4.5rem; font: 1.3rem/1.2 "RikeHand Mathe", var(--hand); padding: .1rem .35rem; border: 1px solid var(--weg-rand); border-radius: .4rem; }
+.erreicht { font-size: .92rem; line-height: 1.4; margin: .4rem 0 0; padding: .35rem .55rem; border: 2px solid var(--zugang); background: color-mix(in srgb, var(--zugang) 12%, white); }
+.erreicht[hidden] { display: none; }
+body.rahmen .rueck { font-size: .98rem; padding: .35rem .6rem .5rem; }
 </style>
 </head>
-<body class="loesungsseite">
+<body class="applet" data-applet="3-2/etappe-3" data-art="skript" style="--c:var(--beweis)">
 <header class="kopf schmal">
   <div class="innen">
     <span class="wimmel" aria-hidden="true"></span>
@@ -35,25 +45,136 @@
     </nav>
   </div>
 </header>
-<main class="ls">
-  <nav class="ls-nav" aria-label="Applets">
-    <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#3.2">3.2 Euklidpfad</a></div>
-    <a class="ls-zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span id="zurueck-text">Zurück zum PDF</span></a>
-    <h1>Applet</h1>
-    <p class="ls-hinweis">Zum Ausprobieren neben dem Wanderführer. Solange «folgt» steht, ist das Applet noch in Arbeit; die Adresse bleibt.</p>
-  </nav>
-  <div class="ls-inhalt"><div class="ap">
-    <section class="ap-k" style="--c:#E09E5A"><span class="ring">&#xf0eb;</span><div><div class="et"><i>Etappe 3</i> · Warum der Algorithmus aufgeht</div><h2>Umfüllen</h2></div><span class="los">folgt</span></section>
-  </div></div>
+<div class="ap-pfad">
+  <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#3.2">3.2 Euklidpfad</a> › <i>Etappe 3</i> · Warum der Algorithmus aufgeht</div>
+  <h1>Umfüllen</h1>
+  <a class="zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span>Zurück zum PDF</span></a>
+</div>
+<main class="ap-buehne">
+  <div class="ap-bild" id="bild"><svg id="svg" aria-label="zwei Gefässe und ein Becken"></svg><div class="rueck" id="rueck" hidden></div></div>
+  <div class="ap-seite">
+    <div class="ap-kasten">
+      <div class="ap-regler" id="ra"><label for="a">a</label><input id="a" type="range" min="2" max="60" step="1"><output></output></div>
+      <div class="ap-regler" id="rb"><label for="b">b</label><input id="b" type="range" min="2" max="60" step="1"><output></output></div>
+    </div>
+    <div class="ap-kasten">
+      <div class="knoepfe">
+        <button type="button" class="ap-knopf" id="a+"></button><button type="button" class="ap-knopf" id="a-"></button>
+        <button type="button" class="ap-knopf" id="b+"></button><button type="button" class="ap-knopf" id="b-"></button>
+      </div>
+      <div class="stand" id="stand" style="margin-top:.45rem"></div>
+      <div class="ziel" style="margin-top:.35rem"><label for="ziel">Ziel</label><input id="ziel" type="text" inputmode="numeric" value="3"><span>dl</span>
+        <button type="button" class="ap-knopf" id="leeren" style="margin-left:auto"><span class="fa">&#xf0e2;</span>leeren</button></div>
+      <p class="erreicht" id="erreicht" hidden></p>
+    </div>
+    <div class="ap-kasten">
+      <label class="schalter" style="display:flex;gap:.55rem;align-items:center;font-size:.92rem;cursor:pointer"><input type="checkbox" id="zeigrueck" style="width:1.25rem;height:1.25rem;accent-color:var(--beweis)">Rechnung vorwärts und rückwärts</label>
+    </div>
+  </div>
 </main>
+<script src="../../gemeinsam/applet/applet.js"></script>
 <script>
 (function () {
-  var z = document.getElementById("zurueck");
-  var vonPdf = /\.pdf(\?|#|$)/i.test(document.referrer);
-  if (!vonPdf && history.length < 2) return;
-  if (!vonPdf) document.getElementById("zurueck-text").textContent = "Zurück";
-  z.hidden = false;
-  z.addEventListener("click", function (e) { e.preventDefault(); history.back(); });
+  const F = AP.FARBE, svg = document.getElementById("svg");
+  const zk = (x, f, u) => `<span class="zk${u ? " u" : ""}" style="--k:${f}">${x}</span>`;
+  const RF = [F.beweis, F.aktion, F.fach, F.zugang, F.didaktik, F.weg, F.grau, F.beweis, F.aktion, F.fach];
+  let a = 51, b = 30, inhalt = 0, na = 0, nb = 0, pegel = 0, anim = null;
+  function zeichne() {
+    const r = svg.getBoundingClientRect(); if (!r.width) return;
+    const W = r.width, H = r.height;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = "";
+    const boden = H - 36, oben = 34, hmax = boden - oben;
+    const groesst = Math.max(a, b), kap = Math.max(4 * groesst, Math.ceil(Math.max(inhalt, pegel) * 1.15 / 10) * 10);
+    const proDl = hmax / kap;
+    const gw = Math.min(70, W * .11);
+    [[a, F.beweis, W * .12], [b, F.aktion, W * .12 + gw * 1.6]].forEach(([v, f, x]) => {
+      const h = v * proDl;
+      AP.el("rect", { x, y: boden - h, width: gw, height: h, fill: AP.hell(f, 30), stroke: f, "stroke-width": 2.5 }, svg);
+      const t = AP.el("text", { x: x + gw / 2, y: boden + 18, class: "gl", "font-size": 20 }, svg); t.textContent = v + " dl";
+    });
+    const bx = W * .12 + gw * 3.4, bw = W - bx - W * .06;
+    const h = pegel * proDl;
+    AP.el("rect", { x: bx, y: boden - h, width: bw, height: h, fill: AP.hell(F.fach, 22) }, svg);
+    AP.el("path", { d: `M${bx} ${oben - 10} V${boden} H${bx + bw} V${oben - 10}`, fill: "none", stroke: "#24211C", "stroke-width": 2.5 }, svg);
+    for (let s = 10; s < kap; s += 10) {
+      const y = boden - s * proDl, lang = s % 50 === 0;
+      AP.el("line", { x1: bx + bw, y1: y, x2: bx + bw - (lang ? 14 : 7), y2: y, stroke: "#6B6B6B", "stroke-width": 1 }, svg);
+      if (lang) { const t = AP.el("text", { x: bx + bw - 30, y, class: "gl", "font-size": 13, fill: "#6B6B6B" }, svg); t.textContent = s; }
+    }
+    const t = AP.el("text", { x: bx + bw / 2, y: Math.min(boden - h - 22, boden - 26), class: "gl", "font-size": 30 }, svg);
+    t.textContent = Math.round(pegel) + " dl";
+    const tb = AP.el("text", { x: bx + bw / 2, y: boden + 18, class: "gl", "font-size": 18 }, svg); tb.textContent = "Becken";
+  }
+  const term = (k, v) => k === 1 ? `${v}` : `${k} · ${v}`;
+  function stand() {
+    const teile = [];
+    if (na) teile.push({ k: na, v: a, f: F.beweis });
+    if (nb) teile.push({ k: nb, v: b, f: F.aktion });
+    let s = teile.map((t, i) => (t.k < 0 ? (i ? " − " : "−") : i ? " + " : "") + zk(term(Math.abs(t.k), t.v), t.f)).join("");
+    document.getElementById("stand").innerHTML = (s || "0") + ` = ${zk(inhalt, F.fach)}`;
+    document.getElementById("a-").disabled = inhalt < a; document.getElementById("b-").disabled = inhalt < b;
+    const ziel = parseInt(document.getElementById("ziel").value, 10), E = document.getElementById("erreicht");
+    E.hidden = !(ziel > 0 && inhalt === ziel);
+    if (!E.hidden) E.innerHTML = `Genau ${ziel} dl im Becken.`;
+  }
+  function knoepfe() {
+    document.getElementById("a+").textContent = `${a} dl hinein`; document.getElementById("a-").textContent = `${a} dl heraus`;
+    document.getElementById("b+").textContent = `${b} dl hinein`; document.getElementById("b-").textContent = `${b} dl heraus`;
+  }
+  function fuelle(d, welche) {
+    if (inhalt + d < 0) return;
+    inhalt += d; if (welche === "a") na += Math.sign(d); else nb += Math.sign(d);
+    stand();
+    const von = pegel, t0 = performance.now();
+    if (AP.still) { pegel = inhalt; zeichne(); return; }
+    const lauf = (t) => { const u = Math.min(1, (t - t0) / 450); pegel = von + (inhalt - von) * u; zeichne(); if (u < 1) requestAnimationFrame(lauf); };
+    requestAnimationFrame(lauf);
+    setTimeout(() => { pegel = inhalt; zeichne(); }, 600);
+  }
+  function rueck() {
+    const R = document.getElementById("rueck"), an = document.getElementById("zeigrueck").checked;
+    R.hidden = !an; if (!an) { zeichne(); return; }
+    const r = [Math.max(a, b), Math.min(a, b)], q = [null];
+    while (r[r.length - 1] > 0) { const n = r.length; q.push(Math.floor(r[n - 2] / r[n - 1])); r.push(r[n - 2] % r[n - 1]); }
+    const n = r.length - 2;                         
+    const farbe = (i) => i < 2 ? (r[i] === a ? F.beweis : F.aktion) : RF[i % RF.length];   
+    const f = (i, u) => zk(r[i], farbe(i), u);
+    let v = `<h3>vorwärts <small>teilen</small></h3><div class="zeilen">`;
+    for (let i = 1; i <= n; i++) v += `<span style="text-align:right">${f(i - 1)}</span><span>=</span><span>${q[i] === 1 ? "" : q[i] + " · "}${f(i)} + ${f(i + 1)}</span>`;
+    v += `</div><h3>rückwärts <small>von unten nach oben einsetzen</small></h3><div class="zeilen">`;
+    const lin = (x, i, y, j, u) => {
+      let T = [[x, i], [y, j]]; if (x < 0 && y > 0) T.reverse();
+      const vz = (k) => Math.abs(k) === 1 ? "" : Math.abs(k) + " · ";
+      return `${T[0][0] < 0 ? "−" : ""}${vz(T[0][0])}${f(T[0][1], u === T[0][1])} ${T[1][0] < 0 ? "−" : "+"} ${vz(T[1][0])}${f(T[1][1], u === T[1][1])}`;
+    };
+    if (n === 1) v += `<span style="text-align:right">${f(1)}</span><span>=</span><span>0 · ${f(0)} + 1 · ${f(1)}</span>`;
+    else {
+      let x = 1, y = -q[n - 1], i = n - 2;          
+      v += `<span style="text-align:right">${f(n)}</span><span>=</span><span>${lin(x, i, y, i + 1, i + 1)} <small>Zeile ${n - 1}</small></span>`;
+      while (i > 0) {
+        const klammer = `${Math.abs(y) === 1 ? "" : Math.abs(y) + " · "}(${f(i - 1)} − ${q[i] === 1 ? "" : q[i] + " · "}${f(i)})`;
+        const vorne = `${Math.abs(x) === 1 ? "" : Math.abs(x) + " · "}${f(i)}`;
+        const ersetzt = x > 0 ? `${vorne} ${y < 0 ? "−" : "+"} ${klammer}` : `${klammer} − ${vorne}`;
+        const nx = y, ny = x - y * q[i]; x = nx; y = ny; i -= 1;
+        v += `<span></span><span>=</span><span>${ersetzt} = ${lin(x, i, y, i + 1, i > 0 ? i + 1 : -1)} <small>Zeile ${i + 1}</small></span>`;
+      }
+    }
+    v += `</div>`;
+    R.innerHTML = v;
+    zeichne();
+  }
+  function neu() { inhalt = na = nb = 0; pegel = 0; knoepfe(); stand(); rueck(); zeichne(); }
+  AP.regler(document.getElementById("ra"), { wert: a, neu: (v) => { a = v; neu(); } });
+  AP.regler(document.getElementById("rb"), { wert: b, neu: (v) => { b = v; neu(); } });
+  document.getElementById("a+").onclick = () => fuelle(a, "a");
+  document.getElementById("a-").onclick = () => fuelle(-a, "a");
+  document.getElementById("b+").onclick = () => fuelle(b, "b");
+  document.getElementById("b-").onclick = () => fuelle(-b, "b");
+  document.getElementById("leeren").onclick = neu;
+  document.getElementById("ziel").oninput = stand;
+  document.getElementById("zeigrueck").onchange = rueck;
+  new ResizeObserver(zeichne).observe(svg);
+  document.fonts.ready.then(neu);
 })();
 </script>
 </body>

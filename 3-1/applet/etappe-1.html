@@ -3,23 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Applets 3.1 Quersummensteig · Zahl und Variable</title>
+<title>Vermutungen prüfen · 3.1 Quersummensteig · Zahl und Variable</title>
 <link rel="stylesheet" href="../../gemeinsam/zv.css">
-<link rel="stylesheet" href="../../gemeinsam/loesungen.css">
+<link rel="stylesheet" href="../../gemeinsam/applet/applet.css">
 <style>
-.ap { display: grid; gap: .9rem; }
-.ap-k { display: grid; grid-template-columns: 3rem 1fr auto; gap: .9rem; align-items: center; background: #fff; border: 1px solid var(--weg-rand); border-radius: .6rem; padding: .8rem 1rem; scroll-margin-top: 1rem; }
-.ap-k:target { border-color: var(--weg); box-shadow: 0 0 0 3px var(--weg-hell); }
-.ap-k .ring { width: 3rem; height: 3rem; border-radius: 50%; border: 3px solid var(--c); color: var(--c); display: grid; place-items: center; font: 900 1.15rem "FA"; }
-.ap-k .et { font-size: .82rem; color: var(--grau); }
-.ap-k .et i { font-style: normal; color: var(--c); font-weight: 600; }
-.ap-k h2 { margin: .1rem 0 0; font: 700 1.5rem/1.1 var(--hand); color: var(--tinte); }
-.ap-k .los { background: #cbbd9f; color: #fff; border-radius: .4rem; padding: .45rem .9rem; font-weight: 500; white-space: nowrap; text-decoration: none; }
-.ap-k a.los { background: var(--weg); }
-.ap-k a.los:hover { background: var(--weg-tief); }
+.ap-bild { display: flex; flex-direction: column; padding: 1rem 1.2rem; gap: .8rem; overflow: hidden; }
+.vermutung { font-size: 1.2rem; line-height: 1.4; margin: 0; }
+.vermutung b { font-weight: 500; }
+.zahl { font: 3.4rem/1.15 "RikeHand Mathe", var(--hand); letter-spacing: .02em; }
+.zahl .zk { font: inherit; line-height: 1; padding: 0 .08em; }
+.pruef { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .45rem .8rem; align-items: center; font-size: 1.1rem; }
+.pruef .wort { color: var(--grau); font-size: .9rem; }
+.pruef .m { font-size: 1.75rem; }
+body.rahmen .pruef .m { font-size: 1.3rem; }
+.pruef .zk { font: 1.05rem var(--text); font-weight: 500; padding: .05rem .45rem; }
+.urteil { font-size: 1.05rem; line-height: 1.45; padding: .55rem .75rem; border: 2px solid var(--k); background: color-mix(in srgb, var(--k) 12%, white); }
+.urteil[hidden] { display: none; }
+.sammlung { margin-top: auto; display: grid; gap: .35rem; }
+.sammlung .reihe { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; min-height: 1.9rem; }
+.sammlung .reihe > span:first-child { font-size: .85rem; color: var(--grau); width: 9.5rem; }
+body.rahmen .sammlung .reihe > span:first-child { width: 7.5rem; }
+.pruef .m { white-space: normal; }
+.sammlung .zk { font: 1.15rem/1.2 "RikeHand Mathe", var(--hand); cursor: pointer; }
+.liste { display: grid; gap: .3rem; }
+.liste button { text-align: left; font: .88rem/1.3 var(--text); padding: .4rem .55rem; border: 1px solid var(--weg-rand); border-radius: .45rem; background: #fff; color: var(--tinte); cursor: pointer; display: grid; grid-template-columns: 1.6rem 1fr; gap: .2rem; }
+.liste button[aria-pressed="true"] { border-color: var(--fach); box-shadow: 0 0 0 2px var(--fach); }
+.liste .nr { font-weight: 500; }
+.liste small { color: var(--grau); }
+.eingabe { display: flex; gap: .4rem; }
+.eingabe input { flex: 1; min-width: 0; font: 1.5rem/1.2 "RikeHand Mathe", var(--hand); padding: .15rem .45rem; border: 1px solid var(--weg-rand); border-radius: .4rem; background: #fff; color: var(--tinte); }
+body.rahmen .zahl { font-size: 2.5rem; }
+body.rahmen .liste button { font-size: .8rem; padding: .3rem .45rem; }
 </style>
 </head>
-<body class="loesungsseite">
+<body class="applet" data-applet="3-1/etappe-1" data-art="auftrag" style="--c:var(--fach)">
 <header class="kopf schmal">
   <div class="innen">
     <span class="wimmel" aria-hidden="true"></span>
@@ -35,25 +52,112 @@
     </nav>
   </div>
 </header>
-<main class="ls">
-  <nav class="ls-nav" aria-label="Applets">
-    <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#3.1">3.1 Quersummensteig</a></div>
-    <a class="ls-zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span id="zurueck-text">Zurück zum PDF</span></a>
-    <h1>Applet</h1>
-    <p class="ls-hinweis">Zum Ausprobieren neben dem Wanderführer. Solange «folgt» steht, ist das Applet noch in Arbeit; die Adresse bleibt.</p>
-  </nav>
-  <div class="ls-inhalt"><div class="ap">
-    <section class="ap-k" style="--c:#0065A9"><span class="ring">&#xf02b;</span><div><div class="et"><i>Etappe 1</i> · Die Regeln aus der Schule</div><h2>Vermutungsprüfer</h2></div><span class="los">folgt</span></section>
-  </div></div>
+<div class="ap-pfad">
+  <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#3.1">3.1 Quersummensteig</a> › <i>Etappe 1</i> · Die Regeln aus der Schule</div>
+  <h1>Vermutungen prüfen</h1>
+  <a class="zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span>Zurück zum PDF</span></a>
+</div>
+<main class="ap-buehne">
+  <div class="ap-bild" id="bild">
+    <p class="vermutung" id="vtext"></p>
+    <div class="zahl" id="zahl"></div>
+    <div class="pruef" id="pruef"></div>
+    <div class="urteil" id="urteil" hidden></div>
+    <div class="sammlung" id="sammlung"></div>
+  </div>
+  <div class="ap-seite">
+    <div class="ap-kasten">
+      <div class="liste" id="liste"></div>
+    </div>
+    <div class="ap-kasten">
+      <div class="eingabe"><input id="z" type="text" inputmode="numeric" autocomplete="off" aria-label="Zahl" placeholder="Zahl"><button type="button" class="ap-knopf voll" id="pruefen">prüfen</button></div>
+      <button type="button" class="ap-knopf" id="wuerfeln" style="margin-top:.45rem"><span class="fa">&#xf522;</span>Zahl, bei der das «Wenn» gilt</button>
+    </div>
+  </div>
 </main>
+<script src="../../gemeinsam/applet/applet.js"></script>
 <script>
 (function () {
-  var z = document.getElementById("zurueck");
-  var vonPdf = /\.pdf(\?|#|$)/i.test(document.referrer);
-  if (!vonPdf && history.length < 2) return;
-  if (!vonPdf) document.getElementById("zurueck-text").textContent = "Zurück";
-  z.hidden = false;
-  z.addEventListener("click", function (e) { e.preventDefault(); history.back(); });
+  const F = AP.FARBE, zk = (x, f, extra) => `<span class="zk" style="--k:${f}"${extra || ""}>${x}</span>`;
+  const m = (x) => `<span class="m">${x}</span>`;
+  const qs = (z) => String(z).split("").reduce((s, d) => s + +d, 0);
+  const tz = (z) => String(z);
+  const V = [
+    { kurz: "Quersumme durch 27 → Zahl durch 27", wie: "wie bei 9", text: "Ist die <b>Quersumme</b> durch 27 teilbar, dann auch die <b>Zahl</b>.",
+      teil: "qs", P: (z) => ["Quersumme", qs(z), 27], C: (z) => ["Zahl", z, 27] },
+    { kurz: "Zahl durch 6 → Quersumme durch 6", wie: "wie bei 3", text: "Ist die <b>Zahl</b> durch 6 teilbar, dann auch ihre <b>Quersumme</b>.",
+      teil: "qs", P: (z) => ["Zahl", z, 6], C: (z) => ["Quersumme", qs(z), 6] },
+    { kurz: "letzte zwei Ziffern durch 8 → Zahl durch 8", wie: "wie bei 4", text: "Sind die <b>letzten zwei Ziffern</b> durch 8 teilbar, dann auch die <b>Zahl</b>.",
+      teil: 2, P: (z) => ["letzte zwei Ziffern", z % 100, 8], C: (z) => ["Zahl", z, 8] },
+    { kurz: "letzte Ziffer durch 4 → Zahl durch 4", wie: "wie bei 2", text: "Ist die <b>letzte Ziffer</b> durch 4 teilbar, dann auch die <b>Zahl</b>.",
+      teil: 1, P: (z) => ["letzte Ziffer", z % 10, 4], C: (z) => ["Zahl", z, 4] },
+    { kurz: "letzte zwei Ziffern durch 25 → Zahl durch 25", wie: "wie bei 4", text: "Sind die <b>letzten zwei Ziffern</b> durch 25 teilbar, dann auch die <b>Zahl</b>.",
+      teil: 2, P: (z) => ["letzte zwei Ziffern", z % 100, 25], C: (z) => ["Zahl", z, 25] },
+  ];
+  let wahl = 0, z = null;
+  const gesammelt = V.map(() => ({ bei: [], gegen: [], leer: [] }));
+  function liste() {
+    document.getElementById("liste").innerHTML = V.map((v, i) => {
+      const g = gesammelt[i], stand = g.gegen.length ? ` · ${g.gegen.length} Gegenbsp.` : g.bei.length ? ` · ${g.bei.length} Bsp.` : "";
+      return `<button type="button" data-i="${i}" aria-pressed="${i === wahl}"><span class="nr">(${i + 1})</span><span>${v.kurz}<br><small>${v.wie}${stand}</small></span></button>`;
+    }).join("");
+  }
+  const teilt = ([, w, t]) => w % t === 0;
+  const division = ([name, w, t]) => { const q = Math.floor(w / t), r = w % t; return `${w} : ${t} = ${q}${r ? " Rest " + r : ""}`; };
+  function zeige() {
+    const v = V[wahl];
+    document.getElementById("vtext").innerHTML = `(${wahl + 1})&ensp;${v.text}`;
+    const Z = document.getElementById("zahl"), P = document.getElementById("pruef"), U = document.getElementById("urteil");
+    if (z === null) {
+      Z.innerHTML = `<span style="font:1rem var(--text);color:var(--grau)">Eine Zahl eingeben oder würfeln.</span>`;
+      P.innerHTML = ""; U.hidden = true;
+    } else {
+      const s = tz(z), n = s.length;
+      Z.innerHTML = s.split("").map((d, i) => (v.teil === "qs" || i >= n - v.teil) ? zk(d, F.fach) : d).join("");
+      const p = v.P(z), c = v.C(z), pj = teilt(p), cj = teilt(c);
+      const zeile = (wort, x) => {
+        const rechnung = x[0] === "Quersumme" ? `${s.split("").join(" + ")} = ${x[1]}, &ensp;` : "";
+        const ok = teilt(x);
+        return `<span class="wort">${wort}</span><span>${x[0]}: ${m(rechnung + division(x))} ${zk(ok ? "teilbar" : "nicht teilbar", ok ? F.zugang : F.didaktik)}</span>`;
+      };
+      P.innerHTML = zeile("Wenn", p) + zeile("dann", c);
+      let k, txt;
+      if (!pj) { k = F.grau; txt = `Das «Wenn» gilt hier nicht. Diese Zahl sagt über die Vermutung nichts: weder Beispiel noch Gegenbeispiel.`; }
+      else if (cj) { k = F.zugang; txt = `Ein Beispiel: «Wenn» und «dann» gelten. Es stützt die Vermutung, beweist sie aber nicht.`; }
+      else { k = F.didaktik; txt = `Ein Gegenbeispiel: Das «Wenn» gilt, das «dann» nicht. Eine einzige solche Zahl widerlegt die Vermutung.`; }
+      U.style.setProperty("--k", k); U.innerHTML = txt; U.hidden = false;
+    }
+    const g = gesammelt[wahl];
+    const reihe = (titel, arr, f) => `<div class="reihe"><span>${titel}</span>${arr.map((x) => zk(x, f, ` data-z="${x}" title="nochmals zeigen"`)).join("") || `<span style="color:var(--grau);font-size:.85rem">noch keine</span>`}</div>`;
+    document.getElementById("sammlung").innerHTML = reihe("Beispiele", g.bei, F.zugang) + reihe("Gegenbeispiele", g.gegen, F.didaktik) + reihe("«Wenn» gilt nicht", g.leer, F.grau);
+    liste();
+  }
+  function pruefe(wert) {
+    const s = String(wert).replace(/[\s'’.]/g, "");
+    if (!/^\d{1,12}$/.test(s)) { document.getElementById("z").value = ""; return; }
+    z = +s;
+    const v = V[wahl], g = gesammelt[wahl], p = teilt(v.P(z)), c = teilt(v.C(z));
+    const ziel = !p ? g.leer : c ? g.bei : g.gegen;
+    if (!g.bei.includes(z) && !g.gegen.includes(z) && !g.leer.includes(z)) { ziel.push(z); if (ziel.length > 8) ziel.shift(); }
+    zeige();
+  }
+  document.getElementById("pruefen").onclick = () => pruefe(document.getElementById("z").value);
+  document.getElementById("z").addEventListener("keydown", (e) => { if (e.key === "Enter") pruefe(e.target.value); });
+  document.getElementById("wuerfeln").onclick = () => {
+    const v = V[wahl];
+    for (let t = 0; t < 20000; t++) {
+      const st = 3 + Math.floor(Math.random() * 3), x = Math.floor(Math.pow(10, st - 1) + Math.random() * 9 * Math.pow(10, st - 1));
+      if (teilt(v.P(x))) { document.getElementById("z").value = x; pruefe(x); return; }
+    }
+  };
+  document.getElementById("liste").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    wahl = +b.dataset.i; if (z !== null) pruefe(z); else zeige();
+  });
+  document.getElementById("sammlung").addEventListener("click", (e) => {
+    const s = e.target.closest("[data-z]"); if (s) { document.getElementById("z").value = s.dataset.z; pruefe(s.dataset.z); }
+  });
+  zeige();
 })();
 </script>
 </body>

@@ -104,7 +104,7 @@ window.ZV_WERKSTATT = {
      "tun": "Anwenden",
      "loesung": "auftrag-3",
      "titel": "Auftrag 3",
-     "applet": "<div class=\"appletplatz imauftrag folgt\" data-titel=\"Binomische Formeln umlegen\"><span class=\"aicon fa\">&#xf108;</span><div class=\"atext\"><b>Applet · Binomische Formeln umlegen</b><small>Hier wird das Applet eingeblendet, sobald es fertig ist.</small></div><span class=\"afolgt\">folgt</span></div>"
+     "applet": "<div class=\"appletplatz imauftrag\" data-titel=\"Binomische Formeln umlegen\"><span class=\"aicon fa\">&#xf108;</span><div class=\"atext\"><b>Applet · Binomische Formeln umlegen</b><small>Hier probieren Sie es aus.</small></div><a class=\"aknopf\" href=\"../applet/etappe-3.html\" target=\"_blank\" rel=\"noopener\">Applet öffnen<span class=\"fa\">&#xf35d;</span></a></div>"
     },
     {
      "art": "merke",

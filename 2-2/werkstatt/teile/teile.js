@@ -63,7 +63,7 @@ window.ZV_WERKSTATT = {
      "tun": "Entdecken",
      "loesung": "auftrag-2",
      "titel": "Auftrag 2",
-     "applet": "<div class=\"appletplatz imauftrag folgt\" data-titel=\"Bündelmaschine\"><span class=\"aicon fa\">&#xf108;</span><div class=\"atext\"><b>Applet · Bündelmaschine</b><small>Hier wird das Applet eingeblendet, sobald es fertig ist.</small></div><span class=\"afolgt\">folgt</span></div>"
+     "applet": "<div class=\"appletplatz imauftrag\" data-titel=\"Bündelmaschine\"><span class=\"aicon fa\">&#xf108;</span><div class=\"atext\"><b>Applet · Bündelmaschine</b><small>Hier probieren Sie es aus.</small></div><a class=\"aknopf\" href=\"../applet/etappe-2.html\" target=\"_blank\" rel=\"noopener\">Applet öffnen<span class=\"fa\">&#xf35d;</span></a></div>"
     },
     {
      "art": "merke",
@@ -418,7 +418,7 @@ window.ZV_TEILE = {
    "id": "e3-ins-zehnersystem-und-hinaus",
    "seite": 5,
    "bei": "anfang",
-   "html": "<h3 class=\"teilk\">Ins Zehnersystem und hinaus</h3>\n<p><em>Ins</em> Zehnersystem rechnet man mit den Stellenwerten: <img class=\"fm\" src=\"teile/formel-007.svg\" alt=\"4312_{(5)} = 4 \\cdot 125 + 3 \\cdot 25 + 1 \\cdot 5 + 2 = 582\" style=\"height:1.333em;vertical-align:-0.619em\">.</p>\n<div class=\"appletplatz folgt\" data-titel=\"Bündeln und Restverfahren\"><span class=\"aicon fa\">&#xf108;</span><div class=\"atext\"><b>Applet · Bündeln und Restverfahren</b><small>Hier wird das Applet eingeblendet, sobald es fertig ist.</small></div><span class=\"afolgt\">folgt</span></div>\n<p><em>Aus</em> dem Zehnersystem geht es mit dem <b>Restverfahren</b>: Man teilt immer wieder mit Rest durch die Basis, bis der Quotient <img class=\"fm\" src=\"teile/formel-008.svg\" alt=\"0\" style=\"height:0.774em;vertical-align:-0.059em\"> ist. Die Reste schreibt man untereinander und liest sie <b>von unten nach oben</b>.</p>\n<figure class=\"tbild\"><img src=\"teile/bild-19.svg\" alt=\"\" style=\"width:calc(var(--pt, 1.33px) * 215.0)\"></figure>"
+   "html": "<h3 class=\"teilk\">Ins Zehnersystem und hinaus</h3>\n<p><em>Ins</em> Zehnersystem rechnet man mit den Stellenwerten: <img class=\"fm\" src=\"teile/formel-007.svg\" alt=\"4312_{(5)} = 4 \\cdot 125 + 3 \\cdot 25 + 1 \\cdot 5 + 2 = 582\" style=\"height:1.333em;vertical-align:-0.619em\">.</p>\n<div class=\"appletplatz\" data-titel=\"Bündeln und Restverfahren\"><span class=\"aicon fa\">&#xf108;</span><div class=\"atext\"><b>Applet · Bündeln und Restverfahren</b><small>Hier probieren Sie es aus.</small></div><a class=\"aknopf\" href=\"../applet/etappe-3.html\" target=\"_blank\" rel=\"noopener\">Applet öffnen<span class=\"fa\">&#xf35d;</span></a></div>\n<p><em>Aus</em> dem Zehnersystem geht es mit dem <b>Restverfahren</b>: Man teilt immer wieder mit Rest durch die Basis, bis der Quotient <img class=\"fm\" src=\"teile/formel-008.svg\" alt=\"0\" style=\"height:0.774em;vertical-align:-0.059em\"> ist. Die Reste schreibt man untereinander und liest sie <b>von unten nach oben</b>.</p>\n<figure class=\"tbild\"><img src=\"teile/bild-19.svg\" alt=\"\" style=\"width:calc(var(--pt, 1.33px) * 215.0)\"></figure>"
   },
   {
    "id": "e3-innehalten1",

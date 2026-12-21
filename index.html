@@ -50,6 +50,23 @@ main > .gelaende { height: auto; align-self: start; width: calc(min(100vw, 78rem
 #karte .stn:hover circle.ring, #karte .stn:focus circle.ring { fill: var(--weg-hell); stroke-width: 7; }
 #karte .stn.jetzt circle.puls, #karte .gipfel.jetzt circle.puls, #karte .pruefung.jetzt rect.puls { fill: none; stroke: var(--weg); stroke-width: 4; opacity: .9; animation: puls 1.8s ease-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes puls { from { transform: scale(1); opacity: .9 } to { transform: scale(1.7); opacity: 0 } }
+.hl #karte .jetzt circle.puls { animation: none; opacity: 0; }
+.hl #karte .stn.jetzt circle.ring, .hl #karte .gipfel.jetzt circle.ring { fill: var(--hlf, var(--weg-tief)); stroke: var(--hlf, var(--weg-tief)); }
+.hl #karte .stn.jetzt text, .hl #karte .gipfel.jetzt .g-icon { fill: #fff !important; }
+.hl #karte .jetzt { transform-box: fill-box; transform-origin: center; }
+.hl2 #karte .jetzt { --hlf: var(--f); }
+.hl3 #karte .jetzt { transform: scale(1.25); filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 3px #fff); }
+.hl4 #karte .stn:not(.jetzt), .hl4 #karte .gipfel:not(.jetzt) { opacity: .4; }
+.hl4 #karte .jetzt { transform: scale(1.12); }
+.hl5 #karte .jetzt circle.puls { opacity: 1; transform: scale(1.32); stroke: var(--weg-tief); stroke-width: 4; fill: #fff; transform-box: fill-box; transform-origin: center; }
+.hl6 #karte .jetzt circle.puls { opacity: .9; animation: puls 1.8s ease-out infinite; stroke: var(--weg-tief); }
+.hl7 #karte .jetzt { transform: scale(1.25); filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 3px #fff); }
+.hl7 #karte .jetzt circle.puls { opacity: .9; animation: puls 1.8s ease-out infinite; stroke: var(--weg-tief); }
+.wahl-t { font: 700 1.05rem/1 var(--hand); color: var(--weg-tief); margin: .25rem 0 -.1rem .1rem; }
+.wkarte.klein { height: 3.5rem; gap: .55rem; }
+.wkarte.klein .k { width: 2.3rem; height: 2.3rem; font-size: .95rem; }
+.wkarte.klein .n { font-size: 1.12rem; }
+.wkarte.klein .f { -webkit-line-clamp: 1; font-size: .74rem; }
 #karte .gipfel { cursor: pointer; }
 #karte .g-icon { font-family: "FA"; font-weight: 900; font-size: 30px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
 #karte .g-nr { font: 700 20px/1 var(--hand); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
@@ -311,7 +328,7 @@ for (const [k, [x0, y0]] of Object.entries(GIPFEL)) {
   const g = el("g", { class: "gipfel", tabindex: 0, role: "button", "aria-label": "Gipfeltour " + W[k][0] });
   el("circle", { cx: x, cy: y, r: 34, class: "puls" }, g); 
   el("circle", { cx: x, cy: y, r: 34, class: "ring", fill: "#fff", stroke: css(GEBIETE[k[0]].f + "t"), "stroke-width": 5 }, g);
-  gipfelEl[k] = g;
+  gipfelEl[k] = g; g.style.setProperty("--f", css(GEBIETE[k[0]].f + "t"));
   const ic = el("text", { x, y: y + 1, class: "g-icon" }, g); ic.textContent = "\uf6fc"; ic.style.fill = css(GEBIETE[k[0]].f + "t");
   el("circle", { cx: x + 26, cy: y + 24, r: 15, fill: css(GEBIETE[k[0]].f + "t"), stroke: "#fff", "stroke-width": 3 }, g);
   const nr = el("text", { x: x + 26, y: y + 25, class: "g-nr", fill: "#fff" }, g); nr.textContent = k[0];
@@ -326,6 +343,7 @@ for (const [k, [x0, y0]] of Object.entries(STN)) {
   const [x, y] = T(x0, y0);
   const farbe = css(GEBIETE[k[0]].f + "t");
   const g = el("g", { class: "stn", tabindex: 0, role: "button", "aria-label": k + " " + W[k][0] });
+  g.style.setProperty("--f", farbe);
   el("circle", { cx: x, cy: y, r: 34, class: "puls" }, g);
   el("circle", { cx: x, cy: y, r: 34, class: "ring", stroke: farbe }, g);
   const t = el("text", { x, y: y + 2, fill: farbe }, g); t.textContent = k;
@@ -362,11 +380,20 @@ function angleichen() {
   g.style.height = soll + "px";
 }
 addEventListener("resize", angleichen); addEventListener("load", angleichen); document.fonts.ready.then(angleichen);
+{ const h = (location.search.match(/hl=(\d)/) || [])[1]; if (h !== "0") document.documentElement.classList.add("hl", "hl" + (h || "7")); }   
 const fmt = s => { const d = new Date(s + "T12:00"); return d.toLocaleDateString("de-CH", { day: "numeric", month: "numeric" }); };
 const heute = new URLSearchParams(location.search).get("datum") || new Date().toISOString().slice(0, 10);
 let idx = WOCHEN.findIndex(w => heute <= w.bis); if (idx < 0) idx = WOCHEN.length - 1;
 const vorStart = heute < WOCHEN[0].von;
 const ETI = { fach: "\uf02b", zugang: "\uf06e", beweis: "\uf0eb", aktion: "\uf44b", didaktik: "\uf002" };
+function tourKarte(k, extra) {
+  const b = document.createElement("button"); b.className = "wkarte" + (extra ? " " + extra : "");
+  b.style.color = css(GEBIETE[k[0]].f + "t");
+  b.style.setProperty("--gf", css(GEBIETE[k[0]].f)); b.style.setProperty("--gt", css(GEBIETE[k[0]].f + "t"));
+  b.innerHTML = `<span class="k">${k}</span><span><span class="n">${W[k][0]}</span><span class="f">${W[k][1]}</span></span>${frei(k) ? `<span class="los fa">&#xf054;</span>` : `<span class="los">folgt</span>`}`;
+  if (frei(k)) b.addEventListener("click", () => zeigeWanderung(k)); else { b.style.cursor = "default"; b.style.opacity = ".6"; }
+  return b;
+}
 function zeigeWoche() {
   const w = WOCHEN[idx];
   document.getElementById("w-titel").textContent = typeof w.nr === "number" ? "Woche " + w.nr : "Osterpause";
@@ -374,22 +401,20 @@ function zeigeWoche() {
   const box = document.getElementById("w-karten"); box.innerHTML = "";
   [...Object.values(stnEl), ...Object.values(gipfelEl), ...Object.values(turmEl)].forEach(g => g.classList.remove("jetzt"));
   for (const k of w.w) {
-    const b = document.createElement("button"); b.className = "wkarte";
+    let b = document.createElement("button"); b.className = "wkarte";
     if (k.startsWith("gipfel:")) {
       const h = k.endsWith("A") ? ["1", "2", "3"] : ["4", "5", "6"];
-      b.classList.add("ohne");
       h.forEach(g => gipfelEl[g + ".G"].classList.add("jetzt")); 
-      b.innerHTML = `<span class="k">▲</span><span><span class="n">Gipfeltour</span><span class="f">eine aus drei: ${h.map(g => W[g + ".G"][0]).join(", ")}</span></span>`;
+      const z = document.createElement("div"); z.className = "wahl-t"; z.textContent = "Gipfeltour zur Wahl"; box.appendChild(z);
+      for (const g of h) box.appendChild(tourKarte(g + ".G", "klein"));
+      continue;
     } else if (k.startsWith("wdh:")) {
       b.classList.add("ohne");
       b.innerHTML = `<span class="k">↺</span><span><span class="n">Wiederholen</span><span class="f">dann Prüfung ${k.slice(-1)}</span></span>`;
       b.addEventListener("click", () => zeigePruefung(k.slice(-1))); b.style.cursor = "pointer";
       turmEl[k.slice(-1)].classList.add("jetzt"); 
     } else {
-      b.style.color = css(GEBIETE[k[0]].f + "t");
-      b.style.setProperty("--gf", css(GEBIETE[k[0]].f)); b.style.setProperty("--gt", css(GEBIETE[k[0]].f + "t"));
-      b.innerHTML = `<span class="k">${k}</span><span><span class="n">${W[k][0]}</span><span class="f">${W[k][1]}</span></span>${frei(k) ? `<span class="los fa">&#xf054;</span>` : `<span class="los">folgt</span>`}`;
-      if (frei(k)) b.addEventListener("click", () => zeigeWanderung(k)); else { b.style.cursor = "default"; b.style.opacity = ".6"; }
+      b = tourKarte(k);
       stnEl[k].classList.add("jetzt");
     }
     box.appendChild(b);

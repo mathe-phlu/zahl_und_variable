@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Messlatte skalieren · 5.3 Bruchsteig · Zahl und Variable</title>
+<link rel="stylesheet" href="../../gemeinsam/zv.css">
+<link rel="stylesheet" href="../../gemeinsam/applet/applet.css">
+<style>
+.fl { font-family: "RikeHand Mathe", var(--hand); fill: var(--tinte); text-anchor: middle; dominant-baseline: central; }
+.wort { font-family: var(--text); fill: var(--grau); dominant-baseline: central; }
+.br { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin: 0 .12em; }
+.br > span:first-child { border-bottom: 2px solid currentColor; padding: 0 .15em; }
+.rech { font: 1.3rem/1.3 "RikeHand Mathe", var(--hand); display: flex; align-items: center; flex-wrap: wrap; gap: .2rem; }
+.rech .zk { font: inherit; line-height: 1.05; display: inline-flex; align-items: center; }
+.erkl { font-size: .9rem; line-height: 1.45; margin: .45rem 0 0; }
+.zeile { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .45rem; }
+body.rahmen .rech { font-size: 1.05rem; }
+body.rahmen .erkl { font-size: .82rem; }
+body.rahmen .ap-regler { margin: .05rem 0; }
+</style>
+</head>
+<body class="applet" data-applet="5-3/etappe-3" data-art="skript" style="--c:var(--beweis)">
+<header class="kopf schmal">
+  <div class="innen">
+    <span class="wimmel" aria-hidden="true"></span>
+    <div class="titel-k">
+      <div class="modul">MA01.05 · Frühjahrssemester 2027</div>
+      <h1><a href="../../index.html">Zahl und Variable</a></h1>
+    </div>
+    <nav aria-label="Nachschlagen">
+      <a href="../../index.html"><span class="fa">&#xf279;</span>Gelände</a>
+      <a href="../../sowandern.html"><span class="fa">&#xf14e;</span>So wandern Sie</a>
+      <a href="../../ausruestung.html"><span class="fa">&#xf6ec;</span>Ausrüstung</a>
+      <a href="../../ortslexikon.html"><span class="fa">&#xf3c5;</span>Ortslexikon</a>
+    </nav>
+  </div>
+</header>
+<div class="ap-pfad">
+  <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#5.3">5.3 Bruchsteig</a> › <i>Etappe 3</i> · Geteilt: wie oft passt?</div>
+  <h1>Messlatte skalieren</h1>
+  <a class="zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span>Zurück zum PDF</span></a>
+</div>
+<main class="ap-buehne">
+  <div class="ap-bild" id="bild"><svg id="svg" aria-label="Strecke und Messlatte auf dem Zahlenstrahl"></svg></div>
+  <div class="ap-seite">
+    <div class="ap-kasten">
+      <div class="ap-regler" id="ra"><label for="a">a</label><input id="a" type="range" min="1" max="12" step="1"><output></output></div>
+      <div class="ap-regler" id="rb"><label for="b">b</label><input id="b" type="range" min="1" max="12" step="1"><output></output></div>
+      <div class="ap-regler" id="rc"><label for="c">c</label><input id="c" type="range" min="1" max="12" step="1"><output></output></div>
+      <div class="ap-regler" id="rd"><label for="d">d</label><input id="d" type="range" min="1" max="12" step="1"><output></output></div>
+      <p class="ap-hinweis" style="margin:.3rem 0 0">Strecke a/b, Messlatte c/d</p>
+    </div>
+    <div class="ap-kasten">
+      <div class="ap-regler" id="rk"><label for="k">mal</label><input id="k" type="range" min="1" max="12" step="1"><output></output></div>
+      <div class="zeile">
+        <button type="button" class="ap-knopf" id="kd">mal d: Latte ganzzahlig</button>
+        <button type="button" class="ap-knopf" id="k1">mal 1</button>
+      </div>
+      <div class="rech" id="rech" style="margin-top:.5rem"></div>
+      <p class="erkl" id="erkl"></p>
+    </div>
+  </div>
+</main>
+<script src="../../gemeinsam/applet/applet.js"></script>
+<script>
+(function () {
+  const F = AP.FARBE, svg = document.getElementById("svg");
+  let a = 3, b = 4, c = 1, d = 6, k = 1;
+  const ggt = (x, y) => y ? ggt(y, x % y) : x;
+  const br = (z, n) => `<span class="br"><span>${z}</span><span>${n}</span></span>`;
+  const zk = (x, f) => `<span class="zk" style="--k:${f}">${x}</span>`;
+  function bruch(z, n) { const g = ggt(z, n); z /= g; n /= g; if (n === 1) return String(z); return br(z, n); }
+  function gemischt(z, n) { const g = ggt(z, n); z /= g; n /= g; const w = Math.floor(z / n), r = z % n;
+    if (!r) return String(w); return (w ? w : "") + br(r, n); }
+  function zeichne() {
+    const r = document.getElementById("bild").getBoundingClientRect(), W = 1000, H = W * r.height / r.width, kk = W / r.width;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = "";
+    const L = a / b * k, M = c / d * k, q = (a * d) / (b * c);
+    const voll = Math.ceil(q - 1e-9) * M;   
+    const max = Math.max(1, Math.ceil(Math.max(L, M, voll) - 1e-9)), x0 = 50, x1 = W - 50, X = (v) => x0 + (x1 - x0) * v / max;
+    const fs = 15 * kk, ym = H / 2, yS = ym - 75 * kk, yL = ym + 10 * kk, hb = 34 * kk, yA = ym + 120 * kk;
+    AP.el("line", { x1: x0, y1: yA, x2: x1 + 18, y2: yA, stroke: F.tinte, "stroke-width": 2.5 }, svg);
+    AP.el("path", { d: `M ${x1 + 26} ${yA} l -14 -7 l 0 14 Z`, fill: F.tinte }, svg);
+    const fein = b * d / ggt(b, d), sf = (x1 - x0) / max / fein;   
+    if (sf > 5) for (let i = 0; i <= max * fein; i++) AP.el("line", { x1: x0 + i * sf, y1: yA - 5, x2: x0 + i * sf, y2: yA + 5, stroke: F.grau, "stroke-width": 1 }, svg);
+    const schritt = Math.max(1, Math.ceil(max / 12));
+    for (let n = 0; n <= max; n++) {
+      AP.el("line", { x1: X(n), y1: yA - 11, x2: X(n), y2: yA + 11, stroke: F.tinte, "stroke-width": 2.2 }, svg);
+      if (n % schritt === 0) AP.el("text", { x: X(n), y: yA + fs * 1.6, class: "fl", "font-size": fs * 1.35 }, svg).textContent = n;
+    }
+    AP.el("rect", { x: X(0), y: yS - hb / 2, width: X(L) - X(0), height: hb, fill: AP.hell(F.fach, 30), stroke: F.fach, "stroke-width": 2.5, rx: 3 }, svg);
+    AP.el("text", { x: X(0), y: yS - hb / 2 - fs * 1.1, class: "wort", "font-size": fs }, svg).textContent = "Strecke";
+    const ganz = Math.floor(q + 1e-9), rest = q - ganz;
+    for (let i = 0; i < ganz; i++) {
+      AP.el("rect", { x: X(i * M), y: yL - hb / 2, width: X(M) - X(0), height: hb, fill: AP.hell(F.beweis, i % 2 ? 25 : 45), stroke: F.beweis, "stroke-width": 2, rx: 2 }, svg);
+      if (ganz <= 30 && X(M) - X(0) > fs * 1.1) AP.el("text", { x: X((i + .5) * M), y: yL, class: "fl", "font-size": Math.min(fs * 1.25, (X(M) - X(0)) * .6) }, svg).textContent = i + 1;
+    }
+    if (rest > 1e-9) AP.el("rect", { x: X(ganz * M), y: yL - hb / 2, width: X(M) - X(0), height: hb, fill: "none", stroke: F.beweis, "stroke-width": 2, "stroke-dasharray": "6 5", rx: 2 }, svg),
+      AP.el("rect", { x: X(ganz * M), y: yL - hb / 2, width: X(rest * M) - X(0), height: hb, fill: AP.hell(F.beweis, 45), rx: 2 }, svg);
+    AP.el("text", { x: X(0), y: yL + hb / 2 + fs * 1.1, class: "wort", "font-size": fs }, svg).textContent = "Messlatte, so oft sie passt";
+    AP.el("line", { x1: X(L), y1: yS - hb / 2, x2: X(L), y2: yA, stroke: F.fach, "stroke-width": 1.5, "stroke-dasharray": "4 5" }, svg);
+  }
+  function seite() {
+    const S = zk(k === 1 ? bruch(a, b) : br(`${a} · ${k}`, b), F.fach), T = zk(k === 1 ? bruch(c, d) : br(`${c} · ${k}`, d), F.beweis);
+    let h = `${S} : ${T}`;
+    if (k > 1) h += `<div style="width:100%"></div>= ${zk(bruch(a * k, b), F.fach)} : ${zk(bruch(c * k, d), F.beweis)}`;
+    h += ` = ${gemischt(a * d, b * c)}`;
+    document.getElementById("rech").innerHTML = h;
+    const ganz = (c * k) % d === 0;
+    document.getElementById("erkl").textContent = k === 1 ? "Wie oft passt die Messlatte in die Strecke?"
+      : `Strecke und Messlatte sind beide mal ${k} genommen. Die Messlatte passt gleich oft hinein.` + (ganz ? ` Die Messlatte ist jetzt ${c * k / d}, eine natürliche Zahl.` : "");
+  }
+  function alles() { zeichne(); seite(); }
+  const R = {};
+  [["a", 3], ["b", 4], ["c", 1], ["d", 6], ["k", 1]].forEach(([n, w]) => R[n] = AP.regler(document.getElementById("r" + n), { wert: w, neu: (v) => {
+    ({ a: () => a = v, b: () => b = v, c: () => c = v, d: () => d = v, k: () => k = v })[n](); alles(); } }));
+  document.getElementById("kd").onclick = () => { k = d; R.k.setze(k); alles(); };
+  document.getElementById("k1").onclick = () => { k = 1; R.k.setze(k); alles(); };
+  new ResizeObserver(() => zeichne()).observe(document.getElementById("bild"));
+  document.fonts.ready.then(alles);
+})();
+</script>
+</body>
+</html>

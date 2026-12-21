@@ -3,23 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Applets 3.1 Quersummensteig · Zahl und Variable</title>
+<title>Säckchen mit Gewichten · 3.1 Quersummensteig · Zahl und Variable</title>
 <link rel="stylesheet" href="../../gemeinsam/zv.css">
-<link rel="stylesheet" href="../../gemeinsam/loesungen.css">
+<link rel="stylesheet" href="../../gemeinsam/applet/applet.css">
 <style>
-.ap { display: grid; gap: .9rem; }
-.ap-k { display: grid; grid-template-columns: 3rem 1fr auto; gap: .9rem; align-items: center; background: #fff; border: 1px solid var(--weg-rand); border-radius: .6rem; padding: .8rem 1rem; scroll-margin-top: 1rem; }
-.ap-k:target { border-color: var(--weg); box-shadow: 0 0 0 3px var(--weg-hell); }
-.ap-k .ring { width: 3rem; height: 3rem; border-radius: 50%; border: 3px solid var(--c); color: var(--c); display: grid; place-items: center; font: 900 1.15rem "FA"; }
-.ap-k .et { font-size: .82rem; color: var(--grau); }
-.ap-k .et i { font-style: normal; color: var(--c); font-weight: 600; }
-.ap-k h2 { margin: .1rem 0 0; font: 700 1.5rem/1.1 var(--hand); color: var(--tinte); }
-.ap-k .los { background: #cbbd9f; color: #fff; border-radius: .4rem; padding: .45rem .9rem; font-weight: 500; white-space: nowrap; text-decoration: none; }
-.ap-k a.los { background: var(--weg); }
-.ap-k a.los:hover { background: var(--weg-tief); }
+.ap-bild { display: flex; flex-direction: column; gap: .6rem; padding: .8rem 1rem; overflow: hidden; }
+.tafel { display: grid; flex: none; gap: .3rem .35rem; align-items: center; }
+.tafel .stk { text-align: center; font: 500 .85rem var(--text); color: var(--grau); }
+.tafel .stk b { display: block; font-family: "RikeHand Mathe", var(--hand); color: var(--tinte); font-weight: normal; }
+.tafel .zeile { font-size: .8rem; color: var(--grau); }
+.tafel .zelle { text-align: center; font: 1.45rem/1.2 "RikeHand Mathe", var(--hand); }
+.tafel .zelle .zk { font: inherit; line-height: 1.05; }
+.sack { border: 2px solid var(--k); background: color-mix(in srgb, var(--k) 10%, white); border-radius: .5rem; padding: .25rem .2rem; min-height: 4.2rem;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15rem; font: .95rem/1.2 "RikeHand Mathe", var(--hand); text-align: center; }
+.sack .kaesten { font: .9rem var(--text); color: var(--grau); }
+.sack .gl { font-size: clamp(.72rem, 1.5vw, 1rem); line-height: 1.15; }
+.sack .gl > span { white-space: nowrap; }
+.tafel .stk b { white-space: nowrap; font-size: clamp(.85rem, 1.7vw, 1.2rem); }
+.sack .punkte { display: flex; flex-wrap: wrap; gap: 2px; justify-content: center; max-width: 5.5rem; }
+.p { width: .55rem; height: .55rem; border-radius: 50%; background: var(--k); display: inline-block; }
+.p.fehlt { background: #fff; border: 2px solid var(--k); box-sizing: border-box; }
+.gew input { width: 3.2rem; font: 1.35rem/1.2 "RikeHand Mathe", var(--hand); text-align: center; padding: .05rem .2rem; border: 1px solid var(--weg-rand); border-radius: .35rem; }
+.gew input.falsch { border: 2px solid var(--didaktik); background: color-mix(in srgb, var(--didaktik) 8%, white); }
+.stapel { border: 2.5px solid var(--didaktik); background: color-mix(in srgb, var(--didaktik) 6%, white); border-radius: .5rem; padding: .45rem .6rem; display: flex; flex-wrap: wrap; gap: .4rem .8rem; align-items: center; min-height: 3.4rem; }
+.stapel .titel { font: .8rem var(--text); color: var(--didaktik); white-space: nowrap; }
+.stapel .punkte { display: flex; flex-wrap: wrap; gap: 2px; flex: 1 1 8rem; min-width: 0; align-content: center; }
+.stapel .p { width: var(--d, .55rem); height: var(--d, .55rem); }
+.stapel .summe { font: 1.25rem/1.3 "RikeHand Mathe", var(--hand); white-space: nowrap; }
+.stapel .summe .zk { font: inherit; line-height: 1.05; }
+.eingabe { display: grid; grid-template-columns: auto 1fr; gap: .6rem; align-items: center; }
+.eingabe label { font: 1.4rem/1 "RikeHand Mathe", var(--hand); }
+.eingabe input { font: 1.4rem/1.2 "RikeHand Mathe", var(--hand); width: 100%; padding: .1rem .45rem; border: 1px solid var(--weg-rand); border-radius: .4rem; background: #fff; color: var(--tinte); }
+.erkl { font-size: .9rem; line-height: 1.45; margin: .4rem 0 0; }
+.ergebnis { font: 1.2rem/1.45 "RikeHand Mathe", var(--hand); }
+.ergebnis .zk { font: inherit; line-height: 1.05; }
+body.rahmen .tafel .zelle { font-size: 1.15rem; }
+body.rahmen .sack { min-height: 3.4rem; font-size: .8rem; }
+body.rahmen .ap-bild { padding: .5rem .6rem; gap: .4rem; }
 </style>
 </head>
-<body class="loesungsseite">
+<body class="applet" data-applet="3-1/etappe-3" data-art="auftrag" style="--c:var(--beweis)">
 <header class="kopf schmal">
   <div class="innen">
     <span class="wimmel" aria-hidden="true"></span>
@@ -35,25 +58,109 @@
     </nav>
   </div>
 </header>
-<main class="ls">
-  <nav class="ls-nav" aria-label="Applets">
-    <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#3.1">3.1 Quersummensteig</a></div>
-    <a class="ls-zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span id="zurueck-text">Zurück zum PDF</span></a>
-    <h1>Applet</h1>
-    <p class="ls-hinweis">Zum Ausprobieren neben dem Wanderführer. Solange «folgt» steht, ist das Applet noch in Arbeit; die Adresse bleibt.</p>
-  </nav>
-  <div class="ls-inhalt"><div class="ap">
-    <section class="ap-k" style="--c:#E09E5A"><span class="ring">&#xf0eb;</span><div><div class="et"><i>Etappe 3</i> · Neue Regeln finden</div><h2>Säckchen mit Gewichten</h2></div><span class="los">folgt</span></section>
-  </div></div>
+<div class="ap-pfad">
+  <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#3.1">3.1 Quersummensteig</a> › <i>Etappe 3</i> · Neue Regeln finden</div>
+  <h1>Säckchen mit Gewichten</h1>
+  <a class="zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span>Zurück zum PDF</span></a>
+</div>
+<main class="ap-buehne">
+  <div class="ap-bild" id="bild">
+    <div class="tafel" id="tafel"></div>
+    <div class="stapel"><span class="titel">Reststapel</span><span class="punkte" id="stapel"></span><span class="summe" id="summe"></span></div>
+  </div>
+  <div class="ap-seite">
+    <div class="ap-kasten">
+      <div class="eingabe"><label for="z">Zahl</label><input id="z" type="text" inputmode="numeric" value="42313" autocomplete="off"></div>
+      <div class="ap-regler" id="rt" style="margin-top:.3rem"><label for="t">Kästen</label><input id="t" type="range" min="2" max="13" step="1"><output></output></div>
+    </div>
+    <div class="ap-kasten">
+      <div class="ap-reiter" id="art">
+        <button type="button" data-a="weg" aria-pressed="true">wegnehmen</button>
+        <button type="button" data-a="aus" aria-pressed="false">ausgleichen</button>
+      </div>
+      <div style="display:flex;gap:.35rem;margin-top:.45rem">
+        <button type="button" class="ap-knopf voll" id="zeigen">nächste Stelle zeigen</button>
+        <button type="button" class="ap-knopf" id="neu"><span class="fa">&#xf0e2;</span></button>
+      </div>
+      <p class="erkl" id="erkl"></p>
+    </div>
+    <div class="ap-kasten"><div class="ergebnis" id="ergebnis"></div></div>
+  </div>
 </main>
+<script src="../../gemeinsam/applet/applet.js"></script>
 <script>
 (function () {
-  var z = document.getElementById("zurueck");
-  var vonPdf = /\.pdf(\?|#|$)/i.test(document.referrer);
-  if (!vonPdf && history.length < 2) return;
-  if (!vonPdf) document.getElementById("zurueck-text").textContent = "Zurück";
-  z.hidden = false;
-  z.addEventListener("click", function (e) { e.preventDefault(); history.back(); });
+  const F = AP.FARBE, zk = (x, f) => `<span class="zk" style="--k:${f}">${x}</span>`;
+  const STELLE = ["E", "Z", "H", "T", "ZT", "HT"], STUFE = ["1", "10", "100", "1000", "10 000", "100 000"];
+  const FARBE = [F.zugang, F.beweis, F.fach, F.aktion, F.weg, F.grau];   
+  let z = 42313, t = 11, art = "weg", offen = [];           
+  const mz = (x) => String(x).replace("-", "−");
+  const tz = (x) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, "\u2009");   
+  const rest = (k) => { let r = 1 % t; for (let i = 0; i < k; i++) r = (r * 10) % t; return r; };
+  const gewicht = (k) => { const r = rest(k); return art === "aus" && r > t / 2 ? r - t : r; };
+  const ziffern = () => String(z).split("").reverse().map(Number);
+  function zeige() {
+    const Zf = ziffern(), n = Zf.length, T = document.getElementById("tafel");
+    T.style.gridTemplateColumns = `auto repeat(${n}, minmax(0, 1fr))`;
+    let h = `<span></span>`;
+    for (let k = n - 1; k >= 0; k--) h += `<div class="stk">${STELLE[k]}<b>${STUFE[k]}</b></div>`;
+    h += `<span class="zeile">Ziffer</span>`;
+    for (let k = n - 1; k >= 0; k--) h += `<div class="zelle">${zk(Zf[k], FARBE[k])}</div>`;
+    h += `<span class="zeile">Säckchen</span>`;
+    for (let k = n - 1; k >= 0; k--) {
+      const v = Math.pow(10, k), w = gewicht(k), m = v - w;
+      if (!offen[k]) { h += `<div class="sack" style="--k:${FARBE[k]}"><span class="kaesten">?</span></div>`; continue; }
+      const pk = w >= 0 ? `<span class="p"></span>`.repeat(w) : `<span class="p fehlt"></span>`.repeat(-w);
+      h += `<div class="sack" style="--k:${FARBE[k]}"><span class="gl"><span>${m ? `${t} · ${tz(m / t)}` : "0"}</span> <span>${w >= 0 ? "+" : "−"} ${Math.abs(w)}</span></span>` +
+        `<span class="punkte">${pk}</span></div>`;
+    }
+    h += `<span class="zeile">Gewicht</span>`;
+    for (let k = n - 1; k >= 0; k--) h += `<div class="zelle gew">${offen[k] ? zk(mz(gewicht(k)), FARBE[k]) : `<input data-k="${k}" inputmode="numeric" aria-label="Gewicht ${STELLE[k]}">`}</div>`;
+    h += `<span class="zeile">Ziffer mal Gewicht</span>`;
+    for (let k = n - 1; k >= 0; k--) h += `<div class="zelle">${offen[k] ? mz(Zf[k] * gewicht(k)) : ""}</div>`;
+    T.innerHTML = h;
+    let p = "", plus = 0, minus = 0, teile = [];
+    for (let k = 0; k < n; k++) if (offen[k]) {
+      const c = Zf[k] * gewicht(k); teile.push(c);
+      if (c >= 0) { p += `<span class="p" style="--k:${FARBE[k]}"></span>`.repeat(c); plus += c; }
+    }
+    for (let k = 0; k < n; k++) if (offen[k]) { const c = Zf[k] * gewicht(k); if (c < 0) { p += `<span class="p fehlt" style="--k:${FARBE[k]}"></span>`.repeat(-c); minus -= c; } }
+    const Sm = plus - minus;
+    const St = document.getElementById("stapel"); St.innerHTML = p;
+    const anz = plus + minus; St.style.setProperty("--d", anz > 160 ? ".3rem" : anz > 70 ? ".4rem" : ".55rem");
+    const fertig = offen.slice(0, n).every(Boolean) && offen.length >= n;
+    document.getElementById("summe").innerHTML = teile.length ? `${teile.map(mz).join(" + ").replace(/\+ −/g, "− ")} = ${zk(mz(Sm), F.didaktik)}` : "";
+    const E = document.getElementById("ergebnis");
+    if (fertig) {
+      const r = ((Sm % t) + t) % t, q = (Sm - r) / t, Q = Math.floor(z / t);
+      E.innerHTML = `Reststapel ${mz(Sm)} = ${t} · ${mz(q)} + ${r}<br>${tz(z)} = ${t} · ${tz(Q)} + ${zk(z % t, F.didaktik)}`;
+    } else E.innerHTML = `<span style="font:.88rem var(--text);color:var(--grau)">Gewichte eintragen oder Stelle für Stelle zeigen lassen. Das Applet prüft jedes eingetragene Gewicht.</span>`;
+    document.getElementById("zeigen").disabled = fertig;
+    erkl();
+  }
+  function erkl() {
+    const E = document.getElementById("erkl");
+    E.innerHTML = art === "weg"
+      ? `Aus jedem Säckchen so viele Punkte in die ${t} Kästen, wie gleichmässig hineingehen. Der Rest ist das Gewicht der Stelle.`
+      : `Fehlen einem Säckchen nur wenige Punkte bis zum nächsten Vielfachen von ${t}, holt man sie vom Reststapel: Das Gewicht wird negativ, der Reststapel kleiner.`;
+  }
+  document.getElementById("tafel").addEventListener("change", (e) => {
+    const i = e.target.closest("input[data-k]"); if (!i) return;
+    const k = +i.dataset.k, v = parseInt(i.value.replace("−", "-"), 10);
+    const ok = Number.isFinite(v) && Math.abs(v) < t && (((Math.pow(10, k) - v) % t) + t) % t === 0 && (art === "aus" ? v === gewicht(k) || v === rest(k) : v === rest(k));
+    if (ok) { if (art === "aus" && v !== gewicht(k)) { i.classList.add("falsch"); i.title = "Geht, aber ausgleichen macht den Reststapel kleiner"; return; } offen[k] = true; zeige(); }
+    else { i.classList.add("falsch"); i.title = "Damit gehen die übrigen Punkte nicht gleichmässig in die Kästen"; }
+  });
+  document.getElementById("tafel").addEventListener("input", (e) => e.target.classList.remove("falsch"));
+  document.getElementById("zeigen").onclick = () => { const n = ziffern().length; for (let k = 0; k < n; k++) if (!offen[k]) { offen[k] = true; break; } zeige(); };
+  document.getElementById("neu").onclick = () => { offen = []; zeige(); };
+  document.getElementById("art").onclick = (e) => { const b = e.target.closest("[data-a]"); if (!b) return; art = b.dataset.a;
+    document.querySelectorAll("#art button").forEach((x) => x.setAttribute("aria-pressed", x === b)); offen = []; zeige(); };
+  const eing = document.getElementById("z");
+  eing.addEventListener("change", () => { let v = parseInt(eing.value.replace(/\D/g, ""), 10); if (!(v >= 1)) v = 1; if (v > 999999) v = 999999; z = v; eing.value = v; offen = []; zeige(); });
+  eing.addEventListener("keydown", (e) => { if (e.key === "Enter") eing.blur(); });
+  AP.regler(document.getElementById("rt"), { wert: t, neu: (v) => { t = v; offen = []; zeige(); } });
+  document.fonts.ready.then(zeige);
 })();
 </script>
 </body>

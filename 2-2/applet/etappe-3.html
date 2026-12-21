@@ -3,23 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Applets 2.2 Stellenwertweg · Zahl und Variable</title>
+<title>Bündeln und Restverfahren · 2.2 Stellenwertweg · Zahl und Variable</title>
 <link rel="stylesheet" href="../../gemeinsam/zv.css">
-<link rel="stylesheet" href="../../gemeinsam/loesungen.css">
+<link rel="stylesheet" href="../../gemeinsam/applet/applet.css">
 <style>
-.ap { display: grid; gap: .9rem; }
-.ap-k { display: grid; grid-template-columns: 3rem 1fr auto; gap: .9rem; align-items: center; background: #fff; border: 1px solid var(--weg-rand); border-radius: .6rem; padding: .8rem 1rem; scroll-margin-top: 1rem; }
-.ap-k:target { border-color: var(--weg); box-shadow: 0 0 0 3px var(--weg-hell); }
-.ap-k .ring { width: 3rem; height: 3rem; border-radius: 50%; border: 3px solid var(--c); color: var(--c); display: grid; place-items: center; font: 900 1.15rem "FA"; }
-.ap-k .et { font-size: .82rem; color: var(--grau); }
-.ap-k .et i { font-style: normal; color: var(--c); font-weight: 600; }
-.ap-k h2 { margin: .1rem 0 0; font: 700 1.5rem/1.1 var(--hand); color: var(--tinte); }
-.ap-k .los { background: #cbbd9f; color: #fff; border-radius: .4rem; padding: .45rem .9rem; font-weight: 500; white-space: nowrap; text-decoration: none; }
-.ap-k a.los { background: var(--weg); }
-.ap-k a.los:hover { background: var(--weg-tief); }
+.ap-bild { display: flex; flex-direction: column; gap: .8rem; padding: 1rem 1.1rem; overflow: hidden; }
+.tafel { border-collapse: collapse; table-layout: fixed; font-family: "RikeHand Mathe", var(--hand); }
+.tafel th, .tafel td { border: 1.5px solid var(--tinte); text-align: center; padding: .12em .1em; height: 1.55em; }
+.tafel th { background: color-mix(in srgb, var(--aktion) 8%, white); font-weight: normal; line-height: 1.05; }
+.tafel th small { display: block; font: .5em var(--text); color: var(--grau); }
+.tafel td.schritt { border: none; text-align: left; white-space: nowrap; font-size: .82em; padding-right: .5em; }
+.tafel tr.neu td { animation: auf .5s ease-out; }
+.tafel td .zk { font: inherit; line-height: 1.05; }
+.tafel td.wandert .zk { animation: links .7s ease-out; }
+@keyframes auf { from { opacity: 0; } to { opacity: 1; } }
+@keyframes links { from { transform: translateX(var(--w, 3em)); opacity: .2; } to { transform: none; opacity: 1; } }
+.unten { flex: none; display: flex; gap: 1.2rem; align-items: center; font-family: "RikeHand Mathe", var(--hand); }
+.verfahren { display: grid; grid-template-columns: auto auto auto auto; gap: .05em .45em; align-items: baseline; }
+.verfahren > .neu { animation: auf .5s ease-out; }
+.verfahren .r { text-align: left; }
+.pfeil { align-self: stretch; width: 1.4rem; position: relative; }
+.pfeil::before { content: ""; position: absolute; left: .6rem; top: .5rem; bottom: .2rem; width: 3px; background: var(--aktion); }
+.pfeil::after { content: ""; position: absolute; left: .27rem; top: 0; border: .4rem solid transparent; border-bottom: .7rem solid var(--aktion); border-top: 0; }
+.ergebnis { font-size: 1.15em; white-space: nowrap; }
+.verfahren > * { white-space: nowrap; }
+.ergebnis sub { font-size: .55em; }
+.eingabe { display: grid; grid-template-columns: auto 1fr; gap: .6rem; align-items: center; }
+.eingabe label { font: 1.5rem/1 "RikeHand Mathe", var(--hand); }
+.eingabe input { font: 1.5rem/1.2 "RikeHand Mathe", var(--hand); width: 100%; padding: .15rem .45rem; border: 1px solid var(--weg-rand); border-radius: .4rem; background: #fff; color: var(--tinte); }
+.schritte { display: flex; gap: .35rem; align-items: center; }
+.schritte .zaehler { margin-left: auto; font-size: .85rem; color: var(--grau); }
+.erkl { font-size: .9rem; line-height: 1.45; margin: .5rem 0 0; }
+.erkl .zk, .erkl .m { font-size: 1.05em; }
 </style>
 </head>
-<body class="loesungsseite">
+<body class="applet" data-applet="2-2/etappe-3" data-art="skript" style="--c:var(--aktion)">
 <header class="kopf schmal">
   <div class="innen">
     <span class="wimmel" aria-hidden="true"></span>
@@ -35,25 +53,116 @@
     </nav>
   </div>
 </header>
-<main class="ls">
-  <nav class="ls-nav" aria-label="Applets">
-    <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#2.2">2.2 Stellenwertweg</a></div>
-    <a class="ls-zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span id="zurueck-text">Zurück zum PDF</span></a>
-    <h1>Applet</h1>
-    <p class="ls-hinweis">Zum Ausprobieren neben dem Wanderführer. Solange «folgt» steht, ist das Applet noch in Arbeit; die Adresse bleibt.</p>
-  </nav>
-  <div class="ls-inhalt"><div class="ap">
-    <section class="ap-k" style="--c:#9867A5"><span class="ring">&#xf44b;</span><div><div class="et"><i>Etappe 3</i> · Umrechnen</div><h2>Bündelmaschine mit Restverfahren</h2></div><span class="los">folgt</span></section>
-  </div></div>
+<div class="ap-pfad">
+  <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#2.2">2.2 Stellenwertweg</a> › <i>Etappe 3</i> · Umrechnen</div>
+  <h1>Bündeln und Restverfahren</h1>
+  <a class="zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span>Zurück zum PDF</span></a>
+</div>
+<main class="ap-buehne">
+  <div class="ap-bild" id="bild">
+    <table class="tafel" id="tafel"></table>
+    <div class="unten" id="unten"><div class="verfahren" id="verfahren"></div><div class="pfeil" id="pfeil" hidden></div><div class="ergebnis" id="ergebnis"></div></div>
+  </div>
+  <div class="ap-seite">
+    <div class="ap-kasten">
+      <div class="eingabe"><label for="n">Zahl</label><input id="n" type="number" inputmode="numeric" min="1" value="582"></div>
+      <p class="ap-hinweis" id="grenze" style="margin-top:.35rem" hidden></p>
+    </div>
+    <div class="ap-kasten">
+      <div class="ap-regler" id="rb"><label for="b">b</label><input id="b" type="range" min="2" max="10" step="1"><output></output></div>
+    </div>
+    <div class="ap-kasten">
+      <div class="schritte">
+        <button type="button" class="ap-knopf" id="zurueckS"><span class="fa">&#xf053;</span>zurück</button>
+        <button type="button" class="ap-knopf voll" id="weiter">weiter<span class="fa" style="margin-left:.35rem">&#xf054;</span></button>
+        <span class="zaehler" id="zaehler"></span>
+      </div>
+      <p class="erkl" id="erkl"></p>
+    </div>
+  </div>
 </main>
+<script src="../../gemeinsam/applet/applet.js"></script>
 <script>
 (function () {
-  var z = document.getElementById("zurueck");
-  var vonPdf = /\.pdf(\?|#|$)/i.test(document.referrer);
-  if (!vonPdf && history.length < 2) return;
-  if (!vonPdf) document.getElementById("zurueck-text").textContent = "Zurück";
-  z.hidden = false;
-  z.addEventListener("click", function (e) { e.preventDefault(); history.back(); });
+  const F = AP.FARBE, zk = (x, f) => `<span class="zk" style="--k:${f}">${x}</span>`;
+  const m = (x) => `<span class="m">${x}</span>`;
+  const MAXSTELLEN = 7;
+  let N = 582, b = 5, schritt = 0;
+  function rechne() {
+    const D = []; let a = N;
+    while (a > 0) { D.push({ a, q: Math.floor(a / b), r: a % b }); a = Math.floor(a / b); }
+    return D;
+  }
+  const hoch = (e) => e === 0 ? "1" : e === 1 ? String(b) : `${b}<sup>${e}</sup>`;
+  const tz = (x) => x.toLocaleString("de-CH");
+  function zeige(neu) {
+    const D = rechne(), k = Math.max(2, D.length), ende = D.length + 2;
+    schritt = Math.max(0, Math.min(schritt, ende));
+    const fertigGebuendelt = (j) => j >= 1 && D[j - 1].q < b;      
+    const bild = document.getElementById("bild"), T = document.getElementById("tafel");
+    const w1 = .5 * (`${tz(N)} : ${b} = ${tz(Math.floor(N / b))} Rest ${b - 1}`.length) + .6, wz = Math.max(1.6, .6 * tz(N).length + .5);
+    let h = `<colgroup><col style="width:${w1}em">` + `<col style="width:${wz}em">`.repeat(k) + `</colgroup>`;
+    h += `<tr><td class="schritt"></td>` + Array.from({ length: k }, (_, i) => { const e = k - 1 - i;
+      return `<th>${hoch(e)}${e >= 2 ? `<small>= ${tz(Math.pow(b, e))}</small>` : ""}</th>`; }).join("") + `</tr>`;
+    const zellen = new Array(k).fill("");
+    zellen[k - 1] = tz(N);
+    const zeile = (txt, z, cls, wander) => `<tr class="${cls}"><td class="schritt">${txt}</td>` +
+      z.map((c, i) => `<td class="${i === wander ? "wandert" : ""}">${c}</td>`).join("") + `</tr>`;
+    if (schritt >= 1) h += zeile(`Start: ${tz(N)} Einzelne`, zellen, schritt === 1 && neu ? "neu" : "", -1);
+    const tafelSchritte = Math.min(schritt - 1, D.findIndex((d) => d.q < b) + 1 || D.length);
+    for (let j = 1; j <= tafelSchritte; j++) {
+      const d = D[j - 1], sp = k - j;              
+      zellen[sp] = zk(d.r, F.zugang);
+      zellen[sp - 1] = j === schritt - 1 ? zk(tz(d.q), F.aktion) : tz(d.q);
+      h += zeile(`${tz(d.a)} : ${b} = ${tz(d.q)} Rest ${d.r}`, zellen.map((c, i) => i === sp - 1 && j !== schritt - 1 && fertigGebuendelt(j) ? zk(d.q, F.zugang) : c),
+        j === schritt - 1 && neu ? "neu" : "", j === schritt - 1 && neu ? sp - 1 : -1);
+    }
+    T.innerHTML = h;
+    T.querySelectorAll("td.wandert").forEach((c) => c.style.setProperty("--w", c.offsetWidth + "px"));
+    const V = document.getElementById("verfahren"), U = document.getElementById("unten");
+    const sichtbar = Math.max(0, Math.min(schritt - 1, D.length));
+    V.innerHTML = D.slice(0, sichtbar).map((d, j) => { const c = neu && j === schritt - 2 ? "neu" : "";
+      return `<span class="${c}" style="text-align:right">${tz(d.a)} : ${b}</span><span class="${c}">= ${tz(d.q)}</span><span class="${c}">Rest</span><span class="r ${c}">${zk(d.r, F.zugang)}</span>`; }).join("");
+    const fertig = schritt === ende;
+    document.getElementById("pfeil").hidden = !fertig;
+    const ziff = D.map((d) => d.r).reverse();
+    document.getElementById("ergebnis").innerHTML = fertig
+      ? `von unten nach oben:<br>${tz(N)} = ${ziff.map((z) => zk(z, F.zugang)).join("")}${b === 10 ? "" : `<sub>(${b})</sub>`}` : "";
+    const setze = (fs) => { T.style.fontSize = fs + "px"; U.style.fontSize = Math.min(fs * 1.05, 28) + "px"; };
+    let fs = 30; setze(fs);
+    while (fs > 10 && (bild.scrollHeight > bild.clientHeight + 1 || T.offsetWidth > bild.clientWidth - 30 || U.scrollWidth > bild.clientWidth - 30)) setze(fs -= 1);
+    const E = document.getElementById("erkl");
+    if (schritt === 0) E.innerHTML = `Mit ${m("weiter")} legt das Applet ${m(tz(N))} Plättchen in die Einerspalte und bündelt dann mit ${m(b)}, Schritt für Schritt.`;
+    else if (schritt === 1) E.innerHTML = `${m(tz(N))} Einzelne in der Einerspalte: viel zu viele. Bündeln heisst hier, durch ${m(b)} teilen.`;
+    else if (!fertig) {
+      const d = D[schritt - 2];
+      E.innerHTML = d.q > 0
+        ? `${m(tz(d.a) + " : " + b + " = " + tz(d.q) + " Rest " + d.r)}. Der Rest ${zk(d.r, F.zugang)} bleibt liegen, der Quotient ${zk(tz(d.q), F.aktion)} wandert eine Spalte nach links.` +
+          (d.q < b ? ` Jetzt liegen in keiner Spalte mehr als ${m(b - 1)}.` : "")
+        : `${m(tz(d.a) + " : " + b + " = 0 Rest " + d.r)}. Das Restverfahren rechnet weiter, bis der Quotient ${m("0")} ist: Der letzte Rest gehört zur höchsten Stufe.`;
+    } else {
+      const probe = ziff.map((z, i) => { const e = ziff.length - 1 - i; return e === 0 ? `${z}` : `${z} · ${e === 1 ? b : b + "<sup>" + e + "</sup>"}`; }).join(" + ");
+      E.innerHTML = `Der erste Rest sind die Einer, der letzte gehört zur höchsten Stufe. Darum liest man von unten nach oben.<br>Probe: <span style="font-family:'RikeHand Mathe',var(--hand)">${probe} = ${tz(N)}</span>`;
+    }
+    document.getElementById("zaehler").textContent = `Schritt ${schritt} von ${ende}`;
+    document.getElementById("zurueckS").disabled = schritt === 0;
+    document.getElementById("weiter").disabled = schritt === ende;
+  }
+  const eing = document.getElementById("n"), grenze = document.getElementById("grenze");
+  function setzeN() {
+    let v = Math.floor(+eing.value || 0), max = Math.pow(b, MAXSTELLEN) - 1;
+    grenze.hidden = true;
+    if (v < 1) v = 1;
+    if (v > max) { v = max; grenze.hidden = false; grenze.textContent = `Mit b = ${b} passen höchstens ${MAXSTELLEN} Stellen: grösste Zahl ${tz(max)}.`; }
+    N = v; schritt = 0; zeige(false);
+  }
+  eing.addEventListener("change", () => { setzeN(); eing.value = N; });
+  eing.addEventListener("keydown", (e) => { if (e.key === "Enter") eing.blur(); });
+  AP.regler(document.getElementById("rb"), { wert: 5, neu: (v) => { b = v; setzeN(); eing.value = N; } });
+  document.getElementById("weiter").onclick = () => { schritt++; zeige(true); };
+  document.getElementById("zurueckS").onclick = () => { schritt--; zeige(false); };
+  new ResizeObserver(() => zeige(false)).observe(document.getElementById("bild"));
+  document.fonts.ready.then(() => zeige(false));
 })();
 </script>
 </body>

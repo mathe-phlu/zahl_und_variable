@@ -121,7 +121,6 @@ function zeige() {
   seitenParken();
   if (E === 4) { uhrAus(); PLAYER = null; b.dataset.e = "4"; b.innerHTML = zielBlatt(); return; }
   const et = ETAPPEN[E];
-  // Die linke Spalte mit dem Video wird nur beim Etappenwechsel neu gebaut. Vorher entstand sie bei jedem
   if (b.dataset.e !== String(E) || !$("video")) {
     b.dataset.e = String(E);
     b.innerHTML = `<div class="links"><div class="video" id="video"></div>
@@ -143,7 +142,6 @@ function zeige() {
   r.style.setProperty("--c", css(et.farbe));
   r.innerHTML = `<div class="blatt skript" id="blatt">${kopf(et)}${blatt}</div>${kn ? `<div class="knoepfe">${kn}</div>` : ""}`;
   $("marken").insertAdjacentHTML("beforeend", `<button type="button" class="breiter" id="breiter">${document.body.classList.contains("breit") ? "<span class=\"fa\">&#xf03d;</span>Video grösser" : "<span class=\"fa\">&#xf337;</span>Skript breiter"}</button>`);
-  // Applets, Abstecher und Mehr üben dieser Etappe: je eine Marke, die zu ihrem Platz im Skript fuehrt, damit man
   const plaetze = [...$("blatt").querySelectorAll(".appletplatz, .mehrplatz")];
   const breiter = $("breiter");
   const MARKE = { applet: ["&#xf108;", "Applet"], abstecher: ["&#xf005;", "Abstecher"], ueben: ["&#xf1cd;", "Mehr üben"] };
@@ -189,7 +187,7 @@ function mitlauf(et) {
       <div class="tnotiz"></div></div>`;
   }).join("");
   const rest = liste.filter((t, i) => !teilSichtbar(et, t, i)).length;
-  return html + `<div class="druckzeile"><button type="button" data-tu="drucken"><span class="fa">&#xf02f;</span>Skript mit meinen Notizen <small>Wanderung ${KURZ}, als PDF sichern</small></button></div>`;
+  return html + `<div class="forumzeile">Fragen zu dieser Etappe? ${forumLink("Ins Frageforum", "forumlink")}</div><div class="druckzeile"><button type="button" data-tu="drucken"><span class="fa">&#xf02f;</span>Skript mit meinen Notizen <small>Wanderung ${KURZ}, als PDF sichern</small></button></div>`;
 }
 function hatNotiz(schl) {
   try {
@@ -388,6 +386,16 @@ function mitlaufen(t) {
   }
 }
 const ZUSATZ = W.zusatz || [];
+const FRAGEFORUM = "";
+function forumLink(text, klasse) {
+  return FRAGEFORUM
+    ? `<a class="${klasse}" href="${FRAGEFORUM}" target="_blank" rel="noopener"><span class="fa">&#xf086;</span>${text}</a>`
+    : `<a class="${klasse} folgt" aria-disabled="true" title="Der Link zum Frageforum im Moodle-Kurs folgt"><span class="fa">&#xf086;</span>${text}</a>`;
+}
+(function () {
+  const nav = document.querySelector("header.kopf nav");
+  if (nav) nav.insertAdjacentHTML("beforeend", forumLink("Frageforum", "forumnav"));
+})();
 const zusatzVon = (name) => ZUSATZ.find((z) => z.name === name);
 function zusatzKopf(z) {
   return `${z.art === "abstecher" ? "&#xf005; Abstecher · freiwillig" : "&#xf1cd; Mehr üben"} · zu Etappe ${z.etappe}`;
@@ -484,11 +492,9 @@ function seitenParken() {
   if (alt) alt.remove();
   $("buehne").classList.remove("skript");
 }
-// Am Halt rollt das Blatt so, dass der Etappenkopf oben bleibt, solange der Halt darunter Platz hat.
 function haltZeigen() {
   const bl = $("blatt"), h = $("halt");
   if (!bl || !h) return;
-  // am Blatt gemessen, nicht an offsetTop: der Halt steckt in einem Teil mit eigener Lage
   const oben = h.getBoundingClientRect().top - bl.getBoundingClientRect().top + bl.scrollTop;
   const unten = oben + h.offsetHeight - bl.clientHeight + 16;
   bl.scrollTop = Math.max(0, Math.min(oben - 12, unten));
@@ -648,11 +654,10 @@ function loesungZeigen() {
     bl.scrollTo({ top: $("lt-" + k.dataset.lt).offsetTop - platz.querySelector(".teilsprung").offsetHeight - 4, behavior: "smooth" });
     platz.querySelectorAll("[data-lt]").forEach((x) => x.classList.toggle("da", x === k));
   });
-  // welcher Teil gerade oben steht
   bl.onscroll = () => {
     let da = 0;
     platz.querySelectorAll(".lteil").forEach((el, i) => { if (el.offsetTop - 60 <= bl.scrollTop) da = i; });
-    if (bl.scrollTop + bl.clientHeight >= bl.scrollHeight - 4) da = platz.querySelectorAll(".lteil").length - 1;   // ganz unten: der letzte Teil
+    if (bl.scrollTop + bl.clientHeight >= bl.scrollHeight - 4) da = platz.querySelectorAll(".lteil").length - 1;   
     platz.querySelectorAll("[data-lt]").forEach((k, i) => k.classList.toggle("da", i === da));
   };
 }
@@ -673,7 +678,7 @@ function lex(k) {
 }
 document.addEventListener("click", (ev) => {
   const t = ev.target.closest("#buehne [data-tu], #buehne .begriff, #buehne img[data-gross]");
-  if (ev.target.matches && ev.target.matches(".amzt input")) {     // Am Ziel: sicher oder unsicher, gemerkt
+  if (ev.target.matches && ev.target.matches(".amzt input")) {     
     fertig["z." + ev.target.name] = ev.target.value; merken(); return;
   }
   if (!t) return;
@@ -698,7 +703,7 @@ document.addEventListener("click", (ev) => {
       if (PLAYER && PLAYER.seekTo) { PLAYER.seekTo(x.bei === "ende" ? Math.max(et.video.start || 0, laenge(et) - 20) : teilZeit(et, x), true); PLAYER.playVideo(); }
       break;
     }
-    case "hilfe": break;   // Hilfevideo: spielt die Hilfe und kehrt an dieselbe Stelle zurueck (folgt)
+    case "hilfe": break;   
     case "antwort": {
       const a = $("antwort"); a.hidden = false; t.remove();
       $("blatt").scrollTop = a.offsetTop - 40;
@@ -718,5 +723,4 @@ $("neu").onclick = (ev) => {
 };
 if (fertig.breit) document.body.classList.add("breit");
 gehe(0);
-// Auftraege stehen im ganzen Skript, nicht nur am Halt: nach dem Laden der Loesungsseite neu setzen
 lsgDa.then(() => { if (E < 4) { zeige(); if (H >= 0) haltZeigen(); } });

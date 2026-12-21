@@ -3,23 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Applets 3.2 Euklidpfad · Zahl und Variable</title>
+<title>Quadrate abschneiden · 3.2 Euklidpfad · Zahl und Variable</title>
 <link rel="stylesheet" href="../../gemeinsam/zv.css">
-<link rel="stylesheet" href="../../gemeinsam/loesungen.css">
+<link rel="stylesheet" href="../../gemeinsam/applet/applet.css">
 <style>
-.ap { display: grid; gap: .9rem; }
-.ap-k { display: grid; grid-template-columns: 3rem 1fr auto; gap: .9rem; align-items: center; background: #fff; border: 1px solid var(--weg-rand); border-radius: .6rem; padding: .8rem 1rem; scroll-margin-top: 1rem; }
-.ap-k:target { border-color: var(--weg); box-shadow: 0 0 0 3px var(--weg-hell); }
-.ap-k .ring { width: 3rem; height: 3rem; border-radius: 50%; border: 3px solid var(--c); color: var(--c); display: grid; place-items: center; font: 900 1.15rem "FA"; }
-.ap-k .et { font-size: .82rem; color: var(--grau); }
-.ap-k .et i { font-style: normal; color: var(--c); font-weight: 600; }
-.ap-k h2 { margin: .1rem 0 0; font: 700 1.5rem/1.1 var(--hand); color: var(--tinte); }
-.ap-k .los { background: #cbbd9f; color: #fff; border-radius: .4rem; padding: .45rem .9rem; font-weight: 500; white-space: nowrap; text-decoration: none; }
-.ap-k a.los { background: var(--weg); }
-.ap-k a.los:hover { background: var(--weg-tief); }
+.rand { fill: none; stroke: var(--aktion); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.quadrat { stroke: var(--aktion); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.rest { fill: #fff; stroke: var(--aktion); stroke-width: 1.5; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; }
+.ql { font-family: "RikeHand Mathe", var(--hand); fill: var(--tinte); text-anchor: middle; dominant-baseline: central; }
+.mass { font-family: "RikeHand Mathe", var(--hand); fill: var(--tinte); text-anchor: middle; dominant-baseline: central; }
+.vorlagen { display: flex; gap: .3rem; flex-wrap: wrap; margin-bottom: .45rem; }
+.schritte { display: flex; gap: .35rem; align-items: center; flex-wrap: wrap; }
+.schritte .zaehler { margin-left: auto; font-size: .85rem; color: var(--grau); }
+.rechnung { font: 1.35rem/1.45 "RikeHand Mathe", var(--hand); }
+.rechnung .zk { font: inherit; line-height: 1.05; }
+.rechnung div { white-space: nowrap; }
+.erkl { font-size: .92rem; line-height: 1.45; margin: .4rem 0 0; }
+body.rahmen .rechnung { font-size: 1.15rem; }
 </style>
 </head>
-<body class="loesungsseite">
+<body class="applet" data-applet="3-2/etappe-2" data-art="skript" style="--c:var(--aktion)">
 <header class="kopf schmal">
   <div class="innen">
     <span class="wimmel" aria-hidden="true"></span>
@@ -35,25 +38,107 @@
     </nav>
   </div>
 </header>
-<main class="ls">
-  <nav class="ls-nav" aria-label="Applets">
-    <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#3.2">3.2 Euklidpfad</a></div>
-    <a class="ls-zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span id="zurueck-text">Zurück zum PDF</span></a>
-    <h1>Applet</h1>
-    <p class="ls-hinweis">Zum Ausprobieren neben dem Wanderführer. Solange «folgt» steht, ist das Applet noch in Arbeit; die Adresse bleibt.</p>
-  </nav>
-  <div class="ls-inhalt"><div class="ap">
-    <section class="ap-k" style="--c:#9867A5"><span class="ring">&#xf44b;</span><div><div class="et"><i>Etappe 2</i> · Ein Weg ohne Zerlegen</div><h2>Quadrate abschneiden</h2></div><span class="los">folgt</span></section>
-  </div></div>
+<div class="ap-pfad">
+  <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#3.2">3.2 Euklidpfad</a> › <i>Etappe 2</i> · Ein Weg ohne Zerlegen</div>
+  <h1>Quadrate abschneiden</h1>
+  <a class="zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span>Zurück zum PDF</span></a>
+</div>
+<main class="ap-buehne">
+  <div class="ap-bild" id="bild"><svg id="svg" aria-label="Rechteck, von dem Quadrate abgeschnitten werden"></svg></div>
+  <div class="ap-seite">
+    <div class="ap-kasten">
+      <div class="vorlagen">
+        <button type="button" class="ap-knopf voll" data-v="24,18">24 × 18</button>
+        <button type="button" class="ap-knopf" data-v="51,30">51 × 30</button>
+      </div>
+      <div class="ap-regler" id="ra"><label for="a">a</label><input id="a" type="range" min="1" max="60" step="1"><output></output></div>
+      <div class="ap-regler" id="rb"><label for="b">b</label><input id="b" type="range" min="1" max="60" step="1"><output></output></div>
+    </div>
+    <div class="ap-kasten">
+      <div class="schritte">
+        <button type="button" class="ap-knopf" id="zurueckS"><span class="fa">&#xf053;</span>zurück</button>
+        <button type="button" class="ap-knopf voll" id="weiter">abschneiden<span class="fa" style="margin-left:.35rem">&#xf054;</span></button>
+        <span class="zaehler" id="zaehler"></span>
+      </div>
+      <p class="erkl" id="erkl"></p>
+    </div>
+    <div class="ap-kasten"><div class="rechnung" id="rechnung"></div></div>
+  </div>
 </main>
+<script src="../../gemeinsam/applet/applet.js"></script>
 <script>
 (function () {
-  var z = document.getElementById("zurueck");
-  var vonPdf = /\.pdf(\?|#|$)/i.test(document.referrer);
-  if (!vonPdf && history.length < 2) return;
-  if (!vonPdf) document.getElementById("zurueck-text").textContent = "Zurück";
-  z.hidden = false;
-  z.addEventListener("click", function (e) { e.preventDefault(); history.back(); });
+  const F = AP.FARBE, svg = document.getElementById("svg");
+  const zk = (x, f) => `<span class="zk" style="--k:${f}">${x}</span>`;
+  const TOENE = [30, 18, 10, 45, 24, 14, 38, 20];       
+  let a = 24, b = 18, schritt = 0, t0 = 0, anim = 1;
+  function stufen() {
+    const L = []; let x = 0, y = 0, w = Math.max(a, b), h = Math.min(a, b), gross = w, klein = h;
+    while (w > 0 && h > 0) {
+      if (w >= h) { const q = Math.floor(w / h), Q = []; for (let i = 0; i < q; i++) Q.push([x + i * h, y, h]);
+        L.push({ s: h, q, Q, gross: w, rest: w - q * h }); x += q * h; w -= q * h; }
+      else { const q = Math.floor(h / w), Q = []; for (let i = 0; i < q; i++) Q.push([x, y + i * w, w]);
+        L.push({ s: w, q, Q, gross: h, rest: h - q * w }); y += q * w; h -= q * w; }
+    }
+    return L;
+  }
+  function zeichne() {
+    const L = stufen(), W = Math.max(a, b), H = Math.min(a, b);
+    const r = document.getElementById("bild").getBoundingClientRect();
+    const rand = Math.max(W, H) * .12 + 2;
+    let vw = W + 2 * rand, vh = H + 2 * rand;
+    if (vw / vh < r.width / r.height) vw = vh * r.width / r.height; else vh = vw * r.height / r.width;
+    svg.setAttribute("viewBox", `${W / 2 - vw / 2} ${-H / 2 - vh / 2} ${vw} ${vh}`);
+    svg.innerHTML = "";
+    const px = vw / r.width;                          
+    AP.el("rect", { x: 0, y: -H, width: W, height: H, fill: "#fff" }, svg);
+    L.slice(0, schritt).forEach((st, i) => {
+      const neu = i === schritt - 1, f = AP.hell(F.aktion, TOENE[i % TOENE.length]);
+      st.Q.forEach(([x, y, s], k) => {
+        const o = neu ? Math.max(0, Math.min(1, anim * st.q - k)) : 1;
+        if (o <= 0) return;
+        AP.el("rect", { x, y: -(y + s), width: s, height: s, fill: f, class: "quadrat", opacity: o }, svg);
+        if (s / px > 26) { const t = AP.el("text", { x: x + s / 2, y: -(y + s / 2), class: "ql", "font-size": Math.min(s * .32, 22 * px) }, svg); t.textContent = s; }
+      });
+    });
+    AP.el("rect", { x: 0, y: -H, width: W, height: H, class: "rand" }, svg);
+    const fs = 18 * px;
+    const t1 = AP.el("text", { x: W / 2, y: fs * 1.2, class: "mass", "font-size": fs }, svg); t1.textContent = W;
+    const t2 = AP.el("text", { x: -fs * 1.1, y: -H / 2, class: "mass", "font-size": fs }, svg); t2.textContent = H;
+  }
+  function texte() {
+    const L = stufen(), ende = L.length, g = L[ende - 1].s;
+    const R = document.getElementById("rechnung");
+    R.innerHTML = L.slice(0, schritt).map((st, i) => {
+      const f = F.aktion, voll = i === ende - 1;
+      return `<div>${st.gross} = ${zk(st.q, f)} · ${st.s} + ${st.rest}</div>`;
+    }).join("") || `<span style="font:.88rem var(--text);color:var(--grau)">Die Rechnung wächst mit jedem Schnitt.</span>`;
+    const E = document.getElementById("erkl");
+    if (schritt === 0) E.innerHTML = `Vom Rechteck ${Math.max(a, b)} × ${Math.min(a, b)} immer das grösste Quadrat abschneiden, bis nichts übrig bleibt.`;
+    else if (schritt < ende) { const st = L[schritt - 1];
+      E.innerHTML = `${st.q === 1 ? "Ein Quadrat" : st.q + " Quadrate"} der Seite ${st.s}. Übrig bleibt ${st.s} × ${st.rest}: Der Rest ist die kürzere Seite.`; }
+    else E.innerHTML = `Nichts bleibt übrig. Das letzte Quadrat hat die Seite ${zk(g, F.aktion)}, und ${zk("ggT(" + a + ", " + b + ") = " + g, F.aktion)}.`;
+    document.getElementById("zaehler").textContent = `Schritt ${schritt} von ${ende}`;
+    document.getElementById("zurueckS").disabled = schritt === 0;
+    document.getElementById("weiter").disabled = schritt === ende;
+  }
+  function setze(s, animiert) {
+    schritt = s; texte();
+    if (!animiert || AP.still) { anim = 1; zeichne(); return; }
+    const st = stufen()[schritt - 1], dauer = Math.min(1800, 350 * st.q + 200);
+    t0 = performance.now(); anim = 0;
+    const lauf = (t) => { anim = Math.min(1, (t - t0) / dauer); zeichne(); if (anim < 1) requestAnimationFrame(lauf); };
+    requestAnimationFrame(lauf);
+    setTimeout(() => { if (anim < 1) { anim = 1; zeichne(); } }, dauer + 300);
+  }
+  const RA = AP.regler(document.getElementById("ra"), { wert: a, neu: (v) => { a = v; vorlage(); setze(0); } });
+  const RB = AP.regler(document.getElementById("rb"), { wert: b, neu: (v) => { b = v; vorlage(); setze(0); } });
+  function vorlage() { document.querySelectorAll("[data-v]").forEach((k) => k.classList.toggle("voll", k.dataset.v === a + "," + b)); }
+  document.querySelectorAll("[data-v]").forEach((k) => k.onclick = () => { [a, b] = k.dataset.v.split(",").map(Number); RA.setze(a); RB.setze(b); vorlage(); setze(0); });
+  document.getElementById("weiter").onclick = () => setze(schritt + 1, true);
+  document.getElementById("zurueckS").onclick = () => setze(schritt - 1, false);
+  new ResizeObserver(zeichne).observe(document.getElementById("bild"));
+  document.fonts.ready.then(() => setze(0));
 })();
 </script>
 </body>

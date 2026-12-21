@@ -336,3 +336,11 @@ body.mitapplet #rechts > :not(.appletblatt) { display: none !important; }
 .aplade { position: absolute; inset: 0; display: grid; place-items: center; color: var(--grau); font-size: .9rem; }
 .auftrag .appletplatz.imauftrag { margin: .2rem 0 .6rem; background: #fff; }
 .auftrag .appletplatz.imauftrag b::before { content: "zum Auftrag · "; font-weight: 400; color: var(--grau); font-family: "Fira Skript", "Fira Sans", sans-serif; font-size: .8rem; }
+.forumnav.folgt { opacity: .55; cursor: default; }
+.forumzeile { margin: 1.2rem 0 .4rem; padding: .55rem .8rem; border-top: 1px dashed var(--weg-rand); font-size: .85rem; color: var(--grau); display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
+.forumzeile .forumlink { display: inline-flex; gap: .4rem; align-items: center; color: var(--weg-tief); font-weight: 500; text-decoration: none; border: 1px solid var(--weg-rand); padding: .2rem .6rem; background: #fff; }
+.forumzeile a.forumlink:hover { border-color: var(--weg); }
+.forumzeile .forumlink.folgt::after { content: "Link folgt"; font-weight: 300; color: var(--grau); margin-left: .3rem; font-size: .75rem; }
+#druck .forumzeile { display: none; }
+.kopf nav a.forumnav.folgt:hover { background: var(--weg-hell); color: var(--weg-tief); border-color: var(--weg-rand); }
+.kopf nav a { padding: .35rem .55rem; font-size: .85rem; }

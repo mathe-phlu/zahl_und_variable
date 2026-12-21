@@ -3,23 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Applets 1.3 Formelpfad · Zahl und Variable</title>
+<title>Binomische Formeln umlegen · 1.3 Formelpfad · Zahl und Variable</title>
 <link rel="stylesheet" href="../../gemeinsam/zv.css">
-<link rel="stylesheet" href="../../gemeinsam/loesungen.css">
+<link rel="stylesheet" href="../../gemeinsam/applet/applet.css">
 <style>
-.ap { display: grid; gap: .9rem; }
-.ap-k { display: grid; grid-template-columns: 3rem 1fr auto; gap: .9rem; align-items: center; background: #fff; border: 1px solid var(--weg-rand); border-radius: .6rem; padding: .8rem 1rem; scroll-margin-top: 1rem; }
-.ap-k:target { border-color: var(--weg); box-shadow: 0 0 0 3px var(--weg-hell); }
-.ap-k .ring { width: 3rem; height: 3rem; border-radius: 50%; border: 3px solid var(--c); color: var(--c); display: grid; place-items: center; font: 900 1.15rem "FA"; }
-.ap-k .et { font-size: .82rem; color: var(--grau); }
-.ap-k .et i { font-style: normal; color: var(--c); font-weight: 600; }
-.ap-k h2 { margin: .1rem 0 0; font: 700 1.5rem/1.1 var(--hand); color: var(--tinte); }
-.ap-k .los { background: #cbbd9f; color: #fff; border-radius: .4rem; padding: .45rem .9rem; font-weight: 500; white-space: nowrap; text-decoration: none; }
-.ap-k a.los { background: var(--weg); }
-.ap-k a.los:hover { background: var(--weg-tief); }
+.flaeche { stroke: var(--tinte); stroke-width: .035; }
+.loch { fill: none; stroke: #9A9A9A; stroke-width: .035; stroke-dasharray: .12 .09; }
+.flabel { font: .5px "RikeHand Mathe", var(--hand); fill: var(--tinte); text-anchor: middle; dominant-baseline: central; }
+.mass { font: .6px "RikeHand Mathe", var(--hand); fill: var(--grau); text-anchor: middle; dominant-baseline: central; }
+.masslinie { stroke: var(--grau); stroke-width: .025; }
+.kippt { font: .8px "RikeHand Mathe", var(--hand); fill: var(--tinte); text-anchor: middle; }
+.formel { font: 1.7rem/1.3 "RikeHand Mathe", var(--hand); }
+.rechnung { font: 1.35rem/1.5 "RikeHand Mathe", var(--hand); }
+.rechnung .zk { font: inherit; line-height: 1.1; }
+.schritte { display: flex; gap: .4rem; align-items: center; flex-wrap: wrap; }
+.schritte .nr { font-size: .85rem; color: var(--grau); margin-left: auto; }
+.deutung { font-size: .88rem; line-height: 1.4; margin: .45rem 0 0; min-height: 3.7em; }
+.deutung .m { font-size: 1.2em; }
+.warn { font-size: .85rem; margin: .45rem 0 0; padding: .3rem .5rem; border: 2px solid var(--didaktik); background: color-mix(in srgb, var(--didaktik) 10%, white); }
+.zwei { display: grid; gap: .3rem; }
 </style>
 </head>
-<body class="loesungsseite">
+<body class="applet" data-applet="1-3/etappe-3" data-art="auftrag" style="--c:var(--aktion)">
 <header class="kopf schmal">
   <div class="innen">
     <span class="wimmel" aria-hidden="true"></span>
@@ -35,25 +40,170 @@
     </nav>
   </div>
 </header>
-<main class="ls">
-  <nav class="ls-nav" aria-label="Applets">
-    <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#1.3">1.3 Formelpfad</a></div>
-    <a class="ls-zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span id="zurueck-text">Zurück zum PDF</span></a>
-    <h1>Applet</h1>
-    <p class="ls-hinweis">Zum Ausprobieren neben dem Wanderführer. Solange «folgt» steht, ist das Applet noch in Arbeit; die Adresse bleibt.</p>
-  </nav>
-  <div class="ls-inhalt"><div class="ap">
-    <section class="ap-k" style="--c:#9867A5"><span class="ring">&#xf44b;</span><div><div class="et"><i>Etappe 3</i> · Umformen begründen</div><h2>Binomische Formeln umlegen</h2></div><span class="los">folgt</span></section>
-  </div></div>
+<div class="ap-pfad">
+  <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#1.3">1.3 Formelpfad</a> › <i>Etappe 3</i> · Umformen begründen</div>
+  <h1>Binomische Formeln umlegen</h1>
+  <a class="zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span>Zurück zum PDF</span></a>
+</div>
+<main class="ap-buehne">
+  <div class="ap-bild" id="bild"><svg id="svg" aria-label="Flächenmodell"></svg></div>
+  <div class="ap-seite">
+    <div class="ap-reiter" role="group" aria-label="Formel">
+      <button type="button" data-f="0" aria-pressed="true">1. Formel</button>
+      <button type="button" data-f="1" aria-pressed="false">2. Formel</button>
+      <button type="button" data-f="2" aria-pressed="false">3. Formel</button>
+    </div>
+    <div class="ap-kasten zwei">
+      <div class="ap-regler" id="ra"><label for="a">a</label><input id="a" type="range" min="1" max="8" step=".5"><output for="a"></output></div>
+      <div class="ap-regler" id="rb"><label for="b">b</label><input id="b" type="range" min=".5" max="8" step=".5"><output for="b"></output></div>
+    </div>
+    <div class="ap-kasten">
+      <div class="formel" id="formel"></div>
+      <div class="rechnung" id="rechnung"></div>
+      <p class="warn" id="warn" hidden></p>
+    </div>
+    <div class="ap-kasten">
+      <div class="schritte">
+        <button type="button" class="ap-knopf" id="zurueckS"><span class="fa">&#xf053;</span>zurück</button>
+        <button type="button" class="ap-knopf voll" id="weiter">weiter<span class="fa">&#xf054;</span></button>
+        <span class="nr" id="nr"></span>
+      </div>
+      <p class="deutung" id="deutung"></p>
+    </div>
+  </div>
 </main>
+<script src="../../gemeinsam/applet/applet.js"></script>
 <script>
 (function () {
-  var z = document.getElementById("zurueck");
-  var vonPdf = /\.pdf(\?|#|$)/i.test(document.referrer);
-  if (!vonPdf && history.length < 2) return;
-  if (!vonPdf) document.getElementById("zurueck-text").textContent = "Zurück";
-  z.hidden = false;
-  z.addEventListener("click", function (e) { e.preventDefault(); history.back(); });
+  const F = AP.FARBE, svg = document.getElementById("svg"), hell = AP.hell;
+  let a = 5, b = 2, formel = 0, schritt = 0, anim = null, alt = null, u = 1;
+  const z = (x) => String(x).replace(".", ",").replace("-", "−");          
+  const zk1 = (x) => x < 0 ? "(" + z(x) + ")" : z(x);    
+  const zk = (inhalt, farbe) => `<span class="zk" style="--k:${farbe}">${inhalt}</span>`;
+  const G = .35;                                         
+  function lage() {
+    const c = a - b, K = [];
+    const R = (id, x, y, w, h, f, l, extra) => K.push(Object.assign({ id, x, y, w, h, f, l, r: 0, o: 1 }, extra || {}));
+    if (formel === 0) {
+      const g = schritt >= 1 ? G : 0;
+      R("aa", 0, 0, a, a, hell(F.zugang, 12), "a²");
+      R("ab1", a + g, 0, b, a, hell(F.zugang, 28), "ab");
+      R("ab2", 0, a + g, a, b, hell(F.zugang, 28), "ab");
+      R("bb", a + g, a + g, b, b, hell(F.zugang, 45), "b²");
+      return { K, M: schritt >= 1 ? [] : [["h", 0, a, -.45, "a"], ["h", a, a + b, -.45, "b"], ["v", 0, a, -.45, "a"], ["v", a, a + b, -.45, "b"]] };
+    }
+    if (formel === 1) {
+      const t = schritt >= 1 ? b + G : 0, s = schritt >= 2 ? b + G : 0;
+      R("cc", 0, 0, c, c, hell(F.zugang, 12), "(a − b)²");
+      R("top", 0, c + t, a, b, hell(F.beweis, 25), schritt >= 1 ? "− ab" : "");
+      R("re", c + s, 0, b, c, hell(F.beweis, 25), schritt >= 2 ? "− ab" : "");
+      R("eck", c + s, c, b, b, schritt >= 3 ? hell(F.beweis, 55) : "none", schritt >= 3 ? "+ b²" : "", { o: schritt >= 2 ? 1 : 0, loch: schritt === 2 });
+      const M = [["h", 0, a, -.45, "a"], ["v", 0, c, -.45, "a − b"]];
+      if (schritt === 0) M.push(["v", c, a, -.45, "b"], ["h", c, a, a + .45, "b"]);
+      return { K, M };
+    }
+    R("gross", 0, 0, c, a, hell(F.zugang, 12), "");
+    if (schritt >= 2) R("klein", 0, a, b, c, hell(F.beweis, 30), "", { r: 90 });
+    else R("klein", c, 0, b, c, hell(F.beweis, 30), "");
+    R("bb", c, c, b, b, schritt >= 1 ? "none" : hell(F.grau, 25), schritt >= 1 ? "" : "b²", { loch: schritt >= 1, o: schritt >= 2 ? 0 : 1 });
+    const M = schritt >= 2
+      ? [["h", 0, c, -.45, "a − b"], ["v", 0, a, c + .5, "a"], ["v", a, a + b, c + .5, "b"], ["v", 0, a + b, -.6, "a + b"]]
+      : [["h", 0, c, -.45, "a − b"], ["h", c, a, -.45, "b"], ["v", 0, a, -.45, "a"]];
+    return { K, M };
+  }
+  function mitte(k) { return k.r === 90 ? [k.x + k.h / 2, k.y + k.w / 2] : [k.x + k.w / 2, k.y + k.h / 2]; }
+  const SCHRITTE = [
+    ["Das Quadrat mit der Seite <span class=m>a + b</span> zerfällt in vier Teile.", "Auseinandergezogen: <span class=m>a² + ab + ab + b²</span>. Jedes Feld ist ein Teilprodukt, wie im Malkreuz."],
+    ["Im Quadrat <span class=m>a²</span> liegt das kleinere Quadrat <span class=m>(a − b)²</span>.", "Oben wird ein Streifen <span class=m>a × b</span> weggenommen.",
+      "Rechts wird noch ein Streifen <span class=m>a × b</span> weggenommen. Sein Eck war aber oben schon weg (gestrichelt).", "Das Eck <span class=m>b²</span> ist also zweimal weggenommen worden, und einmal kommt es wieder dazu."],
+    ["Aus dem Quadrat <span class=m>a²</span> ist in der Ecke <span class=m>b²</span> herausgeschnitten.", "Übrig ist <span class=m>a² − b²</span>: ein grosser und ein kleiner Streifen, beide mit der Seite <span class=m>a − b</span>.",
+      "Den kleinen Streifen drehen und oben anlegen: ein Rechteck mit den Seiten <span class=m>a − b</span> und <span class=m>a + b</span>."],
+  ];
+  const FORMEL = ["(a + b)² = a² + 2ab + b²", "(a − b)² = a² − 2ab + b²", "(a + b)(a − b) = a² − b²"];
+  function texte() {
+    const c = a - b, kippt = formel > 0 && b >= a;
+    document.getElementById("formel").textContent = FORMEL[formel];
+    const gz = F.zugang, gb = F.beweis;
+    const r = [
+      () => `${zk(z(a + b) + "²", gz)} = ${zk(z(a * a), gz)} + ${zk("2 · " + z(a * b), gz)} + ${zk(z(b * b), gz)} = ${z((a + b) ** 2)}`,
+      () => `${zk("(" + z(a) + " − " + z(b) + ")²", gz)} = ${zk(z(a * a), gz)} − ${zk("2 · " + z(a * b), gb)} + ${zk(z(b * b), gb)} = ${z(c * c)}`,
+      () => `${zk(z(a + b) + " · " + zk1(c), gz)} = ${zk(z(a * a), gz)} − ${zk(z(b * b), gb)} = ${z(a * a - b * b)}`,
+    ][formel]();
+    document.getElementById("rechnung").innerHTML = r;
+    const w = document.getElementById("warn");
+    w.hidden = !kippt;
+    w.textContent = b > a ? "Mit b > a ist a − b negativ und keine Länge mehr: Das Bild kippt. Die Formel gilt trotzdem, das sichern die Rechengesetze."
+      : "Mit b = a ist a − b = 0: Vom Bild bleibt nichts übrig.";
+    document.getElementById("deutung").innerHTML = SCHRITTE[formel][schritt];
+    document.getElementById("nr").textContent = `Schritt ${schritt + 1} von ${SCHRITTE[formel].length}`;
+    document.getElementById("zurueckS").disabled = schritt === 0;
+    document.getElementById("weiter").disabled = schritt === SCHRITTE[formel].length - 1;
+  }
+  function zeichne() {
+    const kippt = formel > 0 && b >= a;
+    const neu = lage();
+    const S = 2 * 8 + G * 2 + 1;                          
+    const r = document.getElementById("bild").getBoundingClientRect();
+    const breit = Math.max(a + b, 1) + 2.2, hoch = Math.max(a + b, 1) + G + 2.2;
+    let W = Math.max(breit, hoch * r.width / r.height), H = W * r.height / r.width;
+    if (H < hoch) { H = hoch; W = H * r.width / r.height; }
+    const cx = (a + b + G) / 2, cy = (a + b + G) / 2;
+    svg.setAttribute("viewBox", `${cx - W / 2} ${-cy - H / 2} ${W} ${H}`);
+    svg.innerHTML = "";
+    if (kippt) {
+      const t = AP.el("text", { x: cx, y: -cy, class: "kippt" }, svg);
+      t.textContent = b > a ? "a − b < 0: kein Bild" : "a − b = 0: kein Bild";
+      return;
+    }
+    const glatt = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+    for (const k of neu.K) {
+      const v = alt && alt.K.find((q) => q.id === k.id) || k;
+      const m1 = mitte(v), m2 = mitte(k);
+      const mx = m1[0] + (m2[0] - m1[0]) * glatt, my = m1[1] + (m2[1] - m1[1]) * glatt;
+      const rot = v.r + (k.r - v.r) * glatt, op = v.o + (k.o - v.o) * glatt;
+      const g = AP.el("g", { transform: `translate(${mx} ${-my}) rotate(${-rot})`, opacity: op }, svg);
+      AP.el("rect", { x: -k.w / 2, y: -k.h / 2, width: k.w, height: k.h, fill: k.f, class: k.loch || k.f === "none" ? "loch" : "flaeche" }, g);
+      if (k.l && u === 1) {
+        const t = AP.el("text", { x: 0, y: 0, class: "flabel", transform: `rotate(${rot})` }, g);
+        t.textContent = k.l;
+        const gross = Math.min(k.w, k.h);
+        t.setAttribute("font-size", Math.max(.42, Math.min(1.1, gross * .3)));
+      }
+    }
+    if (u === 1) for (const [art, s, e, lage, text] of neu.M) {
+      const g = AP.el("g", {}, svg);
+      if (art === "h") {
+        AP.el("line", { x1: s + .05, y1: -lage, x2: e - .05, y2: -lage, class: "masslinie" }, g);
+        for (const x of [s, e]) AP.el("line", { x1: x, y1: -lage - .1, x2: x, y2: -lage + .1, class: "masslinie" }, g);
+        const t = AP.el("text", { x: (s + e) / 2, y: -lage + (lage < 0 ? .36 : -.36), class: "mass" }, g); t.textContent = text;
+      } else {
+        AP.el("line", { x1: lage, y1: -s - .05, x2: lage, y2: -e + .05, class: "masslinie" }, g);
+        for (const y of [s, e]) AP.el("line", { x1: lage - .1, y1: -y, x2: lage + .1, y2: -y, class: "masslinie" }, g);
+        const t = AP.el("text", { x: lage + (lage < 0 ? -.3 : .3), y: -(s + e) / 2, class: "mass", "text-anchor": lage < 0 ? "end" : "start" }, g); t.textContent = text;
+      }
+    }
+  }
+  function gehe(neuerSchritt) {
+    alt = lage(); schritt = neuerSchritt; texte();
+    cancelAnimationFrame(anim); const t0 = performance.now();
+    const lauf = (t) => { u = Math.min(1, (t - t0) / 1100); zeichne(); if (u < 1) anim = requestAnimationFrame(lauf); };
+    anim = requestAnimationFrame(lauf);
+  }
+  document.getElementById("weiter").onclick = () => gehe(Math.min(schritt + 1, SCHRITTE[formel].length - 1));
+  document.getElementById("zurueckS").onclick = () => gehe(Math.max(schritt - 1, 0));
+  document.querySelectorAll(".ap-reiter button").forEach((x) => x.onclick = () => {
+    formel = +x.dataset.f; schritt = 0; alt = null; u = 1;
+    document.querySelectorAll(".ap-reiter button").forEach((y) => y.setAttribute("aria-pressed", y === x));
+    texte(); zeichne();
+  });
+  const ausgabe = (el) => { const o = el.querySelector("output"); return () => { o.textContent = z(el.querySelector("input").value); }; };
+  const oa = ausgabe(document.getElementById("ra")), ob = ausgabe(document.getElementById("rb"));
+  AP.regler(document.getElementById("ra"), { wert: a, neu: (v) => { a = v; alt = null; u = 1; oa(); texte(); zeichne(); } });
+  AP.regler(document.getElementById("rb"), { wert: b, neu: (v) => { b = v; alt = null; u = 1; ob(); texte(); zeichne(); } });
+  oa(); ob();
+  texte();
+  new ResizeObserver(zeichne).observe(document.getElementById("bild"));
+  document.fonts.ready.then(zeichne);
 })();
 </script>
 </body>

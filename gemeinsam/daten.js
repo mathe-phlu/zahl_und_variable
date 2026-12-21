@@ -28,7 +28,7 @@ var W = {
   "5.2": ["Minusschlaufe", "Warum ist Minus mal Minus Plus?", [["zugang","Schulden abgeben: Konto, Pfeil, Muster"],["fach","Was ist minus drei, und was heisst «kleiner»?"],["beweis","Minus mal Minus: Warum Plus?"],["aktion","Mit Vorzeichen rechnen"]]],
   "5.3": ["Bruchsteig", "Warum rechnet man mit Brüchen so?", [["fach","Was ist ein Bruch?"],["zugang","Plus: Päckchen und Rechtecke"],["zugang","Mal: Anteil vom Anteil"],["beweis","Geteilt: Messen und Kehrwert"]]],
   "5.G": ["Zirkelgrat", "Was kann man mit Zirkel und Lineal bauen?", [["fach","Was heisst konstruieren?"],["zugang","Konstruieren heisst rechnen"],["beweis","Warum nur Quadratwurzeln?"],["zugang","Türme aus Wurzeln"]]],
-  "6.1": ["Periodenrunde", "Was ist ein unendlicher Dezimalbruch?", [["aktion","Dividieren und sortieren"],["zugang","Der Rest entscheidet"],["beweis","Am Nenner erkennen"],["didaktik","Fehlt da nicht etwas? 0,9̄ = 1"]]],
+  "6.1": ["Kommapfad", "Was ist ein unendlicher Dezimalbruch?", [["fach","Welche Arten gibt es?"],["beweis","Am Nenner erkennen"],["aktion","Zurück zum Bruch"],["didaktik","Fehlt da nicht etwas? 0,9̄ = 1"]]],
   "6.2": ["Wurzelpfad", "Ist √2 ein Bruch?", [["zugang","Wie lang ist die Diagonale?"],["beweis","√2 ist kein Bruch"],["aktion","√2 annähern"],["fach","Die Lücke füllen"]]],
   "6.3": ["Höhenweg", "Wie viele Zahlen gibt es?", [["zugang","Ein Hotel mit unendlich vielen Zimmern"],["fach","Was heisst gleich viel?"],["beweis","Ganze Zahlen und Brüche abzählen"],["beweis","Das Diagonalverfahren"]]],
   "6.G": ["Primzahlgrat", "Wie viele Primzahlen gibt es, und wo stehen sie?", [["aktion","Gibt es eine Primzahlformel?"],["beweis","Mehr als jede Anzahl, länger als jede Lücke"],["zugang","Wie Gauss: zählen und vermuten"],["didaktik","Bewiesen, widerlegt, vermutet"]]],
@@ -1363,23 +1363,23 @@ var KOPF = {
 "abstAn": 1
 },
 "6.1": {
-"faden": "Was ist ein unendlicher Dezimalbruch? In Etappe [[aktion:1]] dividieren Sie selbst: Manche Divisionen brechen ab, andere hören nie auf und werden periodisch. Warum ein Bruch nur diese drei Arten kennt, zeigen in Etappe [[zugang:2]] die Reste im Divisionsschema, und der Rückweg macht aus jedem periodischen Dezimalbruch wieder einen Bruch. Welche Art herauskommt, verrät der Nenner; das beweisen Sie in Etappe [[beweis:3]] in beiden Richtungen. Was ein Dezimalbruch, der nie aufhört, eigentlich bezeichnet, klärt Etappe [[didaktik:4]] an 0,9 = 1, und Sie fragen, warum fast alle daran zweifeln.",
+"faden": "Was ist ein unendlicher Dezimalbruch? In Etappe [[fach:1]] dividieren Sie selbst: Manche Divisionen brechen ab, andere hören nie auf und werden periodisch. Die Reste zeigen, warum es bei Brüchen nur diese drei Arten gibt, und Sie beweisen es. Muss man dafür dividieren? In Etappe [[beweis:2]] beweisen Sie: Der Nenner verrät die Art, in beiden Richtungen. In Etappe [[aktion:3]] gehen Sie den Weg zurück und machen aus jedem abbrechenden oder periodischen Dezimalbruch wieder einen Bruch, bis 0,9̄ = 1 herauskommt. Warum fast alle daran zweifeln und welche Zahl ein Dezimalbruch, der nie aufhört, eigentlich bezeichnet, klärt Etappe [[didaktik:4]].",
 "ziele": [
 [
-"aktion",
-"Brüche schriftlich in Dezimalbrüche umwandeln und nach ihrer Art sortieren."
-],
-[
-"zugang",
-"an den Resten zeigen, warum es nur drei Arten gibt, und zum Bruch zurückrechnen."
+"fach",
+"Brüche in Dezimalbrüche umwandeln, sortieren und beweisen, dass es nur drei Arten gibt."
 ],
 [
 "beweis",
 "am Nenner die Art erkennen und beide Richtungen dieser Aussage beweisen."
 ],
 [
+"aktion",
+"Dezimalbrüche in Brüche zurückverwandeln, auch gemischt periodische."
+],
+[
 "didaktik",
-"erklären, was ein unendlicher Dezimalbruch ist, und 0,9 = 1 begründen."
+"erklären, was ein unendlicher Dezimalbruch ist, und 0,9̄ = 1 begründen."
 ],
 [
 "weg",
@@ -1391,7 +1391,7 @@ var KOPF = {
 "farbe": "fach",
 "name": "Rest",
 "art": "Idee",
-"wo": "Etappe 2 \\& 3",
+"wo": "Etappe 1 \\& 2",
 "bekannt": "3.3, Etappe 1"
 },
 {
@@ -1405,7 +1405,7 @@ var KOPF = {
 "farbe": "beweis",
 "name": "Satz und Umkehrung",
 "art": "Beweistyp",
-"wo": "Etappe 3",
+"wo": "Etappe 2",
 "bekannt": "Grundjahr"
 },
 {
@@ -1419,7 +1419,7 @@ var KOPF = {
 "farbe": "aktion",
 "name": "Teilen mit Rest",
 "art": "Verfahren",
-"wo": "Etappe 1 \\& 2",
+"wo": "Etappe 1",
 "bekannt": "Grundjahr"
 },
 {
@@ -1427,14 +1427,14 @@ var KOPF = {
 "name": "Epistemologisches Hindernis",
 "art": "Didaktik",
 "wo": "Etappe 4",
-"bekannt": "5.2, Etappe 2"
+"bekannt": "5.2, Etappe 1"
 }
 ],
 "orte": "Rationale Zahl",
 "abst": [
-"Die Zahl 142857"
+"Restkreis und 142857"
 ],
-"abstAn": 2
+"abstAn": 1
 },
 "6.2": {
 "faden": "Ist die Länge der Diagonale im Einheitsquadrat ein Bruch? In Etappe [[zugang:1]] zeichnen Sie √2, ordnen es ein und suchen einen Bruch: Die Suche kommt knapp heran und trifft nie. Dass es keinen gibt, beweisen Sie in Etappe [[beweis:2]] mit einem Widerspruchsbeweis. Trotzdem lässt sich √2 beliebig genau annähern, in Etappe [[aktion:3]] durch Einschachteln und mit Heron am Rechteck. Was für eine Zahl ist √2 dann? In Etappe [[fach:4]] zeigt sich: eine exakte Länge, für die Q eine Lücke hat; das Vollständigkeitsaxiom füllt sie.",

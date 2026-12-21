@@ -3,23 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Applets 1.2 Hölzchenweg · Zahl und Variable</title>
+<title>Vieleckszahlen umlegen · 1.2 Hölzchenweg · Zahl und Variable</title>
 <link rel="stylesheet" href="../../gemeinsam/zv.css">
-<link rel="stylesheet" href="../../gemeinsam/loesungen.css">
+<link rel="stylesheet" href="../../gemeinsam/applet/applet.css">
 <style>
-.ap { display: grid; gap: .9rem; }
-.ap-k { display: grid; grid-template-columns: 3rem 1fr auto; gap: .9rem; align-items: center; background: #fff; border: 1px solid var(--weg-rand); border-radius: .6rem; padding: .8rem 1rem; scroll-margin-top: 1rem; }
-.ap-k:target { border-color: var(--weg); box-shadow: 0 0 0 3px var(--weg-hell); }
-.ap-k .ring { width: 3rem; height: 3rem; border-radius: 50%; border: 3px solid var(--c); color: var(--c); display: grid; place-items: center; font: 900 1.15rem "FA"; }
-.ap-k .et { font-size: .82rem; color: var(--grau); }
-.ap-k .et i { font-style: normal; color: var(--c); font-weight: 600; }
-.ap-k h2 { margin: .1rem 0 0; font: 700 1.5rem/1.1 var(--hand); color: var(--tinte); }
-.ap-k .los { background: #cbbd9f; color: #fff; border-radius: .4rem; padding: .45rem .9rem; font-weight: 500; white-space: nowrap; text-decoration: none; }
-.ap-k a.los { background: var(--weg); }
-.ap-k a.los:hover { background: var(--weg-tief); }
+.umriss { fill: none; stroke: #C9C9C9; stroke-width: .04; stroke-linejoin: round; transition: opacity .3s; }
+.fig-n { font: 700 .9px "RikeHand Mathe", var(--hand); fill: var(--tinte); text-anchor: middle; }
+.zeile { font: 1.55rem/1.5 "RikeHand Mathe", var(--hand); }
+.zeile.klein { font-size: 1.3rem; }
+.folge { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .25rem; }
+.folge .zk { font: 1.35rem/1.15 "RikeHand Mathe", var(--hand); }
+.folge .zk.jetzt { border-width: 3px; }
+.deutung { font-size: .88rem; line-height: 1.4; margin: .45rem 0 0; }
+.deutung .zk { font-weight: 500; border-width: 1.5px; }
+.deutung .m { font-size: 1.25em; }
+.zwei { display: grid; gap: .35rem; }
 </style>
 </head>
-<body class="loesungsseite">
+<body class="applet" data-applet="1-2/etappe-2" data-art="auftrag" style="--c:var(--fach)">
 <header class="kopf schmal">
   <div class="innen">
     <span class="wimmel" aria-hidden="true"></span>
@@ -35,25 +36,157 @@
     </nav>
   </div>
 </header>
-<main class="ls">
-  <nav class="ls-nav" aria-label="Applets">
-    <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#1.2">1.2 Hölzchenweg</a></div>
-    <a class="ls-zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span id="zurueck-text">Zurück zum PDF</span></a>
-    <h1>Applet</h1>
-    <p class="ls-hinweis">Zum Ausprobieren neben dem Wanderführer. Solange «folgt» steht, ist das Applet noch in Arbeit; die Adresse bleibt.</p>
-  </nav>
-  <div class="ls-inhalt"><div class="ap">
-    <section class="ap-k" style="--c:#0065A9"><span class="ring">&#xf02b;</span><div><div class="et"><i>Etappe 2</i> · Rückblick und Systematik</div><h2>Vieleckszahlen umlegen</h2></div><span class="los">folgt</span></section>
-  </div></div>
+<div class="ap-pfad">
+  <div class="pfad"><a href="../../index.html">Gelände</a> › <a href="../../wanderung.html#1.2">1.2 Hölzchenweg</a> › <i>Etappe 2</i> · Rückblick und Systematik</div>
+  <h1>Vieleckszahlen umlegen</h1>
+  <a class="zurueck" id="zurueck" href="#" hidden><span class="fa">&#xf060;</span><span>Zurück zum PDF</span></a>
+</div>
+<main class="ap-buehne">
+  <div class="ap-bild" id="bild"><svg id="svg" aria-label="Punktmuster"></svg></div>
+  <div class="ap-seite">
+    <div class="ap-reiter" role="group" aria-label="Ansicht">
+      <button type="button" data-a="wachsen" aria-pressed="true">Wachsen</button>
+      <button type="button" data-a="dreiecke" aria-pressed="false">Dreiecke</button>
+      <button type="button" data-a="haus" aria-pressed="false">Haus</button>
+    </div>
+    <div class="ap-kasten zwei">
+      <div class="ap-regler" id="rk"><label for="k">Ecken</label><input id="k" type="range" min="3" max="8" step="1"><output for="k"></output></div>
+      <div class="ap-regler" id="rn"><label for="n">n</label><input id="n" type="range" min="1" max="6" step="1"><output for="n"></output></div>
+    </div>
+    <div class="ap-kasten">
+      <h2 id="name"></h2>
+      <div class="folge" id="folge"></div>
+    </div>
+    <div class="ap-kasten" id="erkl">
+      <div class="zeile" id="z1"></div>
+      <div class="zeile klein" id="z2"></div>
+      <p class="deutung" id="deutung"></p>
+    </div>
+  </div>
 </main>
+<script src="../../gemeinsam/applet/applet.js"></script>
 <script>
 (function () {
-  var z = document.getElementById("zurueck");
-  var vonPdf = /\.pdf(\?|#|$)/i.test(document.referrer);
-  if (!vonPdf && history.length < 2) return;
-  if (!vonPdf) document.getElementById("zurueck-text").textContent = "Zurück";
-  z.hidden = false;
-  z.addEventListener("click", function (e) { e.preventDefault(); history.back(); });
+  const F = AP.FARBE, svg = document.getElementById("svg");
+  const NAME = { 3: "Dreieck", 4: "Quadrat", 5: "Fünfeck", 6: "Sechseck", 7: "Siebeneck", 8: "Achteck" };
+  const ZAHL = { 3: "Dreieckszahlen", 4: "Quadratzahlen", 5: "Fünfeckzahlen", 6: "Sechseckzahlen", 7: "Siebeneckzahlen", 8: "Achteckzahlen" };
+  let k = 5, n = 4, ansicht = "wachsen", t = 0, anim = null;  
+  const D = (m) => m * (m + 1) / 2;
+  const P = (k, n) => D(n) + (k - 3) * D(n - 1);
+  const tf = (e) => e === 1 ? F.fach : e === 2 ? AP.hell(F.fach, 45) : (e % 2 ? F.beweis : AP.hell(F.beweis, 55));
+  const tname = (e) => e === 1 ? "fach" : e === 2 ? "fachhell" : (e % 2 ? "beweis" : "beweishell");
+  function ecke(s, e) {
+    const w = 2 * Math.PI / k, r = Math.sin(e * w / 2) / Math.sin(w / 2) * s;
+    return [r * Math.cos((e - 1) * w / 2), r * Math.sin((e - 1) * w / 2)];
+  }
+  function punkte() {
+    const L = [{ v: [0, 0], h: [1, 1], s: 0, e: 1 }];
+    const w = 2 * Math.PI / k;
+    for (let s = 1; s < n; s++) {
+      for (let e = 1; e <= k - 2; e++) {
+        const a = ecke(s, e);
+        for (let u = e === 1 ? 0 : 1; u <= s; u++) {
+          const v = [a[0] + u * Math.cos(e * w), a[1] + u * Math.sin(e * w)];
+          L.push({ v, h: haus(s, e, u), s, e });
+        }
+      }
+    }
+    return L;
+  }
+  function haus(s, e, u) {
+    if (e === 1) return [s + 1, u + 1];             
+    if (e === 2) return [u, s + 1];                 
+    const r = n - s, i = u, h = .866 * r;          
+    switch (e) {
+      case 3: return [i + r / 2, n + h];
+      case 4: return [i + r / 2, 1 - h];
+      case 5: return [n + h, i + r / 2];
+      default: return [1 - h, i + r / 2];
+    }
+  }
+  function grenzen(L, key) {
+    let a = [1e9, 1e9, -1e9, -1e9];
+    for (const p of L) { const q = p[key]; a = [Math.min(a[0], q[0]), Math.min(a[1], q[1]), Math.max(a[2], q[0]), Math.max(a[3], q[1])]; }
+    return a;
+  }
+  function zeichne() {
+    const L = punkte();
+    const gv = grenzen(L, "v"), gh = grenzen(L, "h");
+    const cv = [(gv[0] + gv[2]) / 2, (gv[1] + gv[3]) / 2], ch = [(gh[0] + gh[2]) / 2, (gh[1] + gh[3]) / 2];
+    const hw = Math.max(gv[2] - gv[0], gh[2] - gh[0], 5) / 2 + .7, hh = Math.max(gv[3] - gv[1], gh[3] - gh[1], 4) / 2 + .7;
+    const r = document.getElementById("bild").getBoundingClientRect();
+    let W = 2 * hw, H = 2 * hh + 1.6;
+    if (W / H < r.width / r.height) W = H * r.width / r.height; else H = W * r.height / r.width;
+    svg.setAttribute("viewBox", `${-W / 2} ${-H / 2 + .8} ${W} ${H}`);
+    svg.innerHTML = "";
+    const glatt = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    if (t < 1) {
+      const g = AP.el("g", { opacity: 1 - t }, svg);
+      for (let s = 1; s < n; s++) {
+        const pts = [];
+        for (let e = 0; e <= k; e++) { const q = ecke(s, e); pts.push((q[0] - cv[0]) + "," + (-(q[1] - cv[1]))); }
+        AP.el("polyline", { points: pts.join(" "), class: "umriss" }, g);
+      }
+    }
+    for (const p of L) {
+      const x = (p.v[0] - cv[0]) * (1 - glatt) + (p.h[0] - ch[0]) * glatt;
+      const y = (p.v[1] - cv[1]) * (1 - glatt) + (p.h[1] - ch[1]) * glatt;
+      let f;
+      if (ansicht === "wachsen") f = n > 1 && p.s === n - 1 ? F.zugang : n === 1 ? F.zugang : F.grau;
+      else f = tf(p.e);
+      AP.el("circle", { cx: x, cy: -y, r: .3, fill: f }, svg);
+    }
+    const tx = AP.el("text", { x: 0, y: hh + .9, class: "fig-n" }, svg);
+    tx.textContent = (ansicht === "haus" && t > .5 ? (k === 3 ? "als Treppe" : "als Haus") : n + ". " + NAME[k] + "szahl").replace("Quadratszahl", "Quadratzahl");
+    texte(L.length);
+  }
+  const zk = (inhalt, farbe, extra) => `<span class="zk${extra || ""}" style="--k:${farbe}">${inhalt}</span>`;
+  function texte(anzahl) {
+    document.getElementById("name").textContent = ZAHL[k];
+    document.getElementById("folge").innerHTML = [1, 2, 3, 4, 5, 6].map((m) => zk(P(k, m), m === n ? F.fach : F.weg, m === n ? " jetzt" : "")).join("");
+    const z1 = document.getElementById("z1"), z2 = document.getElementById("z2"), de = document.getElementById("deutung");
+    const a = k - 2, d1 = D(n - 1);
+    if (ansicht === "wachsen") {
+      z1.innerHTML = n > 1 ? `dazu: ${zk(a + " · " + (n - 1) + " + 1", F.zugang)} = ${a * (n - 1) + 1}` : `Anfang: ${zk(1, F.zugang)}`;
+      z2.innerHTML = n > 1 ? `${P(k, n - 1)} + ${zk(a * (n - 1) + 1, F.zugang)} = ${anzahl}` : "";
+      de.innerHTML = `Angelegt wird ein Haken mit ${zk(a + (a === 1 ? " Arm" : " Armen"), F.zugang)} zu je <span class=m>n − 1</span> Punkten und der Ecke: <span class=m>${a}(n − 1) + 1</span>.`;
+    } else {
+      const teile = [zk("D<sub>" + n + "</sub> = " + D(n), F.fach)];
+      if (k > 3 && n > 1) teile.push(zk("D<sub>" + (n - 1) + "</sub> = " + d1, AP.hell(F.fach, 45)));
+      for (let e = 3; e <= k - 2 && n > 1; e++) teile.push(zk("D<sub>" + (n - 1) + "</sub>", tf(e)));
+      z1.innerHTML = teile.join(" + ");
+      z2.innerHTML = k === 3 ? `= ${anzahl}` : `${D(n)} + ${k - 3} · ${d1} = ${anzahl}`;
+      if (ansicht === "dreiecke") {
+        de.innerHTML = k === 3 ? "Das Dreieck ist selbst eine Treppe aus <span class=m>1 + 2 + … + n</span> Punkten."
+          : `Von der gemeinsamen Ecke aus zerfällt das ${NAME[k]} in ${zk(k - 2 + " Dreiecke", F.weg)}: eines mit <span class=m>D<sub>n</sub></span>, die übrigen mit <span class=m>D<sub>n − 1</sub></span>.`;
+      } else {
+        const rest = k - 4;
+        de.innerHTML = k === 3 ? "Ohne zweites Dreieck bleibt es eine Treppe."
+          : `Die beiden blauen Dreiecke bilden das ${zk("Quadrat n²", F.fach)}.` + (rest > 0
+            ? ` ${rest === 1 ? "Das übrige Dreieck wird" : "Die übrigen " + rest + " Dreiecke werden"} ${[["Dach"], ["Dach", "Keller"], ["Dach", "Keller", "rechte Seite"], ["Dach", "Keller", "rechte Seite", "linke Seite"]][rest - 1].map((x) => zk(x, F.beweis)).join(rest > 1 ? ", " : "")}: <span class=m>n² + ${rest === 1 ? "" : rest + " · "}D<sub>n − 1</sub></span>.`.replace(/, (<span class="zk"[^>]*>[^<]*<\/span>):/, " und $1:")
+            : "");
+      }
+    }
+  }
+  function umlegen(nach) {
+    cancelAnimationFrame(anim);
+    const von = t, t0 = performance.now(), dauer = 1500 * Math.abs(nach - von);
+    const schritt = (z) => {
+      const u = dauer ? Math.min(1, (z - t0) / dauer) : 1;
+      t = von + (nach - von) * u; zeichne();
+      if (u < 1) anim = requestAnimationFrame(schritt);
+    };
+    anim = requestAnimationFrame(schritt);
+  }
+  document.querySelectorAll(".ap-reiter button").forEach((b) => b.onclick = () => {
+    ansicht = b.dataset.a;
+    document.querySelectorAll(".ap-reiter button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    umlegen(ansicht === "haus" ? 1 : 0);
+  });
+  AP.regler(document.getElementById("rk"), { wert: k, neu: (v) => { k = v; zeichne(); } });
+  AP.regler(document.getElementById("rn"), { wert: n, neu: (v) => { n = v; zeichne(); } });
+  new ResizeObserver(zeichne).observe(document.getElementById("bild"));
+  document.fonts.ready.then(zeichne);
 })();
 </script>
 </body>

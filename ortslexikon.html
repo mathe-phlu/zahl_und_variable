@@ -170,7 +170,6 @@ document.addEventListener("click", e => {
   if (t.dataset.b) { const o = ORTE.find(x => x.key === t.dataset.ort); if (t.closest(".treffer")) zeigeOrt(o.key); zeigeBegriff(o, t.dataset.b); return; }
   geh(t.dataset.ort);
 });
-// Suche ueber alle Orte und Begriffe
 document.getElementById("suche").addEventListener("input", e => {
   const q = e.target.value.trim().toLowerCase();
   if (!q) { geh(location.hash.slice(1).split("/")[0]); return; }
