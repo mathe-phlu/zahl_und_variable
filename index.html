@@ -33,8 +33,9 @@ body { display: flex; flex-direction: column; }
 .kopf.band .modul { font-size: .72rem; color: var(--grau); margin-top: .1rem; }
 .kopf.band nav { margin-left: 0; flex: none; }
 main { flex: 1; min-height: 0; width: 100%; max-width: 78rem; margin: 0 auto; padding: .8rem 1.5rem;  display: grid; grid-template-columns: auto minmax(22rem, 1fr); grid-template-rows: minmax(0, 1fr); gap: 1.2rem; }
-main > .gelaende { height: 100%; aspect-ratio: 1610 / 1430;  max-width: calc(min(100vw, 78rem) - 26.2rem); padding: .4rem; display: flex; } 
-#karte { flex: 1; min-height: 0; width: 100%; height: 100%; }
+main > .gelaende { height: auto; align-self: start; width: calc(min(100vw, 78rem) - 26.2rem); flex-direction: column;  max-width: calc(min(100vw, 78rem) - 26.2rem); padding: .4rem; display: flex; } 
+#karte { flex: none; width: 100%; height: auto; aspect-ratio: 1672 / 941; }
+.gelaende .legende-rand { margin-top: auto; padding: .4rem .3rem .1rem; }
 .fuss { display: none; }
 .legende-rand { display: flex; flex-wrap: wrap; gap: .2rem .9rem; font-size: .78rem; color: var(--grau); padding: 0 .3rem; }
 .legende-rand i { font-style: normal; color: var(--weg); }
@@ -186,7 +187,8 @@ dialog#pruefung { border: 0; border-radius: .9rem; padding: 0; width: min(36rem,
 
 <main>
   <section class="flaeche gelaende" aria-label="Das Gelände">
-    <svg id="karte" viewBox="-75 -70 1610 1430" role="img" aria-label="Karte mit sechs Gebieten und allen Wanderungen"></svg>
+    <svg id="karte" viewBox="0 0 1672 941" role="img" aria-label="Karte mit sechs Gebieten und allen Wanderungen"></svg>
+    <div class="legende-rand"><span><i>◯</i> Pflichtwanderung</span><span><i class="fa" style="font-size:.7rem">&#xf6fc;</i> Gipfeltour</span><span><i>♜</i> Prüfung</span><span>Klick öffnet die Wanderung</span></div>
   </section>
 
   <aside class="rand">
@@ -206,7 +208,6 @@ dialog#pruefung { border: 0; border-radius: .9rem; padding: 0; width: min(36rem,
         <div class="zeile"><span class="was" title="Gebiete 4 bis 6"><b>Teil B</b></span><a href="#" class="platzhalter" data-fuehrer="B"><span class="fa">&#xf02d;</span>Ganzer Band</a><a href="#" class="platzhalter zweit" data-loesungsband="B"><span class="fa">&#xf303;</span>Lösungsband</a></div>
       </div>
     </section>
-    <div class="legende-rand"><span><i>◯</i> Pflichtwanderung</span><span><i class="fa" style="font-size:.7rem">&#xf6fc;</i> Gipfeltour</span><span><i>♜</i> Prüfung</span><span>Klick öffnet die Wanderung</span></div>
   </aside>
 
 </main>
@@ -254,18 +255,16 @@ function insel(cx, cy, r, s) {
 }
 const INSELN = [[1, 320, 465, 240, 2], [2, 700, 485, 240, 1], [3, 1080, 465, 240, 3], [4, 320, 805, 240, 4], [5, 700, 790, 240, 5], [6, 1080, 805, 240, 6]];
 { const d = el("defs", {}), cp = el("clipPath", { id: "landrahmen" }, d);
-  el("rect", { x: -60, y: -55, width: 1580, height: 1400, rx: 24 }, cp);
-  el("image", { href: "gemeinsam/bilder/feldatlas.jpg", x: -60, y: -55, width: 1580, height: 1400, preserveAspectRatio: "xMidYMid slice", "clip-path": "url(#landrahmen)" }); }
-const fl = el("g", {});
-for (const [g, x, y, r, s] of INSELN) el("path", { d: insel(x, y, r, s), fill: css(GEBIETE[g].f), "fill-opacity": .42, stroke: css(GEBIETE[g].f + "t"), "stroke-width": 3, "stroke-opacity": .45, "stroke-dasharray": "2 7", "stroke-linecap": "round", style: "mix-blend-mode:multiply" }, fl);
-const NAMEN = [[1, 230, 15, 300, 215], [2, 700, 15, 700, 235], [3, 1170, 15, 1100, 215],
-               [4, 230, 1280, 300, 1055], [5, 700, 1280, 700, 1040], [6, 1170, 1280, 1100, 1055]];
+  el("rect", { x: 0, y: 0, width: 1672, height: 941, rx: 18 }, cp);
+  el("image", { href: "gemeinsam/bilder/vorland.jpg", x: 0, y: 0, width: 1672, height: 941, "clip-path": "url(#landrahmen)" }); }
+const NAMEN = [[1, 300, 160, null, null], [2, 850, 105, null, null], [3, 1420, 165, null, null],
+               [4, 300, 560, null, null], [5, 840, 870, null, null], [6, 1330, 800, null, null]];
 const pfeil = el("marker", { id: "pfeilspitze", viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 5, markerHeight: 5, orient: "auto-start-reverse" }, el("defs", {}));
 el("path", { d: "M0,0 L10,5 L0,10 Z", fill: "context-stroke" }, pfeil);
 const namenGr = [];
 for (const [g, x, y, px, py] of NAMEN) {
   const G = el("g", { class: "gname" }), dunkel = css(GEBIETE[g].f + "t");
-  const li = el("line", { stroke: dunkel, "stroke-width": 3.5, "marker-end": "url(#pfeilspitze)", x2: px, y2: py }, G);
+  const li = el("line", { stroke: dunkel, "stroke-width": 3.5, "marker-end": "url(#pfeilspitze)", x2: px ?? x, y2: py ?? y }, G);
   const hof = el("rect", { y: y - 22, height: 44, rx: 22, fill: "#fff", "fill-opacity": .9 }, G);
   const kr = el("circle", { cy: y, r: 28, fill: dunkel, stroke: "#fff", "stroke-width": 4 }, G);
   const n = el("text", { y: y + 12, class: "gebiet", fill: "#fff" }, G); n.textContent = g;
@@ -277,26 +276,25 @@ const namenSetzen = () => { for (const [x, y, px, py, li, hof, kr, n, t] of name
   t.style.textAnchor = "start"; t.setAttribute("x", x0 + 62);
   kr.setAttribute("cx", x0 + 26); n.setAttribute("x", x0 + 26);
   hof.setAttribute("x", x0 + 40); hof.setAttribute("width", w + 34);
+  if (px == null) li.style.display = "none"; else {
   const sx = Math.max(x0 + 10, Math.min(x0 + 62 + w, px));
-  li.setAttribute("x1", sx); li.setAttribute("y1", y + (py > y ? 26 : -26));
+  li.setAttribute("x1", sx); li.setAttribute("y1", y + (py > y ? 26 : -26)); }
   svg.appendChild(hof.parentNode);
 } };
 namenSetzen(); document.fonts.ready.then(namenSetzen);
 const rahmen = { fill: "none", stroke: css("weg"), "stroke-width": 3, "stroke-dasharray": "18 8" };
 const pfad = pp => "M" + pp.map(([x, y]) => T(x, y).join(",")).join(" L") + " Z";
 const gedreht = pfad;
-el("path", { d: gedreht([[-40, -40], [1500, -40], [1500, 625], [-40, 625]]), ...rahmen });
-el("path", { d: gedreht([[-40, 660], [1500, 660], [1500, 1330], [-40, 1330]]), ...rahmen });
-for (const [y, b] of [[15, "A"], [1280, "B"]]) {
-  el("rect", { x: -20, y: y - 40, width: 80, height: 80, fill: css("weg"), rx: 6 });
-  const bt = el("text", { x: 20, y: y + 24, class: "rahmenlabel", fill: "#fff", "text-anchor": "middle" }); bt.textContent = b; bt.style.fill = "#fff"; bt.style.fontSize = "68px";
+for (const [y, b] of [[45, "A"], [500, "B"]]) {
+  el("rect", { x: 8, y: y - 32, width: 64, height: 64, fill: css("weg"), rx: 6 });
+  const bt = el("text", { x: 40, y: y + 19, class: "rahmenlabel", fill: "#fff", "text-anchor": "middle" }); bt.textContent = b; bt.style.fill = "#fff"; bt.style.fontSize = "54px";
 }
 const route = { fill: "none", stroke: css("weg"), "stroke-width": 4, "stroke-dasharray": "13 8", "stroke-linejoin": "round" };
 const punkte = s => s.split(" ").map(q => T(...q.split(",").map(Number)).join(",")).join(" ");
-el("polyline", { points: punkte("190,390 330,510 400,380 660,380 720,470 700,590 900,510 1080,400 1150,585 1420,380"), ...route });
-el("polyline", { points: punkte("300,715 180,850 470,880 580,700 720,700 760,900 930,740 1050,830 1210,880 1420,890"), ...route });
+el("polyline", { points: punkte("130,300 300,380 430,260 700,200 850,300 760,420 1125,330 1300,230 1380,430 1610,300"), ...route });
+el("polyline", { points: punkte("330,465 180,640 535,620 545,495 950,490 830,700 1175,740 1320,600 1420,700 1610,600"), ...route });
 const turmEl = {};
-for (const [x, y, b] of [[...T(1420, 380), "A"], [...T(1420, 890), "B"]]) {
+for (const [x, y, b] of [[...T(1610, 300), "A"], [...T(1610, 600), "B"]]) {
   const g = el("g", { class: "pruefung", tabindex: 0, role: "button", "aria-label": "Prüfung " + b });
   el("rect", { x: x - 42, y: y - 48, width: 84, height: 96, rx: 8, class: "puls" }, g); 
   el("rect", { x: x - 42, y: y - 48, width: 84, height: 96, rx: 8, fill: css("weg"), class: "turm" }, g);
@@ -305,7 +303,7 @@ for (const [x, y, b] of [[...T(1420, 380), "A"], [...T(1420, 890), "B"]]) {
   g.addEventListener("click", () => zeigePruefung(b));
 }
 const gipfelEl = {};
-const GIPFEL = { "1.G": [320, 270], "2.G": [535, 480], "3.G": [1210, 330], "4.G": [560, 860], "5.G": [880, 880], "6.G": [1060, 700] };
+const GIPFEL = { "1.G": [270, 215], "2.G": [565, 345], "3.G": [1500, 230], "4.G": [555, 770], "5.G": [1150, 590], "6.G": [1250, 440] };
 for (const [k, [x0, y0]] of Object.entries(GIPFEL)) {
   const [x, y] = T(x0, y0);
   const g = el("g", { class: "gipfel", tabindex: 0, role: "button", "aria-label": "Gipfeltour " + W[k][0] });
@@ -319,8 +317,8 @@ for (const [k, [x0, y0]] of Object.entries(GIPFEL)) {
   if (!frei(k)) { g.classList.add("folgt"); g.querySelector("title").textContent += " · folgt"; }
   g.addEventListener("click", () => zeigeWanderung(k));
 }
-const STN = { "1.1": [190, 390], "1.2": [330, 510], "1.3": [400, 380], "2.1": [660, 380], "2.2": [720, 470], "2.3": [700, 590], "3.1": [900, 510], "3.2": [1080, 400], "3.3": [1150, 585],
-  "4.1": [300, 715], "4.2": [180, 850], "4.3": [470, 880], "5.1": [580, 700], "5.2": [720, 700], "5.3": [760, 900], "6.1": [930, 740], "6.2": [1050, 830], "6.3": [1210, 880] };
+const STN = { "1.1": [130, 300], "1.2": [300, 380], "1.3": [430, 260], "2.1": [700, 200], "2.2": [850, 300], "2.3": [760, 420], "3.1": [1125, 330], "3.2": [1300, 230], "3.3": [1380, 430],
+  "4.1": [330, 465], "4.2": [180, 640], "4.3": [535, 620], "5.1": [545, 495], "5.2": [950, 490], "5.3": [830, 700], "6.1": [1175, 740], "6.2": [1320, 600], "6.3": [1420, 700] };
 const stnEl = {};
 for (const [k, [x0, y0]] of Object.entries(STN)) {
   const [x, y] = T(x0, y0);
@@ -352,6 +350,16 @@ function zeigePruefung(b) {
 }
 document.querySelectorAll("[data-pruefung]").forEach(b => b.addEventListener("click", () => zeigePruefung(b.dataset.pruefung)));
 for (const d of document.querySelectorAll("dialog")) d.addEventListener("click", e => { if (e.target === d) d.close(); });
+function angleichen() {
+  const g = document.querySelector("main > .gelaende"), wf = document.querySelector(".kasten.wf");
+  g.style.height = ""; g.style.width = "";
+  const soll = wf.getBoundingClientRect().bottom - g.getBoundingClientRect().top, ist = g.offsetHeight;
+  if (ist > soll) {   
+    g.style.width = (g.offsetWidth - (ist - soll) * 1672 / 941) + "px";
+  }
+  g.style.height = soll + "px";
+}
+addEventListener("resize", angleichen); addEventListener("load", angleichen); document.fonts.ready.then(angleichen);
 const fmt = s => { const d = new Date(s + "T12:00"); return d.toLocaleDateString("de-CH", { day: "numeric", month: "numeric" }); };
 const heute = new URLSearchParams(location.search).get("datum") || new Date().toISOString().slice(0, 10);
 let idx = WOCHEN.findIndex(w => heute <= w.bis); if (idx < 0) idx = WOCHEN.length - 1;
