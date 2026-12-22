@@ -34,10 +34,10 @@ a.film:hover { border-color: var(--weg); background: var(--weg-hell); }
 .punkte button[aria-current] { background: var(--weg); border-color: var(--weg); color: #fff; }
 .wege { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); column-gap: 1.1rem; }
 .weg { grid-row: span 4; display: grid; grid-template-rows: subgrid; border: 1px solid var(--weg-rand); border-radius: .7rem; background: #fff; padding: .8rem 1.1rem .75rem; }
-.weg .kopf { display: flex; align-items: center; justify-content: center; gap: .7rem; }
+.weg .kopf { display: flex; align-items: center; justify-content: flex-start; gap: .7rem; }   
 .weg .kopf .sq { flex: none; width: 2.6rem; height: 2.6rem; font-size: 1.25rem; border-radius: .5rem; }
 .weg h3 { margin: 0; text-align: left; font: 700 1.6rem/1.05 var(--hand); color: var(--weg-tief); white-space: nowrap; }
-.weg .mit { text-align: left; font-size: .82rem; color: var(--grau); }
+.weg .mit { display: inline-block; margin-top: .3rem; font-size: .72rem; line-height: 1.2; color: var(--weg-tief); background: #f6f1e7; border: 1px solid var(--weg-rand); border-radius: .35rem; padding: .2rem .45rem; white-space: nowrap; }   
 .weg .wie { font-size: .93rem; padding: .55rem 0 .65rem; }
 .weg .fakten { display: grid; grid-template-columns: auto 1fr; gap: .45rem .6rem; align-items: start; border-top: 1.5px solid var(--weg-rand); padding-top: .55rem; font-size: .86rem; line-height: 1.38; }
 .weg .fakten + .fakten { border-top: 0; padding-top: .45rem; }
@@ -109,7 +109,7 @@ a.film:hover { border-color: var(--weg); background: var(--weg-hell); }
 <div class="buehne">
 
   <section class="blatt" id="b1" aria-label="Drei Wege durch eine Wanderung">
-    <h2><span class="sq fa">&#xf14e;</span>Drei Wege durch eine Wanderung</h2>
+    <h2>Drei Wege durch eine Wanderung</h2>
     <div class="lead-z"><p class="lead">Wie Sie wandern, wählen Sie selbst. Alle drei Wege haben dieselben vier Etappen und dieselben Aufträge.</p>
       <div class="film folgt" id="film"><span class="fa">&#xf008;</span><span><b>Film: So wandern Sie</b><small>die drei Wege in wenigen Minuten · folgt</small></span></div>
       <a class="film folgt" id="sw-pdf" href="#"><span class="fa">&#xf1c1;</span><span><b>Zum Ausdrucken</b><small>Etappen, Farben, Schilder · PDF, 2 Seiten</small></span></a></div>
@@ -139,7 +139,7 @@ a.film:hover { border-color: var(--weg); background: var(--weg-hell); }
   </section>
 
   <section class="blatt" id="b2" aria-label="Unterwegs">
-    <h2><span class="sq fa">&#xf4d7;</span>Unterwegs: Etappen, Farben und Ausrüstung</h2>
+    <h2>Unterwegs: Etappen, Farben und Ausrüstung</h2>
     <p class="lead">Jede Wanderung hat vier Etappen. Die Farbe einer Etappe zeigt, an welcher Kompetenz Sie im Kern arbeiten. Unterwegs packen Sie Ausrüstung ein, die Sie später weiterverwenden; sie trägt dieselben Farben.</p>
     <div class="rest">
       <div class="farben">
@@ -157,7 +157,7 @@ a.film:hover { border-color: var(--weg); background: var(--weg-hell); }
   </section>
 
   <section class="blatt" id="b3" aria-label="Selbst tun">
-    <h2><span class="sq fa">&#xf303;</span>Selbst tun</h2>
+    <h2>Selbst tun</h2>
     <p class="lead">Unterwegs halten Sie kurz inne oder machen einen Auftrag.</p>
     <div class="rest">
       <div class="zwei">
@@ -166,16 +166,16 @@ a.film:hover { border-color: var(--weg); background: var(--weg-hell); }
       </div>
       <div class="arten-t">Im Kopf jedes Auftrags steht, was Sie tun:</div>
       <div class="arten">
-        <div class="art"><h4><span class="fa">&#xf002;</span>Entdecken</h4><p>Selbst ausprobieren und etwas herausfinden, bevor es erklärt wird.</p></div>
-        <div class="art"><h4><span class="fa">&#xf6e3;</span>Erarbeiten</h4><p>Schritt für Schritt einen Begriff, eine Darstellung oder einen Beweis aufbauen.</p></div>
-        <div class="art"><h4><span class="fa">&#xf44b;</span>Anwenden</h4><p>Nutzen, was Sie gelernt haben, und es sicher machen.</p></div>
-        <div class="art"><h4><span class="fa">&#xf05a;</span>Analysieren</h4><p>Lösungen von Lernenden, Rechenwege oder Lehrmittel untersuchen und beurteilen.</p></div>
+        <div class="art"><h4>Entdecken</h4><p>Selbst ausprobieren und etwas herausfinden, bevor es erklärt wird.</p></div>
+        <div class="art"><h4>Erarbeiten</h4><p>Schritt für Schritt einen Begriff, eine Darstellung oder einen Beweis aufbauen.</p></div>
+        <div class="art"><h4>Anwenden</h4><p>Nutzen, was Sie gelernt haben, und es sicher machen.</p></div>
+        <div class="art"><h4>Analysieren</h4><p>Lösungen von Lernenden, Rechenwege oder Lehrmittel untersuchen und beurteilen.</p></div>
       </div>
     </div>
   </section>
 
   <section class="blatt" id="b4" aria-label="Am Rand">
-    <h2><span class="sq fa">&#xf277;</span>Am Rand: drei Arten von Schildern</h2>
+    <h2>Am Rand: drei Arten von Schildern</h2>
     <p class="lead">Was online liegt, erreichen Sie mit einem Klick. Hilfsangebot und Abstecher kündigt zusätzlich ein Kasten am Ende der Etappe an.</p>
     <div class="rest">
       <div class="schilder">
@@ -196,7 +196,7 @@ a.film:hover { border-color: var(--weg); background: var(--weg-hell); }
   </section>
 
   <section class="blatt" id="b5" aria-label="Am Ende">
-    <h2><span class="sq fa">&#xf11e;</span>Am Ende jeder Wanderung</h2>
+    <h2>Am Ende jeder Wanderung</h2>
     <p class="lead">Zwei Dinge schliessen jede Wanderung ab.</p>
     <div class="rest">
       <div class="zwei">
