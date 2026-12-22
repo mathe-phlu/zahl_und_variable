@@ -226,7 +226,7 @@ const UMBRUCH = { "Ohne Bild zum Term": ["Ohne Bild", "zum Term"], "Wie sicher i
   "Die Regeln aus der Schule": ["Die Regeln", "aus der Schule"] };
 const ABST_EIGEN = { "3.1": [[339, 62], [354, 51], [372, 45], [392, 45], [412, 43], [430, 36], [448, 29], [468, 26], [478, 26]],
   "2.2": [[248, 44], [268, 40], [292, 42], [316, 50], [340, 57], [364, 58], [388, 53], [410, 50], [430, 54]] };
-const UNTEN = { "1.3": [2] };
+const UNTEN = { "1.3": [2], "4.G": [3], "6.3": [3] };
 const NUMMER = (location.search.match(/nummer=(\w+)/) || [, "keine"])[1];   
 function ausgleichen(t) {
   if (UMBRUCH[t]) return UMBRUCH[t];
@@ -415,8 +415,8 @@ function stueck(name) {
   const s = STUECKE.find(x => x.name === name);
   if (!s) return false;
   fenster(s.name, `<p style="margin:0">${s.text}</p>
-    <dl class="sdl"><dt><span class="fa">&#xf3c5;</span>Eingeführt</dt><dd>${touren(s.eingefuehrt)}</dd>
-      <dt><span class="fa">&#xf4d7;</span>Kommt wieder</dt><dd>${touren(s.wieder)}</dd></dl>
+    <dl class="sdl"><dt><span class="fa">&#xf04a;</span>Eingeführt</dt><dd>${touren(s.eingefuehrt)}</dd>
+      <dt><span class="fa">&#xf04e;</span>Kommt wieder</dt><dd>${touren(s.wieder)}</dd></dl>
     <div class="sfuss"><button class="zurueck" type="button">‹ Ausrüstung dieser Wanderung</button><a href="ausruestung.html#${s.key}">Ganze Ausrüstung ansehen</a></div>`,
     ICONF[s.farbe], s.art);
   const d = document.getElementById("fenster");
