@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2.54pt" height="3.99pt" viewBox="0 0 2.54 3.99">
+<defs>
+<g>
+<g id="glyph-0-0">
+<path d="M 0.90 -2.04 L 0.84 -1.98 L 0.79 -1.95 L 0.78 -1.95 L 0.76 -1.93 L 0.71 -1.92 L 0.67 -1.89 L 0.56 -1.89 L 0.51 -1.92 L 0.46 -1.93 L 0.43 -1.98 L 0.42 -1.98 L 0.35 -2.04 L 0.34 -2.10 L 0.34 -2.21 L 0.35 -2.28 L 0.39 -2.29 L 0.39 -2.39 L 0.43 -2.42 L 0.43 -2.45 L 0.46 -2.5 L 0.51 -2.53 L 0.56 -2.54 L 0.71 -2.54 L 0.76 -2.53 L 0.81 -2.5 L 0.82 -2.48 L 0.87 -2.45 L 0.87 -2.46 L 0.92 -2.43 L 0.90 -2.42 L 0.92 -2.42 L 0.93 -2.39 L 0.95 -2.32 L 0.95 -2.18 L 0.93 -2.12 L 0.92 -2.09 L 0.92 -2.07 L 0.90 -2.07 Z M 0.90 -2.04 "/>
+</g>
+</g>
+<clipPath id="clip-0">
+<path clip-rule="nonzero" d="M 0 0.30 L 2 0.30 L 2 2 L 0 2 Z M 0 0.30 "/>
+</clipPath>
+</defs>
+<g clip-path="url(#clip-0)">
+<g fill="rgb(0%, 0%, 0%)" stroke="rgb(0%, 0%, 0%)" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" fill-opacity="1">
+<use xlink:href="#glyph-0-0" x="0.42" y="3.26"/>
+</g>
+</g>
+</svg>

@@ -32,7 +32,7 @@ var STUECKE = [
 "key": "gleich",
 "name": "Gleichheit",
 "art": "Ideen",
-"text": "Das Gleichheitszeichen hat verschiedene Bedeutungen: als «ergibt» in <span class=\"m\">4 + 5 = 9</span>, als Beziehung zwischen gleichwertigen Termen, in einer Gleichung als Frage, für welche Werte beide Seiten übereinstimmen. Dazu kommen weitere Gleichheiten: gleicher Rest (<span class=\"m\">≡</span>), dieselbe Lösungsmenge (äquivalente Gleichungen), dieselbe Zahl unter verschiedenen Namen (<span class=\"m\">2/4 = 1/2</span>, <span class=\"m\">0,<span style=\"text-decoration:overline\">9</span> = 1</span>). Wer «gleich» liest, fragt: gleich in welchem Sinn?",
+"text": "Das Gleichheitszeichen hat verschiedene Bedeutungen: als «ergibt» in <img class=\"fm\" src=\"FM:f-001.svg\" alt=\"4 + 5 = 9\" style=\"height:0.790em;vertical-align:-0.071em\">, als Beziehung zwischen gleichwertigen Termen, in einer Gleichung als Frage, für welche Werte beide Seiten übereinstimmen. Dazu kommen weitere Gleichheiten: gleicher Rest (<img class=\"fm\" src=\"FM:f-002.svg\" alt=\"\\equiv\" style=\"height:0.579em;vertical-align:-0.045em\">), dieselbe Lösungsmenge (äquivalente Gleichungen), dieselbe Zahl unter verschiedenen Namen (<img class=\"fm\" src=\"FM:f-003.svg\" alt=\"\\frac24 = \\frac12\" style=\"height:1.703em;vertical-align:-0.480em\">, <img class=\"fm\" src=\"FM:f-004.svg\" alt=\"0{,}\\overline{9} = 1\" style=\"height:1.170em;vertical-align:-0.163em\">). Wer «gleich» liest, fragt: gleich in welchem Sinn?",
 "eingefuehrt": "1.1 Buchstabenweg, Etappe 3",
 "wieder": "1.3, 2.3, 3.3, 4.1, 5.1, 5.3, 6.1"
 },
@@ -50,7 +50,7 @@ var STUECKE = [
 "key": "axiome",
 "name": "Axiome",
 "art": "Ideen",
-"text": "Grundannahmen, die nicht bewiesen, sondern festgelegt werden; alles Weitere wird aus ihnen hergeleitet. Das erste Beispiel sind die Peano-Axiome der natürlichen Zahlen. Später werden die Rechengesetze zu Axiomen der Zahlbereiche, und das Vollständigkeitsaxiom macht aus <span class=\"m\">ℚ</span> die reellen Zahlen.",
+"text": "Grundannahmen, die nicht bewiesen, sondern festgelegt werden; alles Weitere wird aus ihnen hergeleitet. Das erste Beispiel sind die Peano-Axiome der natürlichen Zahlen. Später werden die Rechengesetze zu Axiomen der Zahlbereiche, und das Vollständigkeitsaxiom macht aus <img class=\"fm\" src=\"FM:f-005.svg\" alt=\"\\mathbb{Q}\" style=\"height:0.762em;vertical-align:-0.070em\"> die reellen Zahlen.",
 "eingefuehrt": "2.1 Zählpfad, Etappe 2",
 "wieder": "▲ 2, 5.1, 5.2, ▲ 5, 6.2 (Vollständigkeitsaxiom)"
 },
@@ -77,7 +77,7 @@ var STUECKE = [
 "key": "rest",
 "name": "Rest",
 "art": "Ideen",
-"text": "Beim Teilen durch <span class=\"m\">m</span> zählt oft nur der Rest. Zahlen mit gleichem Rest verhalten sich in vielem gleich: beim Wochentag, auf der Uhr, beim Rechnen mit Kongruenzen. Reste entscheiden über Teilbarkeit, und aus Resten entstehen die Perioden von Dezimalbrüchen.",
+"text": "Beim Teilen durch <img class=\"fm\" src=\"FM:f-006.svg\" alt=\"m\" style=\"height:0.604em;vertical-align:-0.059em\"> zählt oft nur der Rest. Zahlen mit gleichem Rest verhalten sich in vielem gleich: beim Wochentag, auf der Uhr, beim Rechnen mit Kongruenzen. Reste entscheiden über Teilbarkeit, und aus Resten entstehen die Perioden von Dezimalbrüchen.",
 "eingefuehrt": "3.3 Kalenderrunde, Etappe 1 (vorbereitet in 2.2, 3.1, 3.2)",
 "wieder": "▲ 2, ▲ 3, 4.1, 5.1, 6.1"
 },
@@ -104,7 +104,7 @@ var STUECKE = [
 "key": "rechteck",
 "name": "Rechteckmodell, Malkreuz",
 "art": "Darstellungen",
-"text": "Ein Produkt <span class=\"m\">a · b</span> ist ein Rechteck mit den Seiten <span class=\"m\">a</span> und <span class=\"m\">b</span>, Teilprodukte sind Teilflächen. Das Malkreuz ist ein Rechteck ohne Massstab: Es zeigt nur, welche Teilprodukte entstehen, und trägt darum weiter, bis zu negativen Zahlen.",
+"text": "Ein Produkt <img class=\"fm\" src=\"FM:f-007.svg\" alt=\"a \\cdot b\" style=\"height:0.812em;vertical-align:-0.059em\"> ist ein Rechteck mit den Seiten <img class=\"fm\" src=\"FM:f-008.svg\" alt=\"a\" style=\"height:0.570em;vertical-align:-0.059em\"> und <img class=\"fm\" src=\"FM:f-009.svg\" alt=\"b\" style=\"height:0.812em;vertical-align:-0.059em\">, Teilprodukte sind Teilflächen. Das Malkreuz ist ein Rechteck ohne Massstab: Es zeigt nur, welche Teilprodukte entstehen, und trägt darum weiter, bis zu negativen Zahlen.",
 "eingefuehrt": "1.3 Formelpfad, Etappe 3",
 "wieder": "3.2, 4.3, ▲ 4, 5.2"
 },
@@ -131,7 +131,7 @@ var STUECKE = [
 "key": "permanenzreihe",
 "name": "Permanenzreihe",
 "art": "Darstellungen",
-"text": "Eine Folge von Rechnungen, deren Muster man über das Bekannte hinaus fortsetzt, etwa <span class=\"m\">2<sup>3</sup>, 2<sup>2</sup>, 2<sup>1</sup>, 2<sup>0</sup>, 2<sup>-1</sup></span>: Jedes Mal wird halbiert. So zeigt sie, wie man neue Fälle sinnvoll festlegt.",
+"text": "Eine Folge von Rechnungen, deren Muster man über das Bekannte hinaus fortsetzt, etwa <img class=\"fm\" src=\"FM:f-010.svg\" alt=\"2^3, 2^2, 2^1, 2^0, 2^{-1}\" style=\"height:1.142em;vertical-align:-0.163em\">: Jedes Mal wird halbiert. So zeigt sie, wie man neue Fälle sinnvoll festlegt.",
 "eingefuehrt": "2.3 Potenzweg, Etappe 3",
 "wieder": "5.2"
 },
@@ -167,7 +167,7 @@ var STUECKE = [
 "key": "induktion",
 "name": "Vollständige Induktion",
 "art": "Beweistypen",
-"text": "Gilt eine Aussage für einen Anfang, und folgt sie für <span class=\"m\">n + 1</span>, sobald sie für <span class=\"m\">n</span> gilt, dann gilt sie für alle natürlichen Zahlen ab diesem Anfang. Sie beruht auf dem Induktionsaxiom der Peano-Axiome.",
+"text": "Gilt eine Aussage für einen Anfang, und folgt sie für <img class=\"fm\" src=\"FM:f-011.svg\" alt=\"n + 1\" style=\"height:0.769em;vertical-align:-0.071em\">, sobald sie für <img class=\"fm\" src=\"FM:f-012.svg\" alt=\"n\" style=\"height:0.569em;vertical-align:-0.056em\"> gilt, dann gilt sie für alle natürlichen Zahlen ab diesem Anfang. Sie beruht auf dem Induktionsaxiom der Peano-Axiome.",
 "eingefuehrt": "2.1 Zählpfad, Etappe 3",
 "wieder": "▲ 2 (ausführlich), 3.3"
 },
@@ -176,7 +176,7 @@ var STUECKE = [
 "key": "widerspruch",
 "name": "Widerspruchsbeweis",
 "art": "Beweistypen",
-"text": "Man nimmt das Gegenteil der Behauptung an und leitet daraus etwas Unmögliches her. Also ist das Gegenteil falsch und die Behauptung wahr. Ein Beispiel: <span class=\"m\"> 2</span> ist irrational.",
+"text": "Man nimmt das Gegenteil der Behauptung an und leitet daraus etwas Unmögliches her. Also ist das Gegenteil falsch und die Behauptung wahr. Ein Beispiel: <img class=\"fm\" src=\"FM:f-013.svg\" alt=\"\\sqrt 2\" style=\"height:1.016em;vertical-align:-0.081em\"> ist irrational.",
 "eingefuehrt": "bekannt aus dem Grundjahr; 3.2 Euklidpfad, Etappe 4",
 "wieder": "5.1, 6.1, 6.2, 6.3, ▲ 6"
 },
@@ -185,7 +185,7 @@ var STUECKE = [
 "key": "umkehrung",
 "name": "Satz und Umkehrung",
 "art": "Beweistypen",
-"text": "Ein Satz «Wenn <span class=\"m\">A</span>, dann <span class=\"m\">B</span>» sagt nichts über seine Umkehrung «Wenn <span class=\"m\">B</span>, dann <span class=\"m\">A</span>». Eine Aussage «genau dann, wenn» braucht darum zwei Beweise, einen für jede Richtung.",
+"text": "Ein Satz «Wenn <img class=\"fm\" src=\"FM:f-014.svg\" alt=\"A\" style=\"height:0.777em;vertical-align:-0.059em\">, dann <img class=\"fm\" src=\"FM:f-015.svg\" alt=\"B\" style=\"height:0.767em;vertical-align:-0.059em\">» sagt nichts über seine Umkehrung «Wenn <img class=\"fm\" src=\"FM:f-015.svg\" alt=\"B\" style=\"height:0.767em;vertical-align:-0.059em\">, dann <img class=\"fm\" src=\"FM:f-014.svg\" alt=\"A\" style=\"height:0.777em;vertical-align:-0.059em\">». Eine Aussage «genau dann, wenn» braucht darum zwei Beweise, einen für jede Richtung.",
 "eingefuehrt": "bekannt aus dem Grundjahr; 3.1 Quersummensteig, Etappe 2",
 "wieder": "3.3, ▲ 3, 4.1, 4.2, 4.3, ▲ 5, 6.1"
 },
@@ -194,7 +194,7 @@ var STUECKE = [
 "key": "teilenrest",
 "name": "Teilen mit Rest",
 "art": "Verfahren",
-"text": "Zu jeder ganzen Zahl <span class=\"m\">a</span> und jeder natürlichen Zahl <span class=\"m\">b > 0</span> gibt es genau eine ganze Zahl <span class=\"m\">q</span> und genau ein <span class=\"m\">r</span> mit <span class=\"m\">a = q · b + r</span> und <span class=\"m\">0 ≤ r < b</span>.",
+"text": "Zu jeder ganzen Zahl <img class=\"fm\" src=\"FM:f-008.svg\" alt=\"a\" style=\"height:0.570em;vertical-align:-0.059em\"> und jeder natürlichen Zahl <img class=\"fm\" src=\"FM:f-016.svg\" alt=\"b &gt; 0\" style=\"height:0.818em;vertical-align:-0.065em\"> gibt es genau eine ganze Zahl <img class=\"fm\" src=\"FM:f-017.svg\" alt=\"q\" style=\"height:0.894em;vertical-align:-0.357em\"> und genau ein <img class=\"fm\" src=\"FM:f-018.svg\" alt=\"r\" style=\"height:0.586em;vertical-align:-0.059em\"> mit <img class=\"fm\" src=\"FM:f-019.svg\" alt=\"a = q \\cdot b + r\" style=\"height:1.109em;vertical-align:-0.357em\"> und <img class=\"fm\" src=\"FM:f-020.svg\" alt=\"0 \\le r &lt; b\" style=\"height:0.875em;vertical-align:-0.123em\">.",
 "eingefuehrt": "bekannt aus dem Grundjahr; 2.2 Stellenwertweg, Etappe 3",
 "wieder": "3.2 (als Satz), 3.3, ▲ 3, 6.1"
 },
@@ -203,7 +203,7 @@ var STUECKE = [
 "key": "euklid",
 "name": "Euklidischer Algorithmus",
 "art": "Verfahren",
-"text": "Teilen mit Rest, wiederholt: Man ersetzt das Paar <span class=\"m\">(a, b)</span> durch <span class=\"m\">(b, r)</span>, bis der Rest <span class=\"m\">0</span> ist. Der letzte Rest, der nicht <span class=\"m\">0</span> ist, ist <span class=\"m\">ggT(a, b)</span>. Rückwärts gelesen schreibt er den ggT als Summe von Vielfachen von <span class=\"m\">a</span> und <span class=\"m\">b</span>.",
+"text": "Teilen mit Rest, wiederholt: Man ersetzt das Paar <img class=\"fm\" src=\"FM:f-021.svg\" alt=\"(a, b)\" style=\"height:1.176em;vertical-align:-0.163em\"> durch <img class=\"fm\" src=\"FM:f-022.svg\" alt=\"(b, r)\" style=\"height:1.176em;vertical-align:-0.163em\">, bis der Rest <img class=\"fm\" src=\"FM:f-023.svg\" alt=\"0\" style=\"height:0.774em;vertical-align:-0.059em\"> ist. Der letzte Rest, der nicht <img class=\"fm\" src=\"FM:f-023.svg\" alt=\"0\" style=\"height:0.774em;vertical-align:-0.059em\"> ist, ist <img class=\"fm\" src=\"FM:f-024.svg\" alt=\"\\operatorname{ggT}(a, b)\" style=\"height:1.418em;vertical-align:-0.405em\">. Rückwärts gelesen schreibt er den ggT als Summe von Vielfachen von <img class=\"fm\" src=\"FM:f-008.svg\" alt=\"a\" style=\"height:0.570em;vertical-align:-0.059em\"> und <img class=\"fm\" src=\"FM:f-009.svg\" alt=\"b\" style=\"height:0.812em;vertical-align:-0.059em\">.",
 "eingefuehrt": "bekannt aus dem Grundjahr; 3.2 Euklidpfad, Etappe 2",
 "wieder": "3.3, ▲ 3, ▲ 6"
 },
@@ -212,7 +212,7 @@ var STUECKE = [
 "key": "aequivalenz",
 "name": "Äquivalenzumformung",
 "art": "Verfahren",
-"text": "Eine Umformung, die die Lösungsmenge einer Gleichung nicht ändert, etwa auf beiden Seiten dasselbe addieren oder beide Seiten mit derselben Zahl ungleich <span class=\"m\">0</span> multiplizieren. Sie lässt sich rückgängig machen.",
+"text": "Eine Umformung, die die Lösungsmenge einer Gleichung nicht ändert, etwa auf beiden Seiten dasselbe addieren oder beide Seiten mit derselben Zahl ungleich <img class=\"fm\" src=\"FM:f-023.svg\" alt=\"0\" style=\"height:0.774em;vertical-align:-0.059em\"> multiplizieren. Sie lässt sich rückgängig machen.",
 "eingefuehrt": "4.1 Schachtelpfad, Etappe 3",
 "wieder": "4.2, 4.3, 5.2"
 },
@@ -300,7 +300,7 @@ var ORTE = [
 {
 "key": "abstandsargument",
 "name": "Abstandsargument",
-"text": "Widerspruchsbeweis für <span class=\"m\">0,<span style=\"text-decoration:overline\">9</span> = 1</span>: Hätten <span class=\"m\">0,<span style=\"text-decoration:overline\">9</span></span> und <span class=\"m\">1</span> einen Abstand <span class=\"m\">d > 0</span>, so läge ein Stück <span class=\"m\">0,99…9</span> mit Abstand <span class=\"m\">1/10<sup>n</sup> < d</span> näher bei 1 und wäre grösser als <span class=\"m\">0,<span style=\"text-decoration:overline\">9</span></span> selbst. Also gibt es keinen Abstand.",
+"text": "Widerspruchsbeweis für <img class=\"fm\" src=\"FM:f-025.svg\" alt=\"0{,}\\overline9 = 1\" style=\"height:1.170em;vertical-align:-0.163em\">: Hätten <img class=\"fm\" src=\"FM:f-026.svg\" alt=\"0{,}\\overline9\" style=\"height:1.170em;vertical-align:-0.163em\"> und <img class=\"fm\" src=\"FM:f-027.svg\" alt=\"1\" style=\"height:0.757em;vertical-align:-0.059em\"> einen Abstand <img class=\"fm\" src=\"FM:f-028.svg\" alt=\"d &gt; 0\" style=\"height:0.818em;vertical-align:-0.065em\">, so läge ein Stück <img class=\"fm\" src=\"FM:f-029.svg\" alt=\"0{,}99\\ldots9\" style=\"height:0.881em;vertical-align:-0.163em\"> mit Abstand <img class=\"fm\" src=\"FM:f-030.svg\" alt=\"\\tfrac1{10^n} &lt; d\" style=\"height:1.703em;vertical-align:-0.480em\"> näher bei 1 und wäre grösser als <img class=\"fm\" src=\"FM:f-026.svg\" alt=\"0{,}\\overline9\" style=\"height:1.170em;vertical-align:-0.163em\"> selbst. Also gibt es keinen Abstand.",
 "fund": "6.1, Etappe 4"
 },
 {
@@ -330,7 +330,7 @@ var ORTE = [
 {
 "key": "genaudannwenn",
 "name": "Genau-dann-wenn",
-"text": "Gelten ein Satz und seine Umkehrung, sagt man «<span class=\"m\">A</span> genau dann, wenn <span class=\"m\">B</span>» und schreibt <span class=\"m\">A ⇔ B</span>. Ein Beweis dafür hat immer zwei Teile; wer nur eine Richtung beweist, hat die Aussage nicht bewiesen.",
+"text": "Gelten ein Satz und seine Umkehrung, sagt man «<img class=\"fm\" src=\"FM:f-014.svg\" alt=\"A\" style=\"height:0.777em;vertical-align:-0.059em\"> genau dann, wenn <img class=\"fm\" src=\"FM:f-015.svg\" alt=\"B\" style=\"height:0.767em;vertical-align:-0.059em\">» und schreibt <img class=\"fm\" src=\"FM:f-031.svg\" alt=\"A \\Leftrightarrow B\" style=\"height:0.777em;vertical-align:-0.059em\">. Ein Beweis dafür hat immer zwei Teile; wer nur eine Richtung beweist, hat die Aussage nicht bewiesen.",
 "fund": "6.1, Etappe 3"
 },
 {
@@ -393,7 +393,7 @@ var ORTE = [
 {
 "key": "fehlvorstellungenwurzeln",
 "name": "Fehlvorstellungen zu Wurzeln",
-"text": "Typisch sind vier: Näherung gleich Wert (<span class=\"m\"> 2 = 1,41</span>), der Rechner ist exakt, irrational heisst ungenau, und die Wurzel ist proportional (halbe Zahl, halbe Wurzel). Dahinter steht ein epistemologisches Hindernis: Auch die Mathematik klärte erst im 19. Jahrhundert, was eine irrationale Zahl ist.",
+"text": "Typisch sind vier: Näherung gleich Wert (<img class=\"fm\" src=\"FM:f-032.svg\" alt=\"\\sqrt 2 = 1{,}41\" style=\"height:1.098em;vertical-align:-0.163em\">), der Rechner ist exakt, irrational heisst ungenau, und die Wurzel ist proportional (halbe Zahl, halbe Wurzel). Dahinter steht ein epistemologisches Hindernis: Auch die Mathematik klärte erst im 19. Jahrhundert, was eine irrationale Zahl ist.",
 "fund": "6.2, Etappe 4"
 },
 {
@@ -432,7 +432,7 @@ var ORTE = [
 "key": "folge",
 "name": "Folge",
 "touren": "1.2 Hölzchenweg, ▲ 1 Zahlendreiecke",
-"text": "Eine Folge gibt zu jeder Nummer <span class=\"m\">n</span> eine Zahl oder eine Figur an, etwa Häuser aus Hölzchen. Gesucht ist ein Term für die <span class=\"m\">n</span>-te Zahl; endlich viele Zahlen legen ihn nicht fest, erst eine Regel, wie die Folge weitergeht.",
+"text": "Eine Folge gibt zu jeder Nummer <img class=\"fm\" src=\"FM:f-012.svg\" alt=\"n\" style=\"height:0.569em;vertical-align:-0.056em\"> eine Zahl oder eine Figur an, etwa Häuser aus Hölzchen. Gesucht ist ein Term für die <img class=\"fm\" src=\"FM:f-012.svg\" alt=\"n\" style=\"height:0.569em;vertical-align:-0.056em\">-te Zahl; endlich viele Zahlen legen ihn nicht fest, erst eine Regel, wie die Folge weitergeht.",
 "fund": "1.2, Etappe 1 und 4",
 "begriffe": [
 {
@@ -450,31 +450,31 @@ var ORTE = [
 {
 "key": "figurenfolge",
 "name": "Figurenfolge",
-"text": "Eine Folge von Figuren, die nach einem Muster wachsen, etwa Häuser aus Hölzchen. Gesucht ist ein Term für die Anzahl in der <span class=\"m\">n</span>-ten Figur; man findet ihn über eine geschickte Gliederung der Figur.",
+"text": "Eine Folge von Figuren, die nach einem Muster wachsen, etwa Häuser aus Hölzchen. Gesucht ist ein Term für die Anzahl in der <img class=\"fm\" src=\"FM:f-012.svg\" alt=\"n\" style=\"height:0.569em;vertical-align:-0.056em\">-ten Figur; man findet ihn über eine geschickte Gliederung der Figur.",
 "fund": "1.2, Etappe 1"
 },
 {
 "key": "figuriertezahlen",
 "name": "Figurierte Zahlen, Vieleckszahlen",
-"text": "Zahlen, die man als Steine zu Figuren legen kann. Eine Zahl heisst Dreieckszahl <span class=\"m\">D<sub>n</sub></span>, Quadratzahl <span class=\"m\">Q<sub>n</sub></span> oder Fünfeckzahl <span class=\"m\">F<sub>n</sub></span>, wenn man so viele Steine zu einem regelmässigen Dreieck, Quadrat oder Fünfeck legen kann; alle Vieleckszahlen setzen sich aus Dreieckszahlen zusammen.",
+"text": "Zahlen, die man als Steine zu Figuren legen kann. Eine Zahl heisst Dreieckszahl <img class=\"fm\" src=\"FM:f-033.svg\" alt=\"D_n\" style=\"height:0.941em;vertical-align:-0.209em\">, Quadratzahl <img class=\"fm\" src=\"FM:f-034.svg\" alt=\"Q_n\" style=\"height:0.938em;vertical-align:-0.209em\"> oder Fünfeckzahl <img class=\"fm\" src=\"FM:f-035.svg\" alt=\"F_n\" style=\"height:0.920em;vertical-align:-0.209em\">, wenn man so viele Steine zu einem regelmässigen Dreieck, Quadrat oder Fünfeck legen kann; alle Vieleckszahlen setzen sich aus Dreieckszahlen zusammen.",
 "fund": "1.2, Etappe 2"
 },
 {
 "key": "linearequadratischefolge",
 "name": "Lineare, quadratische Folge",
-"text": "Ist die Differenz immer gleich <span class=\"m\">d</span>, heisst die Folge linear: <span class=\"m\">a<sub>n</sub> = a<sub>1</sub> + (n - 1) · d = d · n + (a<sub>1</sub> - d)</span>. Ist die 2. Differenz konstant, vergleicht man mit <span class=\"m\">c · n<sup>2</sup></span> (halbe 2. Differenz) und erhält einen linearen Rest.",
+"text": "Ist die Differenz immer gleich <img class=\"fm\" src=\"FM:f-036.svg\" alt=\"d\" style=\"height:0.812em;vertical-align:-0.059em\">, heisst die Folge linear: <img class=\"fm\" src=\"FM:f-037.svg\" alt=\"a_n = a_1 + (n - 1) \\cdot d = d \\cdot n + (a_1 - d)\" style=\"height:1.322em;vertical-align:-0.309em\">. Ist die 2. Differenz konstant, vergleicht man mit <img class=\"fm\" src=\"FM:f-038.svg\" alt=\"c \\cdot n^2\" style=\"height:1.021em;vertical-align:-0.059em\"> (halbe 2. Differenz) und erhält einen linearen Rest.",
 "fund": "1.2, Etappe 3"
 },
 {
 "key": "pascalzahl",
-"name": "Pascalsches Dreieck, Pascal-Zahl <span class=\"m\">(n über k)</span>, Binomialkoeffizient",
-"text": "Im Pascalschen Dreieck steht am Rand immer 1, jede andere Zahl ist die Summe der beiden Zahlen schräg darüber. Die Zahl an der Stelle <span class=\"m\">k</span> in Zeile <span class=\"m\">n</span>, beide ab 0 gezählt, heisst Pascal-Zahl <span class=\"m\">(n über k)</span>, gelesen «<span class=\"m\">n</span> über <span class=\"m\">k</span>»; für <span class=\"m\">k > n</span> ist <span class=\"m\">(n über k) = 0</span>. Zeile <span class=\"m\">n</span> enthält die Zahlen vor den Summanden von <span class=\"m\">(a + b)<sup>n</sup></span>. In der Kombinatorik heissen die Pascal-Zahlen Binomialkoeffizienten.",
+"name": "Pascalsches Dreieck, Pascal-Zahl <img class=\"fm\" src=\"FM:f-039.svg\" alt=\"\\binom{n}{k}\" style=\"height:2.214em;vertical-align:-0.927em\">, Binomialkoeffizient",
+"text": "Im Pascalschen Dreieck steht am Rand immer 1, jede andere Zahl ist die Summe der beiden Zahlen schräg darüber. Die Zahl an der Stelle <img class=\"fm\" src=\"FM:f-040.svg\" alt=\"k\" style=\"height:0.812em;vertical-align:-0.059em\"> in Zeile <img class=\"fm\" src=\"FM:f-012.svg\" alt=\"n\" style=\"height:0.569em;vertical-align:-0.056em\">, beide ab 0 gezählt, heisst Pascal-Zahl <img class=\"fm\" src=\"FM:f-039.svg\" alt=\"\\binom{n}{k}\" style=\"height:2.214em;vertical-align:-0.927em\">, gelesen «<img class=\"fm\" src=\"FM:f-012.svg\" alt=\"n\" style=\"height:0.569em;vertical-align:-0.056em\"> über <img class=\"fm\" src=\"FM:f-040.svg\" alt=\"k\" style=\"height:0.812em;vertical-align:-0.059em\">»; für <img class=\"fm\" src=\"FM:f-041.svg\" alt=\"k &gt; n\" style=\"height:0.818em;vertical-align:-0.065em\"> ist <img class=\"fm\" src=\"FM:f-042.svg\" alt=\"\\binom{n}{k} = 0\" style=\"height:2.214em;vertical-align:-0.927em\">. Zeile <img class=\"fm\" src=\"FM:f-012.svg\" alt=\"n\" style=\"height:0.569em;vertical-align:-0.056em\"> enthält die Zahlen vor den Summanden von <img class=\"fm\" src=\"FM:f-043.svg\" alt=\"(a + b)^n\" style=\"height:1.144em;vertical-align:-0.131em\">. In der Kombinatorik heissen die Pascal-Zahlen Binomialkoeffizienten.",
 "fund": "▲ 1, Etappe 1 und 2"
 },
 {
 "key": "rekursivdirekt",
 "name": "Rekursiv, direkt (explizit)",
-"text": "Eine <i>rekursive</i> Beschreibung sagt, wie man von einer Figur zur nächsten kommt («immer 3 dazu»); ein <i>direkter</i> (expliziter) Term liefert jede Figur auf einmal, etwa <span class=\"m\">6 + 3 · (n - 1)</span>. Bei den Dreieckszahlen: <span class=\"m\">D<sub>n</sub> = D<sub>n - 1</sub> + n</span> und <span class=\"m\">D<sub>n</sub> = n(n + 1)/2</span>.",
+"text": "Eine <i>rekursive</i> Beschreibung sagt, wie man von einer Figur zur nächsten kommt («immer 3 dazu»); ein <i>direkter</i> (expliziter) Term liefert jede Figur auf einmal, etwa <img class=\"fm\" src=\"FM:f-044.svg\" alt=\"6 + 3 \\cdot (n - 1)\" style=\"height:1.144em;vertical-align:-0.131em\">. Bei den Dreieckszahlen: <img class=\"fm\" src=\"FM:f-045.svg\" alt=\"D_n = D_{n - 1} + n\" style=\"height:1.040em;vertical-align:-0.309em\"> und <img class=\"fm\" src=\"FM:f-046.svg\" alt=\"D_n = \\frac{n(n + 1)}{2}\" style=\"height:1.956em;vertical-align:-0.480em\">.",
 "fund": "1.2, Etappe 1 und 2"
 }
 ]
@@ -483,13 +483,13 @@ var ORTE = [
 "key": "ganzezahl",
 "name": "Ganze Zahl",
 "touren": "2.1 Zählpfad, 5.1 Baustellenweg, 5.2 Minusschlaufe",
-"text": "Eine ganze Zahl ist eine Klasse äquivalenter Paare natürlicher Zahlen; die Menge dieser Klassen heisst <span class=\"m\">ℤ</span>. Anschaulich setzt man den Zahlenstrahl über die Null hinaus nach links fort: <span class=\"m\">ℤ = {…, -2, -1, 0, 1, 2, …}</span>.",
+"text": "Eine ganze Zahl ist eine Klasse äquivalenter Paare natürlicher Zahlen; die Menge dieser Klassen heisst <img class=\"fm\" src=\"FM:f-047.svg\" alt=\"\\mathbb{Z}\" style=\"height:0.762em;vertical-align:-0.048em\">. Anschaulich setzt man den Zahlenstrahl über die Null hinaus nach links fort: <img class=\"fm\" src=\"FM:f-048.svg\" alt=\"\\mathbb{Z} = \\{\\ldots, -2, -1, 0, 1, 2, \\ldots\\}\" style=\"height:1.056em;vertical-align:-0.229em\">.",
 "fund": "5.1, Etappe 2; 5.2, Etappe 2",
 "begriffe": [
 {
 "key": "betrag",
 "name": "Betrag",
-"text": "Der Betrag <span class=\"m\">|a|</span> ist der Abstand von <span class=\"m\">a</span> zur Null: <span class=\"m\">|a| = a</span> für <span class=\"m\">a ≥ 0</span> und <span class=\"m\">|a| = -a</span> für <span class=\"m\">a < 0</span>. So ist <span class=\"m\">|-3| = |3| = 3</span>.",
+"text": "Der Betrag <img class=\"fm\" src=\"FM:f-049.svg\" alt=\"|a|\" style=\"height:1.056em;vertical-align:-0.229em\"> ist der Abstand von <img class=\"fm\" src=\"FM:f-008.svg\" alt=\"a\" style=\"height:0.570em;vertical-align:-0.059em\"> zur Null: <img class=\"fm\" src=\"FM:f-050.svg\" alt=\"|a| = a\" style=\"height:1.056em;vertical-align:-0.229em\"> für <img class=\"fm\" src=\"FM:f-051.svg\" alt=\"a \\ge 0\" style=\"height:0.839em;vertical-align:-0.125em\"> und <img class=\"fm\" src=\"FM:f-052.svg\" alt=\"|a| = -a\" style=\"height:1.056em;vertical-align:-0.229em\"> für <img class=\"fm\" src=\"FM:f-053.svg\" alt=\"a &lt; 0\" style=\"height:0.774em;vertical-align:-0.059em\">. So ist <img class=\"fm\" src=\"FM:f-054.svg\" alt=\"|-3| = |3| = 3\" style=\"height:1.056em;vertical-align:-0.229em\">.",
 "fund": "5.2, Etappe 2"
 },
 {
@@ -501,49 +501,49 @@ var ORTE = [
 {
 "key": "gegenzahl",
 "name": "Gegenzahl",
-"text": "Der Pfeil <span class=\"m\">(b, a)</span> ist so lang wie <span class=\"m\">(a, b)</span>, zeigt aber in die andere Richtung; er ist die Gegenzahl von <span class=\"m\">(a, b)</span>. Die Gegenzahl <span class=\"m\">-a</span> von <span class=\"m\">a</span> ist die Zahl mit <span class=\"m\">a + (-a) = 0</span>, am Zahlenstrahl das Spiegelbild von <span class=\"m\">a</span> an der Null.",
+"text": "Der Pfeil <img class=\"fm\" src=\"FM:f-055.svg\" alt=\"(b, a)\" style=\"height:1.176em;vertical-align:-0.163em\"> ist so lang wie <img class=\"fm\" src=\"FM:f-021.svg\" alt=\"(a, b)\" style=\"height:1.176em;vertical-align:-0.163em\">, zeigt aber in die andere Richtung; er ist die Gegenzahl von <img class=\"fm\" src=\"FM:f-021.svg\" alt=\"(a, b)\" style=\"height:1.176em;vertical-align:-0.163em\">. Die Gegenzahl <img class=\"fm\" src=\"FM:f-056.svg\" alt=\"-a\" style=\"height:0.570em;vertical-align:-0.059em\"> von <img class=\"fm\" src=\"FM:f-008.svg\" alt=\"a\" style=\"height:0.570em;vertical-align:-0.059em\"> ist die Zahl mit <img class=\"fm\" src=\"FM:f-057.svg\" alt=\"a + (-a) = 0\" style=\"height:1.144em;vertical-align:-0.131em\">, am Zahlenstrahl das Spiegelbild von <img class=\"fm\" src=\"FM:f-008.svg\" alt=\"a\" style=\"height:0.570em;vertical-align:-0.059em\"> an der Null.",
 "fund": "5.1, Etappe 2"
 },
 {
 "key": "kleiner",
 "name": "kleiner (bei ganzen Zahlen)",
-"text": "<span class=\"m\">a < b</span> heisst: <span class=\"m\">a</span> liegt auf dem Zahlenstrahl links von <span class=\"m\">b</span>, etwa <span class=\"m\">-5 < -3</span>. Die aus <span class=\"m\">ℕ</span> mitgebrachten Vorstellungen «weniger der Anzahl nach» und «kommt beim Zählen früher» tragen in <span class=\"m\">ℤ</span> nicht mehr; tragfähig ist «weiter links», kälter auf dem Thermometer, ärmer auf dem Konto.",
+"text": "<img class=\"fm\" src=\"FM:f-058.svg\" alt=\"a &lt; b\" style=\"height:0.812em;vertical-align:-0.059em\"> heisst: <img class=\"fm\" src=\"FM:f-008.svg\" alt=\"a\" style=\"height:0.570em;vertical-align:-0.059em\"> liegt auf dem Zahlenstrahl links von <img class=\"fm\" src=\"FM:f-009.svg\" alt=\"b\" style=\"height:0.812em;vertical-align:-0.059em\">, etwa <img class=\"fm\" src=\"FM:f-059.svg\" alt=\"-5 &lt; -3\" style=\"height:0.774em;vertical-align:-0.059em\">. Die aus <img class=\"fm\" src=\"FM:f-060.svg\" alt=\"\\mathbb{N}\" style=\"height:0.723em;vertical-align:-0.045em\"> mitgebrachten Vorstellungen «weniger der Anzahl nach» und «kommt beim Zählen früher» tragen in <img class=\"fm\" src=\"FM:f-047.svg\" alt=\"\\mathbb{Z}\" style=\"height:0.762em;vertical-align:-0.048em\"> nicht mehr; tragfähig ist «weiter links», kälter auf dem Thermometer, ärmer auf dem Konto.",
 "fund": "5.2, Etappe 2"
 },
 {
 "key": "kontomodell",
 "name": "Kontomodell",
-"text": "Der Kontostand ist eine Zahl über oder unter null; Geldscheine sind positiv, Schuldscheine negativ, bekommen heisst addieren, abgeben heisst subtrahieren. Einen Schuldschein abgeben wirkt wie einen Geldschein bekommen: <span class=\"m\">a - (-b) = a + b</span>. Beim Multiplizieren trägt das Modell nicht mehr.",
+"text": "Der Kontostand ist eine Zahl über oder unter null; Geldscheine sind positiv, Schuldscheine negativ, bekommen heisst addieren, abgeben heisst subtrahieren. Einen Schuldschein abgeben wirkt wie einen Geldschein bekommen: <img class=\"fm\" src=\"FM:f-061.svg\" alt=\"a - (-b) = a + b\" style=\"height:1.144em;vertical-align:-0.131em\">. Beim Multiplizieren trägt das Modell nicht mehr.",
 "fund": "5.2, Etappe 1"
 },
 {
 "key": "paarnatuerlicherzahlen",
 "name": "Paar natürlicher Zahlen",
-"text": "Ein Paar <span class=\"m\">(a, b)</span> natürlicher Zahlen steht für die Differenz <span class=\"m\">b - a</span>, ohne sie auszurechnen. Zwei Paare stehen für dieselbe ganze Zahl, wenn sie äquivalent sind: <span class=\"m\">(a, b) (c, d) : a + d = b + c</span>; eine ganze Zahl ist eine Klasse äquivalenter Paare.",
+"text": "Ein Paar <img class=\"fm\" src=\"FM:f-021.svg\" alt=\"(a, b)\" style=\"height:1.176em;vertical-align:-0.163em\"> natürlicher Zahlen steht für die Differenz <img class=\"fm\" src=\"FM:f-062.svg\" alt=\"b - a\" style=\"height:0.812em;vertical-align:-0.059em\">, ohne sie auszurechnen. Zwei Paare stehen für dieselbe ganze Zahl, wenn sie äquivalent sind: <img class=\"fm\" src=\"FM:f-063.svg\" alt=\"(a, b) \\sim (c, d) :\\Longleftrightarrow a + d = b + c\" style=\"height:1.176em;vertical-align:-0.163em\">; eine ganze Zahl ist eine Klasse äquivalenter Paare.",
 "fund": "5.1, Etappe 2"
 },
 {
 "key": "pfeilmodell",
 "name": "Pfeilmodell",
-"text": "Eine ganze Zahl wird als Pfeil gezeichnet: Seine Länge ist der Betrag, seine Richtung das Vorzeichen (nach rechts positiv, nach links negativ); wo er liegt, spielt keine Rolle. Der Pfeil von <span class=\"m\">a</span> nach <span class=\"m\">b</span> steht für <span class=\"m\">b - a</span>.",
+"text": "Eine ganze Zahl wird als Pfeil gezeichnet: Seine Länge ist der Betrag, seine Richtung das Vorzeichen (nach rechts positiv, nach links negativ); wo er liegt, spielt keine Rolle. Der Pfeil von <img class=\"fm\" src=\"FM:f-008.svg\" alt=\"a\" style=\"height:0.570em;vertical-align:-0.059em\"> nach <img class=\"fm\" src=\"FM:f-009.svg\" alt=\"b\" style=\"height:0.812em;vertical-align:-0.059em\"> steht für <img class=\"fm\" src=\"FM:f-062.svg\" alt=\"b - a\" style=\"height:0.812em;vertical-align:-0.059em\">.",
 "fund": "5.2, Etappe 1"
 },
 {
 "key": "rollendesminuszeichens",
 "name": "Rollen des Minuszeichens",
-"text": "Das Minuszeichen hat drei Rollen: Vorzeichen, Teil des Namens einer negativen Zahl wie in <span class=\"m\">-4</span>; zweistelliges Rechenzeichen, die Subtraktion <span class=\"m\">a - b</span>; einstelliges Rechenzeichen, die Gegenzahl <span class=\"m\">-a</span>, also die Lösung von <span class=\"m\">a + x = 0</span>. Darum ist <span class=\"m\">-a</span> nicht immer negativ: Für <span class=\"m\">a = -4</span> ist <span class=\"m\">-a = 4</span>.",
+"text": "Das Minuszeichen hat drei Rollen: Vorzeichen, Teil des Namens einer negativen Zahl wie in <img class=\"fm\" src=\"FM:f-064.svg\" alt=\"-4\" style=\"height:0.737em;vertical-align:-0.059em\">; zweistelliges Rechenzeichen, die Subtraktion <img class=\"fm\" src=\"FM:f-065.svg\" alt=\"a - b\" style=\"height:0.812em;vertical-align:-0.059em\">; einstelliges Rechenzeichen, die Gegenzahl <img class=\"fm\" src=\"FM:f-056.svg\" alt=\"-a\" style=\"height:0.570em;vertical-align:-0.059em\">, also die Lösung von <img class=\"fm\" src=\"FM:f-066.svg\" alt=\"a + x = 0\" style=\"height:0.786em;vertical-align:-0.071em\">. Darum ist <img class=\"fm\" src=\"FM:f-056.svg\" alt=\"-a\" style=\"height:0.570em;vertical-align:-0.059em\"> nicht immer negativ: Für <img class=\"fm\" src=\"FM:f-067.svg\" alt=\"a = -4\" style=\"height:0.737em;vertical-align:-0.059em\"> ist <img class=\"fm\" src=\"FM:f-068.svg\" alt=\"-a = 4\" style=\"height:0.737em;vertical-align:-0.059em\">.",
 "fund": "5.2, Etappe 2"
 },
 {
 "key": "vorzeichenregeln",
 "name": "Vorzeichenregeln",
-"text": "Sollen in <span class=\"m\">ℤ</span> Kommutativ-, Assoziativ- und Distributivgesetz und <span class=\"m\">a + (-a) = 0</span> gelten, dann folgt <span class=\"m\">-(-a) = a</span>, <span class=\"m\">(-a) + (-b) = -(a + b)</span>, <span class=\"m\">a · (-b) = -(a · b)</span> und <span class=\"m\">(-a) · (-b) = a · b</span>. Beim Multiplizieren und Dividieren ergeben gleiche Vorzeichen <span class=\"m\">+</span>, verschiedene <span class=\"m\">-</span>; subtrahieren heisst die Gegenzahl addieren.",
+"text": "Sollen in <img class=\"fm\" src=\"FM:f-047.svg\" alt=\"\\mathbb{Z}\" style=\"height:0.762em;vertical-align:-0.048em\"> Kommutativ-, Assoziativ- und Distributivgesetz und <img class=\"fm\" src=\"FM:f-057.svg\" alt=\"a + (-a) = 0\" style=\"height:1.144em;vertical-align:-0.131em\"> gelten, dann folgt <img class=\"fm\" src=\"FM:f-069.svg\" alt=\"-(-a) = a\" style=\"height:1.144em;vertical-align:-0.131em\">, <img class=\"fm\" src=\"FM:f-070.svg\" alt=\"(-a) + (-b) = -(a + b)\" style=\"height:1.144em;vertical-align:-0.131em\">, <img class=\"fm\" src=\"FM:f-071.svg\" alt=\"a \\cdot (-b) = -(a \\cdot b)\" style=\"height:1.144em;vertical-align:-0.131em\"> und <img class=\"fm\" src=\"FM:f-072.svg\" alt=\"(-a) \\cdot (-b) = a \\cdot b\" style=\"height:1.144em;vertical-align:-0.131em\">. Beim Multiplizieren und Dividieren ergeben gleiche Vorzeichen <img class=\"fm\" src=\"FM:f-073.svg\" alt=\"+\" style=\"height:0.620em;vertical-align:-0.071em\">, verschiedene <img class=\"fm\" src=\"FM:f-074.svg\" alt=\"-\" style=\"height:0.416em;vertical-align:-0.045em\">; subtrahieren heisst die Gegenzahl addieren.",
 "fund": "5.2, Etappe 3"
 },
 {
 "key": "zahlenpfeil",
 "name": "Zahlenpfeil",
-"text": "Ein Paar <span class=\"m\">(a, b)</span> natürlicher Zahlen deutet man als Pfeil vom Punkt <span class=\"m\">a</span> zum Punkt <span class=\"m\">b</span> auf dem Zahlenstrahl. Pfeile gleicher Länge und Richtung stehen für dieselbe Zahl; addieren heisst Pfeile aneinanderhängen.",
+"text": "Ein Paar <img class=\"fm\" src=\"FM:f-021.svg\" alt=\"(a, b)\" style=\"height:1.176em;vertical-align:-0.163em\"> natürlicher Zahlen deutet man als Pfeil vom Punkt <img class=\"fm\" src=\"FM:f-008.svg\" alt=\"a\" style=\"height:0.570em;vertical-align:-0.059em\"> zum Punkt <img class=\"fm\" src=\"FM:f-009.svg\" alt=\"b\" style=\"height:0.812em;vertical-align:-0.059em\"> auf dem Zahlenstrahl. Pfeile gleicher Länge und Richtung stehen für dieselbe Zahl; addieren heisst Pfeile aneinanderhängen.",
 "fund": "5.1, Etappe 2"
 },
 {
@@ -570,13 +570,19 @@ var ORTE = [
 {
 "key": "allgemeingueltig",
 "name": "allgemeingültig",
-"text": "Eine Gleichung, die jede Zahl wahr macht, <span class=\"m\">L = G</span>; ihre beiden Seiten sind gleichwertige Terme. Beim Umformen bleibt eine wahre Aussage: <span class=\"m\">2(x + 2) = 2x + 4 ⇔ 4 = 4</span>.",
+"text": "Eine Gleichung, die jede Zahl wahr macht, <img class=\"fm\" src=\"FM:f-075.svg\" alt=\"L = G\" style=\"height:0.757em;vertical-align:-0.059em\">; ihre beiden Seiten sind gleichwertige Terme. Beim Umformen bleibt eine wahre Aussage: <img class=\"fm\" src=\"FM:f-076.svg\" alt=\"2(x + 2) = 2x + 4 \\;\\Leftrightarrow\\; 4 = 4\" style=\"height:1.144em;vertical-align:-0.131em\">.",
 "fund": "4.1, Etappe 3"
+},
+{
+"key": "anzahlloesungen",
+"name": "Anzahl der Lösungen",
+"text": "Eine quadratische Gleichung hat keine, eine oder zwei Lösungen: so viele, wie die Parabel die Gerade schneidet. Bei <img class=\"fm\" src=\"FM:f-077.svg\" alt=\"x^2 = c\" style=\"height:1.021em;vertical-align:-0.059em\"> sind es zwei für <img class=\"fm\" src=\"FM:f-078.svg\" alt=\"c &gt; 0\" style=\"height:0.780em;vertical-align:-0.065em\">, eine für <img class=\"fm\" src=\"FM:f-079.svg\" alt=\"c = 0\" style=\"height:0.774em;vertical-align:-0.059em\"> und keine für <img class=\"fm\" src=\"FM:f-080.svg\" alt=\"c &lt; 0\" style=\"height:0.774em;vertical-align:-0.059em\">. Rechnerisch entscheidet die Diskriminante.",
+"fund": "4.3, Etappe 1"
 },
 {
 "key": "aequivalentegleichungen",
 "name": "äquivalente Gleichungen",
-"text": "Zwei Gleichungen heissen äquivalent bezüglich einer Grundmenge <span class=\"m\">G</span>, wenn sie dieselbe Lösungsmenge haben. Man schreibt <span class=\"m\">⇔</span> zwischen sie. Ebenso heissen zwei Gleichungssysteme äquivalent, wenn sie dieselbe Lösungsmenge haben.",
+"text": "Zwei Gleichungen heissen äquivalent bezüglich einer Grundmenge <img class=\"fm\" src=\"FM:f-081.svg\" alt=\"G\" style=\"height:0.746em;vertical-align:-0.059em\">, wenn sie dieselbe Lösungsmenge haben. Man schreibt <img class=\"fm\" src=\"FM:f-082.svg\" alt=\"\\Leftrightarrow\" style=\"height:0.595em;vertical-align:-0.045em\"> zwischen sie. Ebenso heissen zwei Gleichungssysteme äquivalent, wenn sie dieselbe Lösungsmenge haben.",
 "fund": "4.1, Etappe 3"
 },
 {
@@ -588,20 +594,20 @@ var ORTE = [
 {
 "key": "cardanosformel",
 "name": "Cardanos Formel",
-"text": "Die Gleichung <span class=\"m\">x<sup>3</sup> + px = q</span> mit positiven <span class=\"m\">p</span> und <span class=\"m\">q</span> hat die Lösung <span class=\"m\">x = ∛U - ∛V</span> mit <span class=\"m\">U = q/2 + √(q/2)<sup>2</sup> + (p/3)<sup>3</sup></span> und <span class=\"m\">V = U - q</span>. Die Idee: <span class=\"m\">x = u - v</span> setzen, den Würfel um die Ecke <span class=\"m\">v<sup>3</sup></span> ergänzen und mit Vieta auf eine quadratische Gleichung zurückführen.",
+"text": "Die Gleichung <img class=\"fm\" src=\"FM:f-083.svg\" alt=\"x^3 + px = q\" style=\"height:1.365em;vertical-align:-0.386em\"> mit positiven <img class=\"fm\" src=\"FM:f-084.svg\" alt=\"p\" style=\"height:0.923em;vertical-align:-0.386em\"> und <img class=\"fm\" src=\"FM:f-017.svg\" alt=\"q\" style=\"height:0.894em;vertical-align:-0.357em\"> hat die Lösung <img class=\"fm\" src=\"FM:f-085.svg\" alt=\"x = \\dritt{U} - \\dritt{V}\" style=\"height:1.064em;vertical-align:-0.085em\"> mit <img class=\"fm\" src=\"FM:f-086.svg\" alt=\"U = \\frac{q}{2} + \\sqrt{(\\frac{q}{2})^2 + (\\frac{p}{3})^3}\" style=\"height:1.794em;vertical-align:-0.480em\"> und <img class=\"fm\" src=\"FM:f-087.svg\" alt=\"V = U - q\" style=\"height:1.074em;vertical-align:-0.357em\">. Die Idee: <img class=\"fm\" src=\"FM:f-088.svg\" alt=\"x = u - v\" style=\"height:0.579em;vertical-align:-0.059em\"> setzen, den Würfel um die Ecke <img class=\"fm\" src=\"FM:f-089.svg\" alt=\"v^3\" style=\"height:1.035em;vertical-align:-0.056em\"> ergänzen und mit Vieta auf eine quadratische Gleichung zurückführen.",
 "fund": "▲ 4, Etappe 3"
 },
 {
 "key": "casusirreducibilis",
 "name": "Casus irreducibilis",
-"text": "Der Fall, in dem eine Gleichung <span class=\"m\">x<sup>3</sup> + px = q</span> drei verschiedene reelle Lösungen hat: Dann steht in Cardanos Formel immer eine negative Zahl unter der Quadratwurzel. Beispiel ist <span class=\"m\">x<sup>3</sup> = 15x + 4</span> mit der Lösung <span class=\"m\">4</span>.",
+"text": "Der Fall, in dem eine Gleichung <img class=\"fm\" src=\"FM:f-083.svg\" alt=\"x^3 + px = q\" style=\"height:1.365em;vertical-align:-0.386em\"> drei verschiedene reelle Lösungen hat: Dann steht in Cardanos Formel immer eine negative Zahl unter der Quadratwurzel. Beispiel ist <img class=\"fm\" src=\"FM:f-090.svg\" alt=\"x^3 = 15x + 4\" style=\"height:1.050em;vertical-align:-0.071em\"> mit der Lösung <img class=\"fm\" src=\"FM:f-091.svg\" alt=\"4\" style=\"height:0.737em;vertical-align:-0.059em\">.",
 "fund": "▲ 4, Etappe 4"
 },
 {
 "key": "diskriminante",
 "name": "Diskriminante",
-"text": "Für <span class=\"m\">ax<sup>2</sup> + bx + c = 0</span> heisst <span class=\"m\">D = b<sup>2</sup> - 4ac</span> die Diskriminante. Ist <span class=\"m\">D > 0</span>, gibt es zwei Lösungen, bei <span class=\"m\">D = 0</span> genau eine, bei <span class=\"m\">D < 0</span> keine.",
-"fund": "4.3, Etappe 3"
+"text": "Für <img class=\"fm\" src=\"FM:f-092.svg\" alt=\"ax^2 + bx + c = 0\" style=\"height:1.033em;vertical-align:-0.071em\"> heisst <img class=\"fm\" src=\"FM:f-093.svg\" alt=\"D = b^2 - 4ac\" style=\"height:1.021em;vertical-align:-0.059em\"> die Diskriminante. Ist <img class=\"fm\" src=\"FM:f-094.svg\" alt=\"D &gt; 0\" style=\"height:0.797em;vertical-align:-0.065em\">, gibt es zwei Lösungen, bei <img class=\"fm\" src=\"FM:f-095.svg\" alt=\"D = 0\" style=\"height:0.791em;vertical-align:-0.059em\"> genau eine, bei <img class=\"fm\" src=\"FM:f-096.svg\" alt=\"D &lt; 0\" style=\"height:0.791em;vertical-align:-0.059em\"> keine.",
+"fund": "4.3, Etappe 2"
 },
 {
 "key": "einschachteln",
@@ -612,13 +618,13 @@ var ORTE = [
 {
 "key": "folgerung",
 "name": "Folgerung",
-"text": "Ein Schritt, der nur in eine Richtung gilt (<span class=\"m\">⇒</span>): Aus <span class=\"m\">x = -3</span> folgt <span class=\"m\">x<sup>2</sup> = 9</span>, aber nicht umgekehrt. Dabei können Lösungen hinzukommen; dass am Ende etwas Wahres steht, beweist dann nichts.",
+"text": "Ein Schritt, der nur in eine Richtung gilt (<img class=\"fm\" src=\"FM:f-097.svg\" alt=\"\\Rightarrow\" style=\"height:0.632em;vertical-align:-0.045em\">): Aus <img class=\"fm\" src=\"FM:f-098.svg\" alt=\"x = -3\" style=\"height:0.774em;vertical-align:-0.059em\"> folgt <img class=\"fm\" src=\"FM:f-099.svg\" alt=\"x^2 = 9\" style=\"height:1.021em;vertical-align:-0.059em\">, aber nicht umgekehrt. Dabei können Lösungen hinzukommen; dass am Ende etwas Wahres steht, beweist dann nichts.",
 "fund": "4.1, Etappe 3"
 },
 {
 "key": "gegenoperation",
 "name": "Gegenoperation",
-"text": "Die Operation, die einen Rechenschritt rückgängig macht: zu <span class=\"m\">+4</span> gehört <span class=\"m\">-4</span>, zu <span class=\"m\">· 5</span> das <span class=\"m\">:5</span>. Beim Auspacken macht man die Schritte in umgekehrter Reihenfolge mit ihrer Gegenoperation rückgängig.",
+"text": "Die Operation, die einen Rechenschritt rückgängig macht: zu <img class=\"fm\" src=\"FM:f-100.svg\" alt=\"+4\" style=\"height:0.749em;vertical-align:-0.071em\"> gehört <img class=\"fm\" src=\"FM:f-064.svg\" alt=\"-4\" style=\"height:0.737em;vertical-align:-0.059em\">, zu <img class=\"fm\" src=\"FM:f-101.svg\" alt=\"\\cdot\\,5\" style=\"height:0.747em;vertical-align:-0.059em\"> das <img class=\"fm\" src=\"FM:f-102.svg\" alt=\":5\" style=\"height:0.747em;vertical-align:-0.059em\">. Beim Auspacken macht man die Schritte in umgekehrter Reihenfolge mit ihrer Gegenoperation rückgängig.",
 "fund": "4.1, Etappe 4"
 },
 {
@@ -630,91 +636,91 @@ var ORTE = [
 {
 "key": "gleichungzweivariablen",
 "name": "Gleichung mit zwei Variablen",
-"text": "Eine Gleichung in <span class=\"m\">x</span> und <span class=\"m\">y</span> wie <span class=\"m\">2x + 5 = 3y + 3</span>. Allein hat sie meist viele Lösungen; erst eine zweite Gleichung, die zugleich gelten soll, legt sie fest.",
+"text": "Eine Gleichung in <img class=\"fm\" src=\"FM:f-103.svg\" alt=\"x\" style=\"height:0.578em;vertical-align:-0.059em\"> und <img class=\"fm\" src=\"FM:f-104.svg\" alt=\"y\" style=\"height:0.947em;vertical-align:-0.410em\"> wie <img class=\"fm\" src=\"FM:f-105.svg\" alt=\"2x + 5 = 3y + 3\" style=\"height:1.124em;vertical-align:-0.410em\">. Allein hat sie meist viele Lösungen; erst eine zweite Gleichung, die zugleich gelten soll, legt sie fest.",
 "fund": "4.2, Etappe 1"
 },
 {
 "key": "gleichungssystem",
 "name": "Gleichungssystem (linear)",
-"text": "Zwei oder mehr Gleichungen, die zugleich gelten sollen; eine Lösung ist ein Zahlenpaar, das jede Gleichung erfüllt, und die Lösungsmenge ist die Schnittmenge der einzelnen Lösungsmengen. Linear heisst das System, wenn die Variablen nur in der ersten Potenz vorkommen, ohne Produkte wie <span class=\"m\">xy</span>.",
+"text": "Zwei oder mehr Gleichungen, die zugleich gelten sollen; eine Lösung ist ein Zahlenpaar, das jede Gleichung erfüllt, und die Lösungsmenge ist die Schnittmenge der einzelnen Lösungsmengen. Linear heisst das System, wenn die Variablen nur in der ersten Potenz vorkommen, ohne Produkte wie <img class=\"fm\" src=\"FM:f-106.svg\" alt=\"xy\" style=\"height:0.947em;vertical-align:-0.410em\">.",
 "fund": "4.2, Etappe 1"
 },
 {
 "key": "grundmenge",
 "name": "Grundmenge",
-"text": "Die Menge <span class=\"m\">G</span> der Zahlen, die man für die Variablen einsetzen darf. Sie gehört zur Gleichung dazu: Bei den Boxen ist <span class=\"m\">G = {0, 1, 2, …}</span>, in <span class=\"m\">ℚ</span> hätte dieselbe Gleichung viel mehr Lösungen.",
+"text": "Die Menge <img class=\"fm\" src=\"FM:f-081.svg\" alt=\"G\" style=\"height:0.746em;vertical-align:-0.059em\"> der Zahlen, die man für die Variablen einsetzen darf. Sie gehört zur Gleichung dazu: Bei den Boxen ist <img class=\"fm\" src=\"FM:f-107.svg\" alt=\"G = \\{0, 1, 2, \\ldots\\}\" style=\"height:1.056em;vertical-align:-0.229em\">, in <img class=\"fm\" src=\"FM:f-005.svg\" alt=\"\\mathbb{Q}\" style=\"height:0.762em;vertical-align:-0.070em\"> hätte dieselbe Gleichung viel mehr Lösungen.",
 "fund": "1.3, Etappe 1"
 },
 {
 "key": "loesbarkeitzahlbereich",
 "name": "Lösbarkeit im Zahlbereich",
-"text": "Ob eine Gleichung lösbar ist, hängt auch davon ab, welche Zahlen man zulässt: <span class=\"m\">x + 5 = 3</span> ist erst in <span class=\"m\">ℤ</span> lösbar, <span class=\"m\">3x = 2</span> erst in <span class=\"m\">ℚ</span>, <span class=\"m\">x<sup>2</sup> = 2</span> erst in <span class=\"m\">ℝ</span>, <span class=\"m\">x<sup>2</sup> + 1 = 0</span> in <span class=\"m\">ℝ</span> nicht. Jeder neue Zahlbereich schliesst eine Lücke.",
+"text": "Ob eine Gleichung lösbar ist, hängt auch davon ab, welche Zahlen man zulässt: <img class=\"fm\" src=\"FM:f-108.svg\" alt=\"x + 5 = 3\" style=\"height:0.786em;vertical-align:-0.071em\"> ist erst in <img class=\"fm\" src=\"FM:f-047.svg\" alt=\"\\mathbb{Z}\" style=\"height:0.762em;vertical-align:-0.048em\"> lösbar, <img class=\"fm\" src=\"FM:f-109.svg\" alt=\"3x = 2\" style=\"height:0.774em;vertical-align:-0.059em\"> erst in <img class=\"fm\" src=\"FM:f-005.svg\" alt=\"\\mathbb{Q}\" style=\"height:0.762em;vertical-align:-0.070em\">, <img class=\"fm\" src=\"FM:f-110.svg\" alt=\"x^2 = 2\" style=\"height:1.021em;vertical-align:-0.059em\"> erst in <img class=\"fm\" src=\"FM:f-111.svg\" alt=\"\\mathbb{R}\" style=\"height:0.763em;vertical-align:-0.058em\">, <img class=\"fm\" src=\"FM:f-112.svg\" alt=\"x^2 + 1 = 0\" style=\"height:1.033em;vertical-align:-0.071em\"> in <img class=\"fm\" src=\"FM:f-111.svg\" alt=\"\\mathbb{R}\" style=\"height:0.763em;vertical-align:-0.058em\"> nicht. Jeder neue Zahlbereich schliesst eine Lücke.",
 "fund": "4.3, Etappe 4"
 },
 {
 "key": "loesung",
 "name": "Lösung",
-"text": "Eine Einsetzung aus der Grundmenge, die aus der Gleichung eine wahre Aussage macht. Zum Beispiel ist <span class=\"m\">4</span> eine Lösung von <span class=\"m\">2x + 1 = 9</span>.",
+"text": "Eine Einsetzung aus der Grundmenge, die aus der Gleichung eine wahre Aussage macht. Zum Beispiel ist <img class=\"fm\" src=\"FM:f-091.svg\" alt=\"4\" style=\"height:0.737em;vertical-align:-0.059em\"> eine Lösung von <img class=\"fm\" src=\"FM:f-113.svg\" alt=\"2x + 1 = 9\" style=\"height:0.790em;vertical-align:-0.071em\">.",
 "fund": "4.1, Etappe 1"
 },
 {
 "key": "loesungzahlenpaar",
 "name": "Lösung als Zahlenpaar",
-"text": "Eine Lösung einer Gleichung mit zwei Variablen ist ein Zahlenpaar <span class=\"m\">(x | y)</span>, das beim Einsetzen eine wahre Aussage ergibt. Beim Krötenrätsel ist es <span class=\"m\">(7 | 8)</span>: 7 Kröten <i>und</i> 8 Enten.",
+"text": "Eine Lösung einer Gleichung mit zwei Variablen ist ein Zahlenpaar <img class=\"fm\" src=\"FM:f-114.svg\" alt=\"(x \\,|\\, y)\" style=\"height:1.423em;vertical-align:-0.410em\">, das beim Einsetzen eine wahre Aussage ergibt. Beim Krötenrätsel ist es <img class=\"fm\" src=\"FM:f-115.svg\" alt=\"(7 \\,|\\, 8)\" style=\"height:1.242em;vertical-align:-0.229em\">: 7 Kröten <i>und</i> 8 Enten.",
 "fund": "4.2, Etappe 1"
 },
 {
 "key": "loesungsformel",
 "name": "Lösungsformel",
-"text": "Die Gleichung <span class=\"m\">ax<sup>2</sup> + bx + c = 0</span> mit <span class=\"m\">a ≠ 0</span> hat die Lösungen <span class=\"m\">x<sub>1,2</sub> = (-b ± √b<sup>2</sup> - 4ac )/(2a)</span>, falls <span class=\"m\">b<sup>2</sup> - 4ac ≥ 0</span> ist, und sonst keine. Sie entsteht, wenn man die quadratische Ergänzung allgemein ausführt.",
-"fund": "4.3, Etappe 3"
+"text": "Die Gleichung <img class=\"fm\" src=\"FM:f-092.svg\" alt=\"ax^2 + bx + c = 0\" style=\"height:1.033em;vertical-align:-0.071em\"> mit <img class=\"fm\" src=\"FM:f-116.svg\" alt=\"a \\neq 0\" style=\"height:0.818em;vertical-align:-0.103em\"> hat die Lösungen <img class=\"fm\" src=\"FM:f-117.svg\" alt=\"x_{1,2} = (-b \\pm \\sqrt{b^2 - 4ac}\\,)/(2a)\" style=\"height:1.535em;vertical-align:-0.392em\">, falls <img class=\"fm\" src=\"FM:f-118.svg\" alt=\"b^2 - 4ac \\geq 0\" style=\"height:1.087em;vertical-align:-0.125em\"> ist, und sonst keine. Sie entsteht, wenn man die quadratische Ergänzung allgemein ausführt.",
+"fund": "4.3, Etappe 2"
 },
 {
 "key": "loesungsmenge",
 "name": "Lösungsmenge",
-"text": "Alle Lösungen einer Gleichung zusammen, geschrieben <span class=\"m\">L</span>. Zum Beispiel hat <span class=\"m\">2x + 1 = 9</span> in <span class=\"m\">G = ℚ</span> die Lösungsmenge <span class=\"m\">L = {4}</span>.",
+"text": "Alle Lösungen einer Gleichung zusammen, geschrieben <img class=\"fm\" src=\"FM:f-119.svg\" alt=\"L\" style=\"height:0.757em;vertical-align:-0.059em\">. Zum Beispiel hat <img class=\"fm\" src=\"FM:f-113.svg\" alt=\"2x + 1 = 9\" style=\"height:0.790em;vertical-align:-0.071em\"> in <img class=\"fm\" src=\"FM:f-120.svg\" alt=\"G = \\mathbb{Q}\" style=\"height:0.762em;vertical-align:-0.070em\"> die Lösungsmenge <img class=\"fm\" src=\"FM:f-121.svg\" alt=\"L = \\{4\\}\" style=\"height:1.056em;vertical-align:-0.229em\">.",
 "fund": "4.1, Etappe 1"
 },
 {
 "key": "modellegleichung",
 "name": "Modelle: Boxen, Verpacken, Waage, Rechenstreifen",
-"text": "Veranschaulichungen von Gleichungen: Schachteln (Boxen) und Waage zeigen die Gleichung als Gleichgewicht, Verpacken, Rechenstreifen und Rechteck zeigen Operation und Gegenoperation. Jedes Modell kippt irgendwo, etwa bei negativen Zahlen oder <span class=\"m\">x<sup>2</sup></span>; darum braucht es mehrere Modelle und am Ende eine Begründung ohne Modell.",
+"text": "Veranschaulichungen von Gleichungen: Schachteln (Boxen) und Waage zeigen die Gleichung als Gleichgewicht, Verpacken, Rechenstreifen und Rechteck zeigen Operation und Gegenoperation. Jedes Modell kippt irgendwo, etwa bei negativen Zahlen oder <img class=\"fm\" src=\"FM:f-122.svg\" alt=\"x^2\" style=\"height:1.021em;vertical-align:-0.059em\">; darum braucht es mehrere Modelle und am Ende eine Begründung ohne Modell.",
 "fund": "4.1, Etappe 2"
 },
 {
 "key": "nullprodukt",
 "name": "Nullprodukt",
-"text": "Ein Produkt ist genau dann null, wenn mindestens ein Faktor null ist: <span class=\"m\">u · v = 0 u = 0 oder v = 0</span>. So hat <span class=\"m\">x(x - 3) = 0</span> die Lösungen <span class=\"m\">0</span> und <span class=\"m\">3</span>.",
-"fund": "4.3, Etappe 1"
+"text": "Ein Produkt ist genau dann null, wenn mindestens ein Faktor null ist: <img class=\"fm\" src=\"FM:f-123.svg\" alt=\"u \\cdot v = 0 \\iff u = 0 \\ \\text{oder}\\ v = 0\" style=\"height:0.840em;vertical-align:-0.059em\">. So hat <img class=\"fm\" src=\"FM:f-124.svg\" alt=\"x(x - 3) = 0\" style=\"height:1.144em;vertical-align:-0.131em\"> die Lösungen <img class=\"fm\" src=\"FM:f-023.svg\" alt=\"0\" style=\"height:0.774em;vertical-align:-0.059em\"> und <img class=\"fm\" src=\"FM:f-125.svg\" alt=\"3\" style=\"height:0.774em;vertical-align:-0.059em\">.",
+"fund": "4.3, Etappe 3"
 },
 {
 "key": "probe",
 "name": "Probe",
-"text": "Einsetzen der gefundenen Zahlen in die ursprüngliche Gleichung. Nach einer Folgerung wie Quadrieren oder Multiplizieren mit <span class=\"m\">x</span> ist sie Pflicht, weil sie aussortiert, was durch die Umformung hineingekommen ist; verlorene Lösungen findet sie nicht.",
+"text": "Einsetzen der gefundenen Zahlen in die ursprüngliche Gleichung. Nach einer Folgerung wie Quadrieren oder Multiplizieren mit <img class=\"fm\" src=\"FM:f-103.svg\" alt=\"x\" style=\"height:0.578em;vertical-align:-0.059em\"> ist sie Pflicht, weil sie aussortiert, was durch die Umformung hineingekommen ist; verlorene Lösungen findet sie nicht.",
 "fund": "4.1, Etappe 3"
 },
 {
 "key": "quadratischeergaenzung",
 "name": "quadratische Ergänzung",
-"text": "Man ergänzt die fehlende Ecke, sodass links ein Quadrat steht und <span class=\"m\">x</span> nur noch einmal vorkommt: <span class=\"m\">x<sup>2</sup> + 10x = 39 ⇔ (x + 5)<sup>2</sup> = 64</span>. Als Algorithmus: normieren, die Zahl nach rechts, die Ecke ergänzen, als Quadrat schreiben, mit zwei Wegen zurück.",
+"text": "Man ergänzt die fehlende Ecke, sodass links ein Quadrat steht und <img class=\"fm\" src=\"FM:f-103.svg\" alt=\"x\" style=\"height:0.578em;vertical-align:-0.059em\"> nur noch einmal vorkommt: <img class=\"fm\" src=\"FM:f-126.svg\" alt=\"x^2 + 10x = 39 \\;\\Leftrightarrow\\; (x + 5)^2 = 64\" style=\"height:1.144em;vertical-align:-0.131em\">. Als Algorithmus: normieren, die Zahl nach rechts, die Ecke ergänzen, als Quadrat schreiben, mit zwei Wegen zurück.",
 "fund": "4.3, Etappe 2"
 },
 {
 "key": "abelruffini",
 "name": "Satz von Abel und Ruffini",
-"text": "Für Gleichungen fünften und höheren Grades gibt es keine allgemeine Formel, die die Lösungen aus den Zahlen der Gleichung mit <span class=\"m\">+</span>, <span class=\"m\">-</span>, <span class=\"m\">·</span>, <span class=\"m\">:</span> und Wurzeln berechnet (Ruffini 1799 mit Lücke, Abel 1824). Keine Formel heisst nicht keine Lösung.",
+"text": "Für Gleichungen fünften und höheren Grades gibt es keine allgemeine Formel, die die Lösungen aus den Zahlen der Gleichung mit <img class=\"fm\" src=\"FM:f-073.svg\" alt=\"+\" style=\"height:0.620em;vertical-align:-0.071em\">, <img class=\"fm\" src=\"FM:f-074.svg\" alt=\"-\" style=\"height:0.416em;vertical-align:-0.045em\">, <img class=\"fm\" src=\"FM:f-127.svg\" alt=\"\\cdot\" style=\"height:0.365em;vertical-align:-0.045em\">, <img class=\"fm\" src=\"FM:f-128.svg\" alt=\":\" style=\"height:0.567em;vertical-align:-0.045em\"> und Wurzeln berechnet (Ruffini 1799 mit Lücke, Abel 1824). Keine Formel heisst nicht keine Lösung.",
 "fund": "▲ 4, Etappe 4"
 },
 {
 "key": "satzvonvieta",
 "name": "Satz von Vieta",
-"text": "Hat <span class=\"m\">x<sup>2</sup> + px + q = 0</span> die Lösungen <span class=\"m\">x<sub>1</sub></span> und <span class=\"m\">x<sub>2</sub></span>, dann gilt <span class=\"m\">x<sub>1</sub> + x<sub>2</sub> = -p</span> und <span class=\"m\">x<sub>1</sub> · x<sub>2</sub> = q</span>, und umgekehrt. Dann ist <span class=\"m\">x<sup>2</sup> + px + q = (x - x<sub>1</sub>)(x - x<sub>2</sub>)</span>; man sucht also zwei Zahlen zu Summe und Produkt.",
+"text": "Hat <img class=\"fm\" src=\"FM:f-129.svg\" alt=\"x^2 + px + q = 0\" style=\"height:1.348em;vertical-align:-0.386em\"> die Lösungen <img class=\"fm\" src=\"FM:f-130.svg\" alt=\"x_1\" style=\"height:0.827em;vertical-align:-0.309em\"> und <img class=\"fm\" src=\"FM:f-131.svg\" alt=\"x_2\" style=\"height:0.824em;vertical-align:-0.306em\">, dann gilt <img class=\"fm\" src=\"FM:f-132.svg\" alt=\"x_1 + x_2 = -p\" style=\"height:0.935em;vertical-align:-0.386em\"> und <img class=\"fm\" src=\"FM:f-133.svg\" alt=\"x_1 \\cdot x_2 = q\" style=\"height:0.894em;vertical-align:-0.357em\">, und umgekehrt. Dann ist <img class=\"fm\" src=\"FM:f-134.svg\" alt=\"x^2 + px + q = (x - x_1)(x - x_2)\" style=\"height:1.399em;vertical-align:-0.386em\">; man sucht also zwei Zahlen zu Summe und Produkt.",
 "fund": "4.3, Etappe 3"
 },
 {
 "key": "unloesbar",
 "name": "unlösbar",
-"text": "Eine Gleichung, die keine Zahl wahr macht, <span class=\"m\">L = { }</span>. Das zeigt sich, wenn die Variable beim Umformen herausfällt und eine falsche Aussage bleibt: <span class=\"m\">2(x + 2) = 2x ⇔ 4 = 0</span>.",
+"text": "Eine Gleichung, die keine Zahl wahr macht, <img class=\"fm\" src=\"FM:f-135.svg\" alt=\"L = \\{\\ \\}\" style=\"height:1.056em;vertical-align:-0.229em\">. Das zeigt sich, wenn die Variable beim Umformen herausfällt und eine falsche Aussage bleibt: <img class=\"fm\" src=\"FM:f-136.svg\" alt=\"2(x + 2) = 2x \\;\\Leftrightarrow\\; 4 = 0\" style=\"height:1.144em;vertical-align:-0.131em\">.",
 "fund": "4.1, Etappe 3"
 }
 ]
@@ -723,43 +729,43 @@ var ORTE = [
 "key": "kongruenz",
 "name": "Kongruenz",
 "touren": "3.3 Kalenderrunde, ▲ 3 Geheimweg",
-"text": "Zwei ganze Zahlen <span class=\"m\">a</span> und <span class=\"m\">b</span> sind kongruent modulo <span class=\"m\">m</span>, <span class=\"m\">a ≡ b m</span>, wenn sie beim Teilen durch <span class=\"m\">m</span> denselben Rest lassen; gleichwertig: <span class=\"m\">a - b</span> ist ein Vielfaches von <span class=\"m\">m</span>. Etwa ist <span class=\"m\">365 ≡ 1 7</span>.",
+"text": "Zwei ganze Zahlen <img class=\"fm\" src=\"FM:f-008.svg\" alt=\"a\" style=\"height:0.570em;vertical-align:-0.059em\"> und <img class=\"fm\" src=\"FM:f-009.svg\" alt=\"b\" style=\"height:0.812em;vertical-align:-0.059em\"> sind kongruent modulo <img class=\"fm\" src=\"FM:f-006.svg\" alt=\"m\" style=\"height:0.604em;vertical-align:-0.059em\">, <img class=\"fm\" src=\"FM:f-137.svg\" alt=\"a \\equiv b \\md m\" style=\"height:1.144em;vertical-align:-0.131em\">, wenn sie beim Teilen durch <img class=\"fm\" src=\"FM:f-006.svg\" alt=\"m\" style=\"height:0.604em;vertical-align:-0.059em\"> denselben Rest lassen; gleichwertig: <img class=\"fm\" src=\"FM:f-065.svg\" alt=\"a - b\" style=\"height:0.812em;vertical-align:-0.059em\"> ist ein Vielfaches von <img class=\"fm\" src=\"FM:f-006.svg\" alt=\"m\" style=\"height:0.604em;vertical-align:-0.059em\">. Etwa ist <img class=\"fm\" src=\"FM:f-138.svg\" alt=\"365 \\equiv 1 \\md 7\" style=\"height:1.144em;vertical-align:-0.131em\">.",
 "fund": "3.3, Etappe 2 und 3",
 "begriffe": [
 {
 "key": "diffiehellman",
 "name": "Diffie-Hellman (gemeinsamer Schlüssel)",
-"text": "Zwei Personen vereinbaren über einen offenen Kanal einen gemeinsamen Schlüssel. Öffentlich sind ein Modul <span class=\"m\">n</span> und eine Basis <span class=\"m\">g</span>. Ana wählt geheim <span class=\"m\">a</span> und schickt <span class=\"m\">g<sup>a</sup></span>, Ben wählt geheim <span class=\"m\">b</span> und schickt <span class=\"m\">g<sup>b</sup></span>. Beide erhalten <span class=\"m\">g<sup>ab</sup> n</span>, denn <span class=\"m\">(g<sup>b</sup>)<sup>a</sup> = (g<sup>a</sup>)<sup>b</sup></span>. Wer mithört, müsste einen Exponenten zurückfinden, und das ist schwer.",
+"text": "Zwei Personen vereinbaren über einen offenen Kanal einen gemeinsamen Schlüssel. Öffentlich sind ein Modul <img class=\"fm\" src=\"FM:f-012.svg\" alt=\"n\" style=\"height:0.569em;vertical-align:-0.056em\"> und eine Basis <img class=\"fm\" src=\"FM:f-139.svg\" alt=\"g\" style=\"height:0.942em;vertical-align:-0.405em\">. Ana wählt geheim <img class=\"fm\" src=\"FM:f-008.svg\" alt=\"a\" style=\"height:0.570em;vertical-align:-0.059em\"> und schickt <img class=\"fm\" src=\"FM:f-140.svg\" alt=\"g^a\" style=\"height:1.220em;vertical-align:-0.405em\">, Ben wählt geheim <img class=\"fm\" src=\"FM:f-009.svg\" alt=\"b\" style=\"height:0.812em;vertical-align:-0.059em\"> und schickt <img class=\"fm\" src=\"FM:f-141.svg\" alt=\"g^b\" style=\"height:1.414em;vertical-align:-0.405em\">. Beide erhalten <img class=\"fm\" src=\"FM:f-142.svg\" alt=\"g^{ab} \\md n\" style=\"height:1.418em;vertical-align:-0.405em\">, denn <img class=\"fm\" src=\"FM:f-143.svg\" alt=\"(g^b)^a = (g^a)^b\" style=\"height:1.418em;vertical-align:-0.405em\">. Wer mithört, müsste einen Exponenten zurückfinden, und das ist schwer.",
 "fund": "▲ 3, Etappe 3 und 4"
 },
 {
 "key": "kuerzungsregel",
 "name": "Kürzungsregel",
-"text": "Sind <span class=\"m\">c</span> und der Modul <span class=\"m\">m</span> teilerfremd, dann folgt aus <span class=\"m\">c · x ≡ c · y m</span>, dass <span class=\"m\">x ≡ y m</span>. Sonst darf man nicht kürzen: <span class=\"m\">2 · 5 ≡ 2 · 2 6</span>, aber <span class=\"m\">5 ≡ 2 6</span>.",
+"text": "Sind <img class=\"fm\" src=\"FM:f-144.svg\" alt=\"c\" style=\"height:0.575em;vertical-align:-0.059em\"> und der Modul <img class=\"fm\" src=\"FM:f-006.svg\" alt=\"m\" style=\"height:0.604em;vertical-align:-0.059em\"> teilerfremd, dann folgt aus <img class=\"fm\" src=\"FM:f-145.svg\" alt=\"c \\cdot x \\equiv c \\cdot y \\md m\" style=\"height:1.423em;vertical-align:-0.410em\">, dass <img class=\"fm\" src=\"FM:f-146.svg\" alt=\"x \\equiv y \\md m\" style=\"height:1.423em;vertical-align:-0.410em\">. Sonst darf man nicht kürzen: <img class=\"fm\" src=\"FM:f-147.svg\" alt=\"2 \\cdot 5 \\equiv 2 \\cdot 2 \\md 6\" style=\"height:1.144em;vertical-align:-0.131em\">, aber <img class=\"fm\" src=\"FM:f-148.svg\" alt=\"5 \\not\\equiv 2 \\md 6\" style=\"height:1.155em;vertical-align:-0.142em\">.",
 "fund": "3.3, Etappe 3"
 },
 {
 "key": "modul",
 "name": "Modul",
-"text": "Die Zahl <span class=\"m\">m</span>, durch die in <span class=\"m\">a ≡ b m</span> geteilt wird. Er gehört dazu: <span class=\"m\">365 ≡ 288 7</span>, aber <span class=\"m\">365 ≡ 288 6</span>.",
+"text": "Die Zahl <img class=\"fm\" src=\"FM:f-006.svg\" alt=\"m\" style=\"height:0.604em;vertical-align:-0.059em\">, durch die in <img class=\"fm\" src=\"FM:f-137.svg\" alt=\"a \\equiv b \\md m\" style=\"height:1.144em;vertical-align:-0.131em\"> geteilt wird. Er gehört dazu: <img class=\"fm\" src=\"FM:f-149.svg\" alt=\"365 \\equiv 288 \\md 7\" style=\"height:1.144em;vertical-align:-0.131em\">, aber <img class=\"fm\" src=\"FM:f-150.svg\" alt=\"365 \\not\\equiv 288 \\md 6\" style=\"height:1.155em;vertical-align:-0.142em\">.",
 "fund": "3.3, Etappe 2"
 },
 {
 "key": "inversesmodn",
-"name": "multiplikatives Inverses modulo <span class=\"m\">n</span>",
-"text": "Eine ganze Zahl <span class=\"m\"></span> mit <span class=\"m\"> · k ≡ 1 n</span>; sie macht das Multiplizieren mit <span class=\"m\">k</span> rückgängig. Es gibt sie genau dann, wenn <span class=\"m\">ggT(k, n) = 1</span> ist, und man findet sie mit dem euklidischen Algorithmus rückwärts, etwa <span class=\"m\">15 · 7 ≡ 1 26</span>.",
+"name": "multiplikatives Inverses modulo <img class=\"fm\" src=\"FM:f-012.svg\" alt=\"n\" style=\"height:0.569em;vertical-align:-0.056em\">",
+"text": "Eine ganze Zahl <img class=\"fm\" src=\"FM:f-151.svg\" alt=\"\\ell\" style=\"height:0.820em;vertical-align:-0.062em\"> mit <img class=\"fm\" src=\"FM:f-152.svg\" alt=\"\\ell \\cdot k \\equiv 1 \\md n\" style=\"height:1.144em;vertical-align:-0.131em\">; sie macht das Multiplizieren mit <img class=\"fm\" src=\"FM:f-040.svg\" alt=\"k\" style=\"height:0.812em;vertical-align:-0.059em\"> rückgängig. Es gibt sie genau dann, wenn <img class=\"fm\" src=\"FM:f-153.svg\" alt=\"\\ggT(k, n) = 1\" style=\"height:1.418em;vertical-align:-0.405em\"> ist, und man findet sie mit dem euklidischen Algorithmus rückwärts, etwa <img class=\"fm\" src=\"FM:f-154.svg\" alt=\"15 \\cdot 7 \\equiv 1 \\md{26}\" style=\"height:1.144em;vertical-align:-0.131em\">.",
 "fund": "▲ 3, Etappe 2"
 },
 {
 "key": "rechnenkongruenzen",
 "name": "Rechnen mit Kongruenzen",
-"text": "Aus <span class=\"m\">a ≡ b</span> und <span class=\"m\">c ≡ d m</span> folgt <span class=\"m\">a ± c ≡ b ± d</span>, <span class=\"m\">a · c ≡ b · d</span> und <span class=\"m\">a<sup>n</sup> ≡ b<sup>n</sup> m</span>. In Summen, Differenzen, Produkten und Potenzen darf man also zuerst reduzieren, im Exponenten aber nicht.",
+"text": "Aus <img class=\"fm\" src=\"FM:f-155.svg\" alt=\"a \\equiv b\" style=\"height:0.812em;vertical-align:-0.059em\"> und <img class=\"fm\" src=\"FM:f-156.svg\" alt=\"c \\equiv d \\md m\" style=\"height:1.144em;vertical-align:-0.131em\"> folgt <img class=\"fm\" src=\"FM:f-157.svg\" alt=\"a \\pm c \\equiv b \\pm d\" style=\"height:0.831em;vertical-align:-0.079em\">, <img class=\"fm\" src=\"FM:f-158.svg\" alt=\"a \\cdot c \\equiv b \\cdot d\" style=\"height:0.812em;vertical-align:-0.059em\"> und <img class=\"fm\" src=\"FM:f-159.svg\" alt=\"a^n \\equiv b^n \\md m\" style=\"height:1.144em;vertical-align:-0.131em\">. In Summen, Differenzen, Produkten und Potenzen darf man also zuerst reduzieren, im Exponenten aber nicht.",
 "fund": "3.3, Etappe 3"
 },
 {
 "key": "reduzierenmod",
 "name": "Reduzieren",
-"text": "Eine Zahl modulo <span class=\"m\">m</span> reduzieren heisst, Vielfache von <span class=\"m\">m</span> abzuziehen oder dazuzuzählen; das Ergebnis ist zur Zahl kongruent. Liegt es zwischen <span class=\"m\">0</span> und <span class=\"m\">m - 1</span>, ist die Zahl vollständig reduziert, und das Ergebnis ist der Rest.",
+"text": "Eine Zahl modulo <img class=\"fm\" src=\"FM:f-006.svg\" alt=\"m\" style=\"height:0.604em;vertical-align:-0.059em\"> reduzieren heisst, Vielfache von <img class=\"fm\" src=\"FM:f-006.svg\" alt=\"m\" style=\"height:0.604em;vertical-align:-0.059em\"> abzuziehen oder dazuzuzählen; das Ergebnis ist zur Zahl kongruent. Liegt es zwischen <img class=\"fm\" src=\"FM:f-023.svg\" alt=\"0\" style=\"height:0.774em;vertical-align:-0.059em\"> und <img class=\"fm\" src=\"FM:f-160.svg\" alt=\"m - 1\" style=\"height:0.757em;vertical-align:-0.059em\">, ist die Zahl vollständig reduziert, und das Ergebnis ist der Rest.",
 "fund": "3.3, Etappe 2"
 }
 ]
@@ -786,43 +792,43 @@ var ORTE = [
 {
 "key": "basisstellenwert",
 "name": "Basis (Stellenwertsystem)",
-"text": "Die Bündelungszahl eines Stellenwertsystems, also wie viele Einheiten einer Stufe eine Einheit der nächsten ergeben. Jede Basis <span class=\"m\">b ≥ 2</span> taugt; man schreibt sie klein darunter, etwa <span class=\"m\">582 = 4312<sub>(5)</sub></span>.",
+"text": "Die Bündelungszahl eines Stellenwertsystems, also wie viele Einheiten einer Stufe eine Einheit der nächsten ergeben. Jede Basis <img class=\"fm\" src=\"FM:f-161.svg\" alt=\"b \\geq 2\" style=\"height:0.877em;vertical-align:-0.125em\"> taugt; man schreibt sie klein darunter, etwa <img class=\"fm\" src=\"FM:f-162.svg\" alt=\"582 = 4312_{(5)}\" style=\"height:1.333em;vertical-align:-0.619em\">.",
 "fund": "2.2, Etappe 1"
 },
 {
 "key": "buendelung",
 "name": "Bündelung",
-"text": "Je <span class=\"m\">b</span> Einheiten einer Stufe werden zu einer Einheit der nächsten Stufe zusammengefasst, etwa zehn Einer zu einem Zehner: <span class=\"m\">345 = 3 · 100 + 4 · 10 + 5</span>. An der Stellenwerttafel ist das ein Tausch von <span class=\"m\">b</span> Plättchen gegen eines in der Spalte links; der Wert ändert sich nicht, nur die Darstellung.",
+"text": "Je <img class=\"fm\" src=\"FM:f-009.svg\" alt=\"b\" style=\"height:0.812em;vertical-align:-0.059em\"> Einheiten einer Stufe werden zu einer Einheit der nächsten Stufe zusammengefasst, etwa zehn Einer zu einem Zehner: <img class=\"fm\" src=\"FM:f-163.svg\" alt=\"345 = 3 \\cdot 100 + 4 \\cdot 10 + 5\" style=\"height:0.786em;vertical-align:-0.071em\">. An der Stellenwerttafel ist das ein Tausch von <img class=\"fm\" src=\"FM:f-009.svg\" alt=\"b\" style=\"height:0.812em;vertical-align:-0.059em\"> Plättchen gegen eines in der Spalte links; der Wert ändert sich nicht, nur die Darstellung.",
 "fund": "2.2, Etappe 1"
 },
 {
 "key": "dualhexadezimal",
 "name": "Dual- und Hexadezimal\\-system",
-"text": "Das Dualsystem (Binärsystem) ist das Stellenwertsystem zur Basis <span class=\"m\">2</span>, das Hexadezimalsystem das zur Basis <span class=\"m\">16</span>; seine sechs zusätzlichen Ziffern sind <span class=\"m\">A = 10</span>, …, <span class=\"m\">F = 15</span>. Vom Dual- ins Hexadezimalsystem rechnet man auf dem Kurzweg um: Je vier Dualziffern von rechts bilden eine Hexadezimalziffer, weil <span class=\"m\">16 = 2<sup>4</sup></span>.",
+"text": "Das Dualsystem (Binärsystem) ist das Stellenwertsystem zur Basis <img class=\"fm\" src=\"FM:f-164.svg\" alt=\"2\" style=\"height:0.753em;vertical-align:-0.059em\">, das Hexadezimalsystem das zur Basis <img class=\"fm\" src=\"FM:f-165.svg\" alt=\"16\" style=\"height:0.778em;vertical-align:-0.059em\">; seine sechs zusätzlichen Ziffern sind <img class=\"fm\" src=\"FM:f-166.svg\" alt=\"\\text{A} = 10\" style=\"height:0.784em;vertical-align:-0.059em\">, …, <img class=\"fm\" src=\"FM:f-167.svg\" alt=\"\\text{F} = 15\" style=\"height:0.784em;vertical-align:-0.059em\">. Vom Dual- ins Hexadezimalsystem rechnet man auf dem Kurzweg um: Je vier Dualziffern von rechts bilden eine Hexadezimalziffer, weil <img class=\"fm\" src=\"FM:f-168.svg\" alt=\"16 = 2^4\" style=\"height:1.009em;vertical-align:-0.059em\">.",
 "fund": "2.2, Etappe 3"
 },
 {
 "key": "induktionsanfang",
 "name": "Induktionsanfang",
-"text": "Der Nachweis, dass <span class=\"m\">A(n<sub>0</sub>)</span> gilt, also dass der erste Stein fällt. Der Anfang muss nicht bei <span class=\"m\">1</span> liegen, sondern dort, wo die Aussage zum ersten Mal stimmt und der Schritt von da an trägt.",
+"text": "Der Nachweis, dass <img class=\"fm\" src=\"FM:f-169.svg\" alt=\"A(n_0)\" style=\"height:1.336em;vertical-align:-0.323em\"> gilt, also dass der erste Stein fällt. Der Anfang muss nicht bei <img class=\"fm\" src=\"FM:f-027.svg\" alt=\"1\" style=\"height:0.757em;vertical-align:-0.059em\"> liegen, sondern dort, wo die Aussage zum ersten Mal stimmt und der Schritt von da an trägt.",
 "fund": "▲ 2, Etappe 1"
 },
 {
 "key": "induktionsaxiom",
 "name": "Induktionsaxiom",
-"text": "Das Axiom P4: Ist <span class=\"m\">E ℕ</span> mit <span class=\"m\">0 ∈ E</span>, und ist mit jedem <span class=\"m\">n ∈ E</span> auch <span class=\"m\">S(n) ∈ E</span>, dann ist <span class=\"m\">E = ℕ</span>. Auf ihm beruht die vollständige Induktion.",
+"text": "Das Axiom P4: Ist <img class=\"fm\" src=\"FM:f-170.svg\" alt=\"E \\subseteq \\mathbb{N}\" style=\"height:0.840em;vertical-align:-0.133em\"> mit <img class=\"fm\" src=\"FM:f-171.svg\" alt=\"0 \\in E\" style=\"height:0.774em;vertical-align:-0.059em\">, und ist mit jedem <img class=\"fm\" src=\"FM:f-172.svg\" alt=\"n \\in E\" style=\"height:0.767em;vertical-align:-0.059em\"> auch <img class=\"fm\" src=\"FM:f-173.svg\" alt=\"S(n) \\in E\" style=\"height:1.144em;vertical-align:-0.131em\">, dann ist <img class=\"fm\" src=\"FM:f-174.svg\" alt=\"E = \\mathbb{N}\" style=\"height:0.767em;vertical-align:-0.059em\">. Auf ihm beruht die vollständige Induktion.",
 "fund": "2.1, Etappe 2"
 },
 {
 "key": "induktionsschritt",
 "name": "Induktionsschritt",
-"text": "Der Nachweis, dass für jedes <span class=\"m\">n ≥ n<sub>0</sub></span> aus <span class=\"m\">A(n)</span> auch <span class=\"m\">A(n + 1)</span> folgt, also dass jeder fallende Stein seinen Nachfolger umwirft. Fehlt er auch nur an einer Stelle, fällt nicht alles.",
+"text": "Der Nachweis, dass für jedes <img class=\"fm\" src=\"FM:f-175.svg\" alt=\"n \\geq n_0\" style=\"height:0.925em;vertical-align:-0.323em\"> aus <img class=\"fm\" src=\"FM:f-176.svg\" alt=\"A(n)\" style=\"height:1.144em;vertical-align:-0.131em\"> auch <img class=\"fm\" src=\"FM:f-177.svg\" alt=\"A(n + 1)\" style=\"height:1.144em;vertical-align:-0.131em\"> folgt, also dass jeder fallende Stein seinen Nachfolger umwirft. Fehlt er auch nur an einer Stelle, fällt nicht alles.",
 "fund": "▲ 2, Etappe 1"
 },
 {
 "key": "induktionsvoraussetzung",
 "name": "Induktionsvoraussetzung",
-"text": "Die Annahme «<span class=\"m\">A(n)</span> gilt» im Induktionsschritt. Aus ihr wird <span class=\"m\">A(n + 1)</span> hergeleitet.",
+"text": "Die Annahme «<img class=\"fm\" src=\"FM:f-176.svg\" alt=\"A(n)\" style=\"height:1.144em;vertical-align:-0.131em\"> gilt» im Induktionsschritt. Aus ihr wird <img class=\"fm\" src=\"FM:f-177.svg\" alt=\"A(n + 1)\" style=\"height:1.144em;vertical-align:-0.131em\"> hergeleitet.",
 "fund": "▲ 2, Etappe 1"
 },
 {
@@ -834,25 +840,25 @@ var ORTE = [
 {
 "key": "nachfolger",
 "name": "Nachfolger",
-"text": "Zu jedem <span class=\"m\">n ∈ ℕ</span> gibt es genau einen Nachfolger <span class=\"m\">S(n)</span>: die Zahl, die beim Zählen als nächste kommt. Was ein Nachfolger ist, wird nicht gesagt, nur wie er sich verhält.",
+"text": "Zu jedem <img class=\"fm\" src=\"FM:f-178.svg\" alt=\"n \\in \\mathbb{N}\" style=\"height:0.734em;vertical-align:-0.056em\"> gibt es genau einen Nachfolger <img class=\"fm\" src=\"FM:f-179.svg\" alt=\"S(n)\" style=\"height:1.144em;vertical-align:-0.131em\">: die Zahl, die beim Zählen als nächste kommt. Was ein Nachfolger ist, wird nicht gesagt, nur wie er sich verhält.",
 "fund": "2.1, Etappe 2"
 },
 {
 "key": "nullalsziffer",
 "name": "Null als Ziffer",
-"text": "Die Ziffer <span class=\"m\">0</span> zeigt an, dass eine Stufe nicht besetzt ist. Sie hält die Stelle frei, damit alle anderen Ziffern ihren Stellenwert behalten, etwa die <span class=\"m\">2</span> in <span class=\"m\">4207</span>.",
+"text": "Die Ziffer <img class=\"fm\" src=\"FM:f-023.svg\" alt=\"0\" style=\"height:0.774em;vertical-align:-0.059em\"> zeigt an, dass eine Stufe nicht besetzt ist. Sie hält die Stelle frei, damit alle anderen Ziffern ihren Stellenwert behalten, etwa die <img class=\"fm\" src=\"FM:f-164.svg\" alt=\"2\" style=\"height:0.753em;vertical-align:-0.059em\"> in <img class=\"fm\" src=\"FM:f-180.svg\" alt=\"4207\" style=\"height:0.774em;vertical-align:-0.059em\">.",
 "fund": "2.2, Etappe 1"
 },
 {
 "key": "peanoaxiome",
 "name": "Peano-Axiome",
-"text": "Vier Regeln für <span class=\"m\">ℕ</span>, <span class=\"m\">0</span> und den Nachfolger <span class=\"m\">S</span>: P1 Jede Zahl hat eine Zahl als Nachfolger. P2 Die <span class=\"m\">0</span> ist kein Nachfolger. P3 Keine zwei Zahlen haben denselben Nachfolger. P4 Jede Zahl erreicht man, wenn man bei <span class=\"m\">0</span> beginnt und immer zum Nachfolger geht. Sie sind <i>unabhängig</i>: Zu jedem Axiom zeigt ein Bild, in dem nur dieses verletzt ist, dass es nicht aus den anderen folgt. Ein <i>Modell</i> ist eine Menge mit Anfang und Nachfolger, in der alle vier gelten, etwa die Perlenkette oder die Mengen nach von Neumann; alle Modelle haben dasselbe Kettenbild.",
+"text": "Vier Regeln für <img class=\"fm\" src=\"FM:f-060.svg\" alt=\"\\mathbb{N}\" style=\"height:0.723em;vertical-align:-0.045em\">, <img class=\"fm\" src=\"FM:f-023.svg\" alt=\"0\" style=\"height:0.774em;vertical-align:-0.059em\"> und den Nachfolger <img class=\"fm\" src=\"FM:f-181.svg\" alt=\"S\" style=\"height:0.762em;vertical-align:-0.059em\">: P1 Jede Zahl hat eine Zahl als Nachfolger. P2 Die <img class=\"fm\" src=\"FM:f-023.svg\" alt=\"0\" style=\"height:0.774em;vertical-align:-0.059em\"> ist kein Nachfolger. P3 Keine zwei Zahlen haben denselben Nachfolger. P4 Jede Zahl erreicht man, wenn man bei <img class=\"fm\" src=\"FM:f-023.svg\" alt=\"0\" style=\"height:0.774em;vertical-align:-0.059em\"> beginnt und immer zum Nachfolger geht. Sie sind <i>unabhängig</i>: Zu jedem Axiom zeigt ein Bild, in dem nur dieses verletzt ist, dass es nicht aus den anderen folgt. Ein <i>Modell</i> ist eine Menge mit Anfang und Nachfolger, in der alle vier gelten, etwa die Perlenkette oder die Mengen nach von Neumann; alle Modelle haben dasselbe Kettenbild.",
 "fund": "2.1, Etappe 2 und 3"
 },
 {
 "key": "restverfahren",
 "name": "Restverfahren",
-"text": "Umrechnen aus dem Zehnersystem in die Basis <span class=\"m\">b</span>: Man teilt immer wieder mit Rest durch <span class=\"m\">b</span>, bis der Quotient <span class=\"m\">0</span> ist, und liest die Reste von unten nach oben. Jede Division mit Rest ist ein Bündelungsschritt.",
+"text": "Umrechnen aus dem Zehnersystem in die Basis <img class=\"fm\" src=\"FM:f-009.svg\" alt=\"b\" style=\"height:0.812em;vertical-align:-0.059em\">: Man teilt immer wieder mit Rest durch <img class=\"fm\" src=\"FM:f-009.svg\" alt=\"b\" style=\"height:0.812em;vertical-align:-0.059em\">, bis der Quotient <img class=\"fm\" src=\"FM:f-023.svg\" alt=\"0\" style=\"height:0.774em;vertical-align:-0.059em\"> ist, und liest die Reste von unten nach oben. Jede Division mit Rest ist ein Bündelungsschritt.",
 "fund": "2.2, Etappe 3"
 },
 {
@@ -876,7 +882,7 @@ var ORTE = [
 {
 "key": "zahlalsterm",
 "name": "Zahl als Term in Zehnerpotenzen",
-"text": "Eine Zahl mit den Ziffern <span class=\"m\">z<sub>n</sub>, …, z<sub>1</sub>, z<sub>0</sub></span> ist <span class=\"m\">z = z<sub>n</sub> · 10<sup>n</sup> + … + z<sub>1</sub> · 10 + z<sub>0</sub></span>. In dieser Form beweist man Teilbarkeitsregeln und Aussagen über Zahlen aus Ziffern: Lässt sich der Teiler ausklammern, ist die Aussage bewiesen.",
+"text": "Eine Zahl mit den Ziffern <img class=\"fm\" src=\"FM:f-182.svg\" alt=\"z_n, \\ldots, z_1, z_0\" style=\"height:0.841em;vertical-align:-0.323em\"> ist <img class=\"fm\" src=\"FM:f-183.svg\" alt=\"z = z_n \\cdot 10^n + \\ldots + z_1 \\cdot 10 + z_0\" style=\"height:1.140em;vertical-align:-0.323em\">. In dieser Form beweist man Teilbarkeitsregeln und Aussagen über Zahlen aus Ziffern: Lässt sich der Teiler ausklammern, ist die Aussage bewiesen.",
 "fund": "3.1, Etappe 2"
 },
 {
@@ -888,13 +894,13 @@ var ORTE = [
 {
 "key": "zahlenwertundstellenwert",
 "name": "Zahlenwert und Stellenwert",
-"text": "Jede Ziffer sagt zwei Dinge: ihren Zahlenwert (wie viele) und durch ihre Stelle den Stellenwert (welche Stufe). In <span class=\"m\">352</span> hat die <span class=\"m\">3</span> den Zahlenwert <span class=\"m\">3</span> und den Stellenwert Hunderter, sie steht für <span class=\"m\">300</span>.",
+"text": "Jede Ziffer sagt zwei Dinge: ihren Zahlenwert (wie viele) und durch ihre Stelle den Stellenwert (welche Stufe). In <img class=\"fm\" src=\"FM:f-184.svg\" alt=\"352\" style=\"height:0.774em;vertical-align:-0.059em\"> hat die <img class=\"fm\" src=\"FM:f-125.svg\" alt=\"3\" style=\"height:0.774em;vertical-align:-0.059em\"> den Zahlenwert <img class=\"fm\" src=\"FM:f-125.svg\" alt=\"3\" style=\"height:0.774em;vertical-align:-0.059em\"> und den Stellenwert Hunderter, sie steht für <img class=\"fm\" src=\"FM:f-185.svg\" alt=\"300\" style=\"height:0.774em;vertical-align:-0.059em\">.",
 "fund": "2.2, Etappe 1"
 },
 {
 "key": "ziffer",
 "name": "Ziffer",
-"text": "Das Zeichen an einer Stelle: Die Ziffer sagt, wie viele Bündel es sind, ihre Stelle sagt, welche. Zur Basis <span class=\"m\">b</span> braucht man <span class=\"m\">b</span> Ziffern, von <span class=\"m\">0</span> bis <span class=\"m\">b - 1</span>.",
+"text": "Das Zeichen an einer Stelle: Die Ziffer sagt, wie viele Bündel es sind, ihre Stelle sagt, welche. Zur Basis <img class=\"fm\" src=\"FM:f-009.svg\" alt=\"b\" style=\"height:0.812em;vertical-align:-0.059em\"> braucht man <img class=\"fm\" src=\"FM:f-009.svg\" alt=\"b\" style=\"height:0.812em;vertical-align:-0.059em\"> Ziffern, von <img class=\"fm\" src=\"FM:f-023.svg\" alt=\"0\" style=\"height:0.774em;vertical-align:-0.059em\"> bis <img class=\"fm\" src=\"FM:f-186.svg\" alt=\"b - 1\" style=\"height:0.812em;vertical-align:-0.059em\">.",
 "fund": "2.2, Etappe 1"
 }
 ]
@@ -903,31 +909,31 @@ var ORTE = [
 "key": "potenz",
 "name": "Potenz",
 "touren": "2.3 Potenzweg, ▲ 6 Primzahlgrat",
-"text": "<span class=\"m\">a<sup>n</sup> = a · a · … · a</span> mit <span class=\"m\">n</span> Faktoren, insbesondere <span class=\"m\">a<sup>1</sup> = a</span>. Man nennt <span class=\"m\">a</span> die Basis, <span class=\"m\">n</span> den Exponenten und <span class=\"m\">a<sup>n</sup></span> eine Potenz.",
+"text": "<img class=\"fm\" src=\"FM:f-187.svg\" alt=\"a^n = a \\cdot a \\cdot \\ldots \\cdot a\" style=\"height:0.876em;vertical-align:-0.059em\"> mit <img class=\"fm\" src=\"FM:f-012.svg\" alt=\"n\" style=\"height:0.569em;vertical-align:-0.056em\"> Faktoren, insbesondere <img class=\"fm\" src=\"FM:f-188.svg\" alt=\"a^1 = a\" style=\"height:1.025em;vertical-align:-0.059em\">. Man nennt <img class=\"fm\" src=\"FM:f-008.svg\" alt=\"a\" style=\"height:0.570em;vertical-align:-0.059em\"> die Basis, <img class=\"fm\" src=\"FM:f-012.svg\" alt=\"n\" style=\"height:0.569em;vertical-align:-0.056em\"> den Exponenten und <img class=\"fm\" src=\"FM:f-189.svg\" alt=\"a^n\" style=\"height:0.876em;vertical-align:-0.059em\"> eine Potenz.",
 "fund": "2.3, Etappe 1",
 "begriffe": [
 {
 "key": "basispotenz",
 "name": "Basis (Potenz)",
-"text": "In der Potenz <span class=\"m\">a<sup>n</sup></span> heisst <span class=\"m\">a</span> die Basis: die Zahl, die mit sich selbst multipliziert wird, <span class=\"m\">a<sup>n</sup> = a · a · … · a</span> mit <span class=\"m\">n</span> Faktoren.",
+"text": "In der Potenz <img class=\"fm\" src=\"FM:f-189.svg\" alt=\"a^n\" style=\"height:0.876em;vertical-align:-0.059em\"> heisst <img class=\"fm\" src=\"FM:f-008.svg\" alt=\"a\" style=\"height:0.570em;vertical-align:-0.059em\"> die Basis: die Zahl, die mit sich selbst multipliziert wird, <img class=\"fm\" src=\"FM:f-187.svg\" alt=\"a^n = a \\cdot a \\cdot \\ldots \\cdot a\" style=\"height:0.876em;vertical-align:-0.059em\"> mit <img class=\"fm\" src=\"FM:f-012.svg\" alt=\"n\" style=\"height:0.569em;vertical-align:-0.056em\"> Faktoren.",
 "fund": "2.3, Etappe 1"
 },
 {
 "key": "exponent",
 "name": "Exponent",
-"text": "In der Potenz <span class=\"m\">a<sup>n</sup></span> heisst <span class=\"m\">n</span> der Exponent: Er sagt, wie viele Faktoren <span class=\"m\">a</span> das Produkt hat; insbesondere ist <span class=\"m\">a<sup>1</sup> = a</span>.",
+"text": "In der Potenz <img class=\"fm\" src=\"FM:f-189.svg\" alt=\"a^n\" style=\"height:0.876em;vertical-align:-0.059em\"> heisst <img class=\"fm\" src=\"FM:f-012.svg\" alt=\"n\" style=\"height:0.569em;vertical-align:-0.056em\"> der Exponent: Er sagt, wie viele Faktoren <img class=\"fm\" src=\"FM:f-008.svg\" alt=\"a\" style=\"height:0.570em;vertical-align:-0.059em\"> das Produkt hat; insbesondere ist <img class=\"fm\" src=\"FM:f-188.svg\" alt=\"a^1 = a\" style=\"height:1.025em;vertical-align:-0.059em\">.",
 "fund": "2.3, Etappe 1"
 },
 {
 "key": "potenzerweitert",
 "name": "Exponent null, negativ, gebrochen",
-"text": "Für <span class=\"m\">a ≠ 0</span> legt man fest: <span class=\"m\">a<sup>0</sup> := 1</span> und <span class=\"m\">a<sup>-n</sup> := 1/a<sup>n</sup></span>; für <span class=\"m\">a > 0</span>: <span class=\"m\">a<sup>m/n</sup> := ≤ft(<sup>n</sup>√a)<sup>m</sup></span>. Diese Werte werden nicht ausgerechnet, sondern festgelegt, und zwar als einzige Festlegung, mit der die Potenzgesetze weiter gelten können.",
+"text": "Für <img class=\"fm\" src=\"FM:f-116.svg\" alt=\"a \\neq 0\" style=\"height:0.818em;vertical-align:-0.103em\"> legt man fest: <img class=\"fm\" src=\"FM:f-190.svg\" alt=\"a^0 := 1\" style=\"height:1.038em;vertical-align:-0.059em\"> und <img class=\"fm\" src=\"FM:f-191.svg\" alt=\"a^{-n} := \\frac{1}{a^n}\" style=\"height:1.703em;vertical-align:-0.480em\">; für <img class=\"fm\" src=\"FM:f-192.svg\" alt=\"a &gt; 0\" style=\"height:0.780em;vertical-align:-0.065em\">: <img class=\"fm\" src=\"FM:f-193.svg\" alt=\"a^{m/n} := \\left(\\wurzel{n}{a}\\right)^m\" style=\"height:1.466em;vertical-align:-0.273em\">. Diese Werte werden nicht ausgerechnet, sondern festgelegt, und zwar als einzige Festlegung, mit der die Potenzgesetze weiter gelten können.",
 "fund": "2.3, Etappe 3"
 },
 {
 "key": "natuerlicherlogarithmus",
 "name": "natürlicher Logarithmus",
-"text": "<span class=\"m\"> x = 10 · <sub>10</sub> x</span> mit <span class=\"m\"> 10 ≈ 2,303</span>; er wächst beim Verzehnfachen um <span class=\"m\">2,303</span>. Er ist der Logarithmus zur Basis <span class=\"m\">e ≈ 2,718</span> (Taste ln).",
+"text": "<img class=\"fm\" src=\"FM:f-194.svg\" alt=\"\\ln x = \\ln 10 \\cdot \\log_{10} x\" style=\"height:1.338em;vertical-align:-0.609em\"> mit <img class=\"fm\" src=\"FM:f-195.svg\" alt=\"\\ln 10 \\approx 2{,}303\" style=\"height:0.892em;vertical-align:-0.163em\">; er wächst beim Verzehnfachen um <img class=\"fm\" src=\"FM:f-196.svg\" alt=\"2{,}303\" style=\"height:0.877em;vertical-align:-0.163em\">. Er ist der Logarithmus zur Basis <img class=\"fm\" src=\"FM:f-197.svg\" alt=\"e \\approx 2{,}718\" style=\"height:0.874em;vertical-align:-0.163em\"> (Taste ln).",
 "fund": "▲ 6, Etappe 3"
 },
 {
@@ -945,7 +951,7 @@ var ORTE = [
 {
 "key": "potenzgesetze",
 "name": "Potenzgesetze",
-"text": "I. <span class=\"m\">a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup></span>, II. <span class=\"m\">a<sup>n</sup> · b<sup>n</sup> = (a · b)<sup>n</sup></span>, III. <span class=\"m\">(a<sup>m</sup>)<sup>n</sup> = a<sup>m · n</sup></span>. Für natürliche Exponenten folgen sie direkt aus der Definition, indem man Faktoren zählt.",
+"text": "I. <img class=\"fm\" src=\"FM:f-198.svg\" alt=\"a^m \\cdot a^n = a^{m+n}\" style=\"height:0.906em;vertical-align:-0.059em\">, II. <img class=\"fm\" src=\"FM:f-199.svg\" alt=\"a^n \\cdot b^n = (a \\cdot b)^n\" style=\"height:1.144em;vertical-align:-0.131em\">, III. <img class=\"fm\" src=\"FM:f-200.svg\" alt=\"(a^m)^n = a^{m \\cdot n}\" style=\"height:1.144em;vertical-align:-0.131em\">. Für natürliche Exponenten folgen sie direkt aus der Definition, indem man Faktoren zählt.",
 "fund": "2.3, Etappe 2"
 },
 {
@@ -963,7 +969,7 @@ var ORTE = [
 {
 "key": "zehnerlogarithmus",
 "name": "Zehnerlogarithmus",
-"text": "<span class=\"m\"><sub>10</sub> x</span> ist für <span class=\"m\">x > 0</span> der Exponent, mit dem man 10 potenzieren muss, um <span class=\"m\">x</span> zu erhalten: <span class=\"m\">10<sup><sub>10</sub> x</sup> = x</span>. Aus Gesetz I folgt <span class=\"m\"><sub>10</sub>(a · b) = <sub>10</sub> a + <sub>10</sub> b</span>; Verzehnfachen heisst plus 1.",
+"text": "<img class=\"fm\" src=\"FM:f-201.svg\" alt=\"\\log_{10} x\" style=\"height:1.338em;vertical-align:-0.609em\"> ist für <img class=\"fm\" src=\"FM:f-202.svg\" alt=\"x &gt; 0\" style=\"height:0.780em;vertical-align:-0.065em\"> der Exponent, mit dem man 10 potenzieren muss, um <img class=\"fm\" src=\"FM:f-103.svg\" alt=\"x\" style=\"height:0.578em;vertical-align:-0.059em\"> zu erhalten: <img class=\"fm\" src=\"FM:f-203.svg\" alt=\"10^{\\log_{10} x} = x\" style=\"height:1.345em;vertical-align:-0.059em\">. Aus Gesetz I folgt <img class=\"fm\" src=\"FM:f-204.svg\" alt=\"\\log_{10}(a \\cdot b) = \\log_{10} a + \\log_{10} b\" style=\"height:1.622em;vertical-align:-0.609em\">; Verzehnfachen heisst plus 1.",
 "fund": "▲ 6, Etappe 3"
 }
 ]
@@ -972,55 +978,55 @@ var ORTE = [
 "key": "primzahl",
 "name": "Primzahl",
 "touren": "3.2 Euklidpfad, ▲ 3 Geheimweg, ▲ 6 Primzahlgrat",
-"text": "Eine natürliche Zahl, deren Teilermenge genau zwei Elemente hat, <span class=\"m\">T(p) = {1, p}</span>, heisst Primzahl. Die 1 ist keine Primzahl, denn <span class=\"m\">T(1) = {1}</span> hat nur ein Element.",
+"text": "Eine natürliche Zahl, deren Teilermenge genau zwei Elemente hat, <img class=\"fm\" src=\"FM:f-205.svg\" alt=\"T(p) = \\{1, p\\}\" style=\"height:1.399em;vertical-align:-0.386em\">, heisst Primzahl. Die 1 ist keine Primzahl, denn <img class=\"fm\" src=\"FM:f-206.svg\" alt=\"T(1) = \\{1\\}\" style=\"height:1.242em;vertical-align:-0.229em\"> hat nur ein Element.",
 "fund": "3.2, Etappe 1",
 "begriffe": [
 {
 "key": "fakultaet",
 "name": "Fakultät",
-"text": "<span class=\"m\">n! = 1 · 2 · 3 · … · n</span> («<span class=\"m\">n</span> Fakultät»), zum Beispiel <span class=\"m\">6! = 720</span>. Weil jedes <span class=\"m\">k</span> von 2 bis <span class=\"m\">n</span> das Produkt <span class=\"m\">n!</span> teilt, gilt <span class=\"m\">k | n! + k</span>; damit baut man Lücken zwischen Primzahlen.",
+"text": "<img class=\"fm\" src=\"FM:f-207.svg\" alt=\"n! = 1 \\cdot 2 \\cdot 3 \\cdot \\ldots \\cdot n\" style=\"height:0.838em;vertical-align:-0.059em\"> («<img class=\"fm\" src=\"FM:f-012.svg\" alt=\"n\" style=\"height:0.569em;vertical-align:-0.056em\"> Fakultät»), zum Beispiel <img class=\"fm\" src=\"FM:f-208.svg\" alt=\"6! = 720\" style=\"height:0.838em;vertical-align:-0.059em\">. Weil jedes <img class=\"fm\" src=\"FM:f-040.svg\" alt=\"k\" style=\"height:0.812em;vertical-align:-0.059em\"> von 2 bis <img class=\"fm\" src=\"FM:f-012.svg\" alt=\"n\" style=\"height:0.569em;vertical-align:-0.056em\"> das Produkt <img class=\"fm\" src=\"FM:f-209.svg\" alt=\"n!\" style=\"height:0.837em;vertical-align:-0.059em\"> teilt, gilt <img class=\"fm\" src=\"FM:f-210.svg\" alt=\"k \\mid n! + k\" style=\"height:1.120em;vertical-align:-0.131em\">; damit baut man Lücken zwischen Primzahlen.",
 "fund": "▲ 6, Etappe 2"
 },
 {
 "key": "hauptsatz",
 "name": "Hauptsatz der Arithmetik",
-"text": "Jede natürliche Zahl ab 2 lässt sich als Produkt von Primzahlen schreiben, und zwar bis auf die Reihenfolge nur auf eine Weise, etwa <span class=\"m\">360 = 2<sup>3</sup> · 3<sup>2</sup> · 5</span>.",
+"text": "Jede natürliche Zahl ab 2 lässt sich als Produkt von Primzahlen schreiben, und zwar bis auf die Reihenfolge nur auf eine Weise, etwa <img class=\"fm\" src=\"FM:f-211.svg\" alt=\"360 = 2^3 \\cdot 3^2 \\cdot 5\" style=\"height:1.038em;vertical-align:-0.059em\">.",
 "fund": "3.2, Etappe 1"
 },
 {
 "key": "primfaktorzerlegung",
 "name": "Primfaktorzerlegung",
-"text": "Man zerlegt eine Zahl in Faktoren, so weit es geht; übrig bleibt ein Produkt aus Primzahlen. Gleiche Faktoren fasst man zu Potenzen zusammen: <span class=\"m\">360 = 2<sup>3</sup> · 3<sup>2</sup> · 5</span> und <span class=\"m\">84 = 2<sup>2</sup> · 3 · 7</span>.",
+"text": "Man zerlegt eine Zahl in Faktoren, so weit es geht; übrig bleibt ein Produkt aus Primzahlen. Gleiche Faktoren fasst man zu Potenzen zusammen: <img class=\"fm\" src=\"FM:f-211.svg\" alt=\"360 = 2^3 \\cdot 3^2 \\cdot 5\" style=\"height:1.038em;vertical-align:-0.059em\"> und <img class=\"fm\" src=\"FM:f-212.svg\" alt=\"84 = 2^2 \\cdot 3 \\cdot 7\" style=\"height:1.021em;vertical-align:-0.059em\">.",
 "fund": "3.2, Etappe 1"
 },
 {
 "key": "primzahlfunktion",
-"name": "Primzahlfunktion <span class=\"m\">(x)</span>",
-"text": "<span class=\"m\">(x)</span> ist die Anzahl der Primzahlen bis <span class=\"m\">x</span> (mit <span class=\"m\">x</span> selbst), etwa <span class=\"m\">(10) = 4</span>. Mit der Kreiszahl hat dieses <span class=\"m\"></span> nichts zu tun.",
+"name": "Primzahlfunktion <img class=\"fm\" src=\"FM:f-213.svg\" alt=\"\\pi(x)\" style=\"height:1.144em;vertical-align:-0.131em\">",
+"text": "<img class=\"fm\" src=\"FM:f-213.svg\" alt=\"\\pi(x)\" style=\"height:1.144em;vertical-align:-0.131em\"> ist die Anzahl der Primzahlen bis <img class=\"fm\" src=\"FM:f-103.svg\" alt=\"x\" style=\"height:0.578em;vertical-align:-0.059em\"> (mit <img class=\"fm\" src=\"FM:f-103.svg\" alt=\"x\" style=\"height:0.578em;vertical-align:-0.059em\"> selbst), etwa <img class=\"fm\" src=\"FM:f-214.svg\" alt=\"\\pi(10) = 4\" style=\"height:1.144em;vertical-align:-0.131em\">. Mit der Kreiszahl hat dieses <img class=\"fm\" src=\"FM:f-215.svg\" alt=\"\\pi\" style=\"height:0.648em;vertical-align:-0.057em\"> nichts zu tun.",
 "fund": "▲ 6, Etappe 3"
 },
 {
 "key": "primzahlsatz",
 "name": "Primzahlsatz",
-"text": "Der Quotient <span class=\"m\">(x) : x/ x</span> kommt 1 beliebig nahe, wenn <span class=\"m\">x</span> wächst; kurz <span class=\"m\">(x) ≈ x/ x</span>. Von Gauss vermutet, 1896 von Hadamard und de la Vallée Poussin bewiesen; der Quotient geht gegen 1, die Differenz nicht gegen 0.",
+"text": "Der Quotient <img class=\"fm\" src=\"FM:f-216.svg\" alt=\"\\pi(x) : \\frac{x}{\\ln x}\" style=\"height:1.560em;vertical-align:-0.480em\"> kommt 1 beliebig nahe, wenn <img class=\"fm\" src=\"FM:f-103.svg\" alt=\"x\" style=\"height:0.578em;vertical-align:-0.059em\"> wächst; kurz <img class=\"fm\" src=\"FM:f-217.svg\" alt=\"\\pi(x) \\approx \\frac{x}{\\ln x}\" style=\"height:1.560em;vertical-align:-0.480em\">. Von Gauss vermutet, 1896 von Hadamard und de la Vallée Poussin bewiesen; der Quotient geht gegen 1, die Differenz nicht gegen 0.",
 "fund": "▲ 6, Etappe 3"
 },
 {
 "key": "rsa",
 "name": "RSA (asymmetrische Verschlüsselung)",
-"text": "Bei symmetrischen Verfahren wie Caesar braucht Ver- und Entschlüsseln dasselbe Geheimnis. Bei RSA gilt: Der Schlüssel <span class=\"m\">k</span> zum Verschlüsseln ist öffentlich, der Schlüssel <span class=\"m\"></span> zum Entschlüsseln geheim, wie beim offenen Vorhängeschloss. Bei RSA ist <span class=\"m\">n = p · q</span> aus zwei Primzahlen; verschlüsselt wird mit <span class=\"m\">c ≡ x<sup>k</sup> n</span>, entschlüsselt mit <span class=\"m\">c^ n</span>, wobei <span class=\"m\">k · ≡ 1 m</span> und <span class=\"m\">m = (p - 1)(q - 1)</span>. <span class=\"m\"></span> findet nur, wer <span class=\"m\">p</span> und <span class=\"m\">q</span> kennt, denn Zerlegen ist schwer.",
+"text": "Bei symmetrischen Verfahren wie Caesar braucht Ver- und Entschlüsseln dasselbe Geheimnis. Bei RSA gilt: Der Schlüssel <img class=\"fm\" src=\"FM:f-040.svg\" alt=\"k\" style=\"height:0.812em;vertical-align:-0.059em\"> zum Verschlüsseln ist öffentlich, der Schlüssel <img class=\"fm\" src=\"FM:f-151.svg\" alt=\"\\ell\" style=\"height:0.820em;vertical-align:-0.062em\"> zum Entschlüsseln geheim, wie beim offenen Vorhängeschloss. Bei RSA ist <img class=\"fm\" src=\"FM:f-218.svg\" alt=\"n = p \\cdot q\" style=\"height:0.923em;vertical-align:-0.386em\"> aus zwei Primzahlen; verschlüsselt wird mit <img class=\"fm\" src=\"FM:f-219.svg\" alt=\"c \\equiv x^k \\md n\" style=\"height:1.144em;vertical-align:-0.131em\">, entschlüsselt mit <img class=\"fm\" src=\"FM:f-220.svg\" alt=\"c^\\ell \\md n\" style=\"height:1.145em;vertical-align:-0.131em\">, wobei <img class=\"fm\" src=\"FM:f-221.svg\" alt=\"k \\cdot \\ell \\equiv 1 \\md m\" style=\"height:1.144em;vertical-align:-0.131em\"> und <img class=\"fm\" src=\"FM:f-222.svg\" alt=\"m = (p - 1)(q - 1)\" style=\"height:1.399em;vertical-align:-0.386em\">. <img class=\"fm\" src=\"FM:f-151.svg\" alt=\"\\ell\" style=\"height:0.820em;vertical-align:-0.062em\"> findet nur, wer <img class=\"fm\" src=\"FM:f-084.svg\" alt=\"p\" style=\"height:0.923em;vertical-align:-0.386em\"> und <img class=\"fm\" src=\"FM:f-017.svg\" alt=\"q\" style=\"height:0.894em;vertical-align:-0.357em\"> kennt, denn Zerlegen ist schwer.",
 "fund": "▲ 3, Abstecher"
 },
 {
 "key": "satzvoneuklid",
 "name": "Satz von Euklid",
-"text": "Es gibt mehr Primzahlen als jede vorgelegte Anzahl von Primzahlen. Zu einer Liste <span class=\"m\">p<sub>1</sub>, …, p<sub>k</sub></span> hat <span class=\"m\">N = p<sub>1</sub> · … · p<sub>k</sub> + 1</span> einen Primteiler, der nicht in der Liste steht.",
+"text": "Es gibt mehr Primzahlen als jede vorgelegte Anzahl von Primzahlen. Zu einer Liste <img class=\"fm\" src=\"FM:f-223.svg\" alt=\"p_1, \\ldots, p_k\" style=\"height:0.923em;vertical-align:-0.386em\"> hat <img class=\"fm\" src=\"FM:f-224.svg\" alt=\"N = p_1 \\cdot \\ldots \\cdot p_k + 1\" style=\"height:1.092em;vertical-align:-0.386em\"> einen Primteiler, der nicht in der Liste steht.",
 "fund": "▲ 6, Etappe 2"
 },
 {
 "key": "zusammengesetzt",
 "name": "zusammengesetzte Zahl",
-"text": "Eine Zahl ab 2, die keine Primzahl ist; sie lässt sich weiter zerlegen, etwa <span class=\"m\">360 = 6 · 60</span>.",
+"text": "Eine Zahl ab 2, die keine Primzahl ist; sie lässt sich weiter zerlegen, etwa <img class=\"fm\" src=\"FM:f-225.svg\" alt=\"360 = 6 \\cdot 60\" style=\"height:0.778em;vertical-align:-0.059em\">.",
 "fund": "3.2, Etappe 1"
 }
 ]
@@ -1029,67 +1035,67 @@ var ORTE = [
 "key": "rationalezahl",
 "name": "Rationale Zahl",
 "touren": "5.1 Baustellenweg, 5.3 Bruchsteig, 6.1 Kommapfad",
-"text": "Eine rationale Zahl ist eine Klasse äquivalenter Paare ganzer Zahlen, geschrieben als Bruch <span class=\"m\"> ab</span> mit <span class=\"m\">b ≠ 0</span>. Die Menge der rationalen Zahlen heisst <span class=\"m\">ℚ</span>.",
+"text": "Eine rationale Zahl ist eine Klasse äquivalenter Paare ganzer Zahlen, geschrieben als Bruch <img class=\"fm\" src=\"FM:f-226.svg\" alt=\"\\tfrac ab\" style=\"height:1.553em;vertical-align:-0.480em\"> mit <img class=\"fm\" src=\"FM:f-227.svg\" alt=\"b \\neq 0\" style=\"height:0.855em;vertical-align:-0.103em\">. Die Menge der rationalen Zahlen heisst <img class=\"fm\" src=\"FM:f-005.svg\" alt=\"\\mathbb{Q}\" style=\"height:0.762em;vertical-align:-0.070em\">.",
 "fund": "5.1, Etappe 4",
 "begriffe": [
 {
 "key": "nullkommaneunperiode",
-"name": "<span class=\"m\">0,<span style=\"text-decoration:overline\">9</span> = 1</span>",
-"text": "<span class=\"m\">0,<span style=\"text-decoration:overline\">9</span></span> und <span class=\"m\">1</span> sind zwei Namen für dieselbe Zahl, denn die Stücke <span class=\"m\">0,9</span>, <span class=\"m\">0,99</span>, … kommen 1 beliebig nahe (Abstandsargument). Lernende zweifeln oft, weil sie <span class=\"m\">0,999…</span> als Prozess statt als Zahl lesen oder eine letzte Stelle denken.",
+"name": "<img class=\"fm\" src=\"FM:f-025.svg\" alt=\"0{,}\\overline9 = 1\" style=\"height:1.170em;vertical-align:-0.163em\">",
+"text": "<img class=\"fm\" src=\"FM:f-026.svg\" alt=\"0{,}\\overline9\" style=\"height:1.170em;vertical-align:-0.163em\"> und <img class=\"fm\" src=\"FM:f-027.svg\" alt=\"1\" style=\"height:0.757em;vertical-align:-0.059em\"> sind zwei Namen für dieselbe Zahl, denn die Stücke <img class=\"fm\" src=\"FM:f-228.svg\" alt=\"0{,}9\" style=\"height:0.881em;vertical-align:-0.163em\">, <img class=\"fm\" src=\"FM:f-229.svg\" alt=\"0{,}99\" style=\"height:0.881em;vertical-align:-0.163em\">, … kommen 1 beliebig nahe (Abstandsargument). Lernende zweifeln oft, weil sie <img class=\"fm\" src=\"FM:f-230.svg\" alt=\"0{,}999\\ldots\" style=\"height:0.881em;vertical-align:-0.163em\"> als Prozess statt als Zahl lesen oder eine letzte Stelle denken.",
 "fund": "6.1, Etappe 4"
 },
 {
 "key": "abbrechend",
 "name": "abbrechend",
-"text": "Ein Dezimalbruch bricht ab, wenn die Division aufgeht, also irgendwann der Rest 0 kommt, etwa <span class=\"m\">1/8 = 0,125</span>. Bei einem vollständig gekürzten Bruch geschieht das genau dann, wenn der Nenner keine anderen Primfaktoren als 2 und 5 hat.",
+"text": "Ein Dezimalbruch bricht ab, wenn die Division aufgeht, also irgendwann der Rest 0 kommt, etwa <img class=\"fm\" src=\"FM:f-231.svg\" alt=\"\\tfrac18 = 0{,}125\" style=\"height:1.703em;vertical-align:-0.480em\">. Bei einem vollständig gekürzten Bruch geschieht das genau dann, wenn der Nenner keine anderen Primfaktoren als 2 und 5 hat.",
 "fund": "6.1, Etappe 1"
 },
 {
 "key": "bruchalsklasse",
 "name": "Bruch als Klasse von Paaren ganzer Zahlen",
-"text": "Paare <span class=\"m\">(a, b)</span> ganzer Zahlen mit <span class=\"m\">b ≠ 0</span> heissen äquivalent, wenn <span class=\"m\">a · d = b · c</span>; eine rationale Zahl ist eine Klasse äquivalenter Paare, geschrieben als Bruch <span class=\"m\"> ab</span>, und die Menge dieser Klassen heisst <span class=\"m\">ℚ</span>. Gerechnet wird mit Vertretern: <span class=\"m\">(a, b) + (c, d) := (ad + bc, bd)</span>, <span class=\"m\">(a, b) · (c, d) := (ac, bd)</span>.",
+"text": "Paare <img class=\"fm\" src=\"FM:f-021.svg\" alt=\"(a, b)\" style=\"height:1.176em;vertical-align:-0.163em\"> ganzer Zahlen mit <img class=\"fm\" src=\"FM:f-227.svg\" alt=\"b \\neq 0\" style=\"height:0.855em;vertical-align:-0.103em\"> heissen äquivalent, wenn <img class=\"fm\" src=\"FM:f-232.svg\" alt=\"a \\cdot d = b \\cdot c\" style=\"height:0.812em;vertical-align:-0.059em\">; eine rationale Zahl ist eine Klasse äquivalenter Paare, geschrieben als Bruch <img class=\"fm\" src=\"FM:f-226.svg\" alt=\"\\tfrac ab\" style=\"height:1.553em;vertical-align:-0.480em\">, und die Menge dieser Klassen heisst <img class=\"fm\" src=\"FM:f-005.svg\" alt=\"\\mathbb{Q}\" style=\"height:0.762em;vertical-align:-0.070em\">. Gerechnet wird mit Vertretern: <img class=\"fm\" src=\"FM:f-233.svg\" alt=\"(a, b) + (c, d) := (ad + bc,\\ bd)\" style=\"height:1.176em;vertical-align:-0.163em\">, <img class=\"fm\" src=\"FM:f-234.svg\" alt=\"(a, b) \\cdot (c, d) := (ac,\\ bd)\" style=\"height:1.176em;vertical-align:-0.163em\">.",
 "fund": "5.1, Etappe 4"
 },
 {
 "key": "bruchaspekte",
 "name": "Bruchaspekte",
-"text": "Ein Bruch <span class=\"m\">a/b</span> kann für Verschiedenes stehen (nach Padberg und Wartha): Anteil, Quotient <span class=\"m\">a : b</span>, Masszahl, Operator («<span class=\"m\">3/4</span> von 24 Franken»), Verhältnis, Skalenwert auf dem Zahlenstrahl und Lösung der Gleichung <span class=\"m\">b · x = a</span>. Im Unterricht sollen alle Aspekte vorkommen, nicht nur der Anteil am Kreis.",
+"text": "Ein Bruch <img class=\"fm\" src=\"FM:f-235.svg\" alt=\"\\tfrac{a}{b}\" style=\"height:1.553em;vertical-align:-0.480em\"> kann für Verschiedenes stehen (nach Padberg und Wartha): Anteil, Quotient <img class=\"fm\" src=\"FM:f-236.svg\" alt=\"a : b\" style=\"height:0.812em;vertical-align:-0.059em\">, Masszahl, Operator («<img class=\"fm\" src=\"FM:f-237.svg\" alt=\"\\tfrac34\" style=\"height:1.717em;vertical-align:-0.480em\"> von 24 Franken»), Verhältnis, Skalenwert auf dem Zahlenstrahl und Lösung der Gleichung <img class=\"fm\" src=\"FM:f-238.svg\" alt=\"b \\cdot x = a\" style=\"height:0.812em;vertical-align:-0.059em\">. Im Unterricht sollen alle Aspekte vorkommen, nicht nur der Anteil am Kreis.",
 "fund": "5.3, Etappe 1"
 },
 {
 "key": "bruchzahl",
 "name": "Bruchzahl",
-"text": "Gleichwertige Brüche bezeichnen dieselbe Bruchzahl; Dezimalbrüche und Prozente sind weitere Namen derselben Zahl: <span class=\"m\">3/4 = 6/8 = 0,75 = 75 %</span>. Eine Bruchzahl ist das, was alle gleichwertigen Brüche gemeinsam haben.",
+"text": "Gleichwertige Brüche bezeichnen dieselbe Bruchzahl; Dezimalbrüche und Prozente sind weitere Namen derselben Zahl: <img class=\"fm\" src=\"FM:f-239.svg\" alt=\"\\tfrac34 = \\tfrac68 = 0{,}75 = 75\\,\\%\" style=\"height:1.720em;vertical-align:-0.480em\">. Eine Bruchzahl ist das, was alle gleichwertigen Brüche gemeinsam haben.",
 "fund": "5.3, Etappe 1"
 },
 {
-"key": "divisionsschema",
-"name": "Divisionsschema",
-"text": "Hält bei der schriftlichen Division neben jeder Ziffer den Rest fest: Der verzehnfachte Rest des vorigen Schritts wird durch den Nenner geteilt, etwa <span class=\"m\">10 = 1 · 7 + 3</span>, dann <span class=\"m\">30 = 4 · 7 + 2</span>. Weil es nur endlich viele Reste gibt, kommt der Rest 0 (abbrechend) oder ein Rest wieder (periodisch).",
-"fund": "6.1, Etappe 2"
+"key": "schriftlichedivision",
+"name": "schriftliche Division",
+"text": "Man teilt Stelle für Stelle und schreibt die Reste auf: Der Rest mal 10 wird wieder durch den Nenner geteilt, bei <img class=\"fm\" src=\"FM:f-240.svg\" alt=\"1 : 7\" style=\"height:0.771em;vertical-align:-0.059em\"> etwa <img class=\"fm\" src=\"FM:f-241.svg\" alt=\"10 = 1 \\cdot 7 + 3\" style=\"height:0.786em;vertical-align:-0.071em\">, dann <img class=\"fm\" src=\"FM:f-242.svg\" alt=\"30 = 4 \\cdot 7 + 2\" style=\"height:0.786em;vertical-align:-0.071em\">. Weil es nur endlich viele Reste gibt, kommt der Rest 0 (abbrechend) oder ein Rest wieder (periodisch).",
+"fund": "6.1, Etappe 1"
 },
 {
 "key": "erweiternkuerzen",
 "name": "Erweitern und Kürzen",
-"text": "Erweitern heisst die Einteilung verfeinern: Aus jedem Viertel werden drei Zwölftel, <span class=\"m\">1/4 = 3/12</span>. Kürzen heisst sie vergröbern. Der Anteil bleibt dabei gleich, nur die Stücke sind anders geschnitten.",
+"text": "Erweitern heisst die Einteilung verfeinern: Aus jedem Viertel werden drei Zwölftel, <img class=\"fm\" src=\"FM:f-243.svg\" alt=\"\\tfrac14 = \\tfrac3{12}\" style=\"height:1.717em;vertical-align:-0.480em\">. Kürzen heisst sie vergröbern. Der Anteil bleibt dabei gleich, nur die Stücke sind anders geschnitten.",
 "fund": "5.3, Etappe 1"
 },
 {
 "key": "fehlvorstellungenbruchrechnen",
 "name": "Fehlvorstellungen beim Bruchrechnen",
-"text": "Hinter den typischen Fehlern stehen wenige Fehlvorstellungen: der Bruch als zwei natürliche Zahlen (<span class=\"m\">3/4 + 2/5 = 3+2/4+5</span>), vermischte Regeln, Vorstellungen aus <span class=\"m\">ℕ</span> («Mal macht grösser») und der Dezimalbruch als zwei Zahlen («Komma trennt»). Abhilfe: Vorstellung vor Regel.",
+"text": "Hinter den typischen Fehlern stehen wenige Fehlvorstellungen: der Bruch als zwei natürliche Zahlen (<img class=\"fm\" src=\"FM:f-244.svg\" alt=\"\\tfrac34 + \\tfrac25 = \\tfrac{3+2}{4+5}\" style=\"height:1.726em;vertical-align:-0.489em\">), vermischte Regeln, Vorstellungen aus <img class=\"fm\" src=\"FM:f-060.svg\" alt=\"\\mathbb{N}\" style=\"height:0.723em;vertical-align:-0.045em\"> («Mal macht grösser») und der Dezimalbruch als zwei Zahlen («Komma trennt»). Abhilfe: Vorstellung vor Regel.",
 "fund": "5.3, Etappe 4"
 },
 {
 "key": "gleichwertigebrueche",
 "name": "gleichwertige Brüche",
-"text": "Zwei Brüche heissen gleichwertig, wenn der eine durch Erweitern oder Kürzen aus dem anderen hervorgeht, etwa <span class=\"m\">1/4 = 3/12</span>.",
+"text": "Zwei Brüche heissen gleichwertig, wenn der eine durch Erweitern oder Kürzen aus dem anderen hervorgeht, etwa <img class=\"fm\" src=\"FM:f-243.svg\" alt=\"\\tfrac14 = \\tfrac3{12}\" style=\"height:1.717em;vertical-align:-0.480em\">.",
 "fund": "5.3, Etappe 1"
 },
 {
 "key": "grundvorstellungendivision",
 "name": "Grundvorstellungen der Division",
-"text": "Von den natürlichen Zahlen kennen Lernende das Verteilen und das Aufteilen. Bei Brüchen trägt das Aufteilen in der Form des Messens; auf <span class=\"m\">3/4</span> Kinder verteilt man nichts.",
+"text": "Von den natürlichen Zahlen kennen Lernende das Verteilen und das Aufteilen. Bei Brüchen trägt das Aufteilen in der Form des Messens; auf <img class=\"fm\" src=\"FM:f-237.svg\" alt=\"\\tfrac34\" style=\"height:1.717em;vertical-align:-0.480em\"> Kinder verteilt man nichts.",
 "fund": "5.3, Etappe 4"
 },
 {
@@ -1101,49 +1107,61 @@ var ORTE = [
 {
 "key": "kehrwertregel",
 "name": "Kehrwertregel",
-"text": "Man dividiert durch einen Bruch, indem man mit seinem Kehrwert multipliziert: <span class=\"m\">a/b : c/d = a/b · d/c</span>. Begründet wird sie mit dem Messen: Vervielfacht man Dividend und Divisor mit derselben Zahl, bleibt der Quotient gleich.",
+"text": "Man dividiert durch einen Bruch, indem man mit seinem Kehrwert multipliziert: <img class=\"fm\" src=\"FM:f-245.svg\" alt=\"\\tfrac{a}{b} : \\tfrac{c}{d} = \\tfrac{a}{b} \\cdot \\tfrac{d}{c}\" style=\"height:1.747em;vertical-align:-0.480em\">. Begründet wird sie mit dem Messen: Vervielfacht man Dividend und Divisor mit derselben Zahl, bleibt der Quotient gleich.",
 "fund": "5.3, Etappe 4"
+},
+{
+"key": "kommatrick",
+"name": "Komma-Trick",
+"text": "Mal <img class=\"fm\" src=\"FM:f-246.svg\" alt=\"10^k\" style=\"height:1.068em;vertical-align:-0.059em\"> schiebt eine ganze Periode der Länge <img class=\"fm\" src=\"FM:f-040.svg\" alt=\"k\" style=\"height:0.812em;vertical-align:-0.059em\"> vor das Komma; zieht man die Zahl ab, fällt der unendliche Teil weg. Bei <img class=\"fm\" src=\"FM:f-247.svg\" alt=\"x = 0{,}\\overline{374}\" style=\"height:1.166em;vertical-align:-0.163em\"> ist <img class=\"fm\" src=\"FM:f-248.svg\" alt=\"1000x - x = 374\" style=\"height:0.774em;vertical-align:-0.059em\">, also <img class=\"fm\" src=\"FM:f-249.svg\" alt=\"x = \\tfrac{374}{999}\" style=\"height:1.717em;vertical-align:-0.480em\">. In Etappe 2 trägt er den Beweis, in Etappe 3 ist er das Verfahren für den Rückweg zum Bruch.",
+"fund": "6.1, Etappe 2 und 3"
 },
 {
 "key": "messvorstellung",
 "name": "Messvorstellung",
-"text": "<span class=\"m\">a : b</span> beantwortet die Frage «Wie oft passt <span class=\"m\">b</span> in <span class=\"m\">a</span>?» Sie ist eine Form des Aufteilens und trägt auch bei der Division durch Brüche: <span class=\"m\">3/4 : 1/6 = 41/2</span>.",
+"text": "<img class=\"fm\" src=\"FM:f-236.svg\" alt=\"a : b\" style=\"height:0.812em;vertical-align:-0.059em\"> beantwortet die Frage «Wie oft passt <img class=\"fm\" src=\"FM:f-009.svg\" alt=\"b\" style=\"height:0.812em;vertical-align:-0.059em\"> in <img class=\"fm\" src=\"FM:f-008.svg\" alt=\"a\" style=\"height:0.570em;vertical-align:-0.059em\">?» Sie ist eine Form des Aufteilens und trägt auch bei der Division durch Brüche: <img class=\"fm\" src=\"FM:f-250.svg\" alt=\"\\tfrac34 : \\tfrac16 = 4\\tfrac12\" style=\"height:1.717em;vertical-align:-0.480em\">.",
 "fund": "5.3, Etappe 4"
 },
 {
 "key": "periode",
 "name": "Periode",
-"text": "Die Ziffernfolge, die sich in einem Dezimalbruch ohne Ende wiederholt; ihre Länge heisst Periodenlänge. Man schreibt sie einmal mit einem Strich darüber: <span class=\"m\">0,<span style=\"text-decoration:overline\">09</span> = 0,090909…</span>",
+"text": "Die Ziffernfolge, die sich in einem Dezimalbruch ohne Ende wiederholt; ihre Länge heisst Periodenlänge. Man schreibt sie einmal mit einem Strich darüber: <img class=\"fm\" src=\"FM:f-251.svg\" alt=\"0{,}\\overline{09} = 0{,}090909\\ldots\" style=\"height:1.170em;vertical-align:-0.163em\">",
 "fund": "6.1, Etappe 1"
 },
 {
 "key": "quasikardinal",
 "name": "quasikardinal",
-"text": "Bei gleichen Nennern ist der Nenner die Einheit (ein Tortenstück), der Zähler die Anzahl: Man zählt Stücke wie mit natürlichen Zahlen, <span class=\"m\">5/12 + 4/12 = 9/12</span>.",
+"text": "Bei gleichen Nennern ist der Nenner die Einheit (ein Tortenstück), der Zähler die Anzahl: Man zählt Stücke wie mit natürlichen Zahlen, <img class=\"fm\" src=\"FM:f-252.svg\" alt=\"\\tfrac{5}{12} + \\tfrac{4}{12} = \\tfrac{9}{12}\" style=\"height:1.720em;vertical-align:-0.480em\">.",
 "fund": "5.3, Etappe 2"
 },
 {
 "key": "periodisch",
 "name": "rein und gemischt periodisch",
-"text": "Beginnt die Periode gleich nach dem Komma, heisst der Dezimalbruch rein periodisch (<span class=\"m\">1/7 = 0,<span style=\"text-decoration:overline\">142857</span></span>); stehen davor noch Ziffern, die sich nicht wiederholen, heisst er gemischt periodisch (<span class=\"m\">1/12 = 0,08<span style=\"text-decoration:overline\">3</span></span>). Beim gekürzten Bruch entscheidet der Nenner: weder 2 noch 5 heisst rein periodisch, 2 oder 5 und noch andere Primfaktoren heisst gemischt periodisch.",
+"text": "Beginnt die Periode gleich nach dem Komma, heisst der Dezimalbruch rein periodisch (<img class=\"fm\" src=\"FM:f-253.svg\" alt=\"\\tfrac17 = 0{,}\\overline{142857}\" style=\"height:1.703em;vertical-align:-0.480em\">); stehen davor noch Ziffern, die sich nicht wiederholen, heisst er gemischt periodisch (<img class=\"fm\" src=\"FM:f-254.svg\" alt=\"\\tfrac1{12} = 0{,}08\\overline3\" style=\"height:1.703em;vertical-align:-0.480em\">). Beim gekürzten Bruch entscheidet der Nenner: weder 2 noch 5 heisst rein periodisch, 2 oder 5 und noch andere Primfaktoren heisst gemischt periodisch.",
+"fund": "6.1, Etappe 1"
+},
+{
+"key": "pfeilkette",
+"name": "Pfeilkette",
+"text": "Die Reste einer schriftlichen Division, der Reihe nach mit Pfeilen verbunden, bei <img class=\"fm\" src=\"FM:f-255.svg\" alt=\"\\tfrac17\" style=\"height:1.703em;vertical-align:-0.480em\"> etwa <img class=\"fm\" src=\"FM:f-256.svg\" alt=\"1 \\to 3 \\to 2 \\to 6 \\to 4 \\to 5 \\to 1\" style=\"height:0.778em;vertical-align:-0.059em\">. Endet die Kette bei 0, bricht der Dezimalbruch ab; kehrt sie zum Zähler zurück, ist er rein periodisch, sonst gemischt periodisch.",
 "fund": "6.1, Etappe 1"
 },
 {
 "key": "unendlicherdezimalbruch",
 "name": "unendlicher Dezimalbruch",
-"text": "Ein unendlicher Dezimalbruch <span class=\"m\">0,d<sub>1</sub>d<sub>2</sub>d<sub>3</sub>…</span> bezeichnet die Zahl, der seine abgebrochenen Stücke <span class=\"m\">0,d<sub>1</sub></span>, <span class=\"m\">0,d<sub>1</sub>d<sub>2</sub></span>, … beliebig nahe kommen. So bezeichnet <span class=\"m\">0,<span style=\"text-decoration:overline\">3</span></span> die Zahl <span class=\"m\">1/3</span>.",
+"text": "Ein unendlicher Dezimalbruch <img class=\"fm\" src=\"FM:f-257.svg\" alt=\"0{,}d_1d_2d_3\\ldots\" style=\"height:1.075em;vertical-align:-0.323em\"> bezeichnet die Zahl, der seine abgebrochenen Stücke <img class=\"fm\" src=\"FM:f-258.svg\" alt=\"0{,}d_1\" style=\"height:1.061em;vertical-align:-0.309em\">, <img class=\"fm\" src=\"FM:f-259.svg\" alt=\"0{,}d_1d_2\" style=\"height:1.061em;vertical-align:-0.309em\">, … beliebig nahe kommen. So bezeichnet <img class=\"fm\" src=\"FM:f-260.svg\" alt=\"0{,}\\overline3\" style=\"height:1.166em;vertical-align:-0.163em\"> die Zahl <img class=\"fm\" src=\"FM:f-261.svg\" alt=\"\\tfrac13\" style=\"height:1.703em;vertical-align:-0.480em\">.",
 "fund": "6.1, Etappe 4"
 },
 {
 "key": "vonansatz",
 "name": "von-Ansatz",
-"text": "Ein Produkt mit einem Bruch als erstem Faktor wird als Anteil gelesen: <span class=\"m\">1/4 · 3</span> heisst «ein Viertel von drei». Er trägt weiter als das Vervielfachen, auch wenn beide Faktoren Brüche sind (Anteil vom Anteil).",
+"text": "Ein Produkt mit einem Bruch als erstem Faktor wird als Anteil gelesen: <img class=\"fm\" src=\"FM:f-262.svg\" alt=\"\\tfrac14 \\cdot 3\" style=\"height:1.703em;vertical-align:-0.480em\"> heisst «ein Viertel von drei». Er trägt weiter als das Vervielfachen, auch wenn beide Faktoren Brüche sind (Anteil vom Anteil).",
 "fund": "5.3, Etappe 3"
 },
 {
 "key": "vorperiode",
 "name": "Vorperiode",
-"text": "Die Ziffern nach dem Komma, die bei einem gemischt periodischen Dezimalbruch vor der Periode stehen und sich nicht wiederholen. Bei <span class=\"m\">1/12 = 0,08<span style=\"text-decoration:overline\">3</span></span> ist <span class=\"m\">08</span> die Vorperiode und <span class=\"m\">3</span> die Periode.",
+"text": "Die Ziffern nach dem Komma, die bei einem gemischt periodischen Dezimalbruch vor der Periode stehen und sich nicht wiederholen. Bei <img class=\"fm\" src=\"FM:f-254.svg\" alt=\"\\tfrac1{12} = 0{,}08\\overline3\" style=\"height:1.703em;vertical-align:-0.480em\"> ist <img class=\"fm\" src=\"FM:f-263.svg\" alt=\"08\" style=\"height:0.774em;vertical-align:-0.059em\"> die Vorperiode und <img class=\"fm\" src=\"FM:f-125.svg\" alt=\"3\" style=\"height:0.774em;vertical-align:-0.059em\"> die Periode.",
 "fund": "6.1, Etappe 1"
 }
 ]
@@ -1152,56 +1170,68 @@ var ORTE = [
 "key": "reellezahl",
 "name": "Reelle Zahl",
 "touren": "6.2 Wurzelpfad, ▲ 5 Zirkelgrat",
-"text": "ort-wurzelRationale und irrationale Zahlen zusammen heissen reelle Zahlen, <span class=\"m\">ℝ</span>. Anders als <span class=\"m\">ℚ</span> ist <span class=\"m\">ℝ</span> lückenlos: Nach dem Vollständigkeitsaxiom erfasst jede Intervallschachtelung genau eine reelle Zahl.",
+"text": "ort-wurzelRationale und irrationale Zahlen zusammen heissen reelle Zahlen, <img class=\"fm\" src=\"FM:f-111.svg\" alt=\"\\mathbb{R}\" style=\"height:0.763em;vertical-align:-0.058em\">. Anders als <img class=\"fm\" src=\"FM:f-005.svg\" alt=\"\\mathbb{Q}\" style=\"height:0.762em;vertical-align:-0.070em\"> ist <img class=\"fm\" src=\"FM:f-111.svg\" alt=\"\\mathbb{R}\" style=\"height:0.763em;vertical-align:-0.058em\"> lückenlos: Nach dem Vollständigkeitsaxiom erfasst jede Intervallschachtelung genau eine reelle Zahl.",
 "fund": "6.2, Etappe 2 und 4",
 "begriffe": [
 {
 "key": "dichtlueckenlos",
 "name": "dicht, lückenlos",
-"text": "<span class=\"m\"> Q</span> ist dicht: Zwischen zwei Brüchen liegen immer weitere. Trotzdem hat <span class=\"m\"> Q</span> Lücken, denn es gibt Folgen rationaler Zahlen wie die Heron-Folge für <span class=\"m\">2</span>, die beliebig eng zusammenrücken und in <span class=\"m\"> Q</span> kein Ziel haben; lückenlos ist erst <span class=\"m\"> R</span>.",
+"text": "<img class=\"fm\" src=\"FM:f-264.svg\" alt=\"\\mathbb Q\" style=\"height:0.762em;vertical-align:-0.070em\"> ist dicht: Zwischen zwei Brüchen liegen immer weitere. Trotzdem hat <img class=\"fm\" src=\"FM:f-264.svg\" alt=\"\\mathbb Q\" style=\"height:0.762em;vertical-align:-0.070em\"> Lücken, denn es gibt Folgen rationaler Zahlen wie die Heron-Folge für <img class=\"fm\" src=\"FM:f-265.svg\" alt=\"\\sqrt2\" style=\"height:1.016em;vertical-align:-0.081em\">, die beliebig eng zusammenrücken und in <img class=\"fm\" src=\"FM:f-264.svg\" alt=\"\\mathbb Q\" style=\"height:0.762em;vertical-align:-0.070em\"> kein Ziel haben; lückenlos ist erst <img class=\"fm\" src=\"FM:f-266.svg\" alt=\"\\mathbb R\" style=\"height:0.763em;vertical-align:-0.058em\">.",
 "fund": "6.2, Etappe 4"
 },
 {
 "key": "heronverfahren",
 "name": "Heron-Verfahren",
-"text": "Näherungsverfahren für <span class=\"m\"> a</span>: Aus einem Startwert <span class=\"m\">x<sub>0</sub> > 0</span> rechnet man <span class=\"m\">x<sub>n+1</sub> = 1/2≤ft(x<sub>n</sub> + a/x<sub>n</sub>)</span>; geometrisch wird ein Rechteck mit Fläche <span class=\"m\">a</span> durch Mitteln der Seiten immer quadratischer. Die Zahl der richtigen Stellen verdoppelt sich etwa, alle Näherungen bleiben Brüche.",
+"text": "Näherungsverfahren für <img class=\"fm\" src=\"FM:f-267.svg\" alt=\"\\sqrt a\" style=\"height:1.016em;vertical-align:-0.173em\">: Aus einem Startwert <img class=\"fm\" src=\"FM:f-268.svg\" alt=\"x_0 &gt; 0\" style=\"height:1.037em;vertical-align:-0.323em\"> rechnet man <img class=\"fm\" src=\"FM:f-269.svg\" alt=\"x_{n+1} = \\frac12\\left(x_n + \\frac{a}{x_n}\\right)\" style=\"height:1.823em;vertical-align:-0.599em\">; geometrisch wird ein Rechteck mit Fläche <img class=\"fm\" src=\"FM:f-008.svg\" alt=\"a\" style=\"height:0.570em;vertical-align:-0.059em\"> durch Mitteln der Seiten immer quadratischer. Die Zahl der richtigen Stellen verdoppelt sich etwa, alle Näherungen bleiben Brüche.",
 "fund": "6.2, Etappe 3"
+},
+{
+"key": "inkommensurabelwurzel",
+"name": "inkommensurabel",
+"text": "Seite und Diagonale eines Quadrats haben kein gemeinsames Mass. Darum lässt sich <img class=\"fm\" src=\"FM:f-265.svg\" alt=\"\\sqrt2\" style=\"height:1.016em;vertical-align:-0.081em\"> mit keiner gemeinsamen Einheit abmessen, obwohl die Diagonale exakt gezeichnet ist. Erklärt bei begr-inkommensurabelTeilbarkeit (3.2, Etappe 4).",
+"fund": "6.2, Etappe 1"
 },
 {
 "key": "intervallschachtelung",
 "name": "Intervallschachtelung",
-"text": "Eine Folge von Intervallen <span class=\"m\">[a<sub>1</sub>, b<sub>1</sub>] [a<sub>2</sub>, b<sub>2</sub>] …</span>, von denen jedes im vorigen liegt und deren Breite <span class=\"m\">b<sub>n</sub> - a<sub>n</sub></span> beliebig klein wird. Nach dem Vollständigkeitsaxiom gibt es genau eine reelle Zahl in allen Intervallen.",
+"text": "Eine Folge von Intervallen <img class=\"fm\" src=\"FM:f-270.svg\" alt=\"[a_1, b_1] \\supseteq [a_2, b_2] \\supseteq \\ldots\" style=\"height:1.135em;vertical-align:-0.309em\">, von denen jedes im vorigen liegt und deren Breite <img class=\"fm\" src=\"FM:f-271.svg\" alt=\"b_n - a_n\" style=\"height:0.962em;vertical-align:-0.209em\"> beliebig klein wird. Nach dem Vollständigkeitsaxiom gibt es genau eine reelle Zahl in allen Intervallen.",
 "fund": "6.2, Etappe 4"
 },
 {
 "key": "irrational",
 "name": "irrational",
-"text": "Eine Zahl auf dem Zahlenstrahl, die nicht rational ist, etwa <span class=\"m\"> 2</span> oder <span class=\"m\"> n</span>, wenn <span class=\"m\">n</span> keine Quadratzahl ist. Sie hat einen unendlichen, nicht periodischen Dezimalbruch; an endlich vielen Stellen sieht man das nie.",
+"text": "Eine Zahl auf dem Zahlenstrahl, die nicht rational ist, etwa <img class=\"fm\" src=\"FM:f-013.svg\" alt=\"\\sqrt 2\" style=\"height:1.016em;vertical-align:-0.081em\"> oder <img class=\"fm\" src=\"FM:f-272.svg\" alt=\"\\sqrt n\" style=\"height:1.016em;vertical-align:-0.170em\">, wenn <img class=\"fm\" src=\"FM:f-012.svg\" alt=\"n\" style=\"height:0.569em;vertical-align:-0.056em\"> keine Quadratzahl ist. Sie hat einen unendlichen, nicht periodischen Dezimalbruch; an endlich vielen Stellen sieht man das nie.",
 "fund": "6.2, Etappe 2"
 },
 {
 "key": "quadratwurzel",
 "name": "Quadratwurzel",
-"text": "Für <span class=\"m\">a ≥ 0</span> ist <span class=\"m\"> a</span> die nicht negative Zahl, deren Quadrat <span class=\"m\">a</span> ist: <span class=\"m\"> a ≥ 0</span> und <span class=\"m\">≤ft( a)<sup>2</sup> = a</span>. Geometrisch ist <span class=\"m\"> a</span> die Seitenlänge des Quadrats mit dem Flächeninhalt <span class=\"m\">a</span>.",
+"text": "Für <img class=\"fm\" src=\"FM:f-051.svg\" alt=\"a \\ge 0\" style=\"height:0.839em;vertical-align:-0.125em\"> ist <img class=\"fm\" src=\"FM:f-267.svg\" alt=\"\\sqrt a\" style=\"height:1.016em;vertical-align:-0.173em\"> die nicht negative Zahl, deren Quadrat <img class=\"fm\" src=\"FM:f-008.svg\" alt=\"a\" style=\"height:0.570em;vertical-align:-0.059em\"> ist: <img class=\"fm\" src=\"FM:f-273.svg\" alt=\"\\sqrt a \\ge 0\" style=\"height:1.016em;vertical-align:-0.173em\"> und <img class=\"fm\" src=\"FM:f-274.svg\" alt=\"\\left(\\sqrt a\\right)^2 = a\" style=\"height:1.426em;vertical-align:-0.273em\">. Geometrisch ist <img class=\"fm\" src=\"FM:f-267.svg\" alt=\"\\sqrt a\" style=\"height:1.016em;vertical-align:-0.173em\"> die Seitenlänge des Quadrats mit dem Flächeninhalt <img class=\"fm\" src=\"FM:f-008.svg\" alt=\"a\" style=\"height:0.570em;vertical-align:-0.059em\">.",
 "fund": "6.2, Etappe 1"
 },
 {
 "key": "quadratwurzelkonstruieren",
 "name": "Quadratwurzel konstruieren (Höhensatz)",
-"text": "Man trägt hintereinander 1 und <span class=\"m\">a</span> ab, zeichnet über der ganzen Strecke den Thaleskreis und errichtet im Teilpunkt das Lot. Nach dem Höhensatz <span class=\"m\">h<sup>2</sup> = p · q</span> hat es die Länge <span class=\"m\">h = √a</span>.",
+"text": "Man trägt hintereinander 1 und <img class=\"fm\" src=\"FM:f-008.svg\" alt=\"a\" style=\"height:0.570em;vertical-align:-0.059em\"> ab, zeichnet über der ganzen Strecke den Thaleskreis und errichtet im Teilpunkt das Lot. Nach dem Höhensatz <img class=\"fm\" src=\"FM:f-275.svg\" alt=\"h^2 = p \\cdot q\" style=\"height:1.348em;vertical-align:-0.386em\"> hat es die Länge <img class=\"fm\" src=\"FM:f-276.svg\" alt=\"h = \\sqrt{a}\" style=\"height:1.016em;vertical-align:-0.173em\">.",
 "fund": "6.2, Etappe 4; ▲ 5, Etappe 2"
 },
 {
 "key": "rational",
 "name": "rational",
-"text": "Eine Zahl heisst rational, wenn sie sich als Bruch <span class=\"m\"> ab</span> mit ganzen Zahlen <span class=\"m\">a, b</span> und <span class=\"m\">b ≠ 0</span> schreiben lässt. Ihr Dezimalbruch bricht ab oder ist periodisch.",
+"text": "Eine Zahl heisst rational, wenn sie sich als Bruch <img class=\"fm\" src=\"FM:f-277.svg\" alt=\"\\frac ab\" style=\"height:1.553em;vertical-align:-0.480em\"> mit ganzen Zahlen <img class=\"fm\" src=\"FM:f-278.svg\" alt=\"a, b\" style=\"height:0.915em;vertical-align:-0.163em\"> und <img class=\"fm\" src=\"FM:f-227.svg\" alt=\"b \\neq 0\" style=\"height:0.855em;vertical-align:-0.103em\"> schreiben lässt. Ihr Dezimalbruch bricht ab oder ist periodisch.",
 "fund": "6.2, Etappe 2"
 },
 {
 "key": "vollstaendigkeitsaxiom",
 "name": "Vollständigkeitsaxiom",
-"text": "Zu jeder Intervallschachtelung gibt es genau eine reelle Zahl, die in allen Intervallen liegt. Beweisen lässt sich das nicht, man muss es fordern; so füllt das Axiom die Lücken von <span class=\"m\"> Q</span>.",
+"text": "Zu jeder Intervallschachtelung gibt es genau eine reelle Zahl, die in allen Intervallen liegt. Beweisen lässt sich das nicht, man muss es fordern; so füllt das Axiom die Lücken von <img class=\"fm\" src=\"FM:f-264.svg\" alt=\"\\mathbb Q\" style=\"height:0.762em;vertical-align:-0.070em\">.",
 "fund": "6.2, Etappe 4"
+},
+{
+"key": "wurzelschnecke",
+"name": "Wurzelschnecke",
+"text": "Man setzt an eine Strecke der Länge <img class=\"fm\" src=\"FM:f-272.svg\" alt=\"\\sqrt n\" style=\"height:1.016em;vertical-align:-0.170em\"> im rechten Winkel eine Strecke der Länge 1; nach Pythagoras ist die neue Hypotenuse <img class=\"fm\" src=\"FM:f-279.svg\" alt=\"\\sqrt{n+1}\" style=\"height:1.016em;vertical-align:-0.085em\"> lang. Begonnen bei der Diagonale <img class=\"fm\" src=\"FM:f-265.svg\" alt=\"\\sqrt2\" style=\"height:1.016em;vertical-align:-0.081em\"> des Einheitsquadrats, zeichnet man so <img class=\"fm\" src=\"FM:f-280.svg\" alt=\"\\sqrt3, \\sqrt4 = 2, \\sqrt5, \\ldots\" style=\"height:1.108em;vertical-align:-0.163em\"> exakt mit Geodreieck und Zirkel.",
+"fund": "6.2, Etappe 1"
 }
 ]
 },
@@ -1227,19 +1257,19 @@ var ORTE = [
 {
 "key": "euklidrueckwaerts",
 "name": "euklidischer Algorithmus rückwärts",
-"text": "Setzt man die Zeilen des Algorithmus von unten nach oben ein, erhält man ganze Zahlen <span class=\"m\">s</span> und <span class=\"m\">t</span> mit <span class=\"m\">ggT(a, b) = s · a + t · b</span>, etwa <span class=\"m\">3 = 3 · 51 - 5 · 30</span>.",
+"text": "Setzt man die Zeilen des Algorithmus von unten nach oben ein, erhält man ganze Zahlen <img class=\"fm\" src=\"FM:f-281.svg\" alt=\"s\" style=\"height:0.597em;vertical-align:-0.059em\"> und <img class=\"fm\" src=\"FM:f-282.svg\" alt=\"t\" style=\"height:0.747em;vertical-align:-0.059em\"> mit <img class=\"fm\" src=\"FM:f-283.svg\" alt=\"\\ggT(a, b) = s \\cdot a + t \\cdot b\" style=\"height:1.418em;vertical-align:-0.405em\">, etwa <img class=\"fm\" src=\"FM:f-284.svg\" alt=\"3 = 3 \\cdot 51 - 5 \\cdot 30\" style=\"height:0.774em;vertical-align:-0.059em\">.",
 "fund": "3.2, Etappe 3"
 },
 {
 "key": "gewichtstelle",
 "name": "Gewicht einer Stelle",
-"text": "Die Anzahl Punkte, die die Stufenzahl einer Stelle beim Verteilen auf die Kästen übrig lässt; beim Ausgleichen kann sie negativ sein. Jede Ziffer mal ihr Gewicht, alles addiert, ergibt die gewichtete Quersumme mit demselben Rest wie die Zahl (bei 9 alle Gewichte 1, bei 11 abwechselnd <span class=\"m\">1</span> und <span class=\"m\">-1</span>).",
+"text": "Die Anzahl Punkte, die die Stufenzahl einer Stelle beim Verteilen auf die Kästen übrig lässt; beim Ausgleichen kann sie negativ sein. Jede Ziffer mal ihr Gewicht, alles addiert, ergibt die gewichtete Quersumme mit demselben Rest wie die Zahl (bei 9 alle Gewichte 1, bei 11 abwechselnd <img class=\"fm\" src=\"FM:f-027.svg\" alt=\"1\" style=\"height:0.757em;vertical-align:-0.059em\"> und <img class=\"fm\" src=\"FM:f-285.svg\" alt=\"-1\" style=\"height:0.757em;vertical-align:-0.059em\">).",
 "fund": "3.1, Etappe 3"
 },
 {
 "key": "ggt",
 "name": "ggT",
-"text": "Der grösste gemeinsame Teiler, das grösste Element von <span class=\"m\">T(a) T(b)</span>, etwa <span class=\"m\">ggT(24, 18) = 6</span>. Er enthält jede Primzahl mit dem kleineren Exponenten.",
+"text": "Der grösste gemeinsame Teiler, das grösste Element von <img class=\"fm\" src=\"FM:f-286.svg\" alt=\"T(a) \\cap T(b)\" style=\"height:1.144em;vertical-align:-0.131em\">, etwa <img class=\"fm\" src=\"FM:f-287.svg\" alt=\"\\ggT(24, 18) = 6\" style=\"height:1.418em;vertical-align:-0.405em\">. Er enthält jede Primzahl mit dem kleineren Exponenten.",
 "fund": "3.2, Etappe 1"
 },
 {
@@ -1251,7 +1281,7 @@ var ORTE = [
 {
 "key": "kgv",
 "name": "kgV",
-"text": "Das kleinste gemeinsame Vielfache, das kleinste Element von <span class=\"m\">V(a) V(b)</span>, etwa <span class=\"m\">kgV(24, 18) = 72</span>. Es enthält jede Primzahl mit dem grösseren Exponenten; es gilt <span class=\"m\">ggT(a, b) · kgV(a, b) = a · b</span>.",
+"text": "Das kleinste gemeinsame Vielfache, das kleinste Element von <img class=\"fm\" src=\"FM:f-288.svg\" alt=\"V(a) \\cap V(b)\" style=\"height:1.144em;vertical-align:-0.131em\">, etwa <img class=\"fm\" src=\"FM:f-289.svg\" alt=\"\\kgV(24, 18) = 72\" style=\"height:1.418em;vertical-align:-0.405em\">. Es enthält jede Primzahl mit dem grösseren Exponenten; es gilt <img class=\"fm\" src=\"FM:f-290.svg\" alt=\"\\ggT(a, b) \\cdot \\kgV(a, b) = a \\cdot b\" style=\"height:1.418em;vertical-align:-0.405em\">.",
 "fund": "3.2, Etappe 1"
 },
 {
@@ -1263,7 +1293,7 @@ var ORTE = [
 {
 "key": "quersumme",
 "name": "Quersumme",
-"text": "Die Summe der Ziffern einer natürlichen Zahl: 213 hat die Quersumme <span class=\"m\">2 + 1 + 3 = 6</span>. Zahl und Quersumme unterscheiden sich um ein Vielfaches von 9 (Quersummenregel).",
+"text": "Die Summe der Ziffern einer natürlichen Zahl: 213 hat die Quersumme <img class=\"fm\" src=\"FM:f-291.svg\" alt=\"2 + 1 + 3 = 6\" style=\"height:0.790em;vertical-align:-0.071em\">. Zahl und Quersumme unterscheiden sich um ein Vielfaches von 9 (Quersummenregel).",
 "fund": "3.1, Etappe 1"
 },
 {
@@ -1275,25 +1305,25 @@ var ORTE = [
 {
 "key": "teilervielfaches",
 "name": "Teiler, Vielfaches",
-"text": "<span class=\"m\">d</span> ist ein Teiler von <span class=\"m\">a</span>, kurz <span class=\"m\">d | a</span>, wenn <span class=\"m\">a = k · d</span> für eine natürliche Zahl <span class=\"m\">k</span>; dann ist <span class=\"m\">a</span> ein Vielfaches von <span class=\"m\">d</span>. Etwa <span class=\"m\">6 | 24</span>, denn <span class=\"m\">24 = 4 · 6</span>.",
+"text": "<img class=\"fm\" src=\"FM:f-036.svg\" alt=\"d\" style=\"height:0.812em;vertical-align:-0.059em\"> ist ein Teiler von <img class=\"fm\" src=\"FM:f-008.svg\" alt=\"a\" style=\"height:0.570em;vertical-align:-0.059em\">, kurz <img class=\"fm\" src=\"FM:f-292.svg\" alt=\"d \\mid a\" style=\"height:1.120em;vertical-align:-0.131em\">, wenn <img class=\"fm\" src=\"FM:f-293.svg\" alt=\"a = k \\cdot d\" style=\"height:0.812em;vertical-align:-0.059em\"> für eine natürliche Zahl <img class=\"fm\" src=\"FM:f-040.svg\" alt=\"k\" style=\"height:0.812em;vertical-align:-0.059em\">; dann ist <img class=\"fm\" src=\"FM:f-008.svg\" alt=\"a\" style=\"height:0.570em;vertical-align:-0.059em\"> ein Vielfaches von <img class=\"fm\" src=\"FM:f-036.svg\" alt=\"d\" style=\"height:0.812em;vertical-align:-0.059em\">. Etwa <img class=\"fm\" src=\"FM:f-294.svg\" alt=\"6 \\mid 24\" style=\"height:1.120em;vertical-align:-0.131em\">, denn <img class=\"fm\" src=\"FM:f-295.svg\" alt=\"24 = 4 \\cdot 6\" style=\"height:0.778em;vertical-align:-0.059em\">.",
 "fund": "3.2, Etappe 1"
 },
 {
 "key": "teilerfremd",
 "name": "teilerfremd",
-"text": "Zwei Zahlen sind teilerfremd, wenn <span class=\"m\">ggT(a, b) = 1</span> ist, sie also keinen gemeinsamen Teiler ausser 1 haben, etwa 24 und 25.",
+"text": "Zwei Zahlen sind teilerfremd, wenn <img class=\"fm\" src=\"FM:f-296.svg\" alt=\"\\ggT(a, b) = 1\" style=\"height:1.418em;vertical-align:-0.405em\"> ist, sie also keinen gemeinsamen Teiler ausser 1 haben, etwa 24 und 25.",
 "fund": "3.2, Etappe 1"
 },
 {
 "key": "teilermenge",
 "name": "Teilermenge",
-"text": "<span class=\"m\">T(a)</span> ist die Menge aller Teiler von <span class=\"m\">a</span>, etwa <span class=\"m\">T(18) = {1, 2, 3, 6, 9, 18}</span>; ebenso ist <span class=\"m\">V(a)</span> die Menge aller Vielfachen von <span class=\"m\">a</span>.",
+"text": "<img class=\"fm\" src=\"FM:f-297.svg\" alt=\"T(a)\" style=\"height:1.144em;vertical-align:-0.131em\"> ist die Menge aller Teiler von <img class=\"fm\" src=\"FM:f-008.svg\" alt=\"a\" style=\"height:0.570em;vertical-align:-0.059em\">, etwa <img class=\"fm\" src=\"FM:f-298.svg\" alt=\"T(18) = \\{1, 2, 3, 6, 9, 18\\}\" style=\"height:1.242em;vertical-align:-0.229em\">; ebenso ist <img class=\"fm\" src=\"FM:f-299.svg\" alt=\"V(a)\" style=\"height:1.144em;vertical-align:-0.131em\"> die Menge aller Vielfachen von <img class=\"fm\" src=\"FM:f-008.svg\" alt=\"a\" style=\"height:0.570em;vertical-align:-0.059em\">.",
 "fund": "3.2, Etappe 1"
 },
 {
 "key": "wechselquersumme",
 "name": "Wechselquersumme",
-"text": "Hat <span class=\"m\">z</span> die Ziffern <span class=\"m\">a<sub>n</sub>, …, a<sub>1</sub>, a<sub>0</sub></span>, ist <span class=\"m\">W(z) = a<sub>0</sub> - a<sub>1</sub> + a<sub>2</sub> - … + (-1)<sup>n</sup> a<sub>n</sub></span>, beginnend bei der Einerziffer. Zahl und Wechselquersumme unterscheiden sich um ein Vielfaches von 11.",
+"text": "Hat <img class=\"fm\" src=\"FM:f-300.svg\" alt=\"z\" style=\"height:0.578em;vertical-align:-0.059em\"> die Ziffern <img class=\"fm\" src=\"FM:f-301.svg\" alt=\"a_n, \\ldots, a_1, a_0\" style=\"height:0.833em;vertical-align:-0.323em\">, ist <img class=\"fm\" src=\"FM:f-302.svg\" alt=\"W(z) = a_0 - a_1 + a_2 - \\ldots + (-1)^n a_n\" style=\"height:1.336em;vertical-align:-0.323em\">, beginnend bei der Einerziffer. Zahl und Wechselquersumme unterscheiden sich um ein Vielfaches von 11.",
 "fund": "3.1, Etappe 3"
 }
 ]
@@ -1302,25 +1332,25 @@ var ORTE = [
 "key": "term",
 "name": "Term",
 "touren": "1.1 Buchstabenweg, 1.2 Hölzchenweg, 1.3 Formelpfad, ▲ 1 Zahlendreiecke, 4.1 Schachtelpfad, 4.3 Quadratrunde",
-"text": "Jede Zahl und jede Variable ist ein Term (Bausteine). Sind <span class=\"m\">T<sub>1</sub></span> und <span class=\"m\">T<sub>2</sub></span> Terme, so auch <span class=\"m\">(T<sub>1</sub>) + (T<sub>2</sub>)</span>, <span class=\"m\">(T<sub>1</sub>) - (T<sub>2</sub>)</span>, <span class=\"m\">(T<sub>1</sub>) · (T<sub>2</sub>)</span> und <span class=\"m\">(T<sub>1</sub>) : (T<sub>2</sub>)</span> (Bauschritte). Setzt man für jede Variable eine Zahl ein, erhält der Term einen Wert, ausser man müsste durch <span class=\"m\">0</span> teilen.",
+"text": "Jede Zahl und jede Variable ist ein Term (Bausteine). Sind <img class=\"fm\" src=\"FM:f-303.svg\" alt=\"T_1\" style=\"height:1.037em;vertical-align:-0.309em\"> und <img class=\"fm\" src=\"FM:f-304.svg\" alt=\"T_2\" style=\"height:1.034em;vertical-align:-0.306em\"> Terme, so auch <img class=\"fm\" src=\"FM:f-305.svg\" alt=\"(T_1) + (T_2)\" style=\"height:1.322em;vertical-align:-0.309em\">, <img class=\"fm\" src=\"FM:f-306.svg\" alt=\"(T_1) - (T_2)\" style=\"height:1.322em;vertical-align:-0.309em\">, <img class=\"fm\" src=\"FM:f-307.svg\" alt=\"(T_1) \\cdot (T_2)\" style=\"height:1.322em;vertical-align:-0.309em\"> und <img class=\"fm\" src=\"FM:f-308.svg\" alt=\"(T_1) : (T_2)\" style=\"height:1.322em;vertical-align:-0.309em\"> (Bauschritte). Setzt man für jede Variable eine Zahl ein, erhält der Term einen Wert, ausser man müsste durch <img class=\"fm\" src=\"FM:f-023.svg\" alt=\"0\" style=\"height:0.774em;vertical-align:-0.059em\"> teilen.",
 "fund": "1.3, Etappe 1",
 "begriffe": [
 {
 "key": "bedeutungsverschiebung",
 "name": "Bedeutungs\\-verschiebung",
-"text": "Zeichen bedeuten in der Algebra anderes als in der Arithmetik, und daraus entstehen Stolpersteine. Vier sind besonders wichtig: die Konkatenation, das Nebeneinanderschreiben ohne Rechenzeichen (in der Arithmetik addieren, <span class=\"m\">71/3 = 7 + 1/3</span>; in der Algebra multiplizieren, <span class=\"m\">3a = 3 · a</span>); Rechenzeichen als Aufgabe oder Name (<span class=\"m\">x + 3</span>); das Gleichheitszeichen als Ergibt- oder Vergleichszeichen; geschlossene Darstellungen. Dazu kommt das wörtliche Übersetzen: Ein Satz wird Wort für Wort in Zeichen übertragen, «sechsmal so viele Studierende wie Professoren» wird zu <span class=\"m\">6S = P</span>.",
+"text": "Zeichen bedeuten in der Algebra anderes als in der Arithmetik, und daraus entstehen Stolpersteine. Vier sind besonders wichtig: die Konkatenation, das Nebeneinanderschreiben ohne Rechenzeichen (in der Arithmetik addieren, <img class=\"fm\" src=\"FM:f-309.svg\" alt=\"7\\tfrac13 = 7 + \\tfrac13\" style=\"height:1.703em;vertical-align:-0.480em\">; in der Algebra multiplizieren, <img class=\"fm\" src=\"FM:f-310.svg\" alt=\"3a = 3 \\cdot a\" style=\"height:0.774em;vertical-align:-0.059em\">); Rechenzeichen als Aufgabe oder Name (<img class=\"fm\" src=\"FM:f-311.svg\" alt=\"x + 3\" style=\"height:0.786em;vertical-align:-0.071em\">); das Gleichheitszeichen als Ergibt- oder Vergleichszeichen; geschlossene Darstellungen. Dazu kommt das wörtliche Übersetzen: Ein Satz wird Wort für Wort in Zeichen übertragen, «sechsmal so viele Studierende wie Professoren» wird zu <img class=\"fm\" src=\"FM:f-312.svg\" alt=\"6S = P\" style=\"height:0.784em;vertical-align:-0.059em\">.",
 "fund": "1.1, Etappe 3"
 },
 {
 "key": "binomischeformeln",
 "name": "Binomische Formeln",
-"text": "<span class=\"m\">(a + b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup></span>, <span class=\"m\">(a - b)<sup>2</sup> = a<sup>2</sup> - 2ab + b<sup>2</sup></span>, <span class=\"m\">(a + b)(a - b) = a<sup>2</sup> - b<sup>2</sup></span>. Die Rechengesetze sichern sie für alle Zahlen, das Bild zeigt für positive Längen, warum sie stimmen. Für höhere Potenzen liefert Zeile <span class=\"m\">n</span> des Pascalschen Dreiecks die Zahlen vor den Summanden von <span class=\"m\">(a + b)<sup>n</sup></span>.",
+"text": "<img class=\"fm\" src=\"FM:f-313.svg\" alt=\"(a + b)^2 = a^2 + 2ab + b^2\" style=\"height:1.144em;vertical-align:-0.131em\">, <img class=\"fm\" src=\"FM:f-314.svg\" alt=\"(a - b)^2 = a^2 - 2ab + b^2\" style=\"height:1.144em;vertical-align:-0.131em\">, <img class=\"fm\" src=\"FM:f-315.svg\" alt=\"(a + b)(a - b) = a^2 - b^2\" style=\"height:1.144em;vertical-align:-0.131em\">. Die Rechengesetze sichern sie für alle Zahlen, das Bild zeigt für positive Längen, warum sie stimmen. Für höhere Potenzen liefert Zeile <img class=\"fm\" src=\"FM:f-012.svg\" alt=\"n\" style=\"height:0.569em;vertical-align:-0.056em\"> des Pascalschen Dreiecks die Zahlen vor den Summanden von <img class=\"fm\" src=\"FM:f-043.svg\" alt=\"(a + b)^n\" style=\"height:1.144em;vertical-align:-0.131em\">.",
 "fund": "1.3, Etappe 3; ▲ 1, Etappe 1"
 },
 {
 "key": "faktorisieren",
 "name": "Faktorisieren",
-"text": "Einen Term als Produkt schreiben, etwa <span class=\"m\">x<sup>2</sup> + px + q = (x - x<sub>1</sub>)(x - x<sub>2</sub>)</span>; die Faktoren findet man mit dem Satz von Vieta. Steht rechts null, liefert das Nullprodukt dann die Lösungen.",
+"text": "Einen Term als Produkt schreiben, etwa <img class=\"fm\" src=\"FM:f-134.svg\" alt=\"x^2 + px + q = (x - x_1)(x - x_2)\" style=\"height:1.399em;vertical-align:-0.386em\">; die Faktoren findet man mit dem Satz von Vieta. Steht rechts null, liefert das Nullprodukt dann die Lösungen.",
 "fund": "4.3, Etappe 3"
 },
 {
@@ -1332,13 +1362,13 @@ var ORTE = [
 {
 "key": "gleichwertigeterme",
 "name": "Gleichwertige Terme",
-"text": "Terme, die für jede Nummer denselben Wert liefern; verschiedene Gliederungen derselben Figur führen zu gleichwertigen Termen. Genau: gleichwertig bezüglich einer Grundmenge <span class=\"m\">G</span>, wenn beide bei jeder Einsetzung aus <span class=\"m\">G</span> einen Wert haben und dieser derselbe ist (<span class=\"m\">x : x</span> und <span class=\"m\">1</span> nur ohne die <span class=\"m\">0</span>).",
+"text": "Terme, die für jede Nummer denselben Wert liefern; verschiedene Gliederungen derselben Figur führen zu gleichwertigen Termen. Genau: gleichwertig bezüglich einer Grundmenge <img class=\"fm\" src=\"FM:f-081.svg\" alt=\"G\" style=\"height:0.746em;vertical-align:-0.059em\">, wenn beide bei jeder Einsetzung aus <img class=\"fm\" src=\"FM:f-081.svg\" alt=\"G\" style=\"height:0.746em;vertical-align:-0.059em\"> einen Wert haben und dieser derselbe ist (<img class=\"fm\" src=\"FM:f-316.svg\" alt=\"x : x\" style=\"height:0.581em;vertical-align:-0.059em\"> und <img class=\"fm\" src=\"FM:f-027.svg\" alt=\"1\" style=\"height:0.757em;vertical-align:-0.059em\"> nur ohne die <img class=\"fm\" src=\"FM:f-023.svg\" alt=\"0\" style=\"height:0.774em;vertical-align:-0.059em\">).",
 "fund": "1.2, Etappe 1; 1.3, Etappe 1"
 },
 {
 "key": "kleinergauss",
 "name": "Kleiner Gauss",
-"text": "Die Summenformel <span class=\"m\">1 + 2 + … + n = n(n + 1)/2</span>: Zwei gleiche Treppen, eine gedreht, ergeben ein Rechteck mit <span class=\"m\">n</span> Spalten und <span class=\"m\">n + 1</span> Reihen. In 1.2 dreimal bewiesen: an einem Beispiel, am Bild und mit Variablen.",
+"text": "Die Summenformel <img class=\"fm\" src=\"FM:f-317.svg\" alt=\"1 + 2 + \\ldots + n = \\frac{n(n + 1)}{2}\" style=\"height:1.956em;vertical-align:-0.480em\">: Zwei gleiche Treppen, eine gedreht, ergeben ein Rechteck mit <img class=\"fm\" src=\"FM:f-012.svg\" alt=\"n\" style=\"height:0.569em;vertical-align:-0.056em\"> Spalten und <img class=\"fm\" src=\"FM:f-011.svg\" alt=\"n + 1\" style=\"height:0.769em;vertical-align:-0.071em\"> Reihen. In 1.2 dreimal bewiesen: an einem Beispiel, am Bild und mit Variablen.",
 "fund": "1.2, Etappe 2 und 4"
 },
 {
@@ -1350,13 +1380,13 @@ var ORTE = [
 {
 "key": "polynomterm",
 "name": "Polynomterm",
-"text": "Ein Term wie <span class=\"m\">n<sup>2</sup> + 2n + 2</span>, der aus Potenzen von <span class=\"m\">n</span> mit Zahlen davor besteht; der höchste Exponent ist sein Grad. Ein Polynomterm vom Grad <span class=\"m\">k</span> hat eine konstante <span class=\"m\">k</span>-te Differenz, beim Differenzenbilden sinkt der Grad um 1. Eine Folge hat genau dann einen Polynomterm, wenn eine ihrer Differenzen konstant wird.",
+"text": "Ein Term wie <img class=\"fm\" src=\"FM:f-318.svg\" alt=\"n^2 + 2n + 2\" style=\"height:1.033em;vertical-align:-0.071em\">, der aus Potenzen von <img class=\"fm\" src=\"FM:f-012.svg\" alt=\"n\" style=\"height:0.569em;vertical-align:-0.056em\"> mit Zahlen davor besteht; der höchste Exponent ist sein Grad. Ein Polynomterm vom Grad <img class=\"fm\" src=\"FM:f-040.svg\" alt=\"k\" style=\"height:0.812em;vertical-align:-0.059em\"> hat eine konstante <img class=\"fm\" src=\"FM:f-040.svg\" alt=\"k\" style=\"height:0.812em;vertical-align:-0.059em\">-te Differenz, beim Differenzenbilden sinkt der Grad um 1. Eine Folge hat genau dann einen Polynomterm, wenn eine ihrer Differenzen konstant wird.",
 "fund": "▲ 1, Etappe 3"
 },
 {
 "key": "rechengesetze",
 "name": "Rechengesetze",
-"text": "Die drei Gesetze, auf die sich jede Umformung stützt; sie gelten für alle Zahlen: Kommutativgesetz <span class=\"m\">a + b = b + a</span>, <span class=\"m\">a · b = b · a</span> (KG); Assoziativgesetz <span class=\"m\">(a + b) + c = a + (b + c)</span>, <span class=\"m\">(a · b) · c = a · (b · c)</span> (AG); Distributivgesetz <span class=\"m\">a · (b + c) = a · b + a · c</span> (DG).",
+"text": "Die drei Gesetze, auf die sich jede Umformung stützt; sie gelten für alle Zahlen: Kommutativgesetz <img class=\"fm\" src=\"FM:f-319.svg\" alt=\"a + b = b + a\" style=\"height:0.824em;vertical-align:-0.071em\">, <img class=\"fm\" src=\"FM:f-320.svg\" alt=\"a \\cdot b = b \\cdot a\" style=\"height:0.812em;vertical-align:-0.059em\"> (KG); Assoziativgesetz <img class=\"fm\" src=\"FM:f-321.svg\" alt=\"(a + b) + c = a + (b + c)\" style=\"height:1.144em;vertical-align:-0.131em\">, <img class=\"fm\" src=\"FM:f-322.svg\" alt=\"(a \\cdot b) \\cdot c = a \\cdot (b \\cdot c)\" style=\"height:1.144em;vertical-align:-0.131em\"> (AG); Distributivgesetz <img class=\"fm\" src=\"FM:f-323.svg\" alt=\"a \\cdot (b + c) = a \\cdot b + a \\cdot c\" style=\"height:1.144em;vertical-align:-0.131em\"> (DG).",
 "fund": "1.3, Etappe 3"
 },
 {
@@ -1386,13 +1416,13 @@ var ORTE = [
 {
 "key": "summenformel",
 "name": "Summenformel",
-"text": "Ein kurzer Term für eine Summe. Man erhält ihn, indem man die rekursive Beschreibung einer figurierten Zahl (was beim Wachsen dazukommt) mit der direkten (woraus die Figur gebaut ist) gleichsetzt, etwa <span class=\"m\">1 + 3 + … + (2n - 1) = n<sup>2</sup></span>.",
+"text": "Ein kurzer Term für eine Summe. Man erhält ihn, indem man die rekursive Beschreibung einer figurierten Zahl (was beim Wachsen dazukommt) mit der direkten (woraus die Figur gebaut ist) gleichsetzt, etwa <img class=\"fm\" src=\"FM:f-324.svg\" alt=\"1 + 3 + \\ldots + (2n - 1) = n^2\" style=\"height:1.144em;vertical-align:-0.131em\">.",
 "fund": "1.2, Etappe 2"
 },
 {
 "key": "termauslinkemrand",
 "name": "Term aus dem linken Rand",
-"text": "Die ersten Zahlen jeder Zeile eines Differenzenschemas bilden seinen linken Rand; ist eine Differenz konstant, legt er die ganze Folge fest. Satz nach Newton: Ist die <span class=\"m\">k</span>-te Differenz konstant und steht am linken Rand <span class=\"m\">r<sub>0</sub>, r<sub>1</sub>, …, r<sub>k</sub></span>, so gilt <span class=\"m\">a<sub>n</sub> = r<sub>0</sub> (n über 0) + r<sub>1</sub> (n über 1) + … + r<sub>k</sub> (n über k)</span>. Man liest die Zahlen am Rand ab und braucht kein Gleichungssystem.",
+"text": "Die ersten Zahlen jeder Zeile eines Differenzenschemas bilden seinen linken Rand; ist eine Differenz konstant, legt er die ganze Folge fest. Satz nach Newton: Ist die <img class=\"fm\" src=\"FM:f-040.svg\" alt=\"k\" style=\"height:0.812em;vertical-align:-0.059em\">-te Differenz konstant und steht am linken Rand <img class=\"fm\" src=\"FM:f-325.svg\" alt=\"r_0, r_1, \\ldots, r_k\" style=\"height:0.879em;vertical-align:-0.353em\">, so gilt <img class=\"fm\" src=\"FM:f-326.svg\" alt=\"a_n = r_0 \\binom{n}{0} + r_1 \\binom{n}{1} + \\ldots + r_k \\binom{n}{k}\" style=\"height:2.214em;vertical-align:-0.927em\">. Man liest die Zahlen am Rand ab und braucht kein Gleichungssystem.",
 "fund": "▲ 1, Etappe 1 und 3"
 },
 {
@@ -1413,25 +1443,25 @@ var ORTE = [
 {
 "key": "abzaehlbar",
 "name": "abzählbar",
-"text": "Eine Menge heisst abzählbar, wenn sie gleichmächtig zu <span class=\"m\"> N</span> ist; man kann ihre Elemente dann durchnummerieren, ohne eines auszulassen. <span class=\"m\"> Z</span> und <span class=\"m\"> Q</span> sind abzählbar.",
+"text": "Eine Menge heisst abzählbar, wenn sie gleichmächtig zu <img class=\"fm\" src=\"FM:f-327.svg\" alt=\"\\mathbb N\" style=\"height:0.723em;vertical-align:-0.045em\"> ist; man kann ihre Elemente dann durchnummerieren, ohne eines auszulassen. <img class=\"fm\" src=\"FM:f-328.svg\" alt=\"\\mathbb Z\" style=\"height:0.762em;vertical-align:-0.048em\"> und <img class=\"fm\" src=\"FM:f-264.svg\" alt=\"\\mathbb Q\" style=\"height:0.762em;vertical-align:-0.070em\"> sind abzählbar.",
 "fund": "6.3, Etappe 2"
 },
 {
 "key": "bijektiv",
 "name": "bijektiv",
-"text": "Eine Zuordnung <span class=\"m\">f A B</span> heisst bijektiv (eineindeutig), wenn es zu jedem <span class=\"m\">b ∈ B</span> genau ein <span class=\"m\">a ∈ A</span> gibt mit <span class=\"m\">f(a) = b</span>. Beispiel: <span class=\"m\">n n<sup>2</sup></span> von den natürlichen Zahlen zu den Quadratzahlen.",
+"text": "Eine Zuordnung <img class=\"fm\" src=\"FM:f-329.svg\" alt=\"f\\colon A \\to B\" style=\"height:0.777em;vertical-align:-0.059em\"> heisst bijektiv (eineindeutig), wenn es zu jedem <img class=\"fm\" src=\"FM:f-330.svg\" alt=\"b \\in B\" style=\"height:0.812em;vertical-align:-0.059em\"> genau ein <img class=\"fm\" src=\"FM:f-331.svg\" alt=\"a \\in A\" style=\"height:0.777em;vertical-align:-0.059em\"> gibt mit <img class=\"fm\" src=\"FM:f-332.svg\" alt=\"f(a) = b\" style=\"height:1.144em;vertical-align:-0.131em\">. Beispiel: <img class=\"fm\" src=\"FM:f-333.svg\" alt=\"n \\mapsto n^2\" style=\"height:1.018em;vertical-align:-0.056em\"> von den natürlichen Zahlen zu den Quadratzahlen.",
 "fund": "6.3, Etappe 2"
 },
 {
 "key": "diagonalverfahren",
 "name": "erstes und zweites Diagonalverfahren",
-"text": "Erstes Cantorsches Diagonalverfahren: Man schreibt alle Brüche <span class=\"m\"> mn</span> in eine Tabelle und läuft die endlich langen Diagonalen ab, auf denen <span class=\"m\">m + n</span> gleich ist; so kommt man an jedem Bruch vorbei, <span class=\"m\"> Q</span> ist abzählbar. Zweites Cantorsches Diagonalverfahren: Zu einer Liste <span class=\"m\">r<sub>1</sub>, r<sub>2</sub>, r<sub>3</sub>, …</span> baut man ein Element, das sich vom <span class=\"m\">k</span>-ten Element an der <span class=\"m\">k</span>-ten Stelle unterscheidet; es fehlt in der Liste, also ist <span class=\"m\"> R</span> nicht abzählbar.",
+"text": "Erstes Cantorsches Diagonalverfahren: Man schreibt alle Brüche <img class=\"fm\" src=\"FM:f-334.svg\" alt=\"\\frac mn\" style=\"height:1.578em;vertical-align:-0.477em\"> in eine Tabelle und läuft die endlich langen Diagonalen ab, auf denen <img class=\"fm\" src=\"FM:f-335.svg\" alt=\"m + n\" style=\"height:0.620em;vertical-align:-0.071em\"> gleich ist; so kommt man an jedem Bruch vorbei, <img class=\"fm\" src=\"FM:f-264.svg\" alt=\"\\mathbb Q\" style=\"height:0.762em;vertical-align:-0.070em\"> ist abzählbar. Zweites Cantorsches Diagonalverfahren: Zu einer Liste <img class=\"fm\" src=\"FM:f-336.svg\" alt=\"r_1, r_2, r_3, \\ldots\" style=\"height:0.849em;vertical-align:-0.323em\"> baut man ein Element, das sich vom <img class=\"fm\" src=\"FM:f-040.svg\" alt=\"k\" style=\"height:0.812em;vertical-align:-0.059em\">-ten Element an der <img class=\"fm\" src=\"FM:f-040.svg\" alt=\"k\" style=\"height:0.812em;vertical-align:-0.059em\">-ten Stelle unterscheidet; es fehlt in der Liste, also ist <img class=\"fm\" src=\"FM:f-266.svg\" alt=\"\\mathbb R\" style=\"height:0.763em;vertical-align:-0.058em\"> nicht abzählbar.",
 "fund": "6.3, Etappe 3 und 4"
 },
 {
 "key": "gleichmaechtig",
 "name": "gleichmächtig",
-"text": "Zwei Mengen <span class=\"m\">A</span> und <span class=\"m\">B</span> heissen gleichmächtig, wenn es eine bijektive Zuordnung zwischen ihnen gibt: Jedes Element bekommt genau einen Partner, keines bleibt übrig. Bei unendlichen Mengen kann ein Teil so gross sein wie das Ganze.",
+"text": "Zwei Mengen <img class=\"fm\" src=\"FM:f-014.svg\" alt=\"A\" style=\"height:0.777em;vertical-align:-0.059em\"> und <img class=\"fm\" src=\"FM:f-015.svg\" alt=\"B\" style=\"height:0.767em;vertical-align:-0.059em\"> heissen gleichmächtig, wenn es eine bijektive Zuordnung zwischen ihnen gibt: Jedes Element bekommt genau einen Partner, keines bleibt übrig. Bei unendlichen Mengen kann ein Teil so gross sein wie das Ganze.",
 "fund": "6.3, Etappe 2"
 },
 {
@@ -1443,7 +1473,7 @@ var ORTE = [
 {
 "key": "ueberabzaehlbar",
 "name": "überabzählbar",
-"text": "Eine unendliche Menge, die nicht abzählbar ist, also nicht gleichmächtig zu <span class=\"m\"> N</span>. <span class=\"m\"> R</span> ist überabzählbar; schon die reellen Zahlen zwischen 0 und 1 lassen sich nicht abzählen.",
+"text": "Eine unendliche Menge, die nicht abzählbar ist, also nicht gleichmächtig zu <img class=\"fm\" src=\"FM:f-327.svg\" alt=\"\\mathbb N\" style=\"height:0.723em;vertical-align:-0.045em\">. <img class=\"fm\" src=\"FM:f-266.svg\" alt=\"\\mathbb R\" style=\"height:0.763em;vertical-align:-0.058em\"> ist überabzählbar; schon die reellen Zahlen zwischen 0 und 1 lassen sich nicht abzählen.",
 "fund": "6.3, Etappe 4"
 }
 ]
@@ -1458,19 +1488,19 @@ var ORTE = [
 {
 "key": "buchstabealsetikett",
 "name": "Buchstabe als Etikett",
-"text": "Der Buchstabe steht für das Ding selbst statt für eine Zahl: <span class=\"m\">F</span> für «die Frau», <span class=\"m\">a</span> für «Apfel». Die grösste Hürde am Anfang der Algebra; in der Literatur auch Gegenstandsauffassung, nicht zu verwechseln mit dem Gegenstandsaspekt.",
+"text": "Der Buchstabe steht für das Ding selbst statt für eine Zahl: <img class=\"fm\" src=\"FM:f-337.svg\" alt=\"F\" style=\"height:0.767em;vertical-align:-0.056em\"> für «die Frau», <img class=\"fm\" src=\"FM:f-008.svg\" alt=\"a\" style=\"height:0.570em;vertical-align:-0.059em\"> für «Apfel». Die grösste Hürde am Anfang der Algebra; in der Literatur auch Gegenstandsauffassung, nicht zu verwechseln mit dem Gegenstandsaspekt.",
 "fund": "1.1, Etappe 3"
 },
 {
 "key": "nalsnummer",
-"name": "<span class=\"m\">n</span> als Nummer",
-"text": "In Termen zu Figurenfolgen steht <span class=\"m\">n</span> nicht für die Hölzchen, sondern für die Nummer der Figur. Die Anzahl ist der Wert des Terms für diese Nummer.",
+"name": "<img class=\"fm\" src=\"FM:f-012.svg\" alt=\"n\" style=\"height:0.569em;vertical-align:-0.056em\"> als Nummer",
+"text": "In Termen zu Figurenfolgen steht <img class=\"fm\" src=\"FM:f-012.svg\" alt=\"n\" style=\"height:0.569em;vertical-align:-0.056em\"> nicht für die Hölzchen, sondern für die Nummer der Figur. Die Anzahl ist der Wert des Terms für diese Nummer.",
 "fund": "1.2, Etappe 1"
 },
 {
 "key": "rollenvariable",
 "name": "Rollen der Variablen",
-"text": "Die Rollen sagen, <i>wofür</i> eine Variable steht: als <i>Unbekannte</i> für eine gesuchte Zahl, mit der man rechnet, als wäre sie schon bekannt (Zahlenrätsel, al-Chwarizmi); als <i>allgemeine Zahl</i> für jede Zahl (Zahlentrick, Viète); als <i>Veränderliche</i> für eine veränderliche Grösse (Treppenformel, Descartes); als <i>Platzhalter</i>, in den man Zahlen einsetzt (wie in <span class=\"m\">2x + 1</span>).",
+"text": "Die Rollen sagen, <i>wofür</i> eine Variable steht: als <i>Unbekannte</i> für eine gesuchte Zahl, mit der man rechnet, als wäre sie schon bekannt (Zahlenrätsel, al-Chwarizmi); als <i>allgemeine Zahl</i> für jede Zahl (Zahlentrick, Viète); als <i>Veränderliche</i> für eine veränderliche Grösse (Treppenformel, Descartes); als <i>Platzhalter</i>, in den man Zahlen einsetzt (wie in <img class=\"fm\" src=\"FM:f-338.svg\" alt=\"2x + 1\" style=\"height:0.769em;vertical-align:-0.071em\">).",
 "fund": "1.1, Etappe 4"
 },
 {
@@ -1485,7 +1515,7 @@ var ORTE = [
 "key": "wohldefiniertheit",
 "name": "Wohldefiniertheit",
 "touren": "2.3 Potenzweg, 3.3 Kalenderrunde",
-"text": "Hat ein Objekt mehrere Namen, wie der Bruch <span class=\"m\">1/3 = 2/6</span>, darf ein festgelegter Wert nicht vom Namen abhängen; hängt er nicht davon ab, heisst die Festlegung wohldefiniert. wohldefiniert",
+"text": "Hat ein Objekt mehrere Namen, wie der Bruch <img class=\"fm\" src=\"FM:f-339.svg\" alt=\"\\frac13 = \\frac26\" style=\"height:1.703em;vertical-align:-0.480em\">, darf ein festgelegter Wert nicht vom Namen abhängen; hängt er nicht davon ab, heisst die Festlegung wohldefiniert. wohldefiniert",
 "fund": "2.3, Etappe 3",
 "begriffe": [
 {
@@ -1500,49 +1530,49 @@ var ORTE = [
 "key": "zahlbereich",
 "name": "Zahlbereich",
 "touren": "4.3 Quadratrunde, ▲ 4 Cardanos Pass, 5.1 Baustellenweg, ▲ 5 Zirkelgrat",
-"text": "ort-zahlbereichserweiterungOb eine Gleichung lösbar ist, hängt vom Zahlbereich ab, und jeder neue Zahlbereich schliesst eine Lücke: In <span class=\"m\">ℕ</span> kann man nicht immer subtrahieren, in <span class=\"m\">ℤ</span> nicht immer dividieren. Erweitert wird ein Zahlbereich so, dass die alten Rechenregeln weiter gelten.",
+"text": "ort-zahlbereichserweiterungOb eine Gleichung lösbar ist, hängt vom Zahlbereich ab, und jeder neue Zahlbereich schliesst eine Lücke: In <img class=\"fm\" src=\"FM:f-060.svg\" alt=\"\\mathbb{N}\" style=\"height:0.723em;vertical-align:-0.045em\"> kann man nicht immer subtrahieren, in <img class=\"fm\" src=\"FM:f-047.svg\" alt=\"\\mathbb{Z}\" style=\"height:0.762em;vertical-align:-0.048em\"> nicht immer dividieren. Erweitert wird ein Zahlbereich so, dass die alten Rechenregeln weiter gelten.",
 "fund": "4.3, Etappe 4; 5.1, Etappe 1",
 "begriffe": [
 {
 "key": "abgeschlossen",
 "name": "abgeschlossen",
-"text": "Ein Zahlbereich heisst abgeschlossen bezüglich einer Rechenart, wenn diese Rechenart, angewandt auf zwei Zahlen des Bereichs, immer wieder eine Zahl des Bereichs ergibt. <span class=\"m\">ℕ</span> ist nicht abgeschlossen bezüglich der Subtraktion, <span class=\"m\">ℤ</span> bezüglich Addition, Subtraktion und Multiplikation schon.",
+"text": "Ein Zahlbereich heisst abgeschlossen bezüglich einer Rechenart, wenn diese Rechenart, angewandt auf zwei Zahlen des Bereichs, immer wieder eine Zahl des Bereichs ergibt. <img class=\"fm\" src=\"FM:f-060.svg\" alt=\"\\mathbb{N}\" style=\"height:0.723em;vertical-align:-0.045em\"> ist nicht abgeschlossen bezüglich der Subtraktion, <img class=\"fm\" src=\"FM:f-047.svg\" alt=\"\\mathbb{Z}\" style=\"height:0.762em;vertical-align:-0.048em\"> bezüglich Addition, Subtraktion und Multiplikation schon.",
 "fund": "5.1, Etappe 1"
 },
 {
 "key": "erfindenundbauen",
 "name": "Erfinden und Bauen",
-"text": "Zwei Wege zu neuen Zahlen: Beim Erfinden nimmt man eine Lösung, etwa von <span class=\"m\">x + 3 = 1</span>, als neue Zahl dazu und verlangt, dass die Rechengesetze weiter gelten; das sagt, <i>wie</i> man rechnen muss. Beim Bauen konstruiert man die neuen Zahlen aus den alten, etwa aus Paaren; das zeigt, <i>dass</i> es widerspruchsfrei geht.",
+"text": "Zwei Wege zu neuen Zahlen: Beim Erfinden nimmt man eine Lösung, etwa von <img class=\"fm\" src=\"FM:f-340.svg\" alt=\"x + 3 = 1\" style=\"height:0.786em;vertical-align:-0.071em\">, als neue Zahl dazu und verlangt, dass die Rechengesetze weiter gelten; das sagt, <i>wie</i> man rechnen muss. Beim Bauen konstruiert man die neuen Zahlen aus den alten, etwa aus Paaren; das zeigt, <i>dass</i> es widerspruchsfrei geht.",
 "fund": "5.1, Etappe 4"
 },
 {
 "key": "klasse",
 "name": "Klasse",
-"text": "Alle Paare, die zu einem Paar äquivalent sind, bilden eine Klasse, etwa <span class=\"m\">{(0, 3), (1, 4), (2, 5), (3, 6), …}</span>. Mit Klassen rechnet man, indem man mit ihren Vertretern rechnet.",
+"text": "Alle Paare, die zu einem Paar äquivalent sind, bilden eine Klasse, etwa <img class=\"fm\" src=\"FM:f-341.svg\" alt=\"\\{(0, 3),\\ (1, 4),\\ (2, 5),\\ (3, 6),\\ \\ldots\\}\" style=\"height:1.242em;vertical-align:-0.229em\">. Mit Klassen rechnet man, indem man mit ihren Vertretern rechnet.",
 "fund": "5.1, Etappe 2"
 },
 {
 "key": "komplexezahlen",
 "name": "komplexe Zahlen (Ausblick)",
-"text": "Bei <span class=\"m\">x<sup>3</sup> = 15x + 4</span> führt Cardanos Formel auf <span class=\"m\">√-121</span>. Bombelli rechnete 1572 mit <span class=\"m\">√-1</span>, als wäre es eine Zahl, nach den alten Rechenregeln und mit <span class=\"m\">(√-1)<sup>2</sup> = -1</span>; die Wurzeln aus <span class=\"m\">-1</span> heben sich weg, heraus kommt die Lösung <span class=\"m\">x = 4</span>. Zahlen mit <span class=\"m\">√-1</span> heissen heute komplexe Zahlen; mit ihnen wird auch <span class=\"m\">x<sup>2</sup> + 1 = 0</span> lösbar. Sie sind Thema des Moduls MA02.02.",
+"text": "Bei <img class=\"fm\" src=\"FM:f-090.svg\" alt=\"x^3 = 15x + 4\" style=\"height:1.050em;vertical-align:-0.071em\"> führt Cardanos Formel auf <img class=\"fm\" src=\"FM:f-342.svg\" alt=\"\\sqrt{-121}\" style=\"height:1.016em;vertical-align:-0.079em\">. Bombelli rechnete 1572 mit <img class=\"fm\" src=\"FM:f-343.svg\" alt=\"\\sqrt{-1}\" style=\"height:1.016em;vertical-align:-0.079em\">, als wäre es eine Zahl, nach den alten Rechenregeln und mit <img class=\"fm\" src=\"FM:f-344.svg\" alt=\"(\\sqrt{-1})^2 = -1\" style=\"height:1.144em;vertical-align:-0.131em\">; die Wurzeln aus <img class=\"fm\" src=\"FM:f-285.svg\" alt=\"-1\" style=\"height:0.757em;vertical-align:-0.059em\"> heben sich weg, heraus kommt die Lösung <img class=\"fm\" src=\"FM:f-345.svg\" alt=\"x = 4\" style=\"height:0.737em;vertical-align:-0.059em\">. Zahlen mit <img class=\"fm\" src=\"FM:f-343.svg\" alt=\"\\sqrt{-1}\" style=\"height:1.016em;vertical-align:-0.079em\"> heissen heute komplexe Zahlen; mit ihnen wird auch <img class=\"fm\" src=\"FM:f-112.svg\" alt=\"x^2 + 1 = 0\" style=\"height:1.033em;vertical-align:-0.071em\"> lösbar. Sie sind Thema des Moduls MA02.02.",
 "fund": "▲ 4, Etappe 4"
 },
 {
 "key": "konstruierbarezahl",
 "name": "konstruierbare Zahl",
-"text": "Eine reelle Zahl <span class=\"m\">a</span> heisst konstruierbar, wenn man den Punkt <span class=\"m\">(a | 0)</span> in endlich vielen Schritten mit Zirkel und Lineal aus den Punkten <span class=\"m\">(0 | 0)</span> und <span class=\"m\">(1 | 0)</span> konstruieren kann. Das sind genau die Zahlen, die man aus rationalen Zahlen mit <span class=\"m\">+</span>, <span class=\"m\">-</span>, <span class=\"m\">·</span>, <span class=\"m\">:</span> und Quadratwurzeln erhält.",
+"text": "Eine reelle Zahl <img class=\"fm\" src=\"FM:f-008.svg\" alt=\"a\" style=\"height:0.570em;vertical-align:-0.059em\"> heisst konstruierbar, wenn man den Punkt <img class=\"fm\" src=\"FM:f-346.svg\" alt=\"(a \\,|\\, 0)\" style=\"height:1.242em;vertical-align:-0.229em\"> in endlich vielen Schritten mit Zirkel und Lineal aus den Punkten <img class=\"fm\" src=\"FM:f-347.svg\" alt=\"(0 \\,|\\, 0)\" style=\"height:1.242em;vertical-align:-0.229em\"> und <img class=\"fm\" src=\"FM:f-348.svg\" alt=\"(1 \\,|\\, 0)\" style=\"height:1.242em;vertical-align:-0.229em\"> konstruieren kann. Das sind genau die Zahlen, die man aus rationalen Zahlen mit <img class=\"fm\" src=\"FM:f-073.svg\" alt=\"+\" style=\"height:0.620em;vertical-align:-0.071em\">, <img class=\"fm\" src=\"FM:f-074.svg\" alt=\"-\" style=\"height:0.416em;vertical-align:-0.045em\">, <img class=\"fm\" src=\"FM:f-127.svg\" alt=\"\\cdot\" style=\"height:0.365em;vertical-align:-0.045em\">, <img class=\"fm\" src=\"FM:f-128.svg\" alt=\":\" style=\"height:0.567em;vertical-align:-0.045em\"> und Quadratwurzeln erhält.",
 "fund": "▲ 5, Etappe 1"
 },
 {
 "key": "koerper",
 "name": "Körper",
-"text": "Ein Zahlbereich mit 0 und 1, aus dem Addieren, Subtrahieren, Multiplizieren und Dividieren (ausser durch 0) nicht hinausführen. <span class=\"m\">ℚ</span>, <span class=\"m\">ℝ</span>, <span class=\"m\">ℚ(√2)</span> und die konstruierbaren Zahlen sind Körper, <span class=\"m\">ℤ</span> ist keiner: <span class=\"m\">1 : 2</span> führt hinaus.",
+"text": "Ein Zahlbereich mit 0 und 1, aus dem Addieren, Subtrahieren, Multiplizieren und Dividieren (ausser durch 0) nicht hinausführen. <img class=\"fm\" src=\"FM:f-005.svg\" alt=\"\\mathbb{Q}\" style=\"height:0.762em;vertical-align:-0.070em\">, <img class=\"fm\" src=\"FM:f-111.svg\" alt=\"\\mathbb{R}\" style=\"height:0.763em;vertical-align:-0.058em\">, <img class=\"fm\" src=\"FM:f-349.svg\" alt=\"\\mathbb{Q}(\\sqrt{2})\" style=\"height:1.144em;vertical-align:-0.131em\"> und die konstruierbaren Zahlen sind Körper, <img class=\"fm\" src=\"FM:f-047.svg\" alt=\"\\mathbb{Z}\" style=\"height:0.762em;vertical-align:-0.048em\"> ist keiner: <img class=\"fm\" src=\"FM:f-350.svg\" alt=\"1 : 2\" style=\"height:0.757em;vertical-align:-0.059em\"> führt hinaus.",
 "fund": "▲ 5, Etappe 4"
 },
 {
 "key": "qwurzel2",
-"name": "<span class=\"m\">ℚ(√2)</span>",
-"text": "Die Menge aller Zahlen <span class=\"m\">a + b√2</span> mit <span class=\"m\">a, b ∈ ℚ</span>. Auch Produkte und Quotienten haben wieder diese Form, etwa <span class=\"m\">1/1 + √2 = -1 + √2</span>; <span class=\"m\">ℚ(√2)</span> ist ein Körper.",
+"name": "<img class=\"fm\" src=\"FM:f-349.svg\" alt=\"\\mathbb{Q}(\\sqrt{2})\" style=\"height:1.144em;vertical-align:-0.131em\">",
+"text": "Die Menge aller Zahlen <img class=\"fm\" src=\"FM:f-351.svg\" alt=\"a + b\\sqrt{2}\" style=\"height:1.016em;vertical-align:-0.081em\"> mit <img class=\"fm\" src=\"FM:f-352.svg\" alt=\"a, b \\in \\mathbb{Q}\" style=\"height:0.915em;vertical-align:-0.163em\">. Auch Produkte und Quotienten haben wieder diese Form, etwa <img class=\"fm\" src=\"FM:f-353.svg\" alt=\"\\frac{1}{1 + \\sqrt{2}} = -1 + \\sqrt{2}\" style=\"height:1.824em;vertical-align:-0.600em\">; <img class=\"fm\" src=\"FM:f-349.svg\" alt=\"\\mathbb{Q}(\\sqrt{2})\" style=\"height:1.144em;vertical-align:-0.131em\"> ist ein Körper.",
 "fund": "▲ 5, Etappe 4"
 },
 {
@@ -1652,7 +1682,7 @@ var BRUECKE = {
 "satz": "Sie untersuchen, wo in einer Lernumgebung periodische Dezimalbrüche entstehen und wie sie damit umgeht."
 },
 "6.2": {
-"titel": "Wie genau ist <span class=\"m\"> 2</span> in mb2 E1–E2?",
+"titel": "Wie genau ist <img class=\"fm\" src=\"FM:f-013.svg\" alt=\"\\sqrt 2\" style=\"height:1.016em;vertical-align:-0.081em\"> in mb2 E1–E2?",
 "satz": "Sie untersuchen, wie eine Lernumgebung zur Wurzel führt und wo Fehlvorstellungen entstehen oder bearbeitet werden."
 },
 "6.3": {
@@ -1664,3 +1694,7 @@ var BRUECKE = {
 "satz": "Sie bereiten Euklids Beweis für Lernende der Sekundarstufe I auf."
 }
 };
+(function () { var d = new URL('formeln/', document.currentScript.src).href;
+  function f(x) { if (typeof x === 'string') return x.split('src="FM:').join('src="' + d);
+    if (Array.isArray(x)) return x.map(f); if (x && typeof x === 'object') { for (var k in x) x[k] = f(x[k]); } return x; }
+  ARTEN = f(ARTEN); STUECKE = f(STUECKE); ORTE = f(ORTE); BRUECKE = f(BRUECKE); })();
