@@ -182,18 +182,34 @@ main > .links { display: contents; }
 .route svg path { filter: drop-shadow(0 0 2px #fff); }
 .mitbanner { padding-bottom: 0; }
 .blass .mitbanner::after, .blass .mitbanner::before { display: none; }
+@media (min-width: 66rem) {
+  main { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "pfad pfad pfad" "kopf kn short" "route route route" "wt wt wt" "wege wege wege"; column-gap: .8rem; }
+  .titel { margin: .3rem 0 .5rem; align-self: end; }
+  .titel h2 { font-size: 2.3rem; }
+  .titel .frage { font-size: 1.05rem; }
+  .knoepfe { grid-template-columns: repeat(4, auto); gap: .4rem; margin: 0 0 .55rem; align-self: end; }
+  .knoepfe button, .knoepfe a.kn { padding: .2rem .55rem .2rem .25rem; gap: .4rem; border-radius: .4rem; }
+  .knoepfe button .sq, .knoepfe a.kn .sq { width: 1.55rem; height: 1.55rem; font-size: .72rem; }
+  .knoepfe button b, .knoepfe a.kn b { font-size: 1.05rem; }
+  .short { align-self: end; margin: 0 0 .55rem; padding: .2rem .5rem .2rem .25rem; gap: .4rem; font-size: .72rem; line-height: 1.15; }
+  .short .hoch { width: 1.55rem; height: 1.55rem; font-size: .65rem; border-radius: .3rem; }
+  .pfad { padding-top: .6rem; }
+  .wege { margin-top: .7rem; }
+}
 .route svg.banner .lab { stroke: none; }
 .route .bzeile { font: 700 17px var(--hand); fill: var(--tinte); }
 .route svg.banner .stn:hover circle, .route svg.banner .stn:focus circle { stroke-width: 3; }
 .route svg.banner .stn:hover .punkt { r: 8; }
-.mitbanner > .ort, .mitbanner > .legende { padding-top: .15rem; padding-bottom: .15rem; background: none; position: relative; z-index: 2; }   
-.mitbanner > .legende { justify-content: flex-end; }
-.mitbanner svg { position: relative; z-index: 0; margin-top: -1.55rem; }
-.blass .mitbanner::after { display: block; content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: auto; height: 3rem; z-index: 1; background: linear-gradient(rgba(255,255,255,.92) 35%, rgba(255,255,255,0)); pointer-events: none; }
-.mitbanner > .ort { font-size: .95rem; }
-.mitbanner > .ort .gnr { width: 1.2rem; height: 1.2rem; font-size: .8rem; }
-.mitbanner .legende .fuenf { gap: .5rem; } .mitbanner .legende .fuenf span, .mitbanner .legende .zwei { font-size: .6rem; }
-.mitbanner .legende .fuenf .fa, .mitbanner .legende .zwei .fa { font-size: .7rem; }
+.route > .ort, .route > .legende { padding-top: .15rem; padding-bottom: .55rem; background: linear-gradient(rgba(255,255,255,.92) 45%, rgba(255,255,255,0)); position: absolute; top: 0; z-index: 2; }
+.route > .ort { left: 0; right: 0; padding-bottom: 1rem; background: linear-gradient(rgba(255,255,255,.92) 40%, rgba(255,255,255,0)); } .route > .legende { right: 0; max-width: 72%; justify-content: flex-end; flex-wrap: wrap; background: none; z-index: 3; }   
+.route { padding-bottom: 0; } .route svg { position: relative; z-index: 0; margin-top: 0; }   
+.route > .ort { font-size: .95rem; }
+.route > .ort .gnr { width: 1.2rem; height: 1.2rem; font-size: .8rem; }
+.route .legende .fuenf { gap: .5rem; } .route .legende .fuenf span, .route .legende .zwei { font-size: .6rem; gap: .5rem; padding-left: .5rem; }
+.route .legende .fuenf .fa, .route .legende .zwei .fa { font-size: .7rem; }
+.route > .legende { display: flex; align-items: center; gap: .5rem; margin: 0; border: 0; flex-wrap: nowrap; }
+.route .legende .fuenf { display: flex; } .route .legende .fuenf span { flex-direction: row; gap: .2rem; }
+.route .legende .zwei { display: flex; margin: 0; padding: 0 0 0 .5rem; border: 0; border-left: 1px dashed var(--weg-rand); }
 .route svg.banner circle { filter: drop-shadow(0 1px 2px rgba(0,0,0,.25)); }
 </style>
 </head>
@@ -309,6 +325,10 @@ const BANNER = {
   "1.2": { bild: "R-1-2", y: [206, 227, 229, 214] },
   "1.3": { bild: "R-1-3", y: [238, 209, 211, 203] },
   "1.G": { bild: "R-1-G", y: [242, 230, 232, 214] },
+  "2.1": { bild: "R-2-1", y: [228, 229, 216, 226] },
+  "2.2": { bild: "R-2-2", y: [222, 225, 222, 231] },
+  "2.3": { bild: "R-2-3", y: [225, 232, 222, 232] },
+  "2.G": { bild: "R-2-G", y: [238, 230, 220, 210] },
 };
 function bannerRoute(k) {
   const [, , et] = W[k], b = BANNER[k], H = 346,   
@@ -334,7 +354,8 @@ function route(k) {
   const [, , et] = W[k], kp = KOPF[k], H = 208, FS = BLASE ? 13 : 14, LH = BLASE ? 15 : 16, R = 20, BL = bildname(k);
   const wk = k.endsWith("G") && /gipfelbild/.test(location.search) ? "g" : k[0], w = mitLage(WEG[wk], wk);
   const X = w.stn.map(p => p[0]), Y = w.stn.map(p => p[1]);
-  let s = `<svg viewBox="0 0 1120 ${H}" class="${BLASE ? "blasen" : "frei"}" role="img" aria-label="Route der Wanderung"><defs><filter id="vorn" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -.75 -2.5 -.25 0 3.15"/></filter></defs>`;
+  const OY = (346 - H) / 2;   
+  let s = `<svg viewBox="0 ${-OY} 1120 346" class="${BLASE ? "blasen" : "frei"}" role="img" aria-label="Route der Wanderung"><defs><filter id="vorn" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -.75 -2.5 -.25 0 3.15"/></filter></defs>`;
   const glatt = P => P.slice(0, -1).map((p, i) => { const a = P[i - 1] || p, b = P[i + 1], c = P[i + 2] || b;
     return `C${p[0] + (b[0] - a[0]) / 6},${p[1] + (b[1] - a[1]) / 6} ${b[0] - (c[0] - p[0]) / 6},${b[1] - (c[1] - p[1]) / 6} ${b[0]},${b[1]}`; }).join(" ");
   s += `<path d="M${w.weg[0][0]},${w.weg[0][1]} ${glatt(w.weg)}" fill="none" stroke="${css("weg")}" stroke-width="4" stroke-dasharray="12 7"/>`;
