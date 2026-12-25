@@ -180,6 +180,21 @@ main > .links { display: contents; }
 .route .blase { fill: rgba(255,255,255,.88); stroke: rgba(122,74,30,.35); stroke-width: 1.5; }
 .route .abst, .route .start { paint-order: stroke; stroke: rgba(255,255,255,.92); stroke-width: 6px; stroke-linejoin: round; }
 .route svg path { filter: drop-shadow(0 0 2px #fff); }
+.mitbanner { padding-bottom: 0; }
+.blass .mitbanner::after, .blass .mitbanner::before { display: none; }
+.route svg.banner .lab { stroke: none; }
+.route .bzeile { font: 700 17px var(--hand); fill: var(--tinte); }
+.route svg.banner .stn:hover circle, .route svg.banner .stn:focus circle { stroke-width: 3; }
+.route svg.banner .stn:hover .punkt { r: 8; }
+.mitbanner > .ort, .mitbanner > .legende { padding-top: .15rem; padding-bottom: .15rem; background: none; position: relative; z-index: 2; }   
+.mitbanner > .legende { justify-content: flex-end; }
+.mitbanner svg { position: relative; z-index: 0; margin-top: -1.55rem; }
+.blass .mitbanner::after { display: block; content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: auto; height: 3rem; z-index: 1; background: linear-gradient(rgba(255,255,255,.92) 35%, rgba(255,255,255,0)); pointer-events: none; }
+.mitbanner > .ort { font-size: .95rem; }
+.mitbanner > .ort .gnr { width: 1.2rem; height: 1.2rem; font-size: .8rem; }
+.mitbanner .legende .fuenf { gap: .5rem; } .mitbanner .legende .fuenf span, .mitbanner .legende .zwei { font-size: .6rem; }
+.mitbanner .legende .fuenf .fa, .mitbanner .legende .zwei .fa { font-size: .7rem; }
+.route svg.banner circle { filter: drop-shadow(0 1px 2px rgba(0,0,0,.25)); }
 </style>
 </head>
 <body>
@@ -289,7 +304,33 @@ new MutationObserver(() => requestAnimationFrame(() => { blasenAnpassen(); bildL
 document.fonts && document.fonts.ready.then(blasenAnpassen);
 addEventListener("resize", bildLegen);
 function zone(k) { const w = WEG[k.endsWith("G") && /gipfelbild/.test(location.search) ? "g" : k[0]]; return [0, 0, w.zone]; }
+const BANNER = {   
+  "1.1": { bild: "R-1-1", y: [172, 205, 198, 213], x: { 0: 192 } },   
+  "1.2": { bild: "R-1-2", y: [206, 227, 229, 214] },
+  "1.3": { bild: "R-1-3", y: [238, 209, 211, 203] },
+  "1.G": { bild: "R-1-G", y: [242, 230, 232, 214] },
+};
+function bannerRoute(k) {
+  const [, , et] = W[k], b = BANNER[k], H = 346,   
+    SY = 300, ECKIG = !/icon=rund/.test(location.search), FS = 17, LH = 19;
+  let s = `<svg viewBox="0 0 1120 ${H}" class="frei banner" role="img" aria-label="Route der Wanderung"><image href="gemeinsam/bilder/banner/${b.bild}.jpg" x="0" y="0" width="1120" height="373" preserveAspectRatio="none"/>`;
+  const E = et.map(([f, t], i) => ({ f, z: ausgleichen(t), a: `data-et="${i}" aria-label="Etappe ${i + 1}: ${esc(t)}"`, ic: ICON[f], p: true }));
+  E.push({ f: "weg", z: ["Brückenschlag"], a: `data-br="1" aria-label="Brückenschlag"`, ic: "&#xf557;", p: null });
+  const SL = (1120 - 48) / E.length;
+  E.forEach((e, i) => { e.w = 38 + Math.max(...e.z.map(z => z.length)) * FS * .56; const m = 24 + SL * (i + .5); e.l = m - e.w / 2; if (e.p) e.p = [b.x && b.x[i] || Math.round(m), b.y[i]]; });
+  E.forEach(e => {
+    const n = e.z.length, cx = e.l + 14, cy = SY + LH / 2 - 4, dy = (2 - n) * LH / 2, c = css(e.f);   
+    let t = `<g class="stn" tabindex="0" role="button" ${e.a}><rect x="${e.l - 6}" y="${SY - 30}" width="${e.w + 12}" height="${2 * LH + 34}" fill="transparent"/>`;
+    if (e.p) t += `<line x1="${e.p[0]}" y1="${e.p[1] + 6}" x2="${e.p[0]}" y2="${SY - 26}" stroke="${css("weg-tief")}" stroke-width="1.6" stroke-dasharray="3 4"/><circle class="punkt" cx="${e.p[0]}" cy="${e.p[1]}" r="6" fill="${css("weg-tief")}" stroke="#fff" stroke-width="2"/>`;
+    t += ECKIG ? `<rect x="${cx - 14}" y="${cy - 14}" width="28" height="28" rx="3" fill="${c}26" stroke="${c}" stroke-width="2"/>` : `<circle cx="${cx}" cy="${cy}" r="16" fill="${c}26" stroke="${c}" stroke-width="2"/>`;
+    t += `<text class="icon" x="${cx}" y="${cy}" font-size="15" fill="${c}">${e.ic}</text>`;
+    t += e.z.map((z, j) => `<text class="lab bzeile" x="${e.l + 36}" y="${SY + dy + j * LH + 2}">${esc(z)}</text>`).join("");
+    s += t + `</g>`;
+  });
+  return s + `</svg>`;
+}
 function route(k) {
+  if (BANNER[k]) return bannerRoute(k);
   const [, , et] = W[k], kp = KOPF[k], H = 208, FS = BLASE ? 13 : 14, LH = BLASE ? 15 : 16, R = 20, BL = bildname(k);
   const wk = k.endsWith("G") && /gipfelbild/.test(location.search) ? "g" : k[0], w = mitLage(WEG[wk], wk);
   const X = w.stn.map(p => p[0]), Y = w.stn.map(p => p[1]);
@@ -469,9 +510,9 @@ function zeige() {
       <div class="weg ${FREI.werkstatt[k] ? "" : "folgt"}">${wegKopf("&#xf500;", "Begleitete Wanderung", "in der", "Werkstatt", 1)}<a class="los" ${FREI.werkstatt[k] ? `href="${FREI.werkstatt[k]}" target="_blank" rel="noopener"` : ""}>Werkstatt öffnen</a></div>
       <div class="weg ${FREI.playlist[k] ? "" : "folgt"}">${wegKopf("&#xf008;", "Erst der Film", "mit der", "Playlist", 2)}<a class="los" ${FREI.playlist[k] ? `href="${FREI.playlist[k]}" target="_blank" rel="noopener"` : ""}>Playlist öffnen</a></div>
     </div></div>
-    <aside class="route" style="--by:${zone(k)[2]};--bild:url('${bildname(k)}')"><div class="ort"><span class="gnr">${k[0]}</span>${esc(g.name)}</div>${route(k)}
+    <aside class="route${BANNER[k] ? " mitbanner" : ""}" style="--by:${zone(k)[2]};--bild:${BANNER[k] ? "none" : `url('${bildname(k)}')`}"><div class="ort"><span class="gnr">${k[0]}</span>${esc(g.name)}</div>${route(k)}
       <div class="legende"><div class="fuenf">${Object.entries(KNAME).map(([f, n]) => `<span><span class="fa" style="color:${css(f)}">${ICON[f]}</span>${n}</span>`).join("")}</div>
-        <div class="zwei"><span><span class="fa" style="color:var(--weg)">&#xf557;</span>Brückenschlag</span><span><span class="fa" style="color:var(--weg)">&#xf005;</span>Abstecher</span></div></div></aside>`;
+        ${BANNER[k] ? "" : '<div class="zwei"><span><span class="fa" style="color:var(--weg)">&#xf557;</span>Brückenschlag</span><span><span class="fa" style="color:var(--weg)">&#xf005;</span>Abstecher</span></div>'}</div></aside>`;
   const WEGE = [
     ["Auf eigene Faust", "mit der Wandermappe", "&#xf02d;", ["Die Wanderung als PDF zum Lesen, Drucken oder Kommentieren.", "Sie lesen, lösen jeden Auftrag dort, wo er steht, und schalten das Video der Etappe nur zu, wenn Sie Hilfe brauchen.", "Zu jedem Auftrag gibt es die Lösung."]],
     ["Begleitete Wanderung", "in der Werkstatt", "&#xf500;", ["Die Videos und die Aufträge stehen nebeneinander.", "Das Video hält bei jedem Auftrag an; Begriffe lassen sich einblenden.", "Danach: Lösung · gemeinsam lösen · weiter."]],
