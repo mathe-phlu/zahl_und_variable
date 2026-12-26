@@ -73,6 +73,7 @@ main > .links { min-width: 0; padding-top: 1.1rem; }
 .knoepfe a.kn b { display: block; font: 700 1.2rem/1 var(--hand); color: var(--weg-tief); }
 .knoepfe a.kn small { color: var(--grau); font-size: .8rem; }
 .knoepfe a.kn.aus { opacity: .55; cursor: default; pointer-events: none; }
+.ohnemat .stn { pointer-events: none; }   
 .knoepfe button .sq { width: 2.3rem; height: 2.3rem; font-size: 1rem; }
 .knoepfe button b { display: block; font: 700 1.35rem/1 var(--hand); color: var(--weg-tief); }
 .knoepfe button small { color: var(--grau); font-size: .8rem; }
@@ -211,6 +212,33 @@ main > .links { display: contents; }
 .route .legende .fuenf { display: flex; } .route .legende .fuenf span { flex-direction: row; gap: .2rem; }
 .route .legende .zwei { display: flex; margin: 0; padding: 0 0 0 .5rem; border: 0; border-left: 1px dashed var(--weg-rand); }
 .route svg.banner circle { filter: drop-shadow(0 1px 2px rgba(0,0,0,.25)); }
+.wege { margin-top: 1.4rem; }   
+.route .legende .ln { font-style: normal; }
+.knoepfe button, .knoepfe a.kn { min-width: 0; }
+.knoepfe button > span:last-child, .knoepfe a.kn > span:last-child { min-width: 0; }
+.knoepfe a.kn b { font-size: 1.2rem; }
+@media (max-width: 66rem) { .knoepfe { gap: .6rem; } }
+@media (max-width: 56rem) {   
+  .route .legende .ln { display: none; }
+  .route .legende .fuenf { gap: .45rem; }
+  .route .legende .fuenf .fa { font-size: .8rem; }
+}
+.route .bliste { display: none; }
+@media (max-width: 46rem) {   
+  .route svg.banner .stn { display: none; }
+  .route svg.banner { aspect-ratio: 1120 / 268; height: auto; }   
+  .route .bliste { grid-column: 1 / -1; grid-row: 3; display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: .35rem .6rem; list-style: none; margin: 0; padding: .1rem .7rem .6rem; background: #fbf7ef; position: relative; z-index: 1; }
+  .route .bliste li { display: flex; align-items: center; gap: .45rem; font: 700 .95rem/1.1 var(--hand); color: var(--tinte); cursor: pointer; }
+  .route .bliste .sq { flex: none; width: 1.5rem; height: 1.5rem; display: grid; place-items: center; border: 1.5px solid var(--c); border-radius: .2rem; color: var(--c); background: color-mix(in srgb, var(--c) 15%, transparent); font-size: .7rem; }
+  .ohnemat .bliste li { pointer-events: none; }
+}
+@media (max-width: 46rem) {   
+  main { grid-template-columns: minmax(0, 1fr); grid-template-areas: "pfad" "kopf" "short" "kn" "route" "wt" "wege"; padding-left: .9rem; padding-right: .9rem; }
+  .short { justify-self: start; margin: 0 0 .6rem; }
+  .knoepfe { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+  .titel h2 { font-size: 2.1rem; overflow-wrap: anywhere; }
+  .route > .ort { font-size: .85rem; }
+}
 </style>
 </head>
 <body>
@@ -320,28 +348,47 @@ new MutationObserver(() => requestAnimationFrame(() => { blasenAnpassen(); bildL
 document.fonts && document.fonts.ready.then(blasenAnpassen);
 addEventListener("resize", bildLegen);
 function zone(k) { const w = WEG[k.endsWith("G") && /gipfelbild/.test(location.search) ? "g" : k[0]]; return [0, 0, w.zone]; }
-const BANNER = {   
-  "1.1": { bild: "R-1-1", y: [172, 205, 198, 213], x: { 0: 192 } },   
-  "1.2": { bild: "R-1-2", y: [206, 227, 229, 214] },
-  "1.3": { bild: "R-1-3", y: [238, 209, 211, 203] },
-  "1.G": { bild: "R-1-G", y: [242, 230, 232, 214] },
-  "2.1": { bild: "R-2-1", y: [228, 229, 216, 226] },
-  "2.2": { bild: "R-2-2", y: [222, 225, 222, 231] },
-  "2.3": { bild: "R-2-3", y: [225, 232, 222, 232] },
-  "2.G": { bild: "R-2-G", y: [238, 230, 220, 210] },
+const BANNER = {
+  "1.1": { bild: "R-1-1", stn: [[235, 210], [455, 205], [650, 208], [830, 210]] },
+  "1.2": { bild: "R-1-2", stn: [[220, 207], [440, 183], [690, 200], [940, 172]] },
+  "1.3": { bild: "R-1-3", stn: [[330, 208], [530, 214], [690, 206], [830, 200]] },
+  "1.G": { bild: "R-1-G", stn: [[200, 228], [400, 222], [575, 225], [750, 220]] },
+  "2.1": { bild: "R-2-1", stn: [[150, 228], [300, 222], [680, 222], [900, 232]] },
+  "2.2": { bild: "R-2-2", stn: [[150, 243], [370, 240], [670, 240], [930, 240]] },
+  "2.3": { bild: "R-2-3", stn: [[160, 222], [420, 225], [750, 228], [930, 235]] },
+  "2.G": { bild: "R-2-G", stn: [[175, 238], [395, 233], [640, 205], [900, 170]] },
+  "3.1": { bild: "R-3-1", stn: [[190, 210], [430, 200], [600, 190], [975, 140]] },
+  "3.2": { bild: "R-3-2", stn: [[220, 212], [470, 152], [720, 132], [900, 90]] },
+  "3.3": { bild: "R-3-3", stn: [[190, 222], [420, 240], [700, 228], [880, 180]] },
+  "3.G": { bild: "R-3-G", stn: [[190, 225], [420, 212], [680, 200], [870, 180]] },
+  "4.1": { bild: "R-4-1", stn: [[190, 218], [450, 214], [680, 225], [920, 205]] },
+  "4.2": { bild: "R-4-2", stn: [[200, 206], [420, 180], [720, 205], [900, 180]] },
+  "4.3": { bild: "R-4-3", stn: [[255, 150], [380, 72], [725, 118], [880, 200]] },
+  "4.G": { bild: "R-4-G", stn: [[200, 245], [500, 215], [680, 195], [870, 205]] },
+  "5.1": { bild: "R-5-1", stn: [[205, 200], [420, 205], [690, 200], [920, 195]] },
+  "5.2": { bild: "R-5-2", stn: [[170, 222], [360, 232], [650, 234], [900, 226]] },
+  "5.3": { bild: "R-5-3", stn: [[200, 205], [430, 190], [690, 185], [910, 210]] },
+  "5.G": { bild: "R-5-G", stn: [[190, 225], [420, 212], [640, 200], [840, 185]] },
+  "6.1": { bild: "R-6-1", stn: [[230, 215], [450, 210], [690, 205], [950, 205]] },
+  "6.2": { bild: "R-6-2", stn: [[205, 222], [420, 212], [660, 190], [815, 172]] },
+  "6.3": { bild: "R-6-3", stn: [[140, 160], [470, 180], [720, 165], [920, 175]] },
+  "6.G": { bild: "R-6-G", stn: [[200, 235], [400, 195], [650, 180], [840, 130]] },
 };
+const BH = 317;   
 function bannerRoute(k) {
-  const [, , et] = W[k], b = BANNER[k], H = 346,   
-    SY = 300, ECKIG = !/icon=rund/.test(location.search), FS = 17, LH = 19;
-  let s = `<svg viewBox="0 0 1120 ${H}" class="frei banner" role="img" aria-label="Route der Wanderung"><image href="gemeinsam/bilder/banner/${b.bild}.jpg" x="0" y="0" width="1120" height="373" preserveAspectRatio="none"/>`;
+  const [, , et] = W[k], b = BANNER[k], H = BH,   
+    SY = 281, ECKIG = !/icon=rund/.test(location.search), FS = 17, LH = 19;
+  let s = `<svg viewBox="0 0 1120 ${H}" class="frei banner" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Route der Wanderung"><image href="gemeinsam/bilder/banner/${b.bild}.jpg" x="0" y="0" width="1120" height="373" preserveAspectRatio="none"/>`;
   const E = et.map(([f, t], i) => ({ f, z: ausgleichen(t), a: `data-et="${i}" aria-label="Etappe ${i + 1}: ${esc(t)}"`, ic: ICON[f], p: true }));
   E.push({ f: "weg", z: ["Brückenschlag"], a: `data-br="1" aria-label="Brückenschlag"`, ic: "&#xf557;", p: null });
-  const SL = (1120 - 48) / E.length;
-  E.forEach((e, i) => { e.w = 38 + Math.max(...e.z.map(z => z.length)) * FS * .56; const m = 24 + SL * (i + .5); e.l = m - e.w / 2; if (e.p) e.p = [b.x && b.x[i] || Math.round(m), b.y[i]]; });
+  E.forEach((e, i) => { e.w = 38 + Math.max(...e.z.map(z => z.length)) * FS * .56; if (e.p) e.p = b.stn[i]; });
+  const frei = 1120 - 48 - E.reduce((a, e) => a + e.w, 0), gap = frei / E.length;
+  let x = 24 + gap / 2; E.forEach(e => { e.l = x; x += e.w + gap; });
   E.forEach(e => {
     const n = e.z.length, cx = e.l + 14, cy = SY + LH / 2 - 4, dy = (2 - n) * LH / 2, c = css(e.f);   
     let t = `<g class="stn" tabindex="0" role="button" ${e.a}><rect x="${e.l - 6}" y="${SY - 30}" width="${e.w + 12}" height="${2 * LH + 34}" fill="transparent"/>`;
-    if (e.p) t += `<line x1="${e.p[0]}" y1="${e.p[1] + 6}" x2="${e.p[0]}" y2="${SY - 26}" stroke="${css("weg-tief")}" stroke-width="1.6" stroke-dasharray="3 4"/><circle class="punkt" cx="${e.p[0]}" cy="${e.p[1]}" r="6" fill="${css("weg-tief")}" stroke="#fff" stroke-width="2"/>`;
+    const lx = e.p && Math.round(Math.min(Math.max(e.p[0], e.l + 14), e.l + e.w - 20));   
+    if (e.p) t += `<line x1="${e.p[0]}" y1="${e.p[1] + 6}" x2="${lx}" y2="${SY - 26}" stroke="${css("weg-tief")}" stroke-width="1.6" stroke-dasharray="3 4"/><circle class="punkt" cx="${e.p[0]}" cy="${e.p[1]}" r="6" fill="${css("weg-tief")}" stroke="#fff" stroke-width="2"/>`;
     t += ECKIG ? `<rect x="${cx - 14}" y="${cy - 14}" width="28" height="28" rx="3" fill="${c}26" stroke="${c}" stroke-width="2"/>` : `<circle cx="${cx}" cy="${cy}" r="16" fill="${c}26" stroke="${c}" stroke-width="2"/>`;
     t += `<text class="icon" x="${cx}" y="${cy}" font-size="15" fill="${c}">${e.ic}</text>`;
     t += e.z.map((z, j) => `<text class="lab bzeile" x="${e.l + 36}" y="${SY + dy + j * LH + 2}">${esc(z)}</text>`).join("");
@@ -354,8 +401,8 @@ function route(k) {
   const [, , et] = W[k], kp = KOPF[k], H = 208, FS = BLASE ? 13 : 14, LH = BLASE ? 15 : 16, R = 20, BL = bildname(k);
   const wk = k.endsWith("G") && /gipfelbild/.test(location.search) ? "g" : k[0], w = mitLage(WEG[wk], wk);
   const X = w.stn.map(p => p[0]), Y = w.stn.map(p => p[1]);
-  const OY = (346 - H) / 2;   
-  let s = `<svg viewBox="0 ${-OY} 1120 346" class="${BLASE ? "blasen" : "frei"}" role="img" aria-label="Route der Wanderung"><defs><filter id="vorn" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -.75 -2.5 -.25 0 3.15"/></filter></defs>`;
+  const OY = (BH - H) / 2;   
+  let s = `<svg viewBox="0 ${-OY} 1120 ${BH}" class="${BLASE ? "blasen" : "frei"}" role="img" aria-label="Route der Wanderung"><defs><filter id="vorn" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -.75 -2.5 -.25 0 3.15"/></filter></defs>`;
   const glatt = P => P.slice(0, -1).map((p, i) => { const a = P[i - 1] || p, b = P[i + 1], c = P[i + 2] || b;
     return `C${p[0] + (b[0] - a[0]) / 6},${p[1] + (b[1] - a[1]) / 6} ${b[0] - (c[0] - p[0]) / 6},${b[1] - (c[1] - p[1]) / 6} ${b[0]},${b[1]}`; }).join(" ");
   s += `<path d="M${w.weg[0][0]},${w.weg[0][1]} ${glatt(w.weg)}" fill="none" stroke="${css("weg")}" stroke-width="4" stroke-dasharray="12 7"/>`;
@@ -510,6 +557,7 @@ function zeige() {
   let k = decodeURIComponent(location.hash.slice(1)) || "1.1";
   if (!W[k]) k = "1.1";
   if (!frei(k) && !(/alle/.test(location.search) && location.hostname === "localhost")) { folgtSeite(k); return; }   
+  const MAT = (FREI.material || FREI.gebiete).includes(+k[0]);   
   const [name, frage, et] = W[k], kp = KOPF[k], g = GEBIETE[k[0]], gipfel = k.endsWith("G");
   const i = REIHE.indexOf(k), vor = frei(REIHE[i - 1] || "0") ? REIHE[i - 1] : null, nach = frei(REIHE[i + 1] || "0") ? REIHE[i + 1] : null;
   document.title = `${gipfel ? "▲" : k} ${name} · Zahl und Variable`;
@@ -521,18 +569,18 @@ function zeige() {
     <div class="kopfzeile"><div class="titel"><h2>${gipfel ? '<span class="fa gipfel">&#xf6fc;</span>' : ""}${esc(name)}</h2><div class="frage">${esc(frage)}</div></div>
       <div class="short"><div class="hoch fa">&#xf04b;</div><div><b>Überblick in 60 Sekunden</b><br><i>folgt</i></div></div></div>
     <div class="knoepfe">
-      <button data-auf="weg"><span class="sq fa">&#xf4d7;</span><span><b>Der Weg</b></span></button>
+      ${MAT ? `<button data-auf="weg"><span class="sq fa">&#xf4d7;</span><span><b>Der Weg</b></span></button>
       <button data-auf="ziel"><span class="sq fa">&#xf11e;</span><span><b>Am Ziel</b></span></button>
-      <button data-auf="ausr"><span class="sq fa">&#xf6ec;</span><span><b>Ausrüstung</b></span></button>
-      ${FREI.gebiete.includes(+k[0]) ? '<a class="kn" href="' + k.toLowerCase().replace(".", "-") + '/loesungen/"><span class="sq fa">&#xf058;</span><span><b>Lösungen</b></span></a>' : '<a class="kn aus" aria-disabled="true"><span class="sq fa">&#xf058;</span><span><b>Lösungen</b><small>folgt</small></span></a>'}
+      <button data-auf="ausr"><span class="sq fa">&#xf6ec;</span><span><b>Ausrüstung</b></span></button>` : `<a class="kn aus" aria-disabled="true"><span class="sq fa">&#xf4d7;</span><span><b>Der Weg</b></span></a><a class="kn aus" aria-disabled="true"><span class="sq fa">&#xf11e;</span><span><b>Am Ziel</b></span></a><a class="kn aus" aria-disabled="true"><span class="sq fa">&#xf6ec;</span><span><b>Ausrüstung</b></span></a>`}
+      ${MAT ? '<a class="kn" href="' + k.toLowerCase().replace(".", "-") + '/loesungen/"><span class="sq fa">&#xf058;</span><span><b>Lösungen</b></span></a>' : '<a class="kn aus" aria-disabled="true"><span class="sq fa">&#xf058;</span><span><b>Lösungen</b><small>folgt</small></span></a>'}
     </div>
     <div class="wege">
       <div class="weg ${FREI.pdf[k] ? "" : "folgt"}">${wegKopf("&#xf02d;", "Auf eigene Faust", "mit der", "Wandermappe", 0)}<a class="los" ${FREI.pdf[k] ? `href="${FREI.pdf[k]}" target="_blank" rel="noopener"` : ""}>PDF öffnen</a></div>
       <div class="weg ${FREI.werkstatt[k] ? "" : "folgt"}">${wegKopf("&#xf500;", "Begleitete Wanderung", "in der", "Werkstatt", 1)}<a class="los" ${FREI.werkstatt[k] ? `href="${FREI.werkstatt[k]}" target="_blank" rel="noopener"` : ""}>Werkstatt öffnen</a></div>
       <div class="weg ${FREI.playlist[k] ? "" : "folgt"}">${wegKopf("&#xf008;", "Erst der Film", "mit der", "Playlist", 2)}<a class="los" ${FREI.playlist[k] ? `href="${FREI.playlist[k]}" target="_blank" rel="noopener"` : ""}>Playlist öffnen</a></div>
     </div></div>
-    <aside class="route${BANNER[k] ? " mitbanner" : ""}" style="--by:${zone(k)[2]};--bild:${BANNER[k] ? "none" : `url('${bildname(k)}')`}"><div class="ort"><span class="gnr">${k[0]}</span>${esc(g.name)}</div>${route(k)}
-      <div class="legende"><div class="fuenf">${Object.entries(KNAME).map(([f, n]) => `<span><span class="fa" style="color:${css(f)}">${ICON[f]}</span>${n}</span>`).join("")}</div>
+    <aside class="route${BANNER[k] ? " mitbanner" : ""}${MAT ? "" : " ohnemat"}" style="--by:${zone(k)[2]};--bild:${BANNER[k] ? "none" : `url('${bildname(k)}')`}"><div class="ort"><span class="gnr">${k[0]}</span>${esc(g.name)}</div>${route(k)}${BANNER[k] ? `<ol class="bliste">${et.map(([f, tt], i) => `<li class="stn" tabindex="0" role="button" data-et="${i}" style="--c:${css(f)}"><span class="sq fa">${ICON[f]}</span><span>${esc(tt)}</span></li>`).join("")}<li class="stn" tabindex="0" role="button" data-br="1" style="--c:${css("weg")}"><span class="sq fa">&#xf557;</span><span>Brückenschlag</span></li></ol>` : ""}
+      <div class="legende"><div class="fuenf">${Object.entries(KNAME).map(([f, n]) => `<span title="${n}"><span class="fa" style="color:${css(f)}">${ICON[f]}</span><i class="ln">${n}</i></span>`).join("")}</div>
         ${BANNER[k] ? "" : '<div class="zwei"><span><span class="fa" style="color:var(--weg)">&#xf557;</span>Brückenschlag</span><span><span class="fa" style="color:var(--weg)">&#xf005;</span>Abstecher</span></div>'}</div></aside>`;
   const WEGE = [
     ["Auf eigene Faust", "mit der Wandermappe", "&#xf02d;", ["Die Wanderung als PDF zum Lesen, Drucken oder Kommentieren.", "Sie lesen, lösen jeden Auftrag dort, wo er steht, und schalten das Video der Etappe nur zu, wenn Sie Hilfe brauchen.", "Zu jedem Auftrag gibt es die Lösung."]],

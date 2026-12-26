@@ -20,18 +20,18 @@ var W = {
   "3.2": ["Euklidpfad", "Was haben zwei Zahlen gemeinsam?", [["fach","ggT, kgV und Primzahlen"],["aktion","Ein Weg ohne Zerlegen"],["beweis","Warum der Algorithmus aufgeht"],["zugang","Wenn es nie aufhört"]]],
   "3.3": ["Kalenderrunde", "Was bleibt übrig?", [["zugang","Welcher Wochentag?"],["fach","Kongruenz: gleicher Rest"],["beweis","Darf man das?"],["aktion","Rechnen in der Modulo-Welt"]]],
   "3.G": ["Geheimweg", "Wie verschlüsselt man sicher?", [["aktion","Caesar knacken"],["beweis","Vom Addieren zum Multiplizieren"],["zugang","Ein Geheimnis vereinbaren"],["aktion","Diffie-Hellman an kleinen Zahlen"]]],
-  "4.1": ["Schachtelpfad", "Wie findet man das Unbekannte?", [["zugang","Was heisst die Gleichung?"],["aktion","Was darf ich tun?"],["beweis","Warum darf ich das, und wo nicht?"],["fach","Wie komme ich hin?"]]],
-  "4.2": ["Doppelweg", "Zwei Bedingungen, zwei Unbekannte: Wie findet man beide?", [["fach","Ein Rätsel, viele Wege"],["zugang","Das Bild: zwei Geraden"],["aktion","Drei Verfahren, eine Idee"],["beweis","Warum darf man addieren?"]]],
-  "4.3": ["Quadratrunde", "Was tun, wenn x im Quadrat steht?", [["aktion","Welche sind leicht?"],["zugang","Der Haken ohne Ecke"],["beweis","Ergänzen als Algorithmus"],["aktion","Welcher Weg passt?"]]],
-  "4.G": ["Cardanos Pass", "Gibt es eine Formel für jede Gleichung?", [["aktion","Ein Wettstreit um x³"],["zugang","Der Würfel ohne Ecke"],["beweis","Von drei auf zwei"],["didaktik","Wenn die Formel durch Unmögliches geht"]]],
+  "4.1": ["Schachtelpfad", "Wie findet man das Unbekannte?", [["fach","Was heisst die Gleichung?"],["zugang","Was darf ich tun?"],["beweis","Warum darf ich das, und wo nicht?"],["aktion","Wie komme ich hin?"]]],
+  "4.2": ["Doppelweg", "Zwei Bedingungen, zwei Unbekannte: Wie findet man beide?", [["fach","Was heisst zwei Bedingungen?"],["zugang","Wie viele Lösungen?"],["aktion","Wie wird aus zwei eins?"],["beweis","Warum darf ich das?"]]],
+  "4.3": ["Quadratrunde", "Was tun, wenn x im Quadrat steht?", [["fach","Warum klappt Auspacken nicht mehr?"],["zugang","Vom Haken zur Formel"],["beweis","Woran sieht man die Lösungen?"],["aktion","Welcher Weg passt?"]]],
+  "4.G": ["Cardanos Pass", "Gibt es eine Formel für jede Gleichung?", [["aktion","Wie nah kommt man ohne Formel?"],["zugang","Wo fehlt dem Würfel die Ecke?"],["beweis","Wie wird aus drei zwei?"],["fach","Geht es immer so weiter?"]]],
   "5.1": ["Baustellenweg", "Wie baut man neue Zahlen?", [["beweis","Ich erfinde eine Zahl"],["fach","Paare als Pfeile"],["beweis","Egal welcher Pfeil?"],["didaktik","Zwei Wege, ein Bau"]]],
   "5.2": ["Minusschlaufe", "Warum ist Minus mal Minus Plus?", [["zugang","Schulden abgeben: Konto, Pfeil, Muster"],["fach","Was ist minus drei, und was heisst «kleiner»?"],["beweis","Minus mal Minus: Warum Plus?"],["aktion","Mit Vorzeichen rechnen"]]],
-  "5.3": ["Bruchsteig", "Warum rechnet man mit Brüchen so?", [["fach","Was ist ein Bruch?"],["zugang","Plus: Päckchen und Rechtecke"],["zugang","Mal: Anteil vom Anteil"],["beweis","Geteilt: Messen und Kehrwert"]]],
+  "5.3": ["Bruchsteig", "Warum rechnet man mit Brüchen so?", [["fach","Was ist ein Bruch?"],["zugang","Plus, Minus, Mal"],["beweis","Geteilt: wie oft passt?"],["didaktik","Im Unterricht: Fehler verstehen"]]],
   "5.G": ["Zirkelgrat", "Was kann man mit Zirkel und Lineal bauen?", [["fach","Was heisst konstruieren?"],["zugang","Konstruieren heisst rechnen"],["beweis","Warum nur Quadratwurzeln?"],["zugang","Türme aus Wurzeln"]]],
-  "6.1": ["Kommapfad", "Was ist ein unendlicher Dezimalbruch?", [["fach","Welche Arten gibt es?"],["beweis","Am Nenner erkennen"],["aktion","Zurück zum Bruch"],["didaktik","Fehlt da nicht etwas? 0,9̄ = 1"]]],
+  "6.1": ["Kommapfad", "Was ist ein unendlicher Dezimalbruch?", [["fach","Welche Arten gibt es?"],["beweis","Am Nenner erkennen"],["aktion","Zurück zum Bruch"],["didaktik","Fehlt da nicht etwas?"]]],
   "6.2": ["Wurzelpfad", "Ist √2 ein Bruch?", [["zugang","Wie lang ist die Diagonale?"],["beweis","√2 ist kein Bruch"],["aktion","√2 annähern"],["fach","Die Lücke füllen"]]],
-  "6.3": ["Höhenweg", "Wie viele Zahlen gibt es?", [["zugang","Ein Hotel mit unendlich vielen Zimmern"],["fach","Was heisst gleich viel?"],["beweis","Ganze Zahlen und Brüche abzählen"],["beweis","Das Diagonalverfahren"]]],
-  "6.G": ["Primzahlgrat", "Wie viele Primzahlen gibt es, und wo stehen sie?", [["aktion","Gibt es eine Primzahlformel?"],["beweis","Mehr als jede Anzahl, länger als jede Lücke"],["zugang","Wie Gauss: zählen und vermuten"],["didaktik","Bewiesen, widerlegt, vermutet"]]],
+  "6.3": ["Höhenweg", "Wie viele Zahlen gibt es?", [["zugang","Ein Hotel mit unendlich vielen Zimmern"],["fach","Was heisst gleich viel?"],["aktion","Ganze Zahlen und Brüche abzählen"],["beweis","Das Diagonalverfahren"]]],
+  "6.G": ["Primzahlgrat", "Wie viele Primzahlen gibt es, und wo stehen sie?", [["aktion","Gibt es eine Primzahlformel?"],["beweis","Unendlich viele, und doch Lücken"],["zugang","Wie Gauss: zählen und vermuten"],["fach","Ein einfaches Gesetz"]]],
 };
 var WOCHEN = [
   { nr: 1, von: "2027-03-01", bis: "2027-03-05", w: ["1.1", "1.2"] },
@@ -969,7 +969,7 @@ var KOPF = {
 ],
 "orte": "Gleichung",
 "abst": [],
-"abstAn": null
+"abstAn": 3
 },
 "4.3": {
 "faden": "Was tun, wenn x im Quadrat steht? In Etappe [[aktion:1]] lösen Sie eine Startliste: Leicht ist eine Gleichung, wenn x nur einmal vorkommt oder ein Produkt null ist. In Etappe [[zugang:2]] zeigt al-Chwarizmis Bild, wie eine schwere leicht wird: x^2 + 10x ist ein Quadrat mit einem Haken, dem die Ecke fehlt. In Etappe [[beweis:3]] wird das Ergänzen zum Algorithmus und zur Lösungsformel. In Etappe [[aktion:4]] wählen Sie passende Wege und fragen, in welchem Zahlbereich eine Gleichung lösbar ist.",
@@ -1041,7 +1041,7 @@ var KOPF = {
 ],
 "orte": "Gleichung, Term",
 "abst": [],
-"abstAn": null
+"abstAn": 2
 },
 "4.G": {
 "faden": "Gibt es eine Formel für jede Gleichung? In Etappe [[aktion:1]] stellen Sie sich einem Wettstreit von 1535: Gleichungen wie x^3 + 6x = 20. Probieren und Einschachteln finden Lösungen, aber Auspacken hilft nicht, denn x kommt zweimal vor. In Etappe [[zugang:2]] zerlegen Sie einen Würfel und sehen: x^3 + 6x ist ein Würfel mit drei Platten, dem eine Ecke fehlt. In Etappe [[beweis:3]] begründen Sie, warum die fehlende Ecke auf eine quadratische Gleichung führt, und erhalten Cardanos Formel. In Etappe [[didaktik:4]] findet die Formel eine Lösung, die Sie durch Probieren sehen, nur über die Wurzel aus einer negativen Zahl, und Sie erfahren, ab welchem Grad es keine Formel mehr gibt.",
@@ -1092,7 +1092,7 @@ var KOPF = {
 ],
 "orte": "Gleichung, Zahlbereich",
 "abst": [],
-"abstAn": 1
+"abstAn": 4
 },
 "5.1": {
 "faden": "Mit negativen Zahlen und Brüchen können Sie rechnen. Hier bauen Sie sie, und zwar auf zwei Wegen. In Etappe [[beweis:1]] erfinden Sie eine Lösung von x + 3 = 1 und verlangen, dass die Rechengesetze weiter gelten; das sagt, wie man rechnen muss, aber nicht, ob es die neue Zahl ohne Widerspruch gibt. In Etappe [[fach:2]] bauen Sie die ganzen Zahlen aus Paaren natürlicher Zahlen, gezeigt als Pfeile. Weil derselbe Pfeil an vielen Stellen liegen kann, beweisen Sie in Etappe [[beweis:3]], dass das Rechnen nicht davon abhängt. In Etappe [[didaktik:4]] vergleichen Sie beide Wege und übertragen den Bauplan selbst auf die Brüche.",
@@ -1307,7 +1307,7 @@ var KOPF = {
 "abst": [
 "Der Floh im Zirkus"
 ],
-"abstAn": 4
+"abstAn": 2
 },
 "5.G": {
 "faden": "Was kann man mit Zirkel und Lineal bauen? In Etappe [[fach:1]] legen Sie fest, was beim Konstruieren erlaubt ist, und machen aus dem alten Problem, 60^ zu dritteln, eine Zahlfrage: Ist 20^ konstruierbar? Um das zu entscheiden, sammeln Sie in Etappe [[zugang:2]], was sich bauen lässt: Konstruieren heisst rechnen, Brüche und Quadratwurzeln gehen, auch verschachtelt. Dass nicht mehr dazukommt, begründen Sie in Etappe [[beweis:3]]: Jeder Schritt bringt höchstens eine Quadratwurzel. In Etappe [[zugang:4]] ordnen Sie diese Zahlen in Türme und sehen, warum 20^ in keinen passt.",
@@ -1550,7 +1550,7 @@ var KOPF = {
 "abstAn": 4
 },
 "6.G": {
-"faden": "Wie viele Primzahlen gibt es, und wo stehen sie? In Etappe [[aktion:1]] prüfen Sie eine Formel, die vierzig Primzahlen hintereinander liefert, und begründen, warum sie trotzdem scheitern muss. Wenn keine Formel die Primzahlen trifft, hören sie dann irgendwann auf? In Etappe [[beweis:2]] beweisen Sie mit Euklid, dass es mehr Primzahlen gibt als jede Anzahl, und mit derselben Idee andersherum, dass es beliebig lange Lücken gibt. Wie dicht die Primzahlen stehen, finden Sie in Etappe [[zugang:3]] wie Gauss heraus: zählen, Differenzen bilden, vermuten; dabei lernen Sie den Logarithmus kennen. In Etappe [[didaktik:4]] ordnen Sie, was über Primzahlen bewiesen, widerlegt oder nur vermutet ist.",
+"faden": "Wie viele Primzahlen gibt es, und wo stehen sie? In Etappe [[aktion:1]] prüfen Sie eine Formel, die vierzig Primzahlen hintereinander liefert, und begründen, warum sie trotzdem scheitern muss. In Etappe [[beweis:2]] beweisen Sie, dass es unendlich viele Primzahlen gibt und dass doch beliebig lange Lücken zwischen ihnen liegen; dann wieder stehen zwei dicht beieinander. Lässt sich über ihre Verteilung überhaupt etwas sagen? In Etappe [[zugang:3]] zählen Sie wie Gauss und vermuten eine Regel. In Etappe [[fach:4]] wird daraus mit dem Logarithmus ein überraschend einfaches Gesetz.",
 "ziele": [
 [
 "aktion",
@@ -1562,11 +1562,11 @@ var KOPF = {
 ],
 [
 "zugang",
-"aus Zählungen eine Vermutung zur Dichte der Primzahlen gewinnen und deuten."
+"aus der Zahl der Primzahlen bis x eine Vermutung gewinnen."
 ],
 [
-"didaktik",
-"Aussagen über Primzahlen als bewiesen, widerlegt oder vermutet einordnen."
+"fach",
+"den Primzahlsatz mit dem Logarithmus formulieren und deuten."
 ],
 [
 "weg",
@@ -1578,14 +1578,14 @@ var KOPF = {
 "farbe": "beweis",
 "name": "Gegenbeispiel",
 "art": "Beweistyp",
-"wo": "Etappe 1 \\& 4",
+"wo": "Etappe 1",
 "bekannt": "1.3, Etappe 1"
 },
 {
 "farbe": "beweis",
 "name": "Generisches Beispiel",
 "art": "Beweistyp",
-"wo": "Etappe 2",
+"wo": "Brückenschlag",
 "bekannt": "1.2, Etappe 4"
 },
 {
@@ -1598,6 +1598,6 @@ var KOPF = {
 ],
 "orte": "Primzahl, Unendlichkeit",
 "abst": [],
-"abstAn": 1
+"abstAn": 2
 }
 };

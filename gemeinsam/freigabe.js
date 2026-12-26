@@ -1,6 +1,7 @@
 
 var FREI = {
-  gebiete: [1, 2, 3],
+  gebiete: [1, 2, 3, 4, 5, 6],   
+  material: [1, 2, 3],           
   pdf: {
     "1.1": "wanderfuehrer/1-1-buchstabenweg.pdf?v=9dcf371d",
     "1.2": "wanderfuehrer/1-2-hoelzchenweg.pdf?v=e42f0c43",
