@@ -291,7 +291,8 @@ const INSELN = [[1, 320, 465, 240, 2], [2, 700, 485, 240, 1], [3, 1080, 465, 240
   const mk = el("mask", { id: "rand", maskContentUnits: "objectBoundingBox" }, d);
   el("rect", { x: 0, y: 0, width: 1, height: 1, fill: "url(#ausblenden)" }, mk);
   el("rect", { x: 0, y: -78, width: 1672, height: 1097, fill: "#F2EBDC", "clip-path": "url(#landrahmen)" });
-  el("image", { href: "gemeinsam/bilder/gelaende-stil.jpg", x: 0, y: 0, width: 1672, height: 941, preserveAspectRatio: "none", mask: "url(#rand)" });
+  el("image", { href: "gemeinsam/bilder/gelaende-hecken.jpg",   
+     x: 0, y: 0, width: 1672, height: 941, preserveAspectRatio: "none", mask: "url(#rand)" });
   if (/blass=1/.test(location.search)) el("rect", { x: 0, y: 0, width: 1672, height: 941, fill: "#fff", "fill-opacity": .16, "clip-path": "url(#landrahmen)" }); }
 const NAMEN = [[1, 330, -39, null, null], [2, 860, -39, null, null], [3, 1390, -39, null, null], [4, 330, 980, null, null], [5, 860, 980, null, null], [6, 1390, 980, null, null]];   
 const pfeil = el("marker", { id: "pfeilspitze", viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 5, markerHeight: 5, orient: "auto-start-reverse" }, el("defs", {}));
