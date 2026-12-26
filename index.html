@@ -401,13 +401,15 @@ function angleichen() {
   const g = document.querySelector("main > .gelaende"), wf = document.querySelector(".kasten.wf");
   g.style.height = ""; g.style.width = "";
   if (wf.getBoundingClientRect().left < g.getBoundingClientRect().right) return;
-  const soll = wf.getBoundingClientRect().bottom - g.getBoundingClientRect().top, ist = g.offsetHeight;
-  if (ist > soll) {   
+  for (let i = 0; i < 8; i++) {
+    const soll = wf.getBoundingClientRect().bottom - g.getBoundingClientRect().top, ist = g.offsetHeight;
+    if (ist - soll < 1) break;   
     g.style.width = (g.offsetWidth - (ist - soll) * 1672 / 1097) + "px";
   }
-  g.style.height = soll + "px";
+  g.style.height = (wf.getBoundingClientRect().bottom - g.getBoundingClientRect().top) + "px";
 }
 addEventListener("resize", angleichen); addEventListener("load", angleichen); document.fonts.ready.then(angleichen);
+new ResizeObserver(() => requestAnimationFrame(angleichen)).observe(document.querySelector(".rand"));   
 { const h = (location.search.match(/hl=(\d)/) || [])[1]; if (h !== "0") document.documentElement.classList.add("hl", "hl" + (h || "7")); }   
 const fmt = s => { const d = new Date(s + "T12:00"); return d.toLocaleDateString("de-CH", { day: "numeric", month: "numeric" }); };
 const heute = new URLSearchParams(location.search).get("datum") || new Date().toISOString().slice(0, 10);

@@ -51,8 +51,8 @@ h2.hand { margin: 0 0 .4rem; font: 700 1.6rem/1.1 var(--hand); color: var(--weg)
   .farbe, .gross, .art, .schildgr, .rahmen, .route, .sq, .kz, .kopf nav a, .los, .leiste button.pfeil, .blaettern a, .wf .zeile a, .gelaende, .marke) { border-radius: 2px !important; }
 .weg .los { border-radius: 0 !important; }
 .kopf.schmal .innen { padding-top: 0; padding-bottom: 0; gap: 0 1.5rem; }
-.kopf .wimmel { flex: none; width: 15rem; height: 4.6rem; margin-right: -6.5rem;
-  background: url(bilder/streifen.png) left center / auto 100% no-repeat;
+.kopf .wimmel { flex: none; width: 22rem; height: 4.6rem; margin-right: -15.5rem;
+  background: url(bilder/kopf-gelaende.jpg) left center / auto 100% no-repeat;
   -webkit-mask-image: linear-gradient(90deg, #000 30%, rgba(0,0,0,.35) 62%, transparent 92%);
           mask-image: linear-gradient(90deg, #000 30%, rgba(0,0,0,.35) 62%, transparent 92%); }
 .kopf .titel-k { position: relative; }
