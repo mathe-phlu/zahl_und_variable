@@ -10,7 +10,7 @@
 #flaechen { position: absolute; inset: 0; width: 100%; height: 100%; }
 .kreisrand { fill: none; stroke: var(--tinte); stroke-width: 2.5; }
 .sehne { stroke: var(--tinte); stroke-width: 2; stroke-linecap: round; }
-.punkt { fill: var(--aktion); stroke: #fff; stroke-width: 3; cursor: grab; }
+.punkt { fill: var(--zugang); stroke: #fff; stroke-width: 3; cursor: grab; }
 .punkt.an { stroke: var(--tinte); }
 .dreifach { fill: none; stroke: var(--didaktik); stroke-width: 3; }
 .gnr { font: 18px "RikeHand Mathe", var(--hand); fill: var(--tinte); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
@@ -19,10 +19,10 @@
 .anzahl .zk { font: inherit; line-height: 1.1; }
 .deutung { font-size: .88rem; line-height: 1.4; margin: .45rem 0 0; }
 .schalter { display: flex; align-items: center; gap: .55rem; font-size: .95rem; cursor: pointer; }
-.schalter input { width: 1.3rem; height: 1.3rem; accent-color: var(--aktion); }
+.schalter input { width: 1.3rem; height: 1.3rem; accent-color: var(--zugang); }
 </style>
 </head>
-<body class="applet" data-applet="1-g/etappe-4" data-art="auftrag" style="--c:var(--aktion)">
+<body class="applet" data-applet="1-g/etappe-4" data-art="auftrag" style="--c:var(--zugang)">
 <header class="kopf schmal">
   <div class="innen">
     <span class="wimmel" aria-hidden="true"></span>
@@ -113,11 +113,11 @@
     });
     const gebiete = 1 + ss.sehnen + ss.punkte.reduce((s, h) => s + h.s.size - 1, 0);
     const mehr = ss.punkte.filter((h) => h.s.size > 2).length;
-    document.getElementById("anzahl").innerHTML = `${zk(n, F.aktion)} ${n === 1 ? "Punkt" : "Punkte"}, ${zk(ss.sehnen, F.grau)} Sehnen`;
+    document.getElementById("anzahl").innerHTML = `${zk(n, F.zugang)} ${n === 1 ? "Punkt" : "Punkte"}, ${zk(ss.sehnen, F.grau)} Sehnen`;
     const g = document.getElementById("gebiete"), d = document.getElementById("deutung");
     g.hidden = d.hidden = !zaehlen;
     if (zaehlen) {
-      g.innerHTML = `${zk(gebiete, F.aktion)} Gebiete`;
+      g.innerHTML = `${zk(gebiete, F.zugang)} Gebiete`;
       d.innerHTML = mehr
         ? `An ${zk(mehr === 1 ? "einer Stelle" : mehr + " Stellen", F.didaktik)} gehen drei oder mehr Sehnen durch einen Punkt. Das ist keine allgemeine Lage: Es sind ${gebiete} statt ${allgemein(n)} Gebiete.`
         : `Allgemeine Lage: Nie gehen drei Sehnen durch denselben Punkt im Innern.`;

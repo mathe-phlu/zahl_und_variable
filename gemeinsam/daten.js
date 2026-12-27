@@ -11,7 +11,7 @@ var W = {
   "1.1": ["Buchstabenweg", "Wozu Buchstaben, und warum ist das so schwer?", [["aktion","Was leistet die Algebra?"],["zugang","Woher kommen die Buchstaben?"],["didaktik","Stolpersteine beim Übergang"],["fach","Was ist eine Variable?"]]],
   "1.2": ["Hölzchenweg", "Wie viele Hölzchen hat die 100. Figur?", [["zugang","Das Bild strukturieren"],["fach","Rückblick und Systematik"],["aktion","Ohne Bild zum Term"],["beweis","Wie sicher ist der Term?"]]],
   "1.3": ["Formelpfad", "Wie funktioniert die Sprache der Algebra?", [["fach","Was ist ein Term?"],["zugang","Ein Term, viele Bedeutungen"],["aktion","Umformen begründen"],["didaktik","Wie lernt man die Formelsprache?"]]],
-  "1.G": ["Zahlendreiecke", "Gibt es zu jeder Folge einen Term?", [["zugang","Wie viele Stücke?"],["fach","Das Dreieck, schräg gelesen"],["beweis","Vom Rand zum Term"],["aktion","Pyramiden und Kreise"]]],
+  "1.G": ["Zahlendreiecke", "Gibt es zu jeder Folge einen Term?", [["aktion","Das Dreieck, Zeile für Zeile"],["fach","Das Dreieck, schräg gelesen"],["beweis","Vom Rand zum Term"],["zugang","Pyramiden und Kreise"]]],   
   "2.1": ["Zählpfad", "Was ist eigentlich eine Zahl?", [["zugang","Was ist eine natürliche Zahl?"],["fach","Das Fundament"],["aktion","Was leisten die vier Regeln?"],["didaktik","Wofür Zahlen gebraucht werden"]]],
   "2.2": ["Stellenwertweg", "Warum schreiben wir Zahlen so?", [["fach","Wie schreibt man grosse Zahlen?"],["zugang","Warum zehn?"],["aktion","Umrechnen"],["beweis","Mit Stellenwerten begründen"]]],
   "2.3": ["Potenzweg", "Was soll 2⁻³ bedeuten?", [["zugang","Potenzen und Stellenwerte"],["beweis","Warum gelten die Potenzgesetze?"],["fach","Hoch null, hoch minus"],["beweis","Brüche im Exponenten"]]],
@@ -237,11 +237,11 @@ var KOPF = {
 "abstAn": 3
 },
 "1.G": {
-"faden": "Gibt es zu jeder Folge einen Term? In Etappe [[zugang:1]] zerschneiden Sie einen Kreis mit Sehnen, zählen die Stücke und prüfen Ihre Vermutung mit dem Differenzenschema. Dabei stossen Sie auf das Pascalsche Dreieck. In Etappe [[fach:2]] finden Sie dort die einfachsten Folgen mit konstanter Differenz. Aus ihnen bauen Sie in Etappe [[beweis:3]] jede solche Folge samt Term und beweisen, dass das immer geht. In Etappe [[aktion:4]] wenden Sie das an Pyramiden und an der Kreisfolge an und beantworten die Leitfrage.",
+"faden": "Was steckt in einem Dreieck aus lauter Summen? In Etappe [[aktion:1]] multiplizieren Sie (a + b)ⁿ aus und lesen das Pascalsche Dreieck Zeile für Zeile. In Etappe [[fach:2]] lesen Sie es schräg und finden die einfachsten Folgen mit konstanter Differenz. Aus ihnen bauen Sie in Etappe [[beweis:3]] jede solche Folge samt Term und beweisen, dass das immer geht. In Etappe [[zugang:4]] finden Sie Pyramiden und Kreise im Dreieck und beweisen den Term der Kreisfolge.",
 "ziele": [
 [
-"zugang",
-"eine Vermutung zu einer Folge mit dem Differenzenschema prüfen."
+"aktion",
+"(a + b)ⁿ mit dem Dreieck ausmultiplizieren und die Bauregel begründen."
 ],
 [
 "fach",
@@ -252,8 +252,8 @@ var KOPF = {
 "den Term einer Folge aus dem Rand ihres Schemas bauen und das begründen."
 ],
 [
-"aktion",
-"mit dem Rand Terme herleiten und sagen, wann es einen Polynomterm gibt."
+"zugang",
+"mit dem Rand Terme herleiten und den Term der Kreisfolge beweisen."
 ],
 [
 "weg",
@@ -269,18 +269,18 @@ var KOPF = {
 "bekannt": "2.3, Etappe 3"
 },
 {
-"farbe": "beweis",
-"name": "Gegenbeispiel",
-"art": "Beweistyp",
-"wo": "Etappe 1",
+"farbe": "fach",
+"name": "Strukturblick",
+"art": "Idee",
+"wo": "Etappe 1 & 3",
 "bekannt": "1.3, Etappe 1"
 },
 {
 "farbe": "beweis",
-"name": "Vollständige Induktion",
+"name": "Gegenbeispiel",
 "art": "Beweistyp",
-"wo": "Etappe 3",
-"bekannt": "2.1, Etappe 3"
+"wo": "Etappe 4",
+"bekannt": "1.3, Etappe 1"
 }
 ],
 "orte": "Folge, Term",
@@ -403,7 +403,7 @@ var KOPF = {
 "name": "Operatives Prinzip",
 "art": "didaktisches Prinzip",
 "wo": "Etappe 4",
-"bekannt": "MA01.01 \\& MA01.03"
+"bekannt": "MA01.01 & MA01.03"
 }
 ],
 "orte": "Natürliche Zahl",
@@ -522,7 +522,7 @@ var KOPF = {
 "farbe": "fach",
 "name": "Strukturblick",
 "art": "Idee",
-"wo": "Etappe 2 \\& 3",
+"wo": "Etappe 2 & 3",
 "bekannt": "1.3, Etappe 1"
 },
 {
@@ -1028,7 +1028,7 @@ var KOPF = {
 "farbe": "aktion",
 "name": "Äquivalenzumformung",
 "art": "Verfahren",
-"wo": "Etappe 1 \\& 3",
+"wo": "Etappe 1 & 3",
 "bekannt": "4.1, Etappe 3"
 },
 {
@@ -1123,7 +1123,7 @@ var KOPF = {
 "farbe": "fach",
 "name": "Permanenz",
 "art": "Idee",
-"wo": "Etappe 1, 3 \\& 4",
+"wo": "Etappe 1, 3 & 4",
 "bekannt": "2.3, Etappe 3"
 },
 {
@@ -1144,7 +1144,7 @@ var KOPF = {
 "farbe": "beweis",
 "name": "Gegenbeispiel",
 "art": "Beweistyp",
-"wo": "Etappe 3 \\& 4",
+"wo": "Etappe 3 & 4",
 "bekannt": "1.3, Etappe 1"
 },
 {
@@ -1190,14 +1190,14 @@ var KOPF = {
 "farbe": "zugang",
 "name": "Permanenzreihe",
 "art": "Darstellung",
-"wo": "Etappe 1 \\& 3",
+"wo": "Etappe 1 & 3",
 "bekannt": "2.3, Etappe 3"
 },
 {
 "farbe": "zugang",
 "name": "Zahlenstrahl",
 "art": "Darstellung",
-"wo": "Etappe 1 \\& 2",
+"wo": "Etappe 1 & 2",
 "bekannt": "2.1, Etappe 1"
 },
 {
@@ -1292,7 +1292,7 @@ var KOPF = {
 "farbe": "didaktik",
 "name": "Aspekte",
 "art": "Didaktik",
-"wo": "Etappe 1 \\& 4",
+"wo": "Etappe 1 & 4",
 "bekannt": "1.1, Etappe 4"
 },
 {
@@ -1300,7 +1300,7 @@ var KOPF = {
 "name": "Operatives Prinzip",
 "art": "Didaktik",
 "wo": "Etappe 2",
-"bekannt": "MA01.01 \\& MA01.03"
+"bekannt": "MA01.01 & MA01.03"
 }
 ],
 "orte": "Rationale Zahl",
@@ -1391,7 +1391,7 @@ var KOPF = {
 "farbe": "fach",
 "name": "Rest",
 "art": "Idee",
-"wo": "Etappe 1 \\& 2",
+"wo": "Etappe 1 & 2",
 "bekannt": "3.3, Etappe 1"
 },
 {
