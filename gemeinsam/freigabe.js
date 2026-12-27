@@ -20,7 +20,7 @@ var FREI = {
   playlist: {},     
   fuehrer: { A: "wanderfuehrer/wanderfuehrer-teil-a.pdf?v=b67b2e1e" },
   loesungsband: { A: "wanderfuehrer/Loesungsband-TeilA.pdf?v=2a42462b" },  
-  stand: { A: "Vorversion · Stand 20.12.2026" },
+  stand: { A: "Vorversion · Stand 26.12.2026" },
   sowandern: "wanderfuehrer/so-wandern-sie.pdf?v=a0ac9b60",
   film: "",         
 };
