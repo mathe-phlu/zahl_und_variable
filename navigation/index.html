@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Navigation · Zahl und Variable</title>
-<link rel="stylesheet" href="../gemeinsam/zv.css">
+<link rel="stylesheet" href="../gemeinsam/zv.css?v=29808e57">
 <style>
 html, body { height: 100%; }
 body { display: flex; flex-direction: column; }
@@ -89,13 +89,10 @@ a.ein.aus:hover { transform: none; box-shadow: none; }
   <section style="--a:#0065A9" class="kasten breit">
     <h3><span class="fa">&#xf073;</span>Diese Woche und Aktuelles</h3>
     <div class="inhalt zwei">
-      <div class="spalte">
-        <a class="ein wo" href="../wanderung.html#1.1"><span class="k">1.1</span><span><span class="n">Buchstabenweg</span><span class="f">Wozu Buchstaben, und warum ist das so schwer?</span></span><span class="pf fa">&#xf054;</span></a>
-        <a class="ein wo" href="../wanderung.html#1.2"><span class="k">1.2</span><span><span class="n">Hölzchenweg</span><span class="f">Wie viele Hölzchen hat die 100. Figur?</span></span><span class="pf fa">&#xf054;</span></a>
-        <p class="hinweis">Woche 1 · Das Semester beginnt am Mo 1. März.</p>
+      <div class="spalte" id="woche">
       </div>
       <div class="spalte aktuell">
-                                <p class="hinweis">Zurzeit keine besonderen Hinweise.</p>
+                                <p class="hinweis" id="stand"></p>
       </div>
     </div>
   </section>
@@ -125,6 +122,22 @@ a.ein.aus:hover { transform: none; box-shadow: none; }
     </div>
   </section>
 </main>
+<script src="../gemeinsam/daten.js?v=46fdfc39"></script>
+<script src="../gemeinsam/freigabe.js?v=649a86a9"></script>
+<script src="../gemeinsam/vorversion.js?v=52fdc0bd" defer></script>
+<script>
+const heute = new URLSearchParams(location.search).get("datum") || new Date().toISOString().slice(0, 10);
+const w = WOCHEN.find(x => heute <= x.bis);
+const karte = (k, n, f, href) => `<a ${href ? `href="${href}"` : 'aria-disabled="true"'} class="ein wo${href ? "" : " aus"}"><span class="k">${k}</span><span><span class="n">${n}</span><span class="f">${f}</span></span>${href ? '<span class="pf fa">&#xf054;</span>' : ""}</a>`;
+document.getElementById("woche").innerHTML = heute < WOCHEN[0].von
+  ? `<a class="ein beginn" href="fahrplan.html"><span><span class="n">Das Semester beginnt</span><span class="f">am Montag, 1. März 2027</span></span><span class="pf fa">&#xf054;</span></a>
+     <p class="hinweis">Ab dann stehen hier die beiden Wanderungen der Woche.</p>`
+  : !w ? '<p class="hinweis">Das Semester ist zu Ende.</p>'
+  : w.w.map(k => k.startsWith("gipfel:") ? karte("▲", "Gipfeltour", "zur Wahl", "../index.html") : k.startsWith("wdh:") ? karte("↺", "Wiederholen", "dann Prüfung " + k.slice(-1), "../index.html")
+      : karte(k, W[k][0], frei(k) ? W[k][1] : "folgt", frei(k) ? "../wanderung.html#" + k : "")).join("") + `<p class="hinweis">${typeof w.nr === "number" ? "Woche " + w.nr : ""}${w.hinweis ? (typeof w.nr === "number" ? " · " : "") + w.hinweis : ""}</p>`;
+document.getElementById("stand").innerHTML = `<b>Schon fertig:</b> ` +
+  FREI.fertig.map(k => `<a href="../wanderung.html#${k}">${k.replace(/(\d)\.G/, "▲ $1")} ${W[k][0]}</a>`).join(", ") + ".";
+</script>
 
 
 </body>

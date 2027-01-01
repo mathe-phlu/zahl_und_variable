@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Material · Zahl und Variable</title>
-<link rel="stylesheet" href="gemeinsam/zv.css">
+<link rel="stylesheet" href="gemeinsam/zv.css?v=29808e57">
 <style>
 @font-face { font-family: "RikeHand"; src: url(gemeinsam/schriften/RikeHand-Bold.ttf); font-weight: 400 700; }
 @font-face { font-family: "Fira Sans"; src: url(gemeinsam/schriften/FiraSans-Light.otf) format("opentype"); font-weight: 400; }
@@ -43,6 +43,10 @@ main > .gelaende { height: auto; align-self: start; width: calc(min(100vw, 78rem
   html, body { height: auto; } main { grid-template-columns: 1fr; } main > .gelaende { height: auto; max-width: none; width: auto; } #karte { height: auto; } }   
 #karte { display: block; }
 #karte .stn { cursor: pointer; }
+#karte .stn.da circle.ring, #karte .gipfel.da circle.ring { fill: var(--weg-tief); } #karte .stn.da text:not(.hk) { fill: #fff !important; } #karte .gipfel.da .g-icon { fill: #fff !important; }
+#karte .da circle.hk { fill: #007D57; stroke: #fff; stroke-width: 3; } #karte .da text.hk { font: 900 15px "FA"; fill: #fff !important; text-anchor: middle; dominant-baseline: central; stroke: none; }
+.hl #karte .folgt.jetzt circle.ring { fill: #fff !important; stroke: var(--weg-tief) !important; }
+.hl #karte .stn.folgt.jetzt text { fill: var(--weg-tief) !important; } .hl #karte .gipfel.folgt.jetzt .g-icon { fill: var(--weg-tief) !important; }
 #karte .folgt { opacity: .72; cursor: default; }   
 #karte .folgt:hover circle.ring, #karte .folgt:focus circle.ring { fill: #fff; stroke-width: 5; }
 #karte .stn circle.ring { fill: #fff; stroke-width: 5; }
@@ -89,6 +93,7 @@ main > .gelaende { height: auto; align-self: start; width: calc(min(100vw, 78rem
 .hl #karte .pruefung.jetzt circle.ring { fill: var(--weg-tief); }
 .hl #karte .pruefung.jetzt .p-icon { fill: #fff !important; }
 .rand { display: flex; flex-direction: column; gap: .7rem; min-height: 0; max-width: 30rem; }
+@media (max-width: 62rem), (max-height: 36rem) { .rand { max-width: none; } }
 .rand .kasten { background: var(--weg-hell); border-radius: .3rem; border: 1px solid var(--weg-rand); }
 .rand h3 { margin: 0; background: var(--weg); color: #fff; font: 700 1.4rem/1 var(--hand); padding: .45rem .8rem .4rem; border-radius: .3rem .3rem 0 0; display: flex; align-items: center; gap: .5rem; }
 .rand h3 .fa { font-size: 1rem; }
@@ -107,6 +112,7 @@ main > .gelaende { height: auto; align-self: start; width: calc(min(100vw, 78rem
 .woche-kopf .wann span { color: var(--grau); }
 .rand { gap: 1.1rem; }
 .rand .kasten.woche, .rand .kasten.wf { border-top: 0; }
+.rand .kasten.woche { flex: 1; }   
 .rand .wf h3 { background: var(--weg-tief); color: #fff; padding: .5rem .8rem .45rem; border-radius: .5rem .5rem 0 0; }
 .rand .wf h3 .fa { color: #fff; }
 .rand .woche h3 { background: var(--weg-tief); color: #fff; padding: .5rem .8rem .45rem; border-radius: .5rem .5rem 0 0; }
@@ -216,7 +222,7 @@ dialog#pruefung { border: 0; border-radius: .9rem; padding: 0; width: min(36rem,
 <main>
   <section class="flaeche gelaende" aria-label="Das Gelände">
     <svg id="karte" viewBox="0 -78 1672 1097" role="img" aria-label="Karte mit sechs Gebieten und allen Wanderungen"></svg>
-    <div class="legende-rand"><span><i>◯</i> Pflichtwanderung</span><span><i class="fa" style="font-size:.7rem">&#xf6fc;</i> Gipfeltour</span><span><i class="fa" style="font-size:.7rem">&#xf1e5;</i> Wiederholen und Prüfung</span><span>Klick öffnet die Wanderung</span></div>
+    <div class="legende-rand"><span><i>◯</i> Pflichtwanderung</span><span><i class="fa" style="font-size:.7rem">&#xf6fc;</i> Gipfeltour</span><span><i class="fa" style="font-size:.7rem">&#xf1e5;</i> Wiederholen und Prüfung</span><span><i style="color:var(--weg-tief)">⬤</i> schon offen</span><span><i class="fa" style="font-size:.7rem; color:#007D57">&#xf058;</i> von mir abgeschlossen (nur in diesem Browser)</span></div>
   </section>
 
   <aside class="rand">
@@ -231,8 +237,8 @@ dialog#pruefung { border: 0; border-radius: .9rem; padding: 0; width: min(36rem,
     <section style="--a:var(--weg)" class="kasten wf">
       <h3><span class="fa">&#xf02d;</span>Wandermappe</h3>
       <div class="inhalt">
-        <p class="wf-hinweis">Hier die Wandermappe als Ganzes. Auf jeder Wanderung finden Sie auch ein PDF nur für diese Wanderung, zum Beispiel zum Ausdrucken.</p>
-        <div class="zeile"><span class="was" title="Gebiete 1 bis 3"><b>Teil A</b><small class="stand" data-stand="A"></small></span><a href="#" class="platzhalter" data-fuehrer="A"><span class="fa">&#xf02d;</span>Ganzer Band</a><a href="#" class="platzhalter zweit" data-loesungsband="A"><span class="fa">&#xf303;</span>Lösungsband</a></div>
+        <p class="wf-hinweis">Die ganzen Bände folgen, sobald alle Wanderungen eines Teils fertig sind. Bis dahin finden Sie das PDF bei jeder fertigen Wanderung.</p>
+        <div class="zeile"><span class="was" title="Gebiete 1 bis 3"><b>Teil A</b></span><a href="#" class="platzhalter" data-fuehrer="A"><span class="fa">&#xf02d;</span>Ganzer Band</a><a href="#" class="platzhalter zweit" data-loesungsband="A"><span class="fa">&#xf303;</span>Lösungsband</a></div>
         <div class="zeile"><span class="was" title="Gebiete 4 bis 6"><b>Teil B</b></span><a href="#" class="platzhalter" data-fuehrer="B"><span class="fa">&#xf02d;</span>Ganzer Band</a><a href="#" class="platzhalter zweit" data-loesungsband="B"><span class="fa">&#xf303;</span>Lösungsband</a></div>
       </div>
     </section>
@@ -253,8 +259,9 @@ dialog#pruefung { border: 0; border-radius: .9rem; padding: 0; width: min(36rem,
 </dialog>
 
 
-<script src="gemeinsam/daten.js"></script>
-<script src="gemeinsam/freigabe.js"></script>
+<script src="gemeinsam/daten.js?v=46fdfc39"></script>
+<script src="gemeinsam/freigabe.js?v=649a86a9"></script>
+<script src="gemeinsam/vorversion.js?v=52fdc0bd" defer></script>
 <script>
 const NS = "http://www.w3.org/2000/svg";
 const svg = document.getElementById("karte");
@@ -381,6 +388,17 @@ for (const [k, [x0, y0]] of Object.entries(STN)) {
   if (!frei(k)) { g.classList.add("folgt"); g.querySelector("title").textContent += " · folgt"; g.setAttribute("aria-disabled", "true"); }
   stnEl[k] = g;
 }
+function haken() {
+  let G = {}; try { G = JSON.parse(localStorage.getItem("zv-geschafft")) || {}; } catch (e) {}
+  for (const [k, g] of [...Object.entries(stnEl), ...Object.entries(gipfelEl)]) {
+    g.querySelectorAll(".hk").forEach(x => x.remove());
+    if (!frei(k)) continue;
+    g.classList.add("da"); if (!G[k]) continue;
+    const [x, y] = STN[k] || GIPFEL[k];
+    el("circle", { cx: x + 27, cy: y - 25, r: 14, class: "hk" }, g); el("text", { x: x + 27, y: y - 24, class: "hk" }, g).textContent = "\uf00c";
+  }
+}
+haken(); addEventListener("pageshow", haken); addEventListener("storage", haken);
 function zeigeWanderung(k) { if (frei(k)) location.href = "wanderung.html#" + k; }
 function zeigePruefung(b) {
   const A = b === "A";
@@ -388,7 +406,7 @@ function zeigePruefung(b) {
   document.getElementById("p-sub").textContent = A ? "Gebiete 1 bis 3 · Wochen 1 bis 6" : "Gebiete 4 bis 6 · Wochen 7 bis 12";
   document.getElementById("p-body").innerHTML = `
     <p><b>Wann:</b> ${A ? "in der Übung, Freitagsgruppe Fr 23. April, Montagsgruppen Mo 26. April" : "Kollektivprüfung, etwa eine Woche nach Semesterende (Datum folgt)"}.</p>
-    <p><b>Was drankommt:</b> je eine Aufgabe aus jedem Gebiet und eine zu Ihrer Gipfeltour, alle aus Aufträgen und Brückenschlägen, die Sie unterwegs gesehen haben.</p>
+    <p><b>Was drankommt:</b> drei Aufgaben, eine pro Gebiet. Jede Aufgabe hat drei Teilaufgaben, eine davon zur Gipfeltour des Gebiets. Von den drei Teilaufgaben zu den Gipfeltouren lösen Sie eine. Die genaue Form legen wir noch fest.</p>
     <p><b>Vorbereiten:</b></p>
     <ul><li>Wiederholungswoche (Woche ${A ? 6 : 12}): so wiederholen Sie <i>folgt</i></li>
         <li>Prüfungsähnliche Aufgaben mit Lösung <i>folgt</i></li>
@@ -399,15 +417,16 @@ function zeigePruefung(b) {
 document.querySelectorAll("[data-pruefung]").forEach(b => b.addEventListener("click", () => zeigePruefung(b.dataset.pruefung)));
 for (const d of document.querySelectorAll("dialog")) d.addEventListener("click", e => { if (e.target === d) d.close(); });
 function angleichen() {
-  const g = document.querySelector("main > .gelaende"), wf = document.querySelector(".kasten.wf");
-  g.style.height = ""; g.style.width = "";
-  if (wf.getBoundingClientRect().left < g.getBoundingClientRect().right) return;
-  for (let i = 0; i < 8; i++) {
-    const soll = wf.getBoundingClientRect().bottom - g.getBoundingClientRect().top, ist = g.offsetHeight;
-    if (ist - soll < 1) break;   
-    g.style.width = (g.offsetWidth - (ist - soll) * 1672 / 1097) + "px";
-  }
-  g.style.height = (wf.getBoundingClientRect().bottom - g.getBoundingClientRect().top) + "px";
+  const g = document.querySelector("main > .gelaende"), r = document.querySelector("main > .rand"), m = document.querySelector("main");
+  g.style.width = g.style.maxWidth = r.style.minHeight = r.style.maxWidth = r.style.alignSelf = ""; m.style.gridTemplateColumns = "";
+  if (matchMedia("(max-width: 62rem), (max-height: 36rem)").matches) return;   
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize), st = getComputedStyle(m);
+  const breit = m.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight) - parseFloat(st.columnGap);
+  const neben = g.offsetHeight - document.getElementById("karte").getBoundingClientRect().height;
+  const hoch = innerHeight - g.getBoundingClientRect().top - scrollY - .8 * rem - neben;
+  const w = Math.max(28 * rem, Math.min(breit - 23.5 * rem, hoch * 1672 / 1097 + .8 * rem));
+  m.style.gridTemplateColumns = `${w}px minmax(0, 1fr)`; g.style.width = g.style.maxWidth = w + "px";
+  r.style.maxWidth = "none"; r.style.alignSelf = "start"; r.style.minHeight = g.offsetHeight + "px";
 }
 addEventListener("resize", angleichen); addEventListener("load", angleichen); document.fonts.ready.then(angleichen);
 new ResizeObserver(() => requestAnimationFrame(angleichen)).observe(document.querySelector(".rand"));   
@@ -467,7 +486,6 @@ document.getElementById("w-vor").onclick = () => { idx++; zeigeWoche(); };
 zeigeWoche();
 </script>
 <script>
-document.querySelectorAll("[data-stand]").forEach(s => { s.textContent = (FREI.stand || {})[s.dataset.stand] || ""; });
 document.querySelectorAll("[data-loesungsband]").forEach(a => { const f = (FREI.loesungsband || {})[a.dataset.loesungsband];
   if (f) { a.href = f; a.target = "_blank"; a.rel = "noopener"; a.classList.remove("platzhalter"); } });
 document.querySelectorAll("[data-fuehrer]").forEach(a => { const f = FREI.fuehrer[a.dataset.fuehrer];

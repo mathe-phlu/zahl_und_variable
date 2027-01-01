@@ -10,7 +10,7 @@ var GEBIETE = {
 var W = {
   "1.1": ["Buchstabenweg", "Wozu Buchstaben, und warum ist das so schwer?", [["aktion","Was leistet die Algebra?"],["zugang","Woher kommen die Buchstaben?"],["didaktik","Stolpersteine beim Übergang"],["fach","Was ist eine Variable?"]]],
   "1.2": ["Hölzchenweg", "Wie viele Hölzchen hat die 100. Figur?", [["zugang","Das Bild strukturieren"],["fach","Rückblick und Systematik"],["aktion","Ohne Bild zum Term"],["beweis","Wie sicher ist der Term?"]]],
-  "1.3": ["Formelpfad", "Wie funktioniert die Sprache der Algebra?", [["fach","Was ist ein Term?"],["zugang","Ein Term, viele Bedeutungen"],["aktion","Umformen begründen"],["didaktik","Wie lernt man die Formelsprache?"]]],
+  "1.3": ["Formelpfad", "Wie funktioniert die Sprache der Algebra?", [["zugang","Ein Term, viele Bedeutungen"],["fach","Was ist ein Term?"],["aktion","Umformen begründen"],["didaktik","Wie lernt man die Formelsprache?"]]],
   "1.G": ["Zahlendreiecke", "Gibt es zu jeder Folge einen Term?", [["aktion","Das Dreieck, Zeile für Zeile"],["fach","Das Dreieck, schräg gelesen"],["beweis","Vom Rand zum Term"],["zugang","Pyramiden und Kreise"]]],   
   "2.1": ["Zählpfad", "Was ist eigentlich eine Zahl?", [["zugang","Was ist eine natürliche Zahl?"],["fach","Das Fundament"],["aktion","Was leisten die vier Regeln?"],["didaktik","Wofür Zahlen gebraucht werden"]]],
   "2.2": ["Stellenwertweg", "Warum schreiben wir Zahlen so?", [["fach","Wie schreibt man grosse Zahlen?"],["zugang","Warum zehn?"],["aktion","Umrechnen"],["beweis","Mit Stellenwerten begründen"]]],
@@ -156,15 +156,15 @@ var KOPF = {
 "abstAn": 2
 },
 "1.3": {
-"faden": "In Etappe [[fach:1]] bauen Sie Terme nach einer Regel auf und lesen ihren Bauplan. In Etappe [[zugang:2]] prüfen Sie, was zu einem Term passt, in Etappe [[aktion:3]] begründen Sie Umformungen und erklären typische Fehler. Wie Lernende diese Sprache lernen, sehen Sie in Etappe [[didaktik:4]].",
+"faden": "In Etappe [[zugang:1]] prüfen Sie, was zu einem Term passt. In Etappe [[fach:2]] bauen Sie Terme nach einer Regel auf und lesen ihren Bauplan, in Etappe [[aktion:3]] begründen Sie Umformungen und erklären typische Fehler. Wie Lernende diese Sprache lernen, sehen Sie in Etappe [[didaktik:4]].",
 "ziele": [
-[
-"fach",
-"einen Term nach seinem Bauplan lesen und Gleichwertigkeit prüfen."
-],
 [
 "zugang",
 "prüfen, was zu einem Term passt, und Darstellungswechsel anregen."
+],
+[
+"fach",
+"einen Term nach seinem Bauplan lesen und Gleichwertigkeit prüfen."
 ],
 [
 "aktion",
@@ -184,14 +184,14 @@ var KOPF = {
 "farbe": "fach",
 "name": "Gleichheit",
 "art": "Idee",
-"wo": "Etappe 1",
+"wo": "Etappe 2",
 "bekannt": "1.1, Etappe 3"
 },
 {
 "farbe": "fach",
 "name": "Strukturblick",
 "art": "Idee",
-"wo": "Etappe 1",
+"wo": "Etappe 2",
 "bekannt": ""
 },
 {
@@ -205,7 +205,7 @@ var KOPF = {
 "farbe": "beweis",
 "name": "Gegenbeispiel",
 "art": "Beweistyp",
-"wo": "Etappe 1",
+"wo": "Etappe 2",
 "bekannt": ""
 },
 {
@@ -219,7 +219,7 @@ var KOPF = {
 "farbe": "didaktik",
 "name": "Darstellungswechsel",
 "art": "didaktisches Prinzip",
-"wo": "Etappe 2",
+"wo": "Etappe 1",
 "bekannt": "MA01.03 (EIS)"
 },
 {
@@ -273,14 +273,14 @@ var KOPF = {
 "name": "Strukturblick",
 "art": "Idee",
 "wo": "Etappe 1 & 3",
-"bekannt": "1.3, Etappe 1"
+"bekannt": "1.3, Etappe 2"
 },
 {
 "farbe": "beweis",
 "name": "Gegenbeispiel",
 "art": "Beweistyp",
 "wo": "Etappe 4",
-"bekannt": "1.3, Etappe 1"
+"bekannt": "1.3, Etappe 2"
 }
 ],
 "orte": "Folge, Term",
@@ -331,7 +331,7 @@ var KOPF = {
 "name": "Gegenbeispiel",
 "art": "Beweistyp",
 "wo": "Etappe 2",
-"bekannt": "1.3, Etappe 1"
+"bekannt": "1.3, Etappe 2"
 },
 {
 "farbe": "beweis",
@@ -523,7 +523,7 @@ var KOPF = {
 "name": "Strukturblick",
 "art": "Idee",
 "wo": "Etappe 2 & 3",
-"bekannt": "1.3, Etappe 1"
+"bekannt": "1.3, Etappe 2"
 },
 {
 "farbe": "zugang",
@@ -590,7 +590,7 @@ var KOPF = {
 "name": "Gegenbeispiel",
 "art": "Beweistyp",
 "wo": "Etappe 1",
-"bekannt": "1.3, Etappe 1"
+"bekannt": "1.3, Etappe 2"
 },
 {
 "farbe": "beweis",
@@ -618,7 +618,7 @@ var KOPF = {
 "name": "Darstellungswechsel",
 "art": "didaktisches Prinzip",
 "wo": "Etappe 2",
-"bekannt": "1.3, Etappe 2"
+"bekannt": "1.3, Etappe 1"
 },
 {
 "farbe": "didaktik",
@@ -683,7 +683,7 @@ var KOPF = {
 "name": "Darstellungswechsel",
 "art": "didaktisches Prinzip",
 "wo": "Etappe 2",
-"bekannt": "1.3, Etappe 2"
+"bekannt": "1.3, Etappe 1"
 },
 {
 "farbe": "aktion",
@@ -769,7 +769,7 @@ var KOPF = {
 "name": "Darstellungswechsel",
 "art": "didaktisches Prinzip",
 "wo": "Etappe 1",
-"bekannt": "1.3, Etappe 2"
+"bekannt": "1.3, Etappe 1"
 }
 ],
 "orte": "Kongruenz",
@@ -885,14 +885,14 @@ var KOPF = {
 "name": "Strukturblick",
 "art": "Idee",
 "wo": "Etappe 4",
-"bekannt": "1.3, Etappe 1"
+"bekannt": "1.3, Etappe 2"
 },
 {
 "farbe": "didaktik",
 "name": "Darstellungswechsel",
 "art": "didaktisches Prinzip",
 "wo": "Etappe 1",
-"bekannt": "1.3, Etappe 2"
+"bekannt": "1.3, Etappe 1"
 }
 ],
 "orte": "Gleichung",
@@ -929,7 +929,7 @@ var KOPF = {
 "name": "Gegenbeispiel",
 "art": "Beweistyp",
 "wo": "Etappe 4",
-"bekannt": "1.3, Etappe 1"
+"bekannt": "1.3, Etappe 2"
 },
 {
 "farbe": "beweis",
@@ -964,7 +964,7 @@ var KOPF = {
 "name": "Darstellungswechsel",
 "art": "didaktisches Prinzip",
 "wo": "Etappe 2",
-"bekannt": "1.3, Etappe 2"
+"bekannt": "1.3, Etappe 1"
 }
 ],
 "orte": "Gleichung",
@@ -1087,7 +1087,7 @@ var KOPF = {
 "name": "Darstellungswechsel",
 "art": "didaktisches Prinzip",
 "wo": "Etappe 2",
-"bekannt": "1.3, Etappe 2"
+"bekannt": "1.3, Etappe 1"
 }
 ],
 "orte": "Gleichung, Zahlbereich",
@@ -1353,7 +1353,7 @@ var KOPF = {
 "name": "Darstellungswechsel",
 "art": "Didaktik",
 "wo": "Etappe 2",
-"bekannt": "1.3, Etappe 2"
+"bekannt": "1.3, Etappe 1"
 }
 ],
 "orte": "Zahlbereich, Wurzel",
@@ -1579,7 +1579,7 @@ var KOPF = {
 "name": "Gegenbeispiel",
 "art": "Beweistyp",
 "wo": "Etappe 1",
-"bekannt": "1.3, Etappe 1"
+"bekannt": "1.3, Etappe 2"
 },
 {
 "farbe": "beweis",

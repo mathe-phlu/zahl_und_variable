@@ -325,7 +325,7 @@ var ORTE = [
 "key": "gegenbeispiel",
 "name": "Gegenbeispiel",
 "wk": "gegenbeispiel",
-"fund": "1.3, Etappe 1"
+"fund": "1.3, Etappe 2"
 },
 {
 "key": "genaudannwenn",
@@ -382,7 +382,7 @@ var ORTE = [
 "key": "darstellungswechsel",
 "name": "Darstellungswechsel (EIS, Duval)",
 "wk": "darstellungswechsel",
-"fund": "1.3, Etappe 2"
+"fund": "1.3, Etappe 1"
 },
 {
 "key": "epistemologischeshindernis",
@@ -649,7 +649,7 @@ var ORTE = [
 "key": "grundmenge",
 "name": "Grundmenge",
 "text": "Die Menge <img class=\"fm\" src=\"FM:f-081.svg\" alt=\"G\" style=\"height:0.746em;vertical-align:-0.059em\"> der Zahlen, die man für die Variablen einsetzen darf. Sie gehört zur Gleichung dazu: Bei den Boxen ist <img class=\"fm\" src=\"FM:f-107.svg\" alt=\"G = \\{0, 1, 2, \\ldots\\}\" style=\"height:1.056em;vertical-align:-0.229em\">, in <img class=\"fm\" src=\"FM:f-005.svg\" alt=\"\\mathbb{Q}\" style=\"height:0.762em;vertical-align:-0.070em\"> hätte dieselbe Gleichung viel mehr Lösungen.",
-"fund": "1.3, Etappe 1"
+"fund": "1.3, Etappe 2"
 },
 {
 "key": "loesbarkeitzahlbereich",
@@ -1333,7 +1333,7 @@ var ORTE = [
 "name": "Term",
 "touren": "1.1 Buchstabenweg, 1.2 Hölzchenweg, 1.3 Formelpfad, ▲ 1 Zahlendreiecke, 4.1 Schachtelpfad, 4.3 Quadratrunde",
 "text": "Jede Zahl und jede Variable ist ein Term (Bausteine). Sind <img class=\"fm\" src=\"FM:f-303.svg\" alt=\"T_1\" style=\"height:1.037em;vertical-align:-0.309em\"> und <img class=\"fm\" src=\"FM:f-304.svg\" alt=\"T_2\" style=\"height:1.034em;vertical-align:-0.306em\"> Terme, so auch <img class=\"fm\" src=\"FM:f-305.svg\" alt=\"(T_1) + (T_2)\" style=\"height:1.322em;vertical-align:-0.309em\">, <img class=\"fm\" src=\"FM:f-306.svg\" alt=\"(T_1) - (T_2)\" style=\"height:1.322em;vertical-align:-0.309em\">, <img class=\"fm\" src=\"FM:f-307.svg\" alt=\"(T_1) \\cdot (T_2)\" style=\"height:1.322em;vertical-align:-0.309em\"> und <img class=\"fm\" src=\"FM:f-308.svg\" alt=\"(T_1) : (T_2)\" style=\"height:1.322em;vertical-align:-0.309em\"> (Bauschritte). Setzt man für jede Variable eine Zahl ein, erhält der Term einen Wert, ausser man müsste durch <img class=\"fm\" src=\"FM:f-023.svg\" alt=\"0\" style=\"height:0.774em;vertical-align:-0.059em\"> teilen.",
-"fund": "1.3, Etappe 1",
+"fund": "1.3, Etappe 2",
 "begriffe": [
 {
 "key": "bedeutungsverschiebung",
@@ -1363,7 +1363,7 @@ var ORTE = [
 "key": "gleichwertigeterme",
 "name": "Gleichwertige Terme",
 "text": "Terme, die für jede Nummer denselben Wert liefern; verschiedene Gliederungen derselben Figur führen zu gleichwertigen Termen. Genau: gleichwertig bezüglich einer Grundmenge <img class=\"fm\" src=\"FM:f-081.svg\" alt=\"G\" style=\"height:0.746em;vertical-align:-0.059em\">, wenn beide bei jeder Einsetzung aus <img class=\"fm\" src=\"FM:f-081.svg\" alt=\"G\" style=\"height:0.746em;vertical-align:-0.059em\"> einen Wert haben und dieser derselbe ist (<img class=\"fm\" src=\"FM:f-316.svg\" alt=\"x : x\" style=\"height:0.581em;vertical-align:-0.059em\"> und <img class=\"fm\" src=\"FM:f-027.svg\" alt=\"1\" style=\"height:0.757em;vertical-align:-0.059em\"> nur ohne die <img class=\"fm\" src=\"FM:f-023.svg\" alt=\"0\" style=\"height:0.774em;vertical-align:-0.059em\">).",
-"fund": "1.2, Etappe 1; 1.3, Etappe 1"
+"fund": "1.2, Etappe 1; 1.3, Etappe 2"
 },
 {
 "key": "kleinergauss",
@@ -1399,19 +1399,19 @@ var ORTE = [
 "key": "register",
 "name": "Register (Duval)",
 "text": "Duvals Name für Darstellungsarten: diskursiv oder nicht diskursiv, mehrfunktional oder monofunktional (Sprache; Zahlen, Formeln; Figuren, Skizzen; Graphen, Diagramme). Man wandelt innerhalb eines Registers um oder wechselt zwischen Registern; verstanden hat einen Gegenstand erst, wer ihn in zwei Registern erkennt und zwischen ihnen wechseln kann.",
-"fund": "1.3, Etappe 2"
+"fund": "1.3, Etappe 1"
 },
 {
 "key": "strukturterm",
 "name": "Struktur eines Terms",
 "text": "Der letzte Bauschritt bestimmt die Struktur: Der Term ist eine Summe, eine Differenz, ein Produkt oder ein Quotient, und davon hängt ab, was man mit ihm tun darf. Man kann einen Term als Rechenablauf sehen (erst addieren, dann verdoppeln, dann 1 abziehen) oder als gegliedertes Gebilde (das Doppelte von etwas, weniger 1). Wer die Struktur sieht, packt eine Schachtel als Ganzes aus; wer Terme nur als Rechenablauf sieht, hat es in der Algebra auf Dauer schwerer.",
-"fund": "1.3, Etappe 1; 4.1, Etappe 4"
+"fund": "1.3, Etappe 2; 4.1, Etappe 4"
 },
 {
 "key": "strukturblick",
 "name": "Strukturblick",
 "wk": "struktur",
-"fund": "1.3, Etappe 1"
+"fund": "1.3, Etappe 2"
 },
 {
 "key": "summenformel",
@@ -1429,7 +1429,7 @@ var ORTE = [
 "key": "termbaum",
 "name": "Termbaum",
 "text": "Zeigt den Bauplan eines Terms: Unten stehen die Bausteine (Zahlen und Variablen), jeder Knoten darüber ist ein Bauschritt. Man liest ihn von unten nach oben.",
-"fund": "1.3, Etappe 1"
+"fund": "1.3, Etappe 2"
 }
 ]
 },

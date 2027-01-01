@@ -24,7 +24,8 @@ let fertig = {};
 try { fertig = JSON.parse(localStorage.getItem(SPEICHER)) || {}; } catch (e) {}
 const merken = () => { try { localStorage.setItem(SPEICHER, JSON.stringify(fertig)); } catch (e) {} };
 const istFertig = (e, h) => !!fertig[e + "." + h];
-const etappeFertig = (e) => ETAPPEN[e].halte.every((_, h) => istFertig(e, h));
+const etappeFertig = (e) => !!fertig["hk" + e];
+const abhaken = (wo) => `<button type="button" class="abhaken ${wo}${etappeFertig(E) ? " an" : ""}" title="Wird nur in diesem Browser gespeichert" data-tu="abhaken" aria-pressed="${etappeFertig(E)}"><span class="fa kasten"></span>${E === 4 ? "Brückenschlag" : "Etappe " + (E + 1)} abgeschlossen${wo === "unten" ? " <small>(nur in diesem Browser gespeichert)</small>" : ""}</button>`;
 let E = 0, H = -1;
 const css = (f) => `var(--${f})`;
 const $ = (id) => document.getElementById(id);
@@ -53,7 +54,7 @@ function route() {
   const st = '<span class="strich"></span>';
   let s = '<span class="start">Start</span>' + st;
   s += ETAPPEN.map((et, i) => `<button type="button" data-e="${i}" style="--c:${css(et.farbe)}" class="${i === E ? "aktiv" : ""} ${etappeFertig(i) ? "fertig" : ""}" aria-label="Etappe ${i + 1}: ${et.titel}"><span class="kreis">${ICON[et.farbe]}</span><span class="lab"><i>${i + 1}</i><span>${ROUTE[i]}</span></span></button>`).join(st);
-  s += st + `<button type="button" data-e="4" style="--c:var(--weg)" class="${E === 4 ? "aktiv" : ""}"><span class="kreis">${ICON.weg}</span><span class="lab">Brückenschlag</span></button>`;
+  s += st + `<button type="button" data-e="4" style="--c:var(--weg)" class="${E === 4 ? "aktiv" : ""} ${etappeFertig(4) ? "fertig" : ""}"><span class="kreis">${ICON.weg}</span><span class="lab">Brückenschlag</span></button>`;
   $("route").innerHTML = s;
   $("route").querySelectorAll("button").forEach((b) => b.onclick = () => gehe(+b.dataset.e));
 }
@@ -86,7 +87,7 @@ function haltBlatt(et, h, teil) {
 function startBlatt(et, naechster) {
   const liste = et.halte.map((x, h) => {
     const a = ART[x.art];
-    return `<li class="${istFertig(E, h) ? "fertig" : ""}"><span class="fa">${a.icon}</span><span>${x.art === "auftrag" ? "Auftrag " + x.nr : x.art === "innehalten" ? "Kurz innehalten" : "Das nehmen Sie mit"} · ${x.titel}</span></li>`;
+    return `<li><span class="fa">${a.icon}</span><span>${x.art === "auftrag" ? "Auftrag " + x.nr : x.art === "innehalten" ? "Kurz innehalten" : "Das nehmen Sie mit"} · ${x.titel}</span></li>`;
   }).join("");
   const hinweis = naechster == null
     ? "Alle Halte dieser Etappe sind geschafft."
@@ -105,12 +106,14 @@ function knoepfe(et) {
   let k = "";
   if (x.art === "auftrag") {
     k += `<button type="button" data-tu="loesung"><span class="fa">&#xf00c;</span>Lösung</button>`;
-    if (x.hilfe) k += `<button type="button" data-tu="hilfe"><span class="fa">&#xf0c0;</span>Gemeinsam lösen</button>`;
+    if (x.hilfe) k += `<button type="button" data-tu="zusatz" data-z="${x.hilfe}"><span class="fa">&#xf144;</span>Hilfe im Video</button>`;
   }
   if (x.art === "innehalten") k += `<button type="button" data-tu="antwort"><span class="fa">&#xf06e;</span>Weiterlesen</button>`;
   return k + `<button type="button" class="haupt" data-tu="weiter">${weiter}<span class="fa">${x.art === "merke" ? "&#xf061;" : MITVIDEO(et) ? "&#xf04b;" : "&#xf051;"}</span></button>`;
 }
 function platzhalter(et) {
+  if (et.inkuerze) return `<div class="vplatz" style="--c:${css(et.farbe)}"><span class="fa">&#xf03d;</span><b>Video zu Etappe ${E + 1}</b>
+    <span>kommt in Kürze</span><small>Bis dahin gehen Sie das Skript rechts durch. Die Marken unten führen zu den Halten.</small></div>`;
   return `<div class="vplatz" style="--c:${css(et.farbe)}"><span class="fa">&#xf03d;</span><b>Video zu Etappe ${E + 1}</b>
     <span>folgt mit der neuen Aufnahme</span><small>Bis dahin gehen Sie das Skript rechts durch. Die Marken unten führen zu den Halten.</small></div>`;
 }
@@ -124,7 +127,8 @@ function zeige() {
   if (b.dataset.e !== String(E) || !$("video")) {
     b.dataset.e = String(E);
     b.innerHTML = `<div class="links"><div class="video" id="video"></div>
-      ${MITVIDEO(et) ? `<div class="notfall"><span class="fa">&#xf071;</span>${et.video.hinweis || ""}</div>` : ""}
+      ${MITVIDEO(et) ? `<div class="notfall"><span class="fa">&#xf144;</span><a href="https://youtu.be/${et.video.id}" target="_blank" rel="noopener">Auf YouTube öffnen</a></div>` : ""}
+      <div class="pausentext" id="pausentext" hidden></div>
       <div class="marken" id="marken"></div></div>
     <div class="rechts" id="rechts"></div>`;
     if (MITVIDEO(et)) videoEinhaengen(et);
@@ -133,15 +137,15 @@ function zeige() {
   $("marken").innerHTML = `<span class="t">${MITVIDEO(et) ? "Halte im Video:" : "Halte:"}</span>` + et.halte.map((x, h) => {
     const a = ART[x.art];
     const lab = x.art === "auftrag" ? "Auftrag " + x.nr : x.art === "innehalten" ? (/^Innehalten/.test(x.titel) ? x.titel : "Innehalten: " + x.titel) : "Das nehmen Sie mit";
-    return `<button type="button" data-h="${h}" class="${h === H ? "aktiv" : ""} ${istFertig(E, h) ? "fertig" : ""}" style="--c:${css(et.farbe)}"><span class="fa">${a.icon}</span>${lab}</button>`;
+    return `<button type="button" data-h="${h}" class="${h === H ? "aktiv" : ""}" style="--c:${css(et.farbe)}"><span class="fa">${a.icon}</span>${lab}</button>`;
   }).join("");
   const offen = et.halte.findIndex((_, h) => !istFertig(E, h));
   const blatt = TEILE[E] ? mitlauf(et) : H >= 0 ? haltBlatt(et, H) : startBlatt(et, offen >= 0 ? offen : null);
   const kn = knoepfe(et);
   const r = $("rechts");
   r.style.setProperty("--c", css(et.farbe));
-  r.innerHTML = `<div class="blatt skript" id="blatt">${kopf(et)}${blatt}</div>${kn ? `<div class="knoepfe">${kn}</div>` : ""}`;
-  $("marken").insertAdjacentHTML("beforeend", `<button type="button" class="breiter" id="breiter">${document.body.classList.contains("breit") ? "<span class=\"fa\">&#xf03d;</span>Video grösser" : "<span class=\"fa\">&#xf337;</span>Skript breiter"}</button>`);
+  r.innerHTML = `<div class="blatt skript" id="blatt">${kopf(et)}${blatt}${abhaken("unten")}</div>${kn ? `<div class="knoepfe">${kn}</div>` : ""}`;
+  $("marken").insertAdjacentHTML("beforeend", abhaken("oben") + `<button type="button" class="breiter" id="breiter">${document.body.classList.contains("breit") ? "<span class=\"fa\">&#xf03d;</span>Video grösser" : "<span class=\"fa\">&#xf337;</span>Skript breiter"}</button>`);
   const plaetze = [...$("blatt").querySelectorAll(".appletplatz, .mehrplatz")];
   const breiter = $("breiter");
   const MARKE = { applet: ["&#xf108;", "Applet"], abstecher: ["&#xf005;", "Abstecher"], ueben: ["&#xf1cd;", "Mehr üben"] };
@@ -180,10 +184,10 @@ function jetztIndex(et) {
 function mitlauf(et) {
   const liste = TEILE[E];
   const html = liste.map((t, i) => {
-    const inhalt = t.halt != null ? haltBlatt(et, t.halt, t).replace(/ id="(halt|antwort)"/g, t.halt === H ? ' id="$1"' : "") : t.html;
+    const inhalt = t.halt != null ? haltBlatt(et, t.halt, t).replace(/ id="(halt|antwort)"/g, t.halt === H ? ' id="$1"' : "") + (t.nachher || "") : t.html;
     const sicht = teilSichtbar(et, t, i);
     return `<div class="steil${t.immer ? " immer" : ""}${sicht ? "" : " kommt"}${i === jetztIndex(et) ? " jetzt" : ""}" data-teil="${t.id}">${inhalt}
-      <div class="tzeile">${MITVIDEO(et) ? `<button type="button" data-tu="imvideo" data-i="${i}" title="Im Video an diese Stelle"><span class="fa">&#xf04b;</span>im Video</button>` : ""}<button type="button" data-tu="tnotiz" data-i="${i}"><span class="fa">&#xf303;</span>Notiz dazu</button></div>
+      <div class="tzeile">${MITVIDEO(et) ? `<button type="button" data-tu="imvideo" data-i="${i}" ><span class="fa">&#xf04b;</span><span class="dort">im Video</span><span class="hier">Weiter im Video</span></button>` : ""}<button type="button" data-tu="tnotiz" data-i="${i}"><span class="fa">&#xf303;</span>Notiz dazu</button></div>
       <div class="tnotiz"></div></div>`;
   }).join("");
   const rest = liste.filter((t, i) => !teilSichtbar(et, t, i)).length;
@@ -398,17 +402,19 @@ function forumLink(text, klasse) {
 })();
 const zusatzVon = (name) => ZUSATZ.find((z) => z.name === name);
 function zusatzKopf(z) {
+  if (z.art === "hilfe") return `&#xf144; Hilfe · freiwillig · zu Etappe ${z.etappe}`;
   return `${z.art === "abstecher" ? "&#xf005; Abstecher · freiwillig" : "&#xf1cd; Mehr üben"} · zu Etappe ${z.etappe}`;
 }
 function zusatzZeigen(name) {
   const z = zusatzVon(name);
   if (!z) return;
   zusatzZu();
+  video("pauseVideo");
   const links = document.querySelector(".links");
   links.classList.add("mitzusatz");
   links.insertAdjacentHTML("afterbegin", `<div class="zusatzblatt" id="zusatzblatt" style="--c:var(--weg)">
-    <div class="zleiste"><span class="fa">${z.art === "abstecher" ? "&#xf005;" : "&#xf1cd;"}</span><span>${zusatzKopf(z).replace(/^&#x[0-9a-f]+; /, "")}</span>
-      <a class="zpdf" href="../mehr/${z.name}.pdf" target="_blank" rel="noopener">als PDF<span class="fa">&#xf35d;</span></a>
+    <div class="zleiste"><span class="fa">${zusatzKopf(z).slice(0, 8)}</span><span>${zusatzKopf(z).replace(/^&#x[0-9a-f]+; /, "")}</span>
+      ${z.ohnepdf ? "" : `<a class="zpdf" href="../mehr/${z.name}.pdf" target="_blank" rel="noopener">als PDF<span class="fa">&#xf35d;</span></a>`}
       <button type="button" data-tu="zusatzzu"><span class="fa">&#xf03d;</span>zurück zum Video</button></div>
     <div class="zinhalt skript" id="zinhalt"><h2 class="ztitel">${z.titel}</h2><p class="ziel"><b>Ziel</b><span>${z.ziel}</span></p>
     ${z.teile.map((t) => t.art === "auftrag"
@@ -478,7 +484,7 @@ function zusatzKnoepfe() {
   $("blatt").querySelectorAll(".mehrplatz[data-ziel]").forEach((pl) => {
     if (!zusatzVon(pl.dataset.ziel)) return;
     const pdf = pl.querySelector(".aknopf, .afolgt");
-    const k = `<span class="zknoepfe"><button type="button" class="aknopf" data-tu="zusatz" data-z="${pl.dataset.ziel}">In der Werkstatt lösen<span class="fa">&#xf35d;</span></button>${pdf && pdf.matches("a") ? `<a class="zpdf" href="${pdf.getAttribute("href")}" target="_blank" rel="noopener">als PDF</a>` : ""}</span>`;
+    const k = `<span class="zknoepfe"><button type="button" class="aknopf" data-tu="zusatz" data-z="${pl.dataset.ziel}">${zusatzVon(pl.dataset.ziel).ohnepdf ? "Video ansehen" : "In der Werkstatt lösen"}<span class="fa">&#xf35d;</span></button>${pdf && pdf.matches("a") ? `<a class="zpdf" href="${pdf.getAttribute("href")}" target="_blank" rel="noopener">als PDF</a>` : ""}</span>`;
     if (pdf) pdf.outerHTML = k; else pl.insertAdjacentHTML("beforeend", k);
     pl.classList.remove("folgt");
   });
@@ -564,9 +570,10 @@ function videoEinhaengen(et) {
     });
   });
 }
-function laenge(et) { return et.video.ende || (PLAYER && PLAYER.getDuration && PLAYER.getDuration()) || 0; }
+function laenge(et) { return et.video.ende || et.video.dauer || (PLAYER && PLAYER.getDuration && PLAYER.getDuration()) || 0; }
 function zeitVon(et, x) {
   const a = et.video.start || 0, e = laenge(et);
+  if (x.sek != null) return x.sek;   
   if (x.bei === "anfang") return a;
   if (x.bei === "ende" || x.bei == null) return e;
   return a + x.bei * (e - a);
@@ -574,29 +581,60 @@ function zeitVon(et, x) {
 function naechster() {
   return ETAPPEN[E].halte.findIndex((_, h) => h > H && !istFertig(E, h));
 }
+const VORLAUF = 0.1;
+let GEHALTEN = null;
+function pausenVon(et) {
+  if ((et.video.pausen || []).length) return et.video.pausen;
+  return et.halte.map((x, h) => ({ sek: zeitVon(et, x), halt: h, bei: x.bei })).filter((p) => p.bei !== "ende" && p.bei !== "anfang");
+}
 function uhrAn() {
   uhrAus();
+  pauseText(null);
+  let vorher = null, takt = 0;
   UHR = setInterval(() => {
     if (!PLAYER || E > 3) return;
     const et = ETAPPEN[E], t = PLAYER.getCurrentTime();
-    if (PLAYER.getPlayerState && PLAYER.getPlayerState() === 1) mitlaufen(t);
-    const n = naechster();
-    if (n >= 0 && et.halte[n].bei !== "ende" && t >= zeitVon(et, et.halte[n])) return anhalten(n);
+    if (takt++ % 6 === 0 && PLAYER.getPlayerState && PLAYER.getPlayerState() === 1) mitlaufen(t);
+    if (GEHALTEN != null && (t > GEHALTEN + 1 || t < GEHALTEN - 3)) GEHALTEN = null;
+    if (vorher != null && t > vorher && t - vorher < 2.5) {
+      const p = pausenVon(et).find((x) => x.sek !== GEHALTEN && vorher < x.sek - VORLAUF && t >= x.sek - VORLAUF);
+      if (p) return pausieren(p);
+    }
+    vorher = t;
     if (et.video.ende && t >= et.video.ende) { video("pauseVideo"); amEnde(); }
-  }, 300);
+  }, 50);
 }
 function uhrAus() { clearInterval(UHR); UHR = null; }
+function pausieren(p) {
+  GEHALTEN = p.sek;
+  if (p.halt != null) return anhalten(p.halt);
+  video("pauseVideo");
+  uhrAus();
+  H = -1; zeige(); pauseText(p);
+}
+function pauseText(p) {
+  const f = $("pausentext");
+  if (!f) return;
+  f.hidden = !p;
+  f.innerHTML = p ? `<span class="fa">&#xf04c;</span><span><b>${p.titel}</b> ${p.text}</span>` : "";
+}
 function amEnde() {
-  const n = naechster();
+  const h = ETAPPEN[E].halte.findIndex((x) => x.bei === "ende");
+  const n = h >= 0 ? h : naechster();
   if (n >= 0) anhalten(n);
 }
 function anhalten(h) {
   video("pauseVideo");
+  uhrAus();
+  const et = ETAPPEN[E], z = et.halte[h].bei === "ende" ? laenge(et) : zeitVon(et, et.halte[h]);
+  if (TEILE[E] && z > bisher()) { fertig["t" + E] = z; merken(); }
   H = h; zeige(); haltZeigen();
 }
 function springe(h) {
   const et = ETAPPEN[E];
-  if (PLAYER && PLAYER.seekTo) { PLAYER.seekTo(zeitVon(et, et.halte[h]), true); PLAYER.pauseVideo(); }
+  pauseText(null);
+  if (et.halte[h].sek != null) GEHALTEN = et.halte[h].sek;
+  if (PLAYER && PLAYER.seekTo) { PLAYER.seekTo(et.halte[h].sek != null ? et.halte[h].sek - VORLAUF : zeitVon(et, et.halte[h]), true); PLAYER.pauseVideo(); }
   if (TEILE[E]) { const z = et.halte[h].bei === "ende" ? laenge(et) : zeitVon(et, et.halte[h]); if (z > bisher()) { fertig["t" + E] = z; merken(); } }
   H = h; zeige(); haltZeigen();
 }
@@ -622,15 +660,16 @@ const LAGE = new ResizeObserver(notizLage);
 document.querySelectorAll(".notizleiste[data-etappe] .notizschirm").forEach((x) => LAGE.observe(x));
 function gehe(e) {
   video("pauseVideo");
-  E = e; H = -1;
+  E = e; H = -1; GEHALTEN = null;
   if (E < 4) { const x = ETAPPEN[E].halte[0]; if (x.bei === "anfang" && !istFertig(E, 0)) H = 0; }
   zeige();
   if (H >= 0) haltZeigen();
 }
 function weiter() {
+  const hier = ETAPPEN[E].halte[H];
   fertig[E + "." + H] = 1; merken();
   const n = naechster();
-  if (n < 0) return gehe(E + 1);
+  if (n < 0 && !(MITVIDEO(ETAPPEN[E]) && hier.bei !== "ende")) return gehe(E + 1);   
   if (!MITVIDEO(ETAPPEN[E])) return springe(n);
   H = -1; zeige(); jetztZeigen();
   video("playVideo");
@@ -690,6 +729,10 @@ document.addEventListener("click", (ev) => {
   if (t.matches("img[data-gross]")) { fenster(t.alt, `<img src="${t.getAttribute("src")}" alt="">`, "&#xf00e;", true); return; }
   switch (t.dataset.tu) {
     case "loesung": loesungZeigen(); break;
+    case "abhaken":
+      fertig["hk" + E] = etappeFertig(E) ? 0 : 1; merken(); route();
+      document.querySelectorAll('[data-tu="abhaken"]').forEach((b) => { b.classList.toggle("an", etappeFertig(E)); b.setAttribute("aria-pressed", etappeFertig(E)); });
+      break;
     case "drucken": drucken(); break;
     case "zusatz": zusatzZeigen(t.dataset.z); break;
     case "zusatzzu": zusatzZu(); break;
@@ -699,11 +742,14 @@ document.addEventListener("click", (ev) => {
       t.innerHTML = l.hidden ? '<span class="fa">&#xf06e;</span>Lösung zeigen' : '<span class="fa">&#xf070;</span>Lösung verbergen'; break; }
     case "tnotiz": teilNotizOeffnen(TEILE[E][+t.dataset.i].id, true); break;
     case "imvideo": {
+      if (t.closest(".steil.jetzt") && PLAYER && !(H >= 0 && ETAPPEN[E].halte[H].bei === "ende")) {
+        if (H >= 0) weiter(); else video("playVideo");
+        break;
+      }
       const et = ETAPPEN[E], x = TEILE[E][+t.dataset.i];
       if (PLAYER && PLAYER.seekTo) { PLAYER.seekTo(x.bei === "ende" ? Math.max(et.video.start || 0, laenge(et) - 20) : teilZeit(et, x), true); PLAYER.playVideo(); }
       break;
     }
-    case "hilfe": break;   
     case "antwort": {
       const a = $("antwort"); a.hidden = false; t.remove();
       $("blatt").scrollTop = a.offsetTop - 40;

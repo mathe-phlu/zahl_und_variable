@@ -1,9 +1,9 @@
 
 var FREI = {
-  gebiete: [1, 2, 3, 4, 5, 6],   
-  material: [1, 2, 3],           
+  fertig: ["1.1"],
+  stand: "1.1.2027",           
   pdf: {
-    "1.1": "wanderfuehrer/1-1-buchstabenweg.pdf?v=50fe149b",
+    "1.1": "wanderfuehrer/1-1-buchstabenweg.pdf?v=7d5f9e0e",
     "1.2": "wanderfuehrer/1-2-hoelzchenweg.pdf?v=b72d18a6",
     "1.3": "wanderfuehrer/1-3-formelpfad.pdf?v=0e0e8393",
     "1.G": "wanderfuehrer/1-G-zahlendreiecke.pdf?v=66024b67",
@@ -18,10 +18,12 @@ var FREI = {
   },
   werkstatt: {},    
   playlist: {},     
-  fuehrer: { A: "wanderfuehrer/wanderfuehrer-teil-a.pdf?v=b67b2e1e" },
-  loesungsband: { A: "wanderfuehrer/Loesungsband-TeilA.pdf?v=2a42462b" },  
-  stand: { A: "Vorversion · Stand 26.12.2026" },
+  fuehrer: {},
+  loesungsband: {},
   sowandern: "wanderfuehrer/so-wandern-sie.pdf?v=a0ac9b60",
   film: "",         
 };
-function frei(k) { return FREI.gebiete.indexOf(+String(k)[0]) >= 0; }
+function frei(k) {
+  k = String(k); if (k.length === 1) k += ".G";
+  return FREI.fertig.includes(k) || (location.hostname === "localhost" && /alle/.test(location.search));
+}
