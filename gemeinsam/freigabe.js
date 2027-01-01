@@ -3,7 +3,7 @@ var FREI = {
   fertig: ["1.1"],
   stand: "1.1.2027",           
   pdf: {
-    "1.1": "wanderfuehrer/1-1-buchstabenweg.pdf?v=7d5f9e0e",
+    "1.1": "wanderfuehrer/1-1-buchstabenweg.pdf?v=8e8ba65b",
     "1.2": "wanderfuehrer/1-2-hoelzchenweg.pdf?v=b72d18a6",
     "1.3": "wanderfuehrer/1-3-formelpfad.pdf?v=0e0e8393",
     "1.G": "wanderfuehrer/1-G-zahlendreiecke.pdf?v=66024b67",

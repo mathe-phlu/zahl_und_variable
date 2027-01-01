@@ -43,13 +43,13 @@ window.ZV_WERKSTATT = {
    "halte": [
     {
      "art": "innehalten",
-     "bei": 0.221,
+     "bei": 0.223,
      "seite": 2,
      "titel": "In Worten: Babylon und Bagdad"
     },
     {
      "art": "innehalten",
-     "bei": 0.48,
+     "bei": 0.482,
      "seite": 3,
      "titel": "Abgekürzt: von Diophant bis Stevin"
     },
@@ -106,8 +106,8 @@ window.ZV_WERKSTATT = {
     },
     {
      "art": "auftrag",
-     "bei": 0.785,
-     "seite": 9,
+     "bei": 0.788,
+     "seite": 8,
      "nr": 3,
      "tun": "Analysieren",
      "loesung": "auftrag-3",
@@ -116,7 +116,7 @@ window.ZV_WERKSTATT = {
     {
      "art": "merke",
      "bei": "ende",
-     "seite": 9,
+     "seite": 8,
      "titel": "Das nehmen Sie mit",
      "begriffe": [
       "grundvorstellung",
@@ -177,7 +177,7 @@ window.ZV_WERKSTATT = {
     },
     {
      "art": "auftrag",
-     "html": "<figure class=\"tbild\"><img src=\"teile/bild-30.svg\" alt=\"\" style=\"width:calc(var(--pt, 1.33px) * 440.0)\"></figure>",
+     "html": "<figure class=\"tbild\"><img src=\"teile/bild-32.svg\" alt=\"\" style=\"width:calc(var(--pt, 1.33px) * 440.0)\"></figure>",
      "id": "z4-ueben1-a1",
      "titel": "Drei Wege"
     }
@@ -203,7 +203,7 @@ window.ZV_TEILE = {
   {
    "id": "e1-wofuer-ist-algebra-gut",
    "seite": 1,
-   "bei": 0.454,
+   "bei": 0.453,
    "html": "<h3 class=\"teilk\">Wofür ist Algebra gut?</h3>\n<p>Ein Stück weit geht alles ohne Buchstaben: ausprobieren, raten. Dann weiss man aber nur, dass es bei diesen Zahlen klappt. Was hat der Term jeweils geleistet?</p>"
   },
   {
@@ -249,7 +249,7 @@ window.ZV_TEILE = {
   {
    "id": "e2-innehalten1",
    "seite": 2,
-   "bei": 0.221,
+   "bei": 0.223,
    "halt": 0,
    "art": "innehalten",
    "html": "<figure class=\"tbild\"><img src=\"teile/bild-06.svg\" alt=\"\" style=\"width:calc(var(--pt, 1.33px) * 407.0)\"></figure>",
@@ -258,13 +258,13 @@ window.ZV_TEILE = {
   {
    "id": "e2-abgekuerzt-von-diophant-bis-stev",
    "seite": 3,
-   "bei": 0.302,
+   "bei": 0.304,
    "html": "<h3 class=\"teilk\">Abgekürzt: von Diophant bis Stevin</h3>\n<p>Worte sind genau, aber lang, und mit ihnen rechnet es sich schwer. Deshalb fängt man an abzukürzen. Diophant in Alexandria tut das schon um 250, lange vor al-Chwarizmi: Er kürzt häufige Wörter ab, etwa das Wort für die gesuchte Zahl. Verbreitet ist das Abkürzen aber erst in der Renaissance, und fast jeder Rechenmeister erfindet seine eigenen Zeichen. So sahen Gleichungen aus:</p>\n\n<figure class=\"tbild\"><img src=\"teile/bild-07.svg\" alt=\"\" style=\"width:calc(var(--pt, 1.33px) * 381.0)\"></figure>\n\n"
   },
   {
    "id": "e2-innehalten2",
    "seite": 3,
-   "bei": 0.48,
+   "bei": 0.482,
    "halt": 1,
    "art": "innehalten",
    "html": "<figure class=\"tbild\"><img src=\"teile/bild-08.svg\" alt=\"\" style=\"width:calc(var(--pt, 1.33px) * 407.0)\"></figure>",
@@ -273,7 +273,7 @@ window.ZV_TEILE = {
   {
    "id": "e2-in-zeichen-vieta-und-descartes",
    "seite": 4,
-   "bei": 0.696,
+   "bei": 0.697,
    "html": "<h3 class=\"teilk\">In Zeichen: Vieta und Descartes</h3>\n<p>Buchstaben für die Unbekannte kommen nur langsam, bei Buteo zum Beispiel schon <img class=\"fm\" src=\"teile/formel-020.svg\" alt=\"A\" style=\"height:0.777em;vertical-align:-0.059em\">, <img class=\"fm\" src=\"teile/formel-021.svg\" alt=\"B\" style=\"height:0.767em;vertical-align:-0.059em\">, <img class=\"fm\" src=\"teile/formel-022.svg\" alt=\"C\" style=\"height:0.795em;vertical-align:-0.059em\"> für mehrere Unbekannte. Das Besondere bei François Viète, latinisiert Vieta (1540–1603): Mit ihm kann man allgemeine Zusammenhänge in Zeichen beschreiben. Er schreibt nicht nur die <em>gesuchten</em>, sondern auch die <em>gegebenen</em> Zahlen als Buchstaben, allerdings mit einer Konvention, die wir so nicht kennen: Vokale (<img class=\"fm\" src=\"teile/formel-023.svg\" alt=\"A, E, I, \\ldots\" style=\"height:0.880em;vertical-align:-0.163em\">) für Gesuchtes, Konsonanten (<img class=\"fm\" src=\"teile/formel-024.svg\" alt=\"B, C, D, \\ldots\" style=\"height:0.898em;vertical-align:-0.163em\">) für Gegebenes. Die Rechenzeichen sind teils noch Wörter, «in» heisst mal, «quad.» hoch zwei:</p>\n<figure class=\"tbild\"><img src=\"teile/bild-10.svg\" alt=\"\" style=\"width:calc(var(--pt, 1.33px) * 289.0)\"></figure>\n<p>heute <img class=\"fm\" src=\"teile/formel-025.svg\" alt=\"x^3 + bx^2 + dx = z\" style=\"height:1.050em;vertical-align:-0.071em\">.</p>\n<p>René Descartes (1637) verwendet die Buchstaben einheitlich, so wie wir heute: <img class=\"fm\" src=\"teile/formel-026.svg\" alt=\"x, y, z\" style=\"height:0.947em;vertical-align:-0.410em\"> für das Gesuchte, <img class=\"fm\" src=\"teile/formel-027.svg\" alt=\"a, b, c\" style=\"height:0.915em;vertical-align:-0.163em\"> für das Bekannte, <img class=\"fm\" src=\"teile/formel-028.svg\" alt=\"x^2\" style=\"height:1.021em;vertical-align:-0.059em\"> und <img class=\"fm\" src=\"teile/formel-029.svg\" alt=\"x^3\" style=\"height:1.038em;vertical-align:-0.059em\"> für Potenzen. Heute kann ein Buchstabe ganz Verschiedenes sein: eine Zahl, die wir suchen, eine, die gegeben ist, oder etwas, das sich verändert. Was das heisst, zeigt Etappe 4.</p>"
   },
   {
@@ -337,7 +337,7 @@ window.ZV_TEILE = {
   },
   {
    "id": "e3-2-rechenzeichen-aufforderung-ode",
-   "seite": 7,
+   "seite": 6,
    "bei": 0.583,
    "html": "<h4 class=\"unterk\">2  Rechenzeichen: Aufforderung oder Objekt?</h4>\n<figure class=\"tbild\"><img src=\"teile/bild-16.svg\" alt=\"\" style=\"width:calc(var(--pt, 1.33px) * 409.0)\"></figure>"
   },
@@ -372,7 +372,7 @@ window.ZV_TEILE = {
   {
    "id": "e4-innehalten1",
    "seite": 8,
-   "bei": 0.03,
+   "bei": 0.028,
    "halt": 0,
    "art": "innehalten",
    "html": "<figure class=\"tbild\"><img src=\"teile/bild-23.svg\" alt=\"\" style=\"width:calc(var(--pt, 1.33px) * 407.0)\"></figure>",
@@ -380,41 +380,41 @@ window.ZV_TEILE = {
   },
   {
    "id": "e4-aspekte-und-grundvorstellungen",
-   "seite": 9,
-   "bei": 0.153,
+   "seite": 8,
+   "bei": 0.141,
    "html": "<h3 class=\"teilk\">Aspekte und Grundvorstellungen</h3>\n<figure class=\"tbild\"><img src=\"teile/bild-25.svg\" alt=\"\" style=\"width:calc(var(--pt, 1.33px) * 409.0)\"></figure>"
   },
   {
    "id": "e4-drei-variablenaspekte",
-   "seite": 9,
-   "bei": 0.265,
-   "html": "<h3 class=\"teilk\">Drei Variablenaspekte</h3>\n<figure class=\"tbild\"><img src=\"teile/bild-26.svg\" alt=\"\" style=\"width:calc(var(--pt, 1.33px) * 408.0)\"></figure>\n<figure class=\"tbild\"><img src=\"teile/bild-27.svg\" alt=\"\" style=\"width:calc(var(--pt, 1.33px) * 409.0)\"></figure>"
+   "seite": 8,
+   "bei": 0.245,
+   "html": "<h3 class=\"teilk\">Drei Variablenaspekte</h3>\n<figure class=\"tbild\"><img src=\"teile/bild-26.svg\" alt=\"\" style=\"width:calc(var(--pt, 1.33px) * 388.0)\"></figure>\n<figure class=\"tbild\"><img src=\"teile/bild-27.svg\" alt=\"\" style=\"width:calc(var(--pt, 1.33px) * 409.0)\"></figure>\n<figure class=\"tbild\"><img src=\"teile/bild-28.svg\" alt=\"\" style=\"width:calc(var(--pt, 1.33px) * 390.0)\"></figure>\n<figure class=\"tbild\"><img src=\"teile/bild-29.svg\" alt=\"\" style=\"width:calc(var(--pt, 1.33px) * 409.0)\"></figure>"
   },
   {
    "id": "e4-auftrag2",
-   "seite": 9,
-   "bei": 0.785,
+   "seite": 8,
+   "bei": 0.788,
    "halt": 1,
    "art": "auftrag"
   },
   {
    "id": "e4-text-2",
-   "seite": 9,
-   "bei": 0.854,
-   "html": "<figure class=\"tbild\"><img src=\"teile/bild-28.svg\" alt=\"\" style=\"width:calc(var(--pt, 1.33px) * 349.0)\"></figure>"
+   "seite": 8,
+   "bei": 0.851,
+   "html": "<figure class=\"tbild\"><img src=\"teile/bild-30.svg\" alt=\"\" style=\"width:calc(var(--pt, 1.33px) * 393.0)\"></figure>"
   },
   {
    "id": "e4-merke3",
-   "seite": 9,
-   "bei": 0.892,
+   "seite": 8,
+   "bei": 0.9,
    "halt": 2,
    "art": "merke",
-   "html": "<figure class=\"tbild\"><img src=\"teile/bild-29.svg\" alt=\"\" style=\"width:calc(var(--pt, 1.33px) * 407.0)\"></figure>"
+   "html": "<figure class=\"tbild\"><img src=\"teile/bild-31.svg\" alt=\"\" style=\"width:calc(var(--pt, 1.33px) * 407.0)\"></figure>"
   },
   {
    "id": "e4-text-3",
    "seite": 10,
-   "bei": 0.947,
+   "bei": 0.951,
    "html": "<div class=\"mehrplatz ueben\" data-ziel=\"etappe-4-ueben\" data-titel=\"Drei Wege zu 2x + 1 = 9.\"><span class=\"aicon fa\">&#xf1cd;</span><div class=\"atext\"><span class=\"mkopf\">Mehr üben</span><small>zum Lernziel dieser Etappe</small><b>Drei Wege zu <img class=\"fm\" src=\"teile/formel-037.svg\" alt=\"2x + 1 = 9\" style=\"height:0.790em;vertical-align:-0.071em\">.</b> Probieren, Rückwärtsrechnen, Umformen: Welcher Aspekt steht jeweils im Vordergrund? Ein Auftrag, gelöst im Video.</div><a class=\"aknopf\" href=\"../mehr/etappe-4-ueben.pdf\" target=\"_blank\" rel=\"noopener\">Online-Blatt · PDF<span class=\"fa\">&#xf35d;</span></a></div>"
   }
  ]
