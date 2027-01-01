@@ -1,11 +1,12 @@
 
 var FREI = {
-  fertig: ["1.1"],
+  fertig: ["1.1", "1.2", "1.3"],
+  ohneVideos: ["1.2", "1.3"],
   stand: "1.1.2027",           
   pdf: {
     "1.1": "wanderfuehrer/1-1-buchstabenweg.pdf?v=8e8ba65b",
-    "1.2": "wanderfuehrer/1-2-hoelzchenweg.pdf?v=b72d18a6",
-    "1.3": "wanderfuehrer/1-3-formelpfad.pdf?v=0e0e8393",
+    "1.2": "wanderfuehrer/1-2-hoelzchenweg.pdf?v=faa474c5",
+    "1.3": "wanderfuehrer/1-3-formelpfad.pdf?v=de0dc277",
     "1.G": "wanderfuehrer/1-G-zahlendreiecke.pdf?v=66024b67",
     "2.1": "wanderfuehrer/2-1-zaehlpfad.pdf?v=ddaf1190",
     "2.2": "wanderfuehrer/2-2-stellenwertweg.pdf?v=c4fcad01",

@@ -271,11 +271,11 @@ main > .links { display: contents; }
 <main id="seite"></main>
 <dialog class="fenster" id="fenster"><div class="fk"><span class="ic"></span><h3></h3><button aria-label="Schliessen" onclick="this.closest('dialog').close()">×</button></div><div class="fi"></div></dialog>
 
-<script src="gemeinsam/daten.js?v=46fdfc39"></script>
-<script src="gemeinsam/freigabe.js?v=8f87b3fa"></script>
-<script src="gemeinsam/vorversion.js?v=52fdc0bd" defer></script>
+<script src="gemeinsam/daten.js?v=cf3e6113"></script>
+<script src="gemeinsam/freigabe.js?v=376eddf5"></script>
+<script src="gemeinsam/vorversion.js?v=598e10c9" defer></script>
 <script src="gemeinsam/videos.js?v=294af65a"></script>
-<script src="gemeinsam/nachschlagen.js?v=4239457d"></script>
+<script src="gemeinsam/nachschlagen.js?v=35f14024"></script>
 <script>
 const ICON = { fach: "\uf02b", zugang: "\uf06e", beweis: "\uf0eb", aktion: "\uf44b", didaktik: "\uf002", weg: "\uf557" };
 const KNAME = { fach: "definieren", zugang: "darstellen", beweis: "begründen", aktion: "anwenden", didaktik: "reflektieren" };
@@ -362,6 +362,7 @@ function zone(k) { const w = WEG[k.endsWith("G") && /gipfelbild/.test(location.s
 const BANNER = {
   "1.1": { bild: "R-1-1", stn: [[235, 210], [455, 205], [650, 208], [830, 210]] },
   "1.2": { bild: "R-1-2", stn: [[220, 207], [440, 183], [690, 200], [940, 172]] },
+  "1.3": { bild: "R-1-3-neu", stn: [[291, 212], [538, 217], [690, 206], [830, 200]] },   
   "1.G": { bild: "R-1-G", stn: [[200, 228], [400, 222], [575, 225], [750, 220]] },
   "2.1": { bild: "R-2-1", stn: [[150, 228], [300, 222], [680, 222], [900, 232]] },
   "2.2": { bild: "R-2-2", stn: [[150, 243], [370, 240], [670, 240], [930, 240]] },
@@ -584,7 +585,7 @@ function zeige() {
   if (!W[k]) k = "1.1";
   if (!frei(k)) { folgtSeite(k); return; }   
   const MAT = frei(k);
-  const V = (window.VIDEOS || {})[k] || {}, WERK = FREI.werkstatt[k] || V.werkstatt, LISTE = FREI.playlist[k] || playlistAb(V);
+  const V = FREI.ohneVideos.includes(k) ? {} : (window.VIDEOS || {})[k] || {}, WERK = FREI.werkstatt[k] || V.werkstatt, LISTE = FREI.playlist[k] || playlistAb(V);
   const [name, frage, et] = W[k], kp = KOPF[k], g = GEBIETE[k[0]], gipfel = k.endsWith("G");
   const i = REIHE.indexOf(k), vor = frei(REIHE[i - 1] || "0") ? REIHE[i - 1] : null, nach = frei(REIHE[i + 1] || "0") ? REIHE[i + 1] : null;
   document.title = `${gipfel ? "▲" : k} ${name} · Zahl und Variable`;

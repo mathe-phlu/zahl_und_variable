@@ -23,7 +23,7 @@
   const d = document.createElement("dialog"); d.id = "vorversion"; d.setAttribute("aria-labelledby", "vv-t");
   d.innerHTML = `<div class="vk"><h2 id="vv-t">Das ist eine Vorversion</h2></div>
     <div class="vz"><span class="sq fa">&#xf2f1;</span><p><b>Laufend aktualisiert</b>Die Seite wird Schritt für Schritt ergänzt. Stand: ${FREI.stand}.</p></div>
-    <div class="vz"><span class="sq fa">&#xf00c;</span><p><b>Schon fertig</b>${FREI.fertig.map(name).join(", ")}, mit PDF, Werkstatt und Videos. Wo «folgt» steht, ist noch etwas in Arbeit.</p></div>
+    <div class="vz"><span class="sq fa">&#xf00c;</span><p><b>Schon fertig</b>${FREI.fertig.filter(k => !FREI.ohneVideos.includes(k)).map(name).join(", ")}, mit PDF, Werkstatt und Videos.${FREI.ohneVideos.length ? ` ${FREI.ohneVideos.map(name).join(" und ")} vorerst mit PDF und Lösungen.` : ""} Wo «folgt» steht, ist noch etwas in Arbeit.</p></div>
     <div class="vz"><span class="sq fa">&#xf073;</span><p><b>Zur Orientierung</b>Im Semester machen Sie zwei Wanderungen pro Woche. Los geht es am 1. März 2027. Wie eine Wanderung abläuft, zeigt <a href="${basis}sowandern.html">So wandern Sie</a>.</p></div>
     <div class="vf"><button type="button" autofocus>Alles klar</button></div>`;
   document.body.append(d);

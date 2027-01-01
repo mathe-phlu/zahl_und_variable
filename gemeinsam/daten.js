@@ -96,11 +96,11 @@ var KOPF = {
 "abstAn": 2
 },
 "1.2": {
-"faden": "In Etappe [[zugang:1]] gliedern Sie die Figur und lesen daraus Terme. In Etappe [[fach:2]] bauen Sie Vieleckszahlen aus Dreieckszahlen und gewinnen Summenformeln. Ohne Gliederung finden Sie in Etappe [[aktion:3]] einen Term über die Differenzen. Ist er sicher? In Etappe [[beweis:4]] beweisen Sie den kleinen Gauss auf drei Arten.",
+"faden": "In Etappe [[zugang:1]] sehen Sie, wie die Variable über Figurenfolgen eingeführt wird, gliedern die Figur und lesen daraus Terme. In Etappe [[fach:2]] bauen Sie Vieleckszahlen aus Dreieckszahlen und gewinnen Summenformeln. Ohne Gliederung finden Sie in Etappe [[aktion:3]] einen Term über die Differenzen. Ist er sicher? In Etappe [[beweis:4]] beweisen Sie den kleinen Gauss auf drei Arten.",
 "ziele": [
 [
 "zugang",
-"fremde Terme an einer Figur deuten und Gliederungen als gleichwertige Terme lesen."
+"erklären, welche Variablenaspekte Figurenfolgen zeigen, fremde Terme an einer Figur deuten und Gliederungen als gleichwertige Terme lesen."
 ],
 [
 "fach",
@@ -108,7 +108,7 @@ var KOPF = {
 ],
 [
 "aktion",
-"über die Differenzen einen Term zu einer Folge finden, wenn die 1. oder die 2. Differenz konstant ist, und die Differenzen am Punktmuster deuten."
+"über die Differenzen einen Term zu einer Folge finden, wenn die 1. oder die 2. Differenz konstant ist, und sagen, wo die Methode endet."
 ],
 [
 "beweis",
@@ -143,6 +143,13 @@ var KOPF = {
 },
 {
 "farbe": "beweis",
+"name": "Formaler Beweis",
+"art": "Beweistyp",
+"wo": "Etappe 4",
+"bekannt": ""
+},
+{
+"farbe": "beweis",
 "name": "Ikonischer Beweis",
 "art": "Beweistyp",
 "wo": "Etappe 4",
@@ -160,7 +167,7 @@ var KOPF = {
 "ziele": [
 [
 "zugang",
-"prüfen, was zu einem Term passt, und Darstellungswechsel anregen."
+"prüfen, was zu einem Term passt, und zwischen Darstellungen wechseln."
 ],
 [
 "fach",
@@ -172,7 +179,7 @@ var KOPF = {
 ],
 [
 "didaktik",
-"an Aufgaben die Phasen beim Lernen der Formelsprache erkennen und Übungen beurteilen."
+"an Aufgaben die Phasen beim Lernen der Formelsprache erkennen."
 ],
 [
 "weg",
@@ -196,7 +203,7 @@ var KOPF = {
 },
 {
 "farbe": "zugang",
-"name": "Rechteckmodell, Malkreuz",
+"name": "Streckenmodell",
 "art": "Darstellung",
 "wo": "Etappe 3",
 "bekannt": ""
@@ -221,20 +228,13 @@ var KOPF = {
 "art": "didaktisches Prinzip",
 "wo": "Etappe 1",
 "bekannt": "MA01.03 (EIS)"
-},
-{
-"farbe": "didaktik",
-"name": "Intelligentes Üben",
-"art": "didaktisches Prinzip",
-"wo": "Etappe 4",
-"bekannt": "MA01.03"
 }
 ],
 "orte": "Term",
 "abst": [
 "Und im Raum?"
 ],
-"abstAn": 3
+"abstAn": 4
 },
 "1.G": {
 "faden": "Was steckt in einem Dreieck aus lauter Summen? In Etappe [[aktion:1]] multiplizieren Sie (a + b)ⁿ aus und lesen das Pascalsche Dreieck Zeile für Zeile. In Etappe [[fach:2]] lesen Sie es schräg und finden die einfachsten Folgen mit konstanter Differenz. Aus ihnen bauen Sie in Etappe [[beweis:3]] jede solche Folge samt Term und beweisen, dass das immer geht. In Etappe [[zugang:4]] finden Sie Pyramiden und Kreise im Dreieck und beweisen den Term der Kreisfolge.",
@@ -666,7 +666,7 @@ var KOPF = {
 },
 {
 "farbe": "zugang",
-"name": "Rechteckmodell, Malkreuz",
+"name": "Streckenmodell",
 "art": "Darstellung",
 "wo": "Etappe 2",
 "bekannt": "1.3, Etappe 3"
@@ -1005,7 +1005,7 @@ var KOPF = {
 },
 {
 "farbe": "zugang",
-"name": "Rechteckmodell, Malkreuz",
+"name": "Streckenmodell",
 "art": "Darstellung",
 "wo": "Etappe 2",
 "bekannt": "1.3, Etappe 3"
@@ -1070,7 +1070,7 @@ var KOPF = {
 "ausr": [
 {
 "farbe": "zugang",
-"name": "Rechteckmodell, Malkreuz",
+"name": "Streckenmodell",
 "art": "Darstellung",
 "wo": "Etappe 2",
 "bekannt": "1.3, Etappe 3"

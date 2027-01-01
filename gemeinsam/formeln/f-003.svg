@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="26.44pt" height="18.66pt" viewBox="0 0 26.44 18.66">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="26.44pt" height="18.67pt" viewBox="0 0 26.44 18.67">
 <defs>
 <g>
 <g id="glyph-0-0">
@@ -16,10 +16,10 @@
 </g>
 </g>
 <clipPath id="clip-0">
-<path clip-rule="nonzero" d="M 1 0.02 L 6 0.02 L 6 7 L 1 7 Z M 1 0.02 "/>
+<path clip-rule="nonzero" d="M 1 0.03 L 6 0.03 L 6 7 L 1 7 Z M 1 0.03 "/>
 </clipPath>
 <clipPath id="clip-1">
-<path clip-rule="nonzero" d="M 21 0.02 L 24 0.02 L 24 7 L 21 7 Z M 21 0.02 "/>
+<path clip-rule="nonzero" d="M 21 0.03 L 24 0.03 L 24 7 L 21 7 Z M 21 0.03 "/>
 </clipPath>
 </defs>
 <g clip-path="url(#clip-0)">
@@ -27,9 +27,9 @@
 <use xlink:href="#glyph-0-0" x="1.65" y="6.11"/>
 </g>
 </g>
-<path fill="none" stroke-width="0.56" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00 0.00 L 4.33 0.00 " transform="matrix(0.97, 0, 0, -0.97, 1.65, 9.95)"/>
+<path fill="none" stroke-width="0.56" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00 -0.00 L 4.33 -0.00 " transform="matrix(0.97, 0, 0, -0.97, 1.65, 9.96)"/>
 <g fill="rgb(0%, 0%, 0%)" stroke="rgb(0%, 0%, 0%)" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" fill-opacity="1">
-<use xlink:href="#glyph-0-1" x="2.16" y="17.70"/>
+<use xlink:href="#glyph-0-1" x="2.16" y="17.71"/>
 </g>
 <g fill="rgb(0%, 0%, 0%)" stroke="rgb(0%, 0%, 0%)" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" fill-opacity="1">
 <use xlink:href="#glyph-1-0" x="10.04" y="13.16"/>
@@ -39,8 +39,8 @@
 <use xlink:href="#glyph-0-2" x="20.69" y="6.11"/>
 </g>
 </g>
-<path fill="none" stroke-width="0.56" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00 0.00 L 4.33 0.00 " transform="matrix(0.97, 0, 0, -0.97, 19.99, 9.95)"/>
+<path fill="none" stroke-width="0.56" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00 -0.00 L 4.33 -0.00 " transform="matrix(0.97, 0, 0, -0.97, 19.99, 9.96)"/>
 <g fill="rgb(0%, 0%, 0%)" stroke="rgb(0%, 0%, 0%)" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" fill-opacity="1">
-<use xlink:href="#glyph-0-0" x="19.99" y="17.70"/>
+<use xlink:href="#glyph-0-0" x="19.99" y="17.71"/>
 </g>
 </svg>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hölzchen färben · 1.2 Hölzchenweg · Zahl und Variable</title>
 <link rel="stylesheet" href="../../gemeinsam/zv.css?v=29808e57">
-<link rel="stylesheet" href="../../gemeinsam/applet/applet.css">
+<link rel="stylesheet" href="../../gemeinsam/applet/applet.css?v=07a1f5e4">
 <style>
 .hz { stroke-linecap: round; transition: stroke .15s, opacity .2s; }
 .kopfhz { transition: opacity .2s; }
@@ -88,7 +88,7 @@
     </div>
   </div>
 </main>
-<script src="../../gemeinsam/applet/applet.js"></script>
+<script src="../../gemeinsam/applet/applet.js?v=feb29137"></script>
 <script>
 (function () {
   const F = AP.FARBE;
@@ -108,64 +108,47 @@
     for (let i = 2; i <= n; i++) s.push({ id: "r" + i, a: [i - 1.5, 1 + H], e: [i - .5, 1 + H] });
     return s;
   }
-  const LUECKE = .5;
-  function einzelhaeuser(n, t) {
-    const s = [], g = LUECKE * (1 - t);
-    for (let k = 0; k < n; k++) {
-      const x = k * (1 + g), links = k > 0, rechts = k < n - 1;
-      s.push({ id: "h" + k + "b", a: [x, 0], e: [x + 1, 0], f: "grau" }, { id: "h" + k + "d", a: [x, 1], e: [x + 1, 1], f: "grau" });
-      s.push({ id: "h" + k + "wl", a: [x, 0], e: [x, 1], f: links ? "aktion" : "grau", naht: links });
-      s.push({ id: "h" + k + "sl", a: [x, 1], e: [x + .5, 1 + H], f: links ? "aktion" : "grau", naht: links });
-      s.push({ id: "h" + k + "wr", a: [x + 1, 0], e: [x + 1, 1], f: rechts ? "aktion" : "grau", naht: rechts });
-      s.push({ id: "h" + k + "sr", a: [x + 1, 1], e: [x + .5, 1 + H], f: rechts ? "aktion" : "grau", naht: rechts });
-      if (rechts) s.push({ id: "h" + k + "r", a: [x + .5, 1 + H], e: [x + 1.5 + g, 1 + H], f: "grau", neu: true });
-    }
-    return s;
-  }
   const TERME = [
-    { teile: [["n", "zugang", "Boden"], [" + "], ["n", "fach", "Deckel"], [" + "], ["(n − 1)", "beweis", "Dach oben"], [" + "], ["4", "aktion", "zwei Wände und zwei Schrägen"]],
-      werte: (n) => [[n, "zugang"], " + ", [n, "fach"], " + ", [n - 1, "beweis"], " + ", [4, "aktion"]],
-      farbe(id) { const c = id[0]; return c === "b" ? 0 : c === "d" ? 2 : c === "r" ? 4 : 6; },
-      deutung: "Waagrecht der <span class=zk style=\"--k:var(--zugang)\">Boden</span> und der <span class=zk style=\"--k:var(--fach)\">Deckel</span>, je <span class=m>n</span>, das <span class=zk style=\"--k:var(--beweis)\">Dach oben</span> mit <span class=m>n − 1</span>, dazu die <span class=zk style=\"--k:var(--aktion)\">zwei Wände und zwei Schrägen</span>." },
-    { teile: [["(2n + 1)", "beweis", "Dach als Trapez"], [" + "], ["(n + 2)", "zugang", "«U» aus Boden und Wänden"]],
-      werte: (n) => [[2 * n + 1, "beweis"], " + ", [n + 2, "zugang"]],
-      farbe(id) { return /^(d|r|s)/.test(id) ? 0 : 2; },
-      deutung: "Das <span class=zk style=\"--k:var(--beweis)\">Dach als Trapez</span> mit dem Deckel als Grundseite: <span class=m>n + (n − 1) + 2</span>. Dazu das <span class=zk style=\"--k:var(--zugang)\">«U»</span> aus Boden und zwei Wänden." },
-    { teile: [["6n", "grau", "n Häuser zu je 6"], [" − "], ["3 · (n − 1)", "aktion", "3 zu viel an jeder Naht"]],
-      werte: (n) => [[6 * n, "grau"], " − ", [3 * (n - 1), "aktion"]],
-      einzeln: true,
-      deutung: "<span class=m>n</span> einzelne Häuser mit je 6 Hölzchen. An jeder der <span class=m>n − 1</span> Nahtstellen stehen <span class=zk style=\"--k:var(--aktion)\">zwei Wände und zwei Schrägen</span>, wo die Figur nur ein Dachhölzchen hat: 3 zu viel pro Naht." },
-    { teile: [["3n", "zugang", "n Teile zu je 3"], [" + "], ["3", "aktion", "zwei Wände und die rechte Schräge"]],
-      werte: (n) => [[3 * n, "zugang"], " + ", [3, "aktion"]],
-      farbe(id) { return /^(wl|wr|sr)$/.test(id) ? 2 : 0; },
+    { teile: [["2", "aktion", "zwei Schrägen"], [" + "], ["(n − 1)", "beweis", "Dach oben"], [" + ("], ["1", "fach", "linke Wand"], [" + "], ["2n", "zugang", "Boden und Deckel"], [" + "], ["1", "fach", "rechte Wand"], [")"]],
+      werte: (n) => [[2, "aktion"], " + ", [n - 1, "beweis"], " + (", [1, "fach"], " + ", [2 * n, "zugang"], " + ", [1, "fach"], ")"],
+      farbe(id) { return id === "wl" ? 4 : id === "wr" ? 8 : /^s/.test(id) ? 0 : id[0] === "r" ? 2 : 6; },
+      deutung: "Die <span class=zk style=\"--k:var(--aktion)\">zwei Schrägen</span> und das <span class=zk style=\"--k:var(--beweis)\">Dach oben</span> mit <span class=m>n − 1</span>. Dazu der Körper des Hauses: <span class=zk style=\"--k:var(--fach)\">je eine Wand</span> links und rechts, dazwischen <span class=zk style=\"--k:var(--zugang)\">Boden und Deckel</span>, zusammen <span class=m>2n</span>." },
+    { teile: [["2", "aktion", "linke Wand und linke Schräge"], [" + "], ["(3n − 1)", "zugang", "drei Reihen in der Mitte"], [" + "], ["2", "fach", "rechte Wand und rechte Schräge"]],
+      werte: (n) => [[2, "aktion"], " + ", [3 * n - 1, "zugang"], " + ", [2, "fach"]],
+      farbe(id) { return /^(wl|sl)$/.test(id) ? 0 : /^(wr|sr)$/.test(id) ? 4 : 2; },
+      deutung: "Von links nach rechts: zuerst <span class=zk style=\"--k:var(--aktion)\">linke Wand und linke Schräge</span>. In der <span class=zk style=\"--k:var(--zugang)\">Mitte</span> liegen drei Reihen: Boden und Deckel mit je <span class=m>n</span>, das Dach oben mit einem weniger. Zuletzt <span class=zk style=\"--k:var(--fach)\">rechte Wand und rechte Schräge</span>." },
+    { teile: [["4", "aktion", "erstes Haus ohne rechte Seite"], [" + "], ["3 · (n − 1)", "zugang", "3 für jedes weitere Haus"], [" + "], ["2", "fach", "rechte Wand und rechte Schräge"]],
+      werte: (n) => [[4, "aktion"], " + ", [3 * (n - 1), "zugang"], " + ", [2, "fach"]],
+      farbe(id) { return /^(wl|sl|b1|d1)$/.test(id) ? 0 : /^(wr|sr)$/.test(id) ? 4 : 2; },
       teilfarbe(id) {            
-        if (/^(wl|wr|sr)$/.test(id)) return "aktion";
-        const k = id === "sl" ? 1 : +id.slice(1);
-        return k % 2 ? "zugang" : "fach";
+        const k = this.farbe(id);
+        return k === 0 ? "aktion" : k === 4 ? "fach" : +id.slice(1) % 2 ? "beweis" : "zugang";
       },
-      deutung: "<span class=m>n</span> gleiche Teile zu je 3 Hölzchen: Boden, Deckel und ein Dachhölzchen, beim ersten Teil die linke Schräge, abwechselnd <span class=zk style=\"--k:var(--zugang)\">grün</span> und <span class=zk style=\"--k:var(--fach)\">blau</span>. Übrig bleiben <span class=zk style=\"--k:var(--aktion)\">3 Hölzchen</span>." },
+      deutung: "Das <span class=zk style=\"--k:var(--aktion)\">erste Haus ohne seine rechte Seite</span>: Boden, Deckel, linke Wand und linke Schräge. Jedes der <span class=m>n − 1</span> weiteren Häuser bringt 3 Hölzchen: Boden, Deckel und ein Dachhölzchen, abwechselnd <span class=zk style=\"--k:var(--zugang)\">grün</span> und <span class=zk style=\"--k:var(--beweis)\">orange</span>. Am Schluss die <span class=zk style=\"--k:var(--fach)\">rechte Seite</span>." },
+    { teile: [["3 · "], ["(n + 1)", "grau", "drei gleiche Gruppen"]],
+      werte: (n) => ["3 · ", [n + 1, "grau"]],
+      farbe() { return 1; },
+      teilfarbe(id) { return /^(b|wl)/.test(id) ? "zugang" : /^(d|wr)/.test(id) ? "fach" : "beweis"; },
+      deutung: "Drei gleiche Gruppen mit je <span class=m>n + 1</span> Hölzchen: das <span class=zk style=\"--k:var(--beweis)\">Dach mit beiden Schrägen</span>, der <span class=zk style=\"--k:var(--fach)\">Deckel mit der rechten Wand</span> und der <span class=zk style=\"--k:var(--zugang)\">Boden mit der linken Wand</span>." },
   ];
   function hoelzchen() {
-    if (modus === "terme" && TERME[term].einzeln) return einzelhaeuser(n, schub);
     return figur(n);
   }
   function farbeVon(s) {
     if (modus === "selbst") return eigen[s.id] || null;
     const T = TERME[term];
-    if (T.einzeln) return s.f;
     if (T.teilfarbe) return T.teilfarbe(s.id);
     return T.teile[T.farbe(s.id)][1];
   }
   function teilVon(s) {               
     if (modus !== "terme") return null;
     const T = TERME[term];
-    if (T.einzeln) return s.f === "aktion" ? 2 : 0;
     return T.farbe(s.id);
   }
   let geo = null;
   function zeichne() {
     const S = hoelzchen();
-    const breit = modus === "terme" && TERME[term].einzeln ? n + (n - 1) * LUECKE : n;
+    const breit = n;
     const w = Math.max(breit + 1.4, 7), x0 = breit / 2 - w / 2;
     const r = document.getElementById("bild").getBoundingClientRect();
     const h = Math.max(3.4, w * r.height / Math.max(r.width, 1));
